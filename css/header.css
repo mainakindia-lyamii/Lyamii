@@ -74,3 +74,31 @@ footer .cur-pick select{background:#151a17;color:#eef1ee;border-color:#3a443e}
 .top nav .links a[href="before-you-go.html"]{font-size:14px}
 @media(min-width:901px) and (max-width:1250px){.top nav{gap:14px}.top nav .links{gap:13px}}
 #firsttime .why b a:hover{color:var(--green);text-decoration:underline}
+/* Tours list on phones: compact side-by-side cards (photo left, details right) so 37 tours don't need an endless scroll */
+@media(max-width:600px){
+ #tg{gap:12px}
+ #tg a.tc.has-cph{display:grid;grid-template-columns:120px 1fr;grid-template-rows:auto auto auto 1fr;column-gap:12px;padding:0;min-height:156px}
+ #tg a.tc.has-cph>.cph{grid-column:1;grid-row:1/-1;width:120px;height:100%;aspect-ratio:auto;margin:0}
+ #tg a.tc.has-cph>.cph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+ #tg a.tc.has-cph>.tag{top:6px;left:6px;font-size:10px;padding:2px 6px;max-width:108px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #tg a.tc.has-cph>:not(.cph):not(.tag){grid-column:2;margin-left:0;margin-right:12px}
+ #tg a.tc.has-cph>h3{margin-top:12px;font-size:16px;line-height:1.25}
+ #tg a.tc.has-cph>.rt{font-size:12.5px}
+ #tg a.tc.has-cph>.pf{align-self:end;margin-bottom:12px;padding-top:8px;gap:8px}
+ #tg a.tc.has-cph>.pf b{font-size:16px}
+ #tg a.tc.has-cph .vb{padding:6px 10px;font-size:12px;white-space:nowrap}
+ .float{width:46px;height:46px;right:14px}
+}
+/* Home page on phones: tighter hero badges and two-column cards, so key content needs less scrolling */
+@media(max-width:560px){
+ .hero .trust{grid-template-columns:1fr 1fr;gap:8px}
+ .hero .trust>div{flex-direction:column;align-items:flex-start;gap:6px;padding:10px}
+ .hero .trust i{width:28px;height:28px}
+ .hero .trust b{font-size:13px}
+ .hero .trust small{display:none}
+ #firsttime .why,#why .why{grid-template-columns:1fr 1fr;gap:10px}
+ #firsttime .why article,#why .why article{padding:14px}
+ #firsttime .why article b,#why .why article b{font-size:14px;line-height:1.3}
+ #firsttime .why article p,#why .why article p{font-size:12.5px;line-height:1.45}
+ #why .why .wi{width:38px;height:38px;margin-bottom:10px}
+}
