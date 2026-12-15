@@ -1,0 +1,177 @@
+/* Lyamii site scripts: social links, sign-in name, and enquiry forms. */
+(function () {
+  var WA = "917319234506", MAIL = "namaste@lyamii.in", API = "api/";
+
+  /* Social links come from site-config.js. Icons with no link are hidden. */
+  var S = window.LYAMII_SOCIAL || {};
+  document.querySelectorAll("a[data-soc]").forEach(function (a) {
+    var u = S[a.getAttribute("data-soc")];
+    if (u) { a.href = u; a.target = "_blank"; a.rel = "noopener me"; a.removeAttribute("data-soon"); }
+    else { a.style.display = "none"; }
+  });
+  /* Homepage follow icons always show; they use a link once one is set. */
+  document.querySelectorAll("a[data-link]").forEach(function (a) {
+    var u = S[a.getAttribute("data-link")];
+    if (u) { a.href = u; a.target = "_blank"; a.rel = "noopener me"; a.removeAttribute("data-soon"); }
+  });
+  /* Highlight the current section in the header. */
+  var here = location.pathname.split("/").pop() || "index.html";
+  var same = { "experience.html": "experiences.html", "blog-post.html": "blogs.html", "india-wildlife-first-safari-guide.html": "blogs.html", "quiet-morning-himalayas-india.html": "blogs.html", "attending-indian-wedding-travel-guide.html": "blogs.html", "responsible-village-tourism-india.html": "blogs.html", "rishikesh-yoga-wellness-travel-guide.html": "blogs.html", "gujarat-culture-crafts-travel-guide.html": "blogs.html", "kolkata-first-time-travel-guide.html": "blogs.html", "tamil-nadu-temple-travel-guide.html": "blogs.html", "kerala-coast-responsible-travel.html": "blogs.html", "india-festival-travel-guide.html": "blogs.html", "my-first-48-hours-in-india.html": "blogs.html", "rajasthan-more-than-i-imagined.html": "blogs.html", "varanasi-a-city-that-made-me-reflect.html": "blogs.html", "an-indian-family-invited-me-for-dinner.html": "blogs.html", "india-travel-guide-first-time-visitors.html": "blogs.html", "kerala-backwaters-taught-me-to-slow-down.html": "blogs.html", "indian-train-journey-became-a-destination.html": "blogs.html", "first-holi-in-india-festival-of-colours.html": "blogs.html", "indian-street-food-guide-for-foreigners.html": "blogs.html" };
+  document.querySelectorAll("#nl a").forEach(function (a) {
+    if (a.getAttribute("href") === (same[here] || here)) { a.classList.add("here"); a.setAttribute("aria-current", "page"); }
+  });
+  document.querySelectorAll(".socs").forEach(function (row) {
+    var any = Array.prototype.some.call(row.querySelectorAll("a[data-soc]"), function (a) { return a.style.display !== "none"; });
+    if (!any && row.querySelector("a[data-soc]")) { row.style.display = "none"; }
+  });
+
+  /* Show the first name on the Login button when signed in. */
+  function cookie(n) {
+    var m = document.cookie.match(new RegExp("(?:^|; )" + n + "=([^;]*)"));
+    if (!m) { return ""; }
+    try { return decodeURIComponent(m[1].replace(/\+/g, " ")); } catch (e) { return ""; }
+  }
+  var nm = cookie("lyamii_name");
+  if (nm) {
+    document.querySelectorAll(".top nav>a.btn.green, a.mlogin").forEach(function (a) {
+      a.textContent = "Hi, " + nm; a.href = "login.html";
+    });
+  }
+
+  /* Enquiry forms */
+  var TYPES = { ef: "enquiry", pf: "plan", nt: "notify", nf: "newsletter" };
+  var SUBJ = { ef: "Travel enquiry", pf: "Trip planning request", nt: "Notify me", nf: "Newsletter signup" };
+
+  Object.keys(TYPES).forEach(function (id) {
+    var f = document.getElementById(id);
+    if (!f || f.querySelector("input[name=website]")) { return; }
+    var h = document.createElement("input");
+    h.type = "text"; h.name = "website"; h.tabIndex = -1; h.autocomplete = "off";
+    h.setAttribute("aria-hidden", "true");
+    h.style.cssText = "position:absolute;left:-9999px;width:1px;height:1px;opacity:0";
+    f.appendChild(h);
+  });
+
+  function collect(form) {
+    var o = {};
+    new FormData(form).forEach(function (v, k) {
+      if (k === "website") { return; }
+      if (o[k] !== undefined) { o[k] = [].concat(o[k], v); } else { o[k] = v; }
+    });
+    return o;
+  }
+  function list(v) { return Array.isArray(v) ? v.join(", ") : (v || ""); }
+
+  function message(id, o) {
+    if (id === "pf") {
+      return ["Hello Lyamii! I\u2019d like help planning a trip.", "",
+        "Destinations: " + (list(o.dest) || "Not sure yet"),
+        "Trip style: " + (list(o.style) || "Open"),
+        "Dates: " + (o.dates || "Not sure yet") + (o.flex ? " (flexible)" : ""),
+        "Trip length: " + (o.len || ""),
+        "Travellers: " + (o.adults || "") + " adult(s), " + (o.kids || "0") + " child(ren)",
+        "Budget per person: " + (o.budget || ""),
+        "Stay: " + (o.stay || ""),
+        "Notes: " + (o.note || "None"), "",
+        "Name: " + (o.name || ""),
+        "Contact: " + (o.contact || "") + " (prefers " + (o.pref || "WhatsApp") + ")"].join("\n");
+    }
+    if (id === "nt") {
+      return "Hello Lyamii! Please keep me posted about " + document.title.split("|")[0].trim() + ".\nName: " + (o.name || "") + "\nContact: " + (o.contact || "");
+    }
+    if (id === "nf") { return "Please add me to the Lyamii newsletter: " + (o.contact || ""); }
+    return "Hello Lyamii! I\u2019d like to enquire" + (o.topic ? " about " + o.topic : "") + ".\nName: " + (o.name || "") + "\nContact: " + (o.contact || "") + "\n" + (o.note || "");
+  }
+
+  function status(form, text, kind) {
+    var el = form.nextElementSibling;
+    if (!el || !el.classList.contains("fstat")) {
+      el = document.createElement("div"); el.className = "fstat"; el.setAttribute("role", "status");
+      form.parentNode.insertBefore(el, form.nextSibling);
+    }
+    el.className = "fstat " + (kind || ""); el.textContent = text;
+  }
+
+  document.addEventListener("submit", function (e) {
+    var f = e.target, id = f && f.id;
+    if (!id || !TYPES[id]) { return; }
+    e.preventDefault(); e.stopImmediatePropagation();
+    var mode = (e.submitter && e.submitter.value) || "mail";
+    var o = collect(f);
+    if (id === "nf") { var em = f.querySelector("input[type=email]"); o.contact = em ? em.value : ""; }
+
+    if (mode === "wa") {
+      window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(message(id, o)), "_blank", "noopener");
+      status(f, "Opening WhatsApp\u2026"); return;
+    }
+
+    var btn = e.submitter; if (btn) { btn.disabled = true; }
+    status(f, "Sending\u2026");
+    var hp = f.querySelector("input[name=website]");
+    var payload = Object.assign({ type: TYPES[id], page: location.pathname }, o, { website: hp ? hp.value : "" });
+
+    fetch(API + "enquiry.php", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
+      .then(function (r) { return r.json().then(function (j) { return { r: r, j: j }; }); })
+      .then(function (x) {
+        if (x.j && x.j.ok) {
+          status(f, "Thank you! We have your message and will reply soon.", "ok");
+          f.reset();
+          if (id === "ef") { setTimeout(function () { var d = f.closest("dialog"); if (d && d.open) { d.close(); } }, 2200); }
+        } else if (x.r.status === 422 || x.r.status === 429) {
+          status(f, (x.j && x.j.error) || "Please check your details and try again.", "err");
+        } else { throw new Error("send failed"); }
+      })
+      .catch(function () {
+        status(f, "We couldn\u2019t send that directly, so we\u2019re opening your email app instead.", "err");
+        location.href = "mailto:" + MAIL + "?subject=" + encodeURIComponent(SUBJ[id]) + "&body=" + encodeURIComponent(message(id, o));
+      })
+      .then(function () { if (btn) { btn.disabled = false; } });
+  }, true);
+})();
+
+/* Tour cards: 4:3 photo slot. Put the photo in images/tours/<page-name>.jpg and it appears by itself. */
+(function(){var S="golden-triangle royal-rajasthan kerala himalayan-escape northeast-india varanasi kashmir goa andaman ladakh south-india-temples buddhist-india central-india-wildlife darjeeling-sikkim karnataka nepal bhutan sri-lanka japan thailand south-korea indonesia golden-triangle-ranthambore golden-triangle-varanasi mumbai-ajanta-ellora amritsar-dharamshala rishikesh-yoga-retreat kerala-ayurveda-wellness grand-south-india spiti-valley gujarat-kutch-gir madhya-pradesh-heritage odisha-temples-crafts kolkata-sundarbans hampi-goa hyderabad-telangana rajasthan-honeymoon".split(" "),X=["jpg","jpeg","png","webp","JPG"];
+function fill(){document.querySelectorAll("a.tc,a.dest").forEach(function(a){
+ if(a.querySelector(".cph"))return;
+ var s=(a.getAttribute("href")||"").split(/[?#]/)[0].replace(/\.html$/,"");if(S.indexOf(s)<0)return;
+ var b=document.createElement("span"),m=new Image(),i=0;b.className="cph";b.textContent="Photo";
+ m.alt=(a.querySelector("h3,b")||a).textContent+" tour";m.loading="lazy";m.onload=function(){m.className="ok"};
+ m.onerror=function(){if(++i<X.length)m.src="images/tours/"+s+"."+X[i];else m.remove()};
+ m.src="images/tours/"+s+"."+X[0];b.appendChild(m);
+ a.classList.remove("ph");a.removeAttribute("style");a.classList.add("has-cph");a.insertBefore(b,a.firstChild)})}
+fill();new MutationObserver(fill).observe(document.body,{childList:true,subtree:true})})();
+
+/* Content below the screen eases in once as you reach it. Nothing already visible is touched. */
+(function () {
+  if (window.LYAMII_MOTION || !window.IntersectionObserver || matchMedia("(prefers-reduced-motion: reduce)").matches || document.querySelector(".soon-cover, .mappage")) { return; }
+  var list = [], H = innerHeight;
+  function walk(el, depth) {
+    Array.prototype.forEach.call(el.children, function (c) {
+      if (/^(SCRIPT|STYLE|DIALOG)$/.test(c.tagName) || /fixed|sticky/.test(getComputedStyle(c).position)) { return; }
+      if (c.offsetHeight > H * 0.8 && c.children.length && depth < 4 && c.tagName !== "FORM" && c.scrollWidth <= c.clientWidth + 4) { walk(c, depth + 1); }
+      else if (c.offsetHeight && c.getBoundingClientRect().top > H) { list.push(c); }
+    });
+  }
+  var main = document.querySelector("main");
+  if (!main) { return; }
+  walk(main, 0);
+  function done(el) { el.classList.remove("rv", "in"); el.style.transitionDelay = ""; }
+  var io = new IntersectionObserver(function (es) {
+    var n = 0;
+    /* anything already scrolled past (a fast jump) is simply shown */
+    list.forEach(function (el) { if (el.classList.contains("rv") && !el.classList.contains("in") && el.getBoundingClientRect().bottom < 0) { io.unobserve(el); done(el); } });
+    es.forEach(function (e) {
+      if (!e.isIntersecting && e.boundingClientRect.top > 0) { return; }
+      var el = e.target; io.unobserve(el);
+      el.style.transitionDelay = Math.min(n++, 3) * 70 + "ms"; el.classList.add("in");
+      setTimeout(function () { done(el); }, 900);
+    });
+  }, { rootMargin: "0px 0px -6% 0px" });
+  list.forEach(function (el) { el.classList.add("rv"); io.observe(el); });
+  var t;
+  addEventListener("scroll", function () { clearTimeout(t); t = setTimeout(function () {
+    list.forEach(function (el) { if (el.classList.contains("rv") && !el.classList.contains("in")) { var r = el.getBoundingClientRect(); if (r.top < innerHeight) { io.unobserve(el); el.classList.add("in"); setTimeout(function () { done(el); }, 900); } } });
+  }, 180); }, { passive: true });
+  addEventListener("beforeprint", function () { list.forEach(done); });
+  document.addEventListener("focusin", function (e) { var el = e.target.closest(".rv"); if (el) { done(el); } });
+})();

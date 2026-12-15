@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lyamii – Timeless Wonders. Seamless Journeys.</title>
+<meta name="description" content="Lyamii designs personal journeys across India and Asia: curated tours, tailor-made itineraries, local guides and 24/7 support.">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playball&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f7f5;--surface:#fff;--ink:#14181a;--muted:#5d6670;--line:#e3e6e2;--green:#4f9d2d;--green-d:#3d8120;--dark:#0e1210;--darktext:#fff;--chip:#eef3ea;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0b0e0c;--surface:#151a17;--ink:#eef1ee;--muted:#9aa5a0;--line:#26302a;--chip:#1c251d}
+html{scroll-padding-top:calc(76px + env(safe-area-inset-top,0px));scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #8fd16b;outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.script{font-family:Playball,cursive;color:var(--green);font-weight:400}
+/* header + hero */
+.hero{position:relative;color:#fff;background:
+ #0e1210;padding-bottom:70px}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,12,10,.74) 0%,rgba(8,12,10,.45) 50%,rgba(8,12,10,.28) 100%)}
+.hero>*{position:relative}
+nav{display:flex;align-items:center;gap:26px;padding:20px 0;flex-wrap:wrap}
+.logo{font-size:34px;font-weight:700;letter-spacing:-1px;font-family:Playball,cursive}
+nav .links{display:flex;gap:22px;font-size:14px;font-weight:500;flex:1;flex-wrap:wrap}
+nav .links a{opacity:.92}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:10px;padding:12px 22px;font-weight:600;font-size:15px;border:1px solid transparent;cursor:pointer;font-family:inherit}
+.btn.green{background:var(--green);color:#fff}.btn.green:hover{background:var(--green-d)}
+.btn.ghost{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.55);color:#fff}
+.btn.sm{padding:9px 16px;font-size:13px}
+.btn.line{border-color:#6fbf4a;color:#fff;background:transparent}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:start;padding-top:120px}
+.hero h1{font-size:clamp(36px,5vw,56px);line-height:1.08;margin:8px 0 18px;letter-spacing:-1.2px}
+.hero p.lead{max-width:430px;font-size:17px;margin:0 0 24px}
+.trust{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:520px;margin-bottom:30px}
+.trust>div{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(6px);border-radius:12px;padding:11px 13px}
+.trust i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--green);display:grid;place-items:center;font-style:normal;font-size:15px}
+.trust b{display:block;font-size:13.5px;line-height:1.25}.trust small{display:block;font-size:11.5px;opacity:.85;line-height:1.3;margin-top:2px}
+@media(max-width:520px){.trust{grid-template-columns:1fr}}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.search{background:rgba(14,18,16,.9);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:20px;backdrop-filter:blur(6px)}
+.tabs{display:flex;gap:18px;font-size:13px;border-bottom:1px solid rgba(255,255,255,.12);padding-bottom:12px;margin-bottom:14px;flex-wrap:wrap}
+.tabs .on{color:#8fd16b;font-weight:600}
+.tabs a:hover{color:#8fd16b}
+.search label{display:block;font-size:13px;margin:12px 0 6px;font-weight:500}
+.search select,.search input{width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#fff;border-radius:9px;padding:12px;font:inherit;font-size:13px}
+.search option{color:#000}
+.search .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.search .btn{width:100%;justify-content:center;margin-top:18px}
+/* assistance bar */
+.assist{position:relative;margin-top:-36px;z-index:3}
+.assist .box{background:var(--surface);border-radius:18px;box-shadow:0 8px 30px rgba(0,0,0,.18);padding:18px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.assist small{color:var(--muted);display:block;font-size:12px}
+.faces{display:flex}.faces i{width:34px;height:34px;border-radius:50%;border:2px solid var(--surface);margin-left:-8px;background:linear-gradient(135deg,#c89b7b,#7a5a44)}
+.faces i:nth-child(2){background:linear-gradient(135deg,#e0b9a0,#8a6a56)}.faces i:nth-child(3){background:linear-gradient(135deg,#a97c5f,#5a4030)}
+.wa{width:36px;height:36px;border-radius:50%;background:#25d366;display:inline-grid;place-items:center;color:#fff;font-weight:700}
+/* sections */
+section{padding:34px 0 0}
+.sh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px;gap:12px}
+.sh h2{margin:0;font-size:22px;letter-spacing:-.4px}
+.sh h2 span{font-weight:400;color:var(--muted);font-size:18px}
+.sh a{font-size:13px;font-weight:500;white-space:nowrap}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(170px,1fr);gap:14px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.dest{position:relative;height:240px;border-radius:14px;color:#fff;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.dest::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.78))}
+.dest>*{position:relative}
+.dest b{font-size:14px}.dest small{font-size:12px;opacity:.9}.dest .from{font-size:12px;margin-top:6px;display:flex;justify-content:space-between;align-items:center}
+.dest .from b{font-size:13px}
+.go{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:12px}
+.tag{position:absolute!important;top:10px;left:10px;background:rgba(14,18,16,.8);border-radius:6px;font-size:11px;padding:3px 8px;font-weight:600}
+.countries{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:12px}
+.c{text-align:center;font-size:13px;font-weight:500}
+.c i{display:block;height:58px;border-radius:9px;margin-bottom:7px}
+.c.others i{background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:20px;color:var(--muted)}
+.two{display:grid;grid-template-columns:1.15fr 1fr;gap:36px}
+.deals{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:12px}
+.deal{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:13px}
+.deal .img{height:100px;position:relative}
+.deal .tag{font-size:10px}
+.deal .b{padding:10px 12px}.deal b{display:block;font-size:14px}.deal small{color:var(--muted)}
+.price{font-weight:700;font-size:16px;margin-top:4px}.price s{font-weight:400;font-size:11px;color:var(--muted);margin-left:4px}
+.save{color:var(--green);font-size:12px;font-weight:600}
+.rev{display:grid;grid-template-columns:44px 1fr 90px;gap:12px;align-items:center;margin-bottom:14px}
+.av{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#d3a98c,#6b4a38)}
+.rev b{font-size:14px}.stars{color:#f0a500;letter-spacing:1px;font-size:12px;margin-left:6px}
+.rev p{margin:0;font-size:12.5px;color:var(--muted)}
+.rev .th{height:50px;border-radius:8px}
+.custom{margin-top:30px;background:linear-gradient(90deg,#0e1210 55%,#33402f);border-radius:16px;padding:22px 26px;display:grid;grid-template-columns:1fr repeat(3,minmax(170px,.6fr));gap:16px;align-items:center;color:#fff}
+.custom h3{margin:0 0 4px;font-size:22px}.custom p{margin:0 0 6px;font-size:13px;opacity:.85}
+.ch{background:#fff;color:#14181a;border-radius:10px;padding:12px 14px;display:flex;gap:12px;align-items:center;font-size:12px}
+.ch b{display:block;font-size:13px}
+.ch i{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:700;flex:none}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:190px;gap:12px}
+.gal a{position:relative;border-radius:12px;overflow:hidden;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:12px;font-size:13px;font-weight:600}
+.gal a::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.7))}
+.gal a>*{position:relative}
+.gal small{font-weight:500;opacity:.85;font-size:11px}
+
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:20px;font-size:12px;color:var(--muted)}
+.why div{display:flex;gap:12px;align-items:flex-start}
+.why i{flex:none;width:40px;height:40px;border-radius:10px;background:var(--chip);display:grid;place-items:center;color:var(--green);font-style:normal}
+.why b{display:block;color:var(--ink);font-size:13px}
+/* newsletter + footer */
+.news{margin-top:34px;background:var(--dark);color:#fff;padding:26px 0}
+.news .wrap{display:flex;gap:28px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.news h4{margin:0 0 4px;font-size:16px}.news p{margin:0;font-size:12px;opacity:.8;max-width:250px}
+.sub{display:flex;flex:1;min-width:260px;max-width:480px}
+.sub input{flex:1;min-width:0;border:0;padding:14px;border-radius:8px 0 0 8px;font:inherit;font-size:13px}
+.sub button{border:0;background:var(--green);color:#fff;font-weight:600;padding:0 22px;border-radius:0 8px 8px 0;font-family:inherit;cursor:pointer}
+.perks{display:flex;gap:26px;font-size:11px;text-align:center;flex-wrap:wrap}
+.perks div::before{content:"◆";display:block;color:#8fd16b;margin-bottom:6px;font-size:16px}
+footer{background:#0a0d0b;color:#d8ddd9;padding:34px 0 20px;font-size:13px}
+.fg{display:grid;grid-template-columns:1.3fr repeat(3,1fr) 1.2fr;gap:28px}
+footer h5{margin:0 0 12px;color:#fff;font-size:14px}
+footer li{list-style:none;margin-bottom:8px}footer ul{margin:0;padding:0}
+.logo img{display:block;height:52px;width:auto}
+footer .logo{color:#fff;margin-bottom:12px}
+.copy{text-align:center;font-size:12px;margin-top:26px;color:#9aa5a0}
+dialog{border:0;border-radius:16px;padding:22px;width:min(440px,92vw);background:var(--surface);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.4)}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+.dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.dh h3{margin:0;font-size:20px}
+.x{border:0;background:none;color:inherit;font-size:18px;cursor:pointer}
+dialog label{display:block;font-size:13px;font-weight:500;margin:10px 0 5px}
+dialog input,dialog textarea{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:9px;padding:11px;font:inherit;font-size:13px}
+.dbtn{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}.dbtn .btn{flex:1;justify-content:center}
+.btn.alt{background:var(--chip);color:var(--ink);border-color:var(--line)}
+.none{padding:24px;min-width:260px;background:var(--surface);border:1px dashed var(--line);border-radius:12px;font-size:14px;grid-column:1/-1}.none a{color:var(--green);font-weight:600}
+.top{position:fixed;top:0;left:0;right:0;z-index:20;background:rgba(10,14,12,.8);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;border-bottom:1px solid rgba(255,255,255,.1);padding-top:env(safe-area-inset-top,0px)}
+.top nav{padding:10px 0;gap:20px;flex-wrap:nowrap}
+.top .logo img{height:44px}
+.top nav .links{gap:18px;font-size:13.5px;white-space:nowrap}
+.top nav .links a{padding:6px 0;border-bottom:2px solid transparent}.top nav .links a:hover{border-color:#8fd16b;opacity:1}
+.burger{display:none;margin-left:auto;background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:8px;font-size:20px;line-height:1;padding:8px 12px;cursor:pointer}
+@media(max-width:1100px){.top nav .btn.line{display:none}}
+@media(max-width:900px){.top nav{flex-wrap:wrap}.burger{display:inline-block}.top nav .links{display:none;flex-basis:100%;order:5;flex-direction:column;gap:0;padding:4px 0 10px}.top nav .links.open{display:flex}.top nav .links a{padding:12px 4px;border-top:1px solid rgba(255,255,255,.12);border-bottom:0}}
+.lang{position:relative}.lang-b{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.4);color:#fff}
+.lmenu{position:absolute;right:0;top:calc(100% + 10px);min-width:200px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:8px;box-shadow:0 12px 30px rgba(0,0,0,.35);z-index:30}
+.lmenu p{margin:4px 8px 6px;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.lmenu button{display:flex;justify-content:space-between;width:100%;background:none;border:0;color:inherit;font:inherit;font-size:13px;padding:9px 8px;border-radius:8px;cursor:pointer;text-align:left}
+.lmenu button:hover:not(:disabled){background:var(--chip)}.lmenu button:disabled{opacity:.5;cursor:default}.lmenu small{font-size:10px;color:var(--green);font-weight:700}
+@media(max-width:600px){.top nav{gap:8px}.top .btn.sm{padding:8px 10px;font-size:12px}.top .logo img{height:36px}}
+.step{display:flex;gap:12px;align-items:center}.step i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:14px}
+.step b{display:block;font-size:14px}.step small{display:block}
+.step i{width:40px;height:40px;border-radius:11px;background:var(--chip);color:var(--green)}
+.step svg,.why .wi svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.why{grid-template-columns:repeat(3,1fr);gap:16px}
+.why article{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;transition:transform .2s,box-shadow .2s}
+.why article:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.12)}
+.why .wi{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:var(--chip);color:var(--green);margin-bottom:14px}
+.why article b{display:block;font-size:16px;color:var(--ink);margin-bottom:6px}
+.why article p{margin:0;font-size:13.5px;color:var(--muted)}
+@media(max-width:900px){.why{grid-template-columns:1fr 1fr}}@media(max-width:560px){.why{grid-template-columns:1fr}}
+.trust svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.float{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:52px;height:52px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;font-weight:800;box-shadow:0 6px 18px rgba(0,0,0,.3);z-index:9}
+@media(max-width:900px){.hero-grid,.two,.custom,.fg{grid-template-columns:1fr}nav .links{display:none}.rev{grid-template-columns:44px 1fr}.rev .th{display:none}.gal{grid-template-columns:repeat(2,1fr)}}
+footer a:hover{color:#8fd16b;text-decoration:underline}
+
+:root[data-theme="warm"]{color-scheme:light;--bg:#f6ecdc;--surface:#fffaf1;--ink:#2b1c10;--muted:#7b6551;--line:#e6d5ba;--chip:#f3e2c4;--green:#a8651f;--green-d:#8c5316}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0b0e0c;--surface:#151a17;--ink:#eef1ee;--muted:#9aa5a0;--line:#26302a;--chip:#1c251d}
+.theme .lmenu button.on{font-weight:700;color:var(--green)}
+.theme .lmenu button.on::after{content:"✓"}
+body,.top,.lmenu,.book,.blk,.pk,.ct{transition:background-color .25s,color .25s,border-color .25s}
+@media(max-width:600px){#tl{display:none}.theme .lang-b{padding:8px 10px}}
+
+:root{--green:#3a7d22;--green-d:#2e6619}
+:root[data-theme="warm"]{--green:#8f5417;--green-d:#75440f}
+:root[data-theme="dark"]{--green:#6cc04a;--green-d:#58a83a}
+:root[data-theme="dark"] .btn.green,:root[data-theme="dark"] .pill,:root[data-theme="dark"] .chip.on,:root[data-theme="dark"] .tabs2 a.on,:root[data-theme="dark"] .sub button,:root[data-theme="dark"] .step i.fill{color:#0b1a07}
+.btn.wa2,.float,.wa{background:#0f7a3d!important;color:#fff}
+.hero .script,.shero .script,.ahero .script{color:#9bd97a}
+.jband .eyebrow,.finalb .eyebrow,.ch .eyebrow,.xh .eyebrow{color:#e3b95a}
+.detail>*,.jg>*,.car,.bfeat>*{min-width:0}
+.mlogin{display:none}@media(max-width:900px){.top nav .links a.mlogin{display:block}}@media(max-width:600px){.top nav>a.btn.green{display:none}}
+.socs{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}.socs span{font-size:12px;opacity:.8;margin-right:6px}.soc{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.35);display:grid;place-items:center;color:#fff;transition:background .2s}.soc:hover{background:var(--green)}.soc svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.fsoc{justify-content:flex-start;margin-top:12px}
+.fstat{margin-top:10px;font-size:13px;border-radius:10px;padding:10px 12px;background:var(--chip);color:var(--ink)}.fstat.err{background:#fde7e3;color:#8a2514}:root[data-theme="dark"] .fstat.err{background:#3a1a15;color:#ffb4a6}
+.lang .lmenu button.on{font-weight:700;color:var(--green)}.lang .lmenu button.on::after{content:"\2713"}
+#tr-toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#0e1210;color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;z-index:70;box-shadow:0 8px 24px rgba(0,0,0,.35);display:none;max-width:90vw;text-align:center}
+:lang(zh) body{font-family:"Plus Jakarta Sans","PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif}:lang(ja) body{font-family:"Plus Jakarta Sans","Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif}:lang(zh) h1,:lang(zh) h2,:lang(zh) h3,:lang(ja) h1,:lang(ja) h2,:lang(ja) h3{font-family:inherit}
+.dots i{background:transparent!important;cursor:pointer}.dots i.on{background:#e3b95a!important}
+</style>
+<style id="tc2css">
+.p15{background-image:url(images/p15.jpg)}
+
+.p1{background-image:url(images/p1.jpg)}
+.p2{background-image:url(images/p2.jpg)}
+.p3{background-image:url(images/p3.jpg)}
+.p4{background-image:url(images/p4.jpg)}
+.p5{background-image:url(images/p5.jpg)}
+.p6{background-image:url(images/p6.jpg)}
+.p7{background-image:url(images/p7.jpg)}
+.p8{background-image:url(images/p8.jpg)}
+.p9{background-image:url(images/p9.jpg)}
+.p10{background-image:url(images/p10.jpg)}
+.p11{background-image:url(images/p11.jpg)}
+.p12{background-image:url(images/p12.jpg)}
+.p13{background-image:url(images/p13.jpg)}
+.p14{background-image:url(images/p14.jpg)}
+.k1{background-image:url(images/k1.jpg)}
+.k2{background-image:url(images/k2.jpg)}
+.k3{background-image:url(images/k3.jpg)}
+.k4{background-image:url(images/k4.jpg)}
+.k5{background-image:url(images/k5.jpg)}
+.k6{background-image:url(images/k6.jpg)}
+.k7{background-image:url(images/k7.jpg)}
+.ph{background-size:cover;background-position:center 30%}
+.dest.ph::before,.tc.ph::before{background:linear-gradient(180deg,transparent 25%,rgba(0,0,0,.6) 55%,rgba(0,0,0,.9) 100%)}
+.gal a{background-size:cover;background-position:center}
+.c i{height:92px;background-size:cover;background-position:center}
+.c.others i{font-style:normal}
+.b1{background-image:url(images/b1.jpg)}
+.b2{background-image:url(images/b2.jpg)}
+.b3{background-image:url(images/b3.jpg)}
+.b4{background-image:url(images/b4.jpg)}
+.b5{background-image:url(images/b5.jpg)}
+.b6{background-image:url(images/b6.jpg)}
+.b7{background-image:url(images/b7.jpg)}
+.b8{background-image:url(images/b8.jpg)}
+.hero>.hslides{position:absolute;inset:0;z-index:0}.hero::before{z-index:1}.hero>.wrap{position:relative;z-index:2}
+.hs{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.6s ease}.hs.on{opacity:1}
+.hero>.hdots{position:absolute;left:50%;transform:translateX(-50%);bottom:50px;z-index:3;display:flex;gap:8px}
+.hdots button{width:10px;height:10px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.8);background:transparent;cursor:pointer}.hdots button.on{background:#fff}
+.mas{display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;padding:0 2px 12px;scroll-behavior:smooth;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#7cae63 transparent}.mas::-webkit-scrollbar{height:10px}.mas::-webkit-scrollbar-track{background:transparent}.mas::-webkit-scrollbar-thumb{background:#7cae63;border-radius:999px;border:3px solid transparent;background-clip:content-box}.mas::-webkit-scrollbar-thumb:hover{background:#4f9d2d;background-clip:content-box}.mas img{height:230px;width:100%;object-fit:cover;display:block;border-radius:12px;cursor:zoom-in;transition:transform .25s,filter .25s}.mas img:hover{filter:brightness(1.06);transform:translateY(-3px)}
+@media(max-width:1000px){.mas figure{flex:0 0 31vw}}@media(max-width:600px){.mas figure{flex:0 0 72vw}}
+.mas figure{position:relative;margin:0 0 12px;break-inside:avoid}.mas figure img{margin:0}.mas figure.extra{display:none}.mas.all figure.extra{display:block}
+.mas figcaption{position:absolute;left:8px;bottom:8px;max-width:calc(100% - 16px);background:rgba(10,14,12,.72);color:#fff;font-size:12px;font-weight:600;padding:4px 9px;border-radius:7px;pointer-events:none}
+#lightbox{width:min(94vw,1100px);padding:8px;background:#000;border-radius:14px}#lightbox img{width:100%;max-height:86vh;object-fit:contain;display:block}#lightbox .x{position:absolute;top:8px;right:10px;z-index:2;color:#fff;background:rgba(0,0,0,.5);border-radius:50%;width:34px;height:34px}
+.socs{display:flex;gap:10px;align-items:center;flex-basis:100%;justify-content:center;padding-top:6px;flex-wrap:wrap}.socs span{font-size:12px;opacity:.8;margin-right:6px}
+.soc{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.35);display:grid;place-items:center;color:#fff;transition:background .2s,border-color .2s}.soc:hover{background:var(--green);border-color:var(--green)}
+.soc svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.cmb{display:grid;grid-template-columns:1fr 1.5fr;gap:30px;align-items:center;background:linear-gradient(90deg,#0c1622,#1b2e4a);color:#fff;border-radius:20px;padding:30px 34px}
+.cmb h2{font-family:"Playfair Display",Georgia,serif;font-size:32px;margin:8px 0}.cmb p{opacity:.88;margin:0 0 18px}.eyebrow2{font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:#e3b95a}
+.cmbtn{display:flex;gap:12px;flex-wrap:wrap}.btn.gold2{background:linear-gradient(180deg,#f7dc9a,#e3b95a);color:#2a1b06;font-weight:700;border-color:transparent}
+.cmc{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.cmc img{width:100%;aspect-ratio:2/3;object-position:top;object-fit:cover;border-radius:12px;border:1px solid rgba(255,255,255,.2);display:block;transition:transform .25s}.cmc a:hover img{transform:translateY(-4px)}
+@media(max-width:900px){.cmb{grid-template-columns:1fr}.cmc{grid-template-columns:repeat(2,1fr)}}
+.p15{background-position:28% center}
+
+#india-map{padding-top:44px}
+.imap-grid{display:grid;grid-template-columns:1.7fr 1fr;gap:18px;align-items:stretch}.imap-grid>*{min-width:0}
+.imap-stage{position:relative;height:580px;border-radius:20px;overflow:hidden;background:radial-gradient(ellipse at 50% 26%,#1d5280 0%,#0d2c4b 55%,#07192b 100%);border:1px solid rgba(255,255,255,.1);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;outline-offset:3px}
+.imap-stage.drag{cursor:grabbing}#im-canvas{position:absolute;inset:0}
+#im-labels,#im-pins{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.im-feat{position:absolute;left:0;top:0;font-size:10px;letter-spacing:.22em;font-weight:700;color:rgba(255,255,255,.34);white-space:nowrap;pointer-events:none;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.im-pin{position:absolute;left:0;top:0;pointer-events:auto;width:30px;height:30px;margin:-30px 0 0 -15px;border:0;background:none;padding:0;cursor:pointer;transform-origin:50% 100%}
+.im-pin i{position:absolute;left:50%;bottom:2px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--pc);border:2px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.5)}
+.im-pin i::before{content:"";position:absolute;inset:-9px;border-radius:50%;border:2px solid var(--pc);opacity:0;animation:imp 2.6s ease-out infinite}
+@keyframes imp{0%{transform:scale(.4);opacity:.9}100%{transform:scale(1.5);opacity:0}}
+.im-pin span{position:absolute;left:50%;bottom:30px;transform:translateX(-50%) scale(.92);white-space:nowrap;background:rgba(8,20,34,.94);color:#fff;font-size:12px;font-weight:600;padding:5px 10px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;border:1px solid rgba(255,255,255,.15)}
+.im-pin:hover span,.im-pin:focus-visible span,.im-pin.sel span{opacity:1;transform:translateX(-50%) scale(1)}
+.im-pin:focus-visible i{outline:3px solid #fff;outline-offset:3px}.im-pin.sel i{width:18px;height:18px;margin-left:-9px;box-shadow:0 0 0 5px color-mix(in srgb,var(--pc) 45%,transparent),0 3px 10px rgba(0,0,0,.6)}
+.im-ctl{position:absolute;right:12px;top:12px;display:grid;gap:6px;z-index:5}
+.im-ctl button{width:38px;height:38px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(8,20,34,.7);color:#fff;font-size:18px;cursor:pointer;backdrop-filter:blur(4px)}.im-ctl button:hover{background:rgba(8,20,34,.95)}
+.im-compass{position:absolute;left:12px;top:12px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(8,20,34,.7);color:#fff;font-size:11px;font-weight:700;cursor:pointer;z-index:5;display:grid;place-items:center}
+.im-compass span{display:block;transform:translateY(-1px)}
+.im-compass::before{content:"";position:absolute;top:3px;left:50%;margin-left:-4px;border:4px solid transparent;border-bottom:9px solid #ff7a59;border-top:0}
+.im-hint{position:absolute;left:12px;bottom:12px;font-size:12px;color:rgba(255,255,255,.75);background:rgba(8,20,34,.6);padding:6px 10px;border-radius:8px;pointer-events:none}
+.im-note{position:absolute;right:12px;bottom:12px;font-size:10.5px;color:rgba(255,255,255,.55);max-width:46%;text-align:right;pointer-events:none}
+.im-nocanvas::after{content:"The 3D map needs a newer browser. Use the list below to browse the places.";position:absolute;inset:0;display:grid;place-items:center;color:#fff;padding:20px;text-align:center}
+.im-chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.im-chip{display:inline-flex;gap:7px;align-items:center;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.im-chip i{width:10px;height:10px;border-radius:50%;background:var(--pc)}.im-chip b{font-weight:600;color:var(--muted)}.im-chip.on{background:var(--green);border-color:var(--green);color:#fff}.im-chip.on b{color:#fff;opacity:.85}
+:root[data-theme="dark"] .im-chip.on{color:#0b1a07}
+.imap-panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;overflow-y:auto;max-height:580px;display:flex;flex-direction:column}
+.im-intro{padding:24px}.im-eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--green)}
+.im-intro h3,.im-body h3{margin:6px 0 8px;font-family:"Playfair Display",Georgia,serif;font-size:24px;line-height:1.15}.im-intro p{color:var(--muted);margin:0 0 14px;font-size:14px}
+.im-legend{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:8px;font-size:13px}.im-legend li{display:flex;gap:9px;align-items:center}.im-legend i{width:12px;height:12px;border-radius:50%;background:var(--pc)}
+.im-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.im-ghost{color:var(--ink)!important;border-color:var(--line)!important}
+.im-photo{height:190px;background-size:cover;background-position:center;flex:none}.im-art{display:grid;place-items:center;background:linear-gradient(135deg,var(--pc),#0d2c4b);color:#fff}.im-art svg{width:72px;height:72px;opacity:.9}
+.im-body{padding:18px 22px 22px}.im-badge{display:inline-flex;gap:7px;align-items:center;font-size:12px;font-weight:700;color:var(--ink);background:var(--chip);border-radius:999px;padding:4px 11px}.im-badge i{width:9px;height:9px;border-radius:50%;background:var(--pc)}
+.im-state{color:var(--muted);font-size:13px;margin:0 0 10px!important}.im-body p{font-size:14px;line-height:1.6;margin:0 0 10px}
+.im-hl{margin:0 0 12px;padding-left:18px;font-size:13.5px;color:var(--muted)}.im-hl li{margin:0 0 3px}
+.im-facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}.im-facts div{background:var(--chip);border-radius:10px;padding:9px 12px}.im-facts dt{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}.im-facts dd{margin:2px 0 0;font-weight:600;font-size:13.5px}
+.im-tours{margin:0 0 14px;display:grid;gap:6px}.im-tours small{color:var(--muted);font-size:12px}.im-tour{font-weight:600;color:var(--green);font-size:14px}
+.im-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:16px}
+.im-card{display:flex;gap:10px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:10px 12px;font:inherit;cursor:pointer}
+.im-card i{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--pc) 22%,transparent);color:var(--pc)}.im-card i svg{width:18px;height:18px}
+.im-card b{display:block;font-size:13.5px}.im-card small{color:var(--muted);font-size:12px}.im-card.on{border-color:var(--pc);box-shadow:0 0 0 1px var(--pc)}
+@media(max-width:900px){.imap-grid{grid-template-columns:1fr}.imap-stage{height:470px}.imap-panel{max-height:none}.im-note{max-width:60%}}
+@media(prefers-reduced-motion:reduce){.im-pin i::before{animation:none}}
+
+.im-list.collapsed{max-height:236px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
+.im-more{display:block;margin:12px auto 0;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:10px 22px;font:inherit;font-weight:600;cursor:pointer}
+.im-pin i{width:12px;height:12px;margin-left:-6px}.im-pin.sel i{width:16px;height:16px;margin-left:-8px}
+</style>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("lyamii-theme")||"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
+<link rel="canonical" href="https://lyamii.in/">
+<link rel="icon" type="image/png" sizes="64x64" href="images/favicon.png">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<meta name="theme-color" content="#0e1210">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lyamii">
+<meta property="og:title" content="Lyamii – Timeless Wonders. Seamless Journeys.">
+<meta property="og:description" content="Lyamii designs personal journeys across India and Asia: curated tours, tailor-made itineraries, local guides and 24/7 support.">
+<meta property="og:url" content="https://lyamii.in/">
+<meta property="og:image" content="https://lyamii.in/images/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="css/header.css?v=20261215b">
+<link rel="stylesheet" href="css/motion.css?v=20261215m">
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <nav>
+   <a class="logo" href="#" aria-label="Lyamii home"><img src="images/logo.png" alt="Lyamii" width="173" height="52"></a>
+   <button class="burger" id="bg" aria-label="Menu" aria-expanded="false">☰</button>
+   <div class="links" id="nl"><a class="monly" href="index.html">Home</a><a href="tours.html">Tours</a><a href="experiences.html">Experiences</a><a href="india-map.html">India Map</a><a href="plus.html">Lyamii Plus</a><a href="shop.html">Shop</a><a href="about.html">About Us</a><a class="monly menq" href="#contact" data-enq>Enquire Now</a><a class="mlogin" href="login.html">Login</a></div>
+   <a class="btn line sm" href="#contact" data-enq>Enquire Now</a>
+   <div class="lang"><button type="button" class="btn lang-b sm" id="lb" aria-haspopup="true" aria-expanded="false">🌐 <span id="ll">EN</span> ▾</button>
+    <div class="lmenu" id="lm" hidden translate="no"><p>Language</p><button type="button" data-lang="en">English</button><button type="button" data-lang="it">Italiano</button><button type="button" data-lang="fr">Français</button><button type="button" data-lang="es">Español</button><button type="button" data-lang="ru">Русский</button><button type="button" data-lang="de">Deutsch</button><button type="button" data-lang="zh">中文</button><button type="button" data-lang="ja">日本語</button><button type="button" data-lang="pt">Português</button></div></div>
+   <div class="lang theme"><button type="button" class="btn lang-b sm" id="tb" aria-haspopup="true" aria-expanded="false" aria-label="Colour tone"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg> <span id="tl">Light</span></button><div class="lmenu" id="tm" hidden><p>Colour tone</p><button type="button" data-theme="light">Light</button><button type="button" data-theme="warm">Warm</button><button type="button" data-theme="dark">Dark</button></div></div>
+   <a class="btn green sm" href="login.html">Login</a>
+  </nav>
+ </div></div>
+<header class="hero">
+ <div class="hslides" aria-hidden="true"><div class="hs on b1"></div><div class="hs" data-c="b2"></div><div class="hs" data-c="b3"></div><div class="hs" data-c="b4"></div><div class="hs" data-c="b5"></div><div class="hs" data-c="b6"></div><div class="hs" data-c="b7"></div><div class="hs" data-c="b8"></div></div>
+ <div class="hdots" role="group" aria-label="Banner photos"><button type="button" aria-label="Show banner photo 1" class="on"></button><button type="button" aria-label="Show banner photo 2"></button><button type="button" aria-label="Show banner photo 3"></button><button type="button" aria-label="Show banner photo 4"></button><button type="button" aria-label="Show banner photo 5"></button><button type="button" aria-label="Show banner photo 6"></button><button type="button" aria-label="Show banner photo 7"></button><button type="button" aria-label="Show banner photo 8"></button></div>
+ <div class="wrap">
+  <div class="hero-grid">
+   <div>
+    <div class="script" style="font-size:20px">Asia Awaits You</div>
+    <h1>Timeless Wonders.<br>Seamless Journeys.</h1>
+    <p class="lead">Curated itineraries across Asia’s most incredible destinations. Authentic experiences. Hassle-free travel.</p>
+    <div class="trust"><div><i><svg viewBox="0 0 24 24"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h9M17 18h3"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="15" cy="18" r="2"/></svg></i><span><b>Tailor-made itineraries</b><small>Built around your pace and interests</small></span></div><div><i><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.6 0 4.5 2 4.5 5"/></svg></i><span><b>Private &amp; small groups</b><small>Comfortable journeys, never crowded</small></span></div><div><i><svg viewBox="0 0 24 24"><path d="M4 15v-3l2-5h12l2 5v3"/><path d="M3 15h18v3H3z"/><path d="M7 18v2M17 18v2"/></svg></i><span><b>Seamless transfers</b><small>Pickups, drivers and trains arranged</small></span></div><div><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></i><span><b>Beyond the tourist trail</b><small>Hidden gems and real local culture</small></span></div></div>
+   </div>
+   <form class="search" id="sf">
+    <div class="tabs"><span class="on">Tours</span></div>
+    <label for="q">Where to?</label><input id="q" placeholder="Search countries or destinations">
+    <div class="row"><div><label for="t">Travel Type</label><select id="t"><option>Any</option><option>Cultural</option><option>Adventure</option><option>Spiritual</option><option>Wildlife</option><option>Beach</option><option>Honeymoon</option><option>Family</option></select></div>
+    <div><label for="d">Duration</label><select id="d"><option>Any Duration</option><option>1–5 days</option><option>6–8 days</option><option>9+ days</option></select></div></div>
+    <label for="b">Budget (Per Person)</label><select id="b"><option>Any Budget</option><option>Under €700</option><option>€700–€1,000</option><option>€1,000+</option></select>
+    <button class="btn green" type="submit">Find My Journey</button>
+   </form>
+  </div>
+ </div>
+</header>
+
+<div class="assist"><div class="wrap"><div class="box">
+ <a class="step" href="#contact" data-enq><i><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></i><span><b>Share your plans</b><small>Dates, interests, budget</small></span></a>
+ <a class="step" href="#contact" data-enq><i><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg></i><span><b>Get your itinerary</b><small>Tailored by local experts</small></span></a>
+ <a class="step" href="#contact" data-enq><i><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></i><span><b>Travel stress-free</b><small>We handle the rest</small></span></a>
+ <a href="https://wa.me/917319234506" target="_blank" rel="noopener" style="display:flex;gap:10px;align-items:center"><span class="wa">✆</span><span><b>Talk to a travel expert</b><small>+91 73192 34506</small></span></a>
+</div></div></div>
+
+<main class="wrap">
+ <section id="india">
+  <div class="sh"><h2>Top Routes in India</h2><a href="tours.html#India">View All Routes →</a></div>
+  <p style="margin:-8px 0 16px;color:var(--muted);font-size:14px">Discover India through thoughtfully curated journeys.</p>
+  <div class="rail" id="rail"></div>
+  
+ </section>
+ <section id="asia">
+  <div class="sh"><h2>Explore Asia <span>(Popular Countries)</span></h2><a href="plan-my-trip.html">View All Countries →</a></div>
+  <div class="countries" id="countries"></div>
+ </section>
+ <section id="gallery">
+  <div class="sh"><h2>Moments from India</h2><a href="experiences.html">Explore Experiences →</a></div>
+  <div class="mas" id="gal"><figure data-n="01"><img src="images/m01.jpg" alt="Two travellers in a blue lane, Jodhpur" width="900" height="1081" loading="lazy"><figcaption>Jodhpur</figcaption></figure><figure data-n="07"><img src="images/m07.jpg" alt="Couple in front of Hawa Mahal, Hawa Mahal, Jaipur" width="900" height="1104" loading="lazy"><figcaption>Hawa Mahal, Jaipur</figcaption></figure><figure data-n="12"><img src="images/m12.jpg" alt="Walking through palace arches, Amber Fort, Jaipur" width="900" height="1187" loading="lazy"><figcaption>Amber Fort, Jaipur</figcaption></figure><figure data-n="08"><img src="images/m08.jpg" alt="Traveller at the Lotus Gate, City Palace, City Palace, Jaipur" width="900" height="1200" loading="lazy"><figcaption>City Palace, Jaipur</figcaption></figure><figure data-n="04"><img src="images/m04.jpg" alt="Twirling in a painted palace hall, Samode Palace" width="900" height="1182" loading="lazy"><figcaption>Samode Palace</figcaption></figure><figure data-n="14"><img src="images/m14.jpg" alt="Red saree at the Lotus Temple, Lotus Temple, Delhi" width="900" height="948" loading="lazy"><figcaption>Lotus Temple, Delhi</figcaption></figure><figure data-n="09"><img src="images/m09.jpg" alt="Smiling at the Lotus Gate, City Palace, Jaipur" width="900" height="1118" loading="lazy"><figcaption>City Palace, Jaipur</figcaption></figure><figure data-n="10"><img src="images/m10.jpg" alt="Candlelit dinner in a mirrored hall" width="886" height="1200" loading="lazy"></figure><figure data-n="02"><img src="images/m02.jpg" alt="Traveller resting in a red sandstone arch" width="900" height="1093" loading="lazy"></figure><figure data-n="03"><img src="images/m03.jpg" alt="Traveller at a painted temple doorway" width="900" height="1192" loading="lazy"></figure><figure data-n="11"><img src="images/m11.jpg" alt="Traveller on palace steps" width="899" height="1200" loading="lazy"></figure><figure data-n="06"><img src="images/m06.jpg" alt="Traveller beside an old cannon" width="900" height="1188" loading="lazy"></figure><figure data-n="05" class=extra><img src="images/m05.jpg" alt="Holding a plate of lamps at a temple" width="759" height="1200" loading="lazy"></figure><figure data-n="13" class=extra><img src="images/m13.jpg" alt="Between sandstone pillars" width="900" height="1175" loading="lazy"></figure><figure data-n="15" class=extra><img src="images/m15.jpg" alt="A happy moment with a little one" width="900" height="948" loading="lazy"></figure></div><button type="button" class="im-more" id="galmore">See more photos</button>
+ </section>
+ <section id="comics"><div class="cmb"><div class="cmt"><span class="eyebrow2">Lyamii Comics</span><h2>Stories of India</h2><p>Myths, history, places and people, told through illustrated comics. Read online or download.</p><div class="cmbtn"><a class="btn gold2" href="comics.html">📖 Browse Comics →</a><a class="btn ghost" href="blogs.html">Read Blogs</a></div></div><div class="cmc"><a href="comics.html"><img src="images/comic-hanuman.jpg" alt="Hanuman: The Eternal Devotee comic cover" loading="lazy"></a><a href="comics.html"><img src="images/comic-maa-durga.jpg" alt="Maa Durga: The Rise of the Divine Mother comic cover" loading="lazy"></a><a href="comics.html"><img src="images/comic-life-of-buddha.jpg" alt="The Life of Buddha comic cover" loading="lazy"></a><a href="comics.html"><img src="images/comic-mauryas.jpg" alt="The Mauryas comic cover" loading="lazy"></a></div></div></section>
+ <section id="why">
+  <div class="sh" style="display:block;text-align:center;margin-bottom:22px"><h2>Why Travel with Lyamii?</h2><p style="margin:6px 0 0;color:var(--muted);font-size:14px">Travel that feels effortless, from your first message to your last goodbye.</p></div>
+  <div class="why">
+   <article><span class="wi"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span><b>Handpicked Experiences</b><p>Curated by local experts, so every stop is worth your time.</p></article>
+   <article><span class="wi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.2c-.5-.8-1.4-1.2-2.5-1.2-1.4 0-2.5.8-2.5 2s1 1.7 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1.1 0-2-.4-2.5-1.2M12 6.5V8m0 8v1.5"/></svg></span><b>Value for money</b><p>Clear pricing and no hidden extras, with the best mix of comfort and cost.</p></article>
+   <article><span class="wi"><svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M19 20c0 1.2-1.5 2-4 2h-2"/></svg></span><b>24/7 Travel Support</b><p>A real person to call or message, anytime, anywhere on your trip.</p></article>
+   <article><span class="wi"><svg viewBox="0 0 24 24"><path d="M12 21s7-5.5 7-11a7 7 0 0 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><b>Trusted Ground Support</b><p>Vetted local guides and drivers who meet you at every stage.</p></article>
+   <article><span class="wi"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.5-4M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.5 4M20 20v-4h-4"/></svg></span><b>Flexible &amp; Hassle-free</b><p>Plans that adapt to you, with changes handled by our team.</p></article>
+   <article><span class="wi"><svg viewBox="0 0 24 24"><path d="M5 19C5 10 10 5 20 4c0 10-5 15-14 15z"/><path d="M5 19c3-5 6-8 10-10"/></svg></span><b>Responsible Travel</b><p>Sustainable tourism that gives back to local communities.</p></article>
+  </div>
+ </section>
+</main>
+
+<div class="news" id="news"><div class="wrap">
+ <div><h4>Get Exclusive Deals &amp; Travel Inspiration</h4><p>Be the first to know about new destinations, special offers and travel tips.</p></div>
+ <form class="sub" id="nf"><input type="email" required placeholder="Enter your email address" aria-label="Email address"><button>Subscribe</button></form>
+ <div class="socs" hidden><span>Follow us</span><a class="soc fill" href="https://www.instagram.com/lyamii.india" target="_blank" rel="noopener me" aria-label="Lyamii on Instagram" data-link="instagram"><svg viewBox="0 0 24 24"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a><a class="soc fill" href="https://wa.me/917319234506" target="_blank" rel="noopener me" aria-label="Lyamii on WhatsApp" data-link="whatsapp"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a><a class="soc fill" href="https://www.facebook.com/share/1DMuNzoWrj/" target="_blank" rel="noopener me" aria-label="Lyamii on Facebook" data-link="facebook"><svg viewBox="0 0 24 24"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a></div>
+</div></div>
+
+<footer id="contact"><div class="wrap">
+ <div class="fg">
+  <div><div class="logo"><img src="images/logo.png" alt="Lyamii" width="173" height="52"></div><p style="font-size:12px;max-width:230px">Your trusted travel partner for exploring the beauty, culture and adventures across Asia and beyond.</p><div class="socs fsoc"><a class="soc" href="https://www.instagram.com/lyamii.india" target="_blank" rel="noopener me" aria-label="Lyamii on Instagram" data-soc="instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg></a><a class="soc" href="https://www.facebook.com/share/1DMuNzoWrj/" target="_blank" rel="noopener me" aria-label="Lyamii on Facebook" data-soc="facebook"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8.5c0-.3.2-.5.5-.5z"/></svg></a><a class="soc" href="https://wa.me/917319234506" target="_blank" rel="noopener me" aria-label="Lyamii on WhatsApp" data-soc="whatsapp"><svg style="fill:currentColor;stroke:none" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a></div></div>
+  <div><h5>Explore</h5><ul><li><a href="plus.html">Lyamii Plus</a></li><li><a href="tours.html">Tours</a></li><li><a href="experiences.html">Experiences</a></li><li><a href="comics.html">Blogs &amp; Comics</a></li></ul></div>
+  <div><h5>Company</h5><ul><li><a href="about.html">About Us</a></li><li><a href="about.html">Our Team</a></li><li><a href="community.html">Community</a></li></ul></div>
+  <div><h5>Support</h5><ul><li><a href="faqs.html">FAQs</a></li><li><a href="travel-guide.html">Travel Guide</a></li><li><a href="terms.html">Terms &amp; Conditions</a></li><li><a href="privacy.html">Privacy Policy</a></li><li><a href="booking-policy.html">Booking Policy</a></li></ul></div>
+  <div><h5>Contact Us</h5><ul><li><a href="mailto:namaste@lyamii.in">✉ namaste@lyamii.in</a></li><li><a href="mailto:partnership@lyamii.in">✉ partnership@lyamii.in</a></li><li><a href="mailto:support@lyamii.in">✉ support@lyamii.in</a></li><li><a href="tel:+917319234506">☏ +91 73192 34506</a></li><li><a href="https://wa.me/917319234506" target="_blank" rel="noopener">✆ WhatsApp chat</a></li></ul></div>
+ </div>
+ <div class="copy">© 2026 Lyamii. All rights reserved.</div>
+</div></footer>
+<a class="float" href="https://wa.me/917319234506" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">✆</a>
+
+<dialog id="lightbox"><button type="button" class="x" data-close aria-label="Close">✕</button><img id="lbi" alt=""></dialog>
+<dialog id="enq"><div class="dh"><h3>Plan my journey</h3><button type="button" class="x" data-close aria-label="Close">✕</button></div>
+<p style="margin:0;font-size:13px;color:var(--muted)">Tell us a little and we’ll reply with a tailored itinerary.</p>
+<form id="ef"><label for="etopic">Tour or destination</label><input id="etopic" name="topic" placeholder="e.g. Kerala Backwaters">
+<label for="en">Your name</label><input id="en" name="name" required><label for="ec">Phone or email</label><input id="ec" name="contact" required>
+<label for="eno">Anything else?</label><textarea id="eno" name="note" rows="3" placeholder="Dates, group size, interests…"></textarea>
+<div class="dbtn"><button class="btn green" type="submit" value="wa">Send on WhatsApp</button><button class="btn alt" type="submit" value="mail">Send enquiry</button></div></form></dialog>
+<dialog id="vid"><div class="dh"><h3 id="vt">Coming soon</h3><button type="button" class="x" data-close aria-label="Close">✕</button></div><div id="vbox"><p style="font-size:14px;color:var(--muted)">Our brand video is coming soon.</p></div></dialog>
+<script>
+const TOURURL={"Golden Triangle": "golden-triangle.html", "Royal Rajasthan Explorer": "royal-rajasthan.html", "Kerala Country Tour": "kerala.html", "Himalayan Escape": "himalayan-escape.html", "Incredible Northeast India": "northeast-india.html", "Varanasi &amp; the Spiritual Ganges": "varanasi.html", "Kashmir – Paradise on Earth": "kashmir.html", "Goa – Tropical India": "goa.html", "Andaman Islands – Tropical Paradise": "andaman.html", "Ladakh – The Land of High Passes": "ladakh.html", "South India Temple &amp; Heritage Trail": "south-india-temples.html", "Buddhist India – In the Footsteps of Buddha": "buddhist-india.html", "Central India Wildlife Safari": "central-india-wildlife.html", "Darjeeling &amp; Sikkim Himalayan Journey": "darjeeling-sikkim.html", "Karnataka – Lost Kingdoms &amp; Coffee Hills": "karnataka.html", "Nepal Himalayan Highlights": "nepal.html", "Bhutan: Land of the Thunder Dragon": "bhutan.html", "Sri Lanka Cultural Circle": "sri-lanka.html", "Japan Highlights": "japan.html", "Thailand: Temples, Hills &amp; Beaches": "thailand.html", "South Korea: Seoul to Busan": "south-korea.html", "Bali Escape, Indonesia": "indonesia.html"},ASIAURL={"Nepal": "nepal.html", "Bhutan": "bhutan.html", "Sri Lanka": "sri-lanka.html", "Japan": "japan.html", "Thailand": "thailand.html", "South Korea": "south-korea.html", "Indonesia": "indonesia.html"};
+const g=(a,b)=>`linear-gradient(160deg,${a},${b})`;
+const dest=[["Golden Triangle","Delhi → Agra → Jaipur<br>5 Nights / 6 Days","€599",g("#d9a56a","#4a3b2c"),"Bestseller","p1"],["Royal Rajasthan Explorer","Jaipur → Pushkar → Jodhpur → Jaisalmer → Udaipur<br>10 Nights / 11 Days","€1,199",g("#e09a5f","#6b3f2c"),"Royal Heritage","p2"],["Kerala Country Tour","Kochi → Munnar → Thekkady → Marari → Alleppey<br>7 Nights / 8 Days","€799",g("#3f9a5a","#16402c"),"Nature Escape","p3"],["Himalayan Escape","Delhi → Rishikesh → Mussoorie → Shimla<br>8 Nights / 9 Days","€799",g("#8fb7e0","#2a3f63"),"Mountain Escape","p4"],["Incredible Northeast India","Guwahati → Shillong → Cherrapunji → Dawki → Kaziranga<br>8 Nights / 9 Days","€999",g("#4b8a5e","#1f3d33"),"Offbeat Adventure","p5"],["Varanasi &amp; the Spiritual Ganges","Delhi → Varanasi → Sarnath → Varanasi<br>5 Nights / 6 Days","€649",g("#f08a3c","#5a2a24"),"Spiritual India","p6"],["Kashmir – Paradise on Earth","Srinagar → Gulmarg → Pahalgam → Sonamarg → Srinagar<br>6 Nights / 7 Days","€899",g("#6fa3d6","#2a3f63"),"Scenic Escape","p7"],["Goa – Tropical India","Panjim → Old Goa → North Goa → South Goa → Palolem<br>5 Nights / 6 Days","€549",g("#3fb6c9","#e8b07a"),"Beach Favourite","p8"],["Andaman Islands – Tropical Paradise","Port Blair → Havelock Island → Neil Island → Port Blair<br>6 Nights / 7 Days","€999",g("#2fa4b8","#14504a"),"Island Adventure","p9"],["Ladakh – The Land of High Passes","Leh → Nubra Valley → Pangong Lake → Leh<br>7 Nights / 8 Days","€1,099",g("#b9a08a","#3a4a63"),"Adventure Bestseller","p10"],["South India Temple &amp; Heritage Trail","Chennai → Mahabalipuram → Pondicherry → Thanjavur → Madurai → Rameswaram<br>9 Nights / 10 Days","€1,099",g("#d08a3a","#5a2f2a"),"Ancient Heritage","p11"],["Buddhist India – In the Footsteps of Buddha","Varanasi → Sarnath → Bodh Gaya → Rajgir → Nalanda → Kushinagar<br>8 Nights / 9 Days","€999",g("#d9b24a","#6b4a2a"),"Cultural &amp; Spiritual","p12"],["Central India Wildlife Safari","Jabalpur → Kanha National Park → Bandhavgarh National Park → Khajuraho<br>8 Nights / 9 Days","€1,299",g("#6b8f3a","#2b3a1f"),"Wildlife Experience","p15"],["Darjeeling &amp; Sikkim Himalayan Journey","Bagdogra → Darjeeling → Pelling → Gangtok → Tsomgo Lake<br>8 Nights / 9 Days","€999",g("#7fa88a","#2f4a5a"),"Himalayan Discovery","p13"],["Karnataka – Lost Kingdoms &amp; Coffee Hills","Bengaluru → Mysuru → Coorg → Hampi → Badami<br>9 Nights / 10 Days","€1,099",g("#7aa05a","#5a3a2a"),"Heritage &amp; Nature","p14"]];
+document.getElementById("rail").innerHTML=dest.map(d=>`<a class="dest" href="#" style="background:${d[3]}">${d[4]?`<span class="tag">${d[4]}</span>`:""}<b>${d[0]}</b><small>${d[1]}</small><div class="from"><span>From <b>${d[2]}</b></span><span class="go">→</span></div></a>`).join("");
+const ctry=[["Nepal","k1"],["Bhutan","k2"],["Sri Lanka","k3"],["Japan","k4"],["Thailand","k5"],["South Korea","k6"],["Indonesia","k7"]];
+document.getElementById("countries").innerHTML=ctry.map(c=>`<a class="c" href="${ASIAURL[c[0]]||'plan-my-trip.html'}"><i class="${c[1]}"></i>${c[0]}</a>`).join("")+`<a class="c others" href="plan-my-trip.html"><i>▦</i>Others</a>`;
+const WA="917319234506",MAIL="namaste@lyamii.in",VIDEO="",$=s=>document.querySelector(s),enq=$("#enq"),vid=$("#vid"),rail=$("#rail");
+function openEnq(t){$("#etopic").value=t||"";enq.showModal()}
+document.addEventListener("click",e=>{
+ if(e.target.tagName==="DIALOG"){e.target.close();return}
+ if(e.target.closest("[data-close]")){e.target.closest("dialog").close();return}
+ const a=e.target.closest("a");if(!a)return;
+ if(a.hasAttribute("data-enq")){e.preventDefault();vid.close();openEnq();return}
+ if(a.hasAttribute("data-soon")){e.preventDefault();const n=a.dataset.soon;$("#vt").textContent=n;$("#vbox").innerHTML='<p style="font-size:14px;color:var(--muted);margin:6px 0 0">'+n+' is coming soon. <a href="#" data-enq style="color:var(--green);font-weight:600">Send us a message</a> and we’ll let you know when it’s live.</p>';vid.showModal();return}
+ if(a.hasAttribute("data-video")){e.preventDefault();if(VIDEO)$("#vbox").innerHTML='<video src="'+VIDEO+'" controls autoplay style="width:100%"></video>';vid.showModal();return}
+ if(a.getAttribute("href")!=="#")return;
+ e.preventDefault();
+ if(a.classList.contains("logo")){scrollTo({top:0});return}
+ if(/^View All/.test(a.textContent)){a.closest("section").scrollIntoView();return}
+ openEnq(a.dataset.tour||(a.querySelector("b")||a.querySelector("span")||a).textContent.trim());
+});
+$("#ef").addEventListener("submit",e=>{e.preventDefault();const f=new FormData(e.target),t="Hello Lyamii! I’d like to enquire"+(f.get("topic")?" about "+f.get("topic"):"")+".\nName: "+f.get("name")+"\nContact: "+f.get("contact")+"\n"+(f.get("note")||"");
+ if(e.submitter&&e.submitter.value==="mail")location.href="mailto:"+MAIL+"?subject="+encodeURIComponent("Travel enquiry")+"&body="+encodeURIComponent(t);
+ else window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(t),"_blank");enq.close()});
+$("#nf").addEventListener("submit",e=>{e.preventDefault();location.href="mailto:"+MAIL+"?subject="+encodeURIComponent("Newsletter signup")+"&body="+encodeURIComponent("Please add me to the Lyamii newsletter: "+e.target.querySelector("input").value)});
+const meta=[["cultural delhi agra jaipur taj mahal",599,6],["cultural royal heritage jaipur pushkar jodhpur jaisalmer udaipur rajasthan",1199,11],["nature escape relaxation honeymoon family kochi munnar thekkady marari alleppey kerala backwaters",799,8],["mountain adventure escape delhi rishikesh mussoorie shimla himalaya",799,9],["adventure offbeat guwahati shillong cherrapunji dawki kaziranga northeast meghalaya assam",999,9],["spiritual varanasi sarnath ganga ganges delhi",649,6],["scenic escape honeymoon srinagar gulmarg pahalgam sonamarg kashmir",899,7],["beach favourite tropical family panjim old goa north south palolem",549,6],["beach island adventure tropical honeymoon port blair havelock neil andaman",999,7],["adventure bestseller leh nubra pangong ladakh himalaya",1099,8],["cultural ancient heritage temple chennai mahabalipuram pondicherry thanjavur madurai rameswaram tamil nadu",1099,10],["cultural spiritual buddhist buddha varanasi sarnath bodh gaya rajgir nalanda kushinagar",999,9],["wildlife safari experience jabalpur kanha bandhavgarh khajuraho madhya pradesh tiger",1299,9],["himalayan discovery adventure bagdogra darjeeling pelling gangtok tsomgo sikkim",999,9],["cultural heritage nature bengaluru mysuru coorg hampi badami karnataka coffee",1099,10]];
+const card=d=>`<a class="dest${d[5]?" ph "+d[5]:""}" href="${TOURURL[d[0]]||'#'}" data-tour="${d[0]}"${d[5]?"":` style="background:${d[3]}"`}>${d[4]?`<span class="tag">${d[4]}</span>`:""}<b>${d[0]}</b><small>${d[1]}</small><div class="from"><span>From <b>${d[2]}</b></span><span class="go">→</span></div></a>`;
+$("#sf").addEventListener("submit",e=>{e.preventDefault();
+ const q=$("#q").value.trim().toLowerCase(),t=$("#t").value.toLowerCase(),du=$("#d").value,b=$("#b").value;
+ const out=dest.filter((d,i)=>{const [k,p,days]=meta[i],hay=d[0].toLowerCase()+" india "+k;
+  if(q&&!q.split(/\s+/).every(w=>hay.includes(w)))return false;
+  if(t!=="any"&&!k.includes(t))return false;
+  if(du.startsWith("1")&&days>5)return false;if(du.startsWith("9")&&days<9)return false;if(du.startsWith("6")&&(days<6||days>8))return false;
+  if(b.startsWith("Under")&&p>=700)return false;if(b.startsWith("€700")&&(p<700||p>1000))return false;if(b.startsWith("€1,000")&&p<1000)return false;
+  return true});
+ rail.innerHTML=out.length?out.map(card).join(""):'<div class="none">No India tours match yet. <a href="#" data-enq>Tell us what you’re after</a> and we’ll build it, or <a href="#india" id="all">show all tours</a>.</div>';
+ const all=$("#all");if(all)all.addEventListener("click",ev=>{ev.preventDefault();rail.innerHTML=dest.slice(0,6).map(card).join("")+MORE});
+ $("#india").scrollIntoView()});
+const MORE='<a class="dest" href="tours.html#India" style="background:linear-gradient(160deg,#1d3a22,#4f9d2d)"><b>View all 30 routes</b><small>Explore every India journey</small><div class="from"><span></span><span class="go">→</span></div></a>';
+rail.innerHTML=dest.slice(0,6).map(card).join("")+MORE;
+const bg=$("#bg"),nl=$("#nl"),shut=()=>{nl.classList.remove("open");bg.textContent="☰";bg.setAttribute("aria-expanded","false")};
+bg.addEventListener("click",()=>{const o=nl.classList.toggle("open");bg.textContent=o?"✕":"☰";bg.setAttribute("aria-expanded",o)});
+nl.addEventListener("click",e=>{if(e.target.closest("a"))shut()});
+const lb=$("#lb"),lm=$("#lm"),sl=o=>{lm.hidden=!o;lb.setAttribute("aria-expanded",o)};
+lb.addEventListener("click",()=>sl(lm.hidden));
+lm.addEventListener("click",e=>{const b=e.target.closest("[data-lang]");if(b){$("#ll").textContent=b.dataset.lang;document.documentElement.lang=b.dataset.lang.toLowerCase();sl(false)}});
+document.addEventListener("click",e=>{if(!e.target.closest(".lang"))sl(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")sl(false)});
+(function(){const hs=[...document.querySelectorAll(".hs")],ds=[...document.querySelectorAll(".hdots button")];let i=0,t;
+function show(n){hs[i].classList.remove("on");ds[i].classList.remove("on");i=(n+hs.length)%hs.length;hs[i].classList.add("on");ds[i].classList.add("on")}
+function go(){clearInterval(t);t=setInterval(()=>show(i+1),60000)}
+addEventListener("load",()=>hs.forEach(x=>{if(x.dataset.c)x.classList.add(x.dataset.c)}));
+ds.forEach((d,n)=>d.addEventListener("click",()=>{show(n);go()}));go();
+const mas=document.querySelector(".mas"),lb=document.getElementById("lightbox");
+document.getElementById("galmore").addEventListener("click",e=>{const o=mas.classList.toggle("all");e.target.textContent=o?"Show fewer photos":"See more photos";if(!o)document.getElementById("gallery").scrollIntoView()});
+if(mas)mas.addEventListener("click",e=>{const im=e.target.closest("img");if(im){document.getElementById("lbi").src=im.src;lb.showModal()}});})();
+
+(function(){const r=document.documentElement,K="lyamii-theme",tb=document.getElementById("tb"),tm=document.getElementById("tm"),tl=document.getElementById("tl");
+function mark(t){if(tl)tl.textContent=t.charAt(0).toUpperCase()+t.slice(1);tm.querySelectorAll("[data-theme]").forEach(b=>b.classList.toggle("on",b.dataset.theme===t))}
+function set(t){r.dataset.theme=t;try{localStorage.setItem(K,t)}catch(e){}mark(t)}
+function open_(o){tm.hidden=!o;tb.setAttribute("aria-expanded",o)}
+mark(r.dataset.theme||"light");
+tb.addEventListener("click",()=>open_(tm.hidden));
+tm.addEventListener("click",e=>{const b=e.target.closest("[data-theme]");if(b){set(b.dataset.theme);open_(false)}});
+document.addEventListener("click",e=>{if(!e.target.closest(".theme"))open_(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")open_(false)});})();
+
+document.querySelectorAll(".car").forEach(c=>{const t=c.querySelector(".track"),bt=c.querySelectorAll(".cbtn"),dt=c.parentElement.querySelectorAll(".dots i");if(!t)return;
+ const can=()=>t.scrollWidth>t.clientWidth+4;
+ function chk(){const o=can();bt.forEach(b=>b.style.display=o?"":"none");dt.forEach(d=>d.parentElement.style.display=o?"":"none")}
+ function sync(){if(!dt.length)return;const m=t.scrollWidth-t.clientWidth,i=m>0?Math.round(t.scrollLeft/m*(dt.length-1)):0;dt.forEach((d,k)=>d.classList.toggle("on",k===i))}
+ dt.forEach((d,k)=>d.addEventListener("click",()=>{const m=t.scrollWidth-t.clientWidth;t.scrollTo({left:m*k/(dt.length-1),behavior:"smooth"})}));
+ t.addEventListener("scroll",sync,{passive:true});addEventListener("resize",()=>{chk();sync()});addEventListener("load",()=>{chk();sync()});chk();sync()});
+</script>
+<script src="site-config.js?v=20261215b"></script>
+<script src="js/motion.js?v=20261215m"></script>
+<script src="js/site.js?v=20261215m"></script>
+<script src="js/translate.js?v=20261215b"></script>
+</body>
+</html>

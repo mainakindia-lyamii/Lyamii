@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /404.html
+Disallow: /api/
+Disallow: /private/
+Disallow: /login.html
+
+Sitemap: https://lyamii.in/sitemap.xml

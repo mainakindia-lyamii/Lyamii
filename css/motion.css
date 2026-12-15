@@ -1,0 +1,45 @@
+/* Lyamii motion kit: scroll animation shared by every page.
+   Uses the individual translate/scale properties so it never fights a card's own hover transform.
+   Everything is switched off for visitors who ask their device to reduce motion. */
+
+@media (prefers-reduced-motion: no-preference) {
+
+  /* hero entrance: plays on first paint, no script needed */
+  @keyframes moUp { from { opacity: 0; translate: 0 34px; } to { opacity: 1; translate: 0 0; } }
+  :is(.hero, .phero, .ahero, .sthero, .jhero) .eyebrow { animation: moUp 1s cubic-bezier(.22,1,.36,1) .05s backwards; }
+  :is(.hero, .phero, .ahero, .sthero, .jhero) h1 { animation: moUp 1.2s cubic-bezier(.22,1,.36,1) .15s backwards; }
+  :is(.hero, .phero, .ahero, .sthero, .jhero) h1 + * { animation: moUp 1.1s cubic-bezier(.22,1,.36,1) .32s backwards; }
+  :is(.hero, .phero, .ahero, .sthero, .jhero) h1 + * + * { animation: moUp 1.1s cubic-bezier(.22,1,.36,1) .46s backwards; }
+
+  /* scroll progress line */
+  .mo-progress { position: fixed; left: 0; top: 0; height: 3px; width: 100%; z-index: 60; pointer-events: none;
+    background: linear-gradient(90deg, #4f9d2d, #8fd16b); transform: scaleX(0); transform-origin: left; }
+
+  /* header slips away while reading down and returns on the way up */
+  .top { transition: translate .55s cubic-bezier(.22,1,.36,1), background-color .25s, color .25s, border-color .25s; }
+  .top.mo-hide { translate: 0 -112%; }
+
+  /* hidden starting states, only for content that begins below the screen */
+  html.mo .mo-b   { opacity: 0; translate: 0 44px; }
+  html.mo .mo-h   { opacity: 0; translate: 0 30px; clip-path: inset(0 0 100% 0); }
+  html.mo .mo-img { opacity: 0; translate: 0 36px; scale: 1.05; }
+  html.mo .mo-c   { opacity: 0; translate: 0 46px; scale: .97; }
+
+  html.mo .mo-in,
+  html.mo .mo-g.mo-in > .mo-c {
+    opacity: 1; translate: 0 0; scale: 1; clip-path: inset(-12% -6% -12% -6%);
+    transition: opacity 1s ease, translate 1.1s cubic-bezier(.22,1,.36,1), scale 1.3s cubic-bezier(.22,1,.36,1), clip-path 1.1s cubic-bezier(.22,1,.36,1) !important;
+  }
+  html.mo .mo-g.mo-in { opacity: 1; translate: 0 0; scale: 1; }
+
+  /* photos in cards ease in on hover */
+  .cph img, .palace-photo img, .dest img, .tc img { transition: scale .9s cubic-bezier(.22,1,.36,1), opacity .4s ease; }
+  a:hover > .cph img, a:hover > img, .dest:hover img, .tc:hover .cph img { scale: 1.06; }
+
+  /* buttons lift and press */
+  .btn { transition: background-color .25s, border-color .25s, color .25s, box-shadow .35s, translate .35s cubic-bezier(.22,1,.36,1), scale .2s; }
+  .btn:hover { translate: 0 -2px; box-shadow: 0 10px 24px rgba(0,0,0,.22); }
+  .btn:active { scale: .98; translate: 0 0; }
+}
+
+@media print { .mo-progress { display: none; } }

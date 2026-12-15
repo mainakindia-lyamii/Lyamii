@@ -1,0 +1,53 @@
+/* Header menu, shared by every page. */
+.soc.fill svg{fill:currentColor;stroke:none}
+.top nav .links a.here{border-color:#8fd16b;color:#a8e286;opacity:1}
+.top nav .links a.monly{display:none}
+@media(max-width:1180px){
+ .top nav{flex-wrap:wrap}
+ .top nav .burger{display:inline-block;margin-left:auto}
+ .top nav>a.btn.line{display:none}
+ .top nav .links{display:none;flex-basis:100%;order:5;flex-direction:column;gap:0;padding:4px 0 10px;max-height:calc(100vh - 90px);overflow-y:auto}
+ .top nav .links.open{display:flex}
+ .top nav .links a,.top nav .links a.monly,.top nav .links a.mlogin{display:block;padding:13px 10px;font-size:16px;border-bottom:1px solid rgba(255,255,255,.12)}
+ .top nav .links a.here{background:rgba(143,209,107,.14);border-radius:8px}
+ .top nav .links a.menq{margin-top:10px;background:var(--green);border:0;border-radius:10px;text-align:center;font-weight:700;color:#fff}
+}
+
+/* tour cards with 4:3 photo on top, details below */
+a.tc.has-cph,a.dest.has-cph{height:auto;aspect-ratio:auto;justify-content:flex-start;padding:0 0 14px;background:var(--surface,#fff);color:var(--ink,#1c2420);border:1px solid var(--line,#e3e6e1)}
+a.has-cph::before{display:none}
+a.has-cph>.cph{display:flex;align-items:center;justify-content:center;position:relative;flex:none;width:100%;aspect-ratio:4/3;margin:0 0 12px;overflow:hidden;background:var(--chip,#eceee8);color:var(--muted,#7a857e);font-size:13px;opacity:1}
+.cph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.cph img.ok{opacity:1}
+a.has-cph>:not(.cph):not(.tag){margin-left:14px;margin-right:14px}
+a.has-cph>.tag{position:absolute;top:10px;left:10px;z-index:2;margin:0;color:#fff;background:rgba(14,18,16,.8)}
+a.has-cph>.pf,a.has-cph>.from{margin-top:auto;padding-top:10px}
+a.tc.has-cph .vb{background:var(--green,#3a7d22);color:#fff}
+.socs.fsoc{justify-content:flex-start}
+/* keep the header on one line now that India Map is in it */
+@media(min-width:1181px){.top nav{gap:12px;flex-wrap:nowrap}.top nav .links{gap:13px;font-size:13px;flex-wrap:nowrap;white-space:nowrap}.top nav .btn.sm{padding-left:11px;padding-right:11px;white-space:nowrap}.top nav .logo img{width:120px;height:auto}}
+
+/* smooth scrolling and a gentle entrance for content below the screen */
+html{scroll-padding-top:calc(76px + env(safe-area-inset-top,0px))}
+@media(prefers-reduced-motion:no-preference){
+ html{scroll-behavior:smooth}
+ .rv{opacity:0;translate:0 16px}
+ .rv.in{opacity:1;translate:0 0;transition:opacity .6s ease,translate .6s cubic-bezier(.2,.6,.2,1)!important}
+}
+/* the language button appears only once translation is set up on the server */
+.lang:not(.theme){display:none}
+html.tr-on .lang:not(.theme){display:block}
+#tr-toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#0e1210;color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;z-index:70;box-shadow:0 8px 24px rgba(0,0,0,.35);display:none;max-width:90vw;text-align:center}
+/* requested navigation labels */
+.top nav .links a[href="india-map.html"],.top nav .links a[href="plus.html"],.top nav .links a[href="shop.html"],.top nav .links a[href="about.html"]{font-size:0}
+.top nav .links a[href="india-map.html"]::after{content:"Map";font-size:14px}
+.top nav .links a[href="plus.html"]::after{content:"Royal";font-size:14px}
+.top nav .links a[href="shop.html"]::after{content:"Shop (coming soon)";font-size:14px}
+.top nav .links a[href="about.html"]::after{content:"About us";font-size:14px}
+@media(max-width:1180px){.top nav .links a[href="india-map.html"]::after,.top nav .links a[href="plus.html"]::after,.top nav .links a[href="shop.html"]::after,.top nav .links a[href="about.html"]::after{font-size:16px}}
+/* consistent page scrollbar across the site */
+html{overflow-y:scroll;scrollbar-width:thin;scrollbar-color:#7cae63 transparent}
+html::-webkit-scrollbar{width:10px}
+html::-webkit-scrollbar-track{background:transparent}
+html::-webkit-scrollbar-thumb{background:#7cae63;border-radius:999px;border:3px solid transparent;background-clip:content-box}
+html::-webkit-scrollbar-thumb:hover{background:#4f9d2d;background-clip:content-box}
