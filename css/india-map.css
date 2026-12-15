@@ -74,3 +74,71 @@
 .mappage #india-map{padding-top:0}
 .mappage h1{font-family:"Playfair Display",Georgia,serif;font-size:clamp(28px,4.5vw,40px);margin:0}
 .mapcta{text-align:center;margin:26px 0 0}
+
+/* ===== Map page refresh (Dec 2026): immersive dark band, stats, picks, better phones ===== */
+.mappage{padding-top:0;padding-bottom:40px}
+#india-map.imap-band{position:relative;color:#fff;padding:112px 0 34px;background:
+  radial-gradient(900px 480px at 18% 8%,rgba(227,185,90,.16),transparent 60%),
+  radial-gradient(1000px 600px at 85% 30%,rgba(29,82,128,.55),transparent 65%),
+  linear-gradient(180deg,#06131f 0%,#0a2036 55%,#0b1a2a 100%);overflow:hidden}
+.imap-band::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(rgba(255,255,255,.55) 1px,transparent 1.2px),radial-gradient(rgba(255,255,255,.35) 1px,transparent 1.2px);
+  background-size:120px 120px,70px 70px;background-position:0 0,35px 45px;-webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 55%);mask-image:linear-gradient(180deg,#000 0%,transparent 55%)}
+.imap-band>.wrap{position:relative}
+.im-head{max-width:760px;margin:0 0 22px}
+.im-kicker{display:inline-block;font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:#e3b95a}
+.mappage .im-head h1{font-family:"Playfair Display",Georgia,serif;font-size:clamp(34px,5.4vw,58px);line-height:1.05;margin:10px 0 12px;color:#fff;letter-spacing:-.5px}
+.im-sub{margin:0;font-size:16px;line-height:1.55;color:rgba(255,255,255,.82);max-width:620px}
+.im-stats{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-wrap:wrap;gap:10px}
+.im-stats li{display:flex;align-items:baseline;gap:8px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:9px 14px;backdrop-filter:blur(4px)}
+.im-stats b{font-family:"Playfair Display",Georgia,serif;font-size:24px;color:#f7dc9a;line-height:1}
+.im-stats span{font-size:13px;color:rgba(255,255,255,.8)}
+/* chips on the dark band */
+.imap-band .im-chip{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18);color:#fff}
+.imap-band .im-chip b{color:rgba(255,255,255,.65)}
+.imap-band .im-chip:hover{background:rgba(255,255,255,.12)}
+.imap-band .im-chip.on{background:#f7dc9a;border-color:#f7dc9a;color:#1b1406}
+.imap-band .im-chip.on b{color:#1b1406;opacity:.7}
+.im-chip:focus-visible,.im-card:focus-visible,.im-pick:focus-visible,.im-more:focus-visible{outline:3px solid #8fd16b;outline-offset:2px}
+/* stage: a soft glow so the map feels lit */
+.imap-band .imap-stage{height:620px;border-color:rgba(255,255,255,.14);box-shadow:0 30px 80px rgba(0,0,0,.45),inset 0 0 120px rgba(0,0,0,.35)}
+.imap-band .imap-panel{max-height:620px;box-shadow:0 24px 60px rgba(0,0,0,.35);color:var(--ink)}
+.imap-band .im-note{position:static;max-width:none;margin:12px 0 0;font-size:12px;color:rgba(255,255,255,.55);text-align:right}
+/* idle panel: picks with photos */
+.im-picks-h{margin:22px 0 10px!important;font-size:12px!important;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.im-picks{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.im-pick{position:relative;display:flex;align-items:flex-end;height:96px;border:0;border-radius:12px;overflow:hidden;padding:0;cursor:pointer;background:#0d2c4b;text-align:left;font:inherit}
+.im-pick-img{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform .35s}
+.im-pick::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.78))}
+.im-pick b{position:relative;z-index:1;color:#fff;font-size:13px;line-height:1.2;padding:8px 10px;border-left:3px solid var(--pc)}
+.im-pick:hover .im-pick-img{transform:scale(1.06)}
+/* browse list */
+.im-browse{padding-top:34px}
+.im-browse-h h2{margin:0;font-family:"Playfair Display",Georgia,serif;font-size:28px}
+.im-browse-h p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.im-card{transition:transform .15s,box-shadow .15s,border-color .15s}
+.im-card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.08)}
+@media(max-width:900px){
+ #india-map.imap-band{padding:92px 0 26px}
+ .imap-band .imap-stage{height:min(72vh,560px);min-height:420px}
+ .imap-band .imap-panel{max-height:none}
+}
+@media(max-width:600px){
+ #india-map .imap-stage{height:min(118vw,500px);min-height:380px}
+ .im-sub{font-size:15px}
+ .im-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .im-stats li{flex-direction:column;gap:2px;padding:10px 12px}
+ .im-stats b{font-size:22px}
+ .im-stats span{font-size:12px}
+ /* one swipeable row of filters instead of five lines */
+ .imap-band .im-chips{flex-wrap:nowrap;overflow-x:auto;margin-left:-20px;margin-right:-20px;padding:2px 20px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .imap-band .im-chips::-webkit-scrollbar{display:none}
+ .im-chip{flex:none;white-space:nowrap}
+ .im-hint{font-size:11px;left:10px;bottom:10px}
+ .imap-band .im-note{text-align:left}
+ .im-picks{grid-template-columns:1fr 1fr}
+ .im-pick{height:84px}
+ .im-browse-h h2{font-size:24px}
+}
+@media(min-width:601px) and (max-width:900px){.im-picks{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:901px){.im-picks{grid-template-columns:repeat(3,1fr);gap:8px}.im-pick{height:84px}.im-pick b{font-size:12px;padding:6px 8px}}
