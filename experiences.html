@@ -190,7 +190,7 @@ details p{padding:0 16px 14px;margin:0}
 
 .eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:#e3b95a}
 .xh,.bh,.ch{position:relative;color:#fff;overflow:hidden}
-.xh{background:#1a0e07;padding:118px 0 56px}.xh .xim{position:absolute;right:0;top:0;bottom:0;width:min(60%,820px);background:url(https://storage.googleapis.com/hostinger-agents-public-assets-prod/assets/9ea5ed56-2d70-4114-bb59-917000297f21.jpg) center/cover}
+.xh{background:#1a0e07;padding:118px 0 56px}.xh .xim{position:absolute;right:0;top:0;bottom:0;width:min(60%,820px);background:url(images/experiences-hero.jpg) center/cover}
 .xh::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#1a0e07 36%,rgba(26,14,7,.55) 58%,rgba(26,14,7,0) 85%)}
 .ch{background:#0c1622;padding:118px 0 60px}.ch .xim{position:absolute;right:0;top:0;bottom:0;width:min(66%,960px);background:url(images/c-hero.jpg) center/cover}
 .ch::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0c1622 34%,rgba(12,22,34,.55) 58%,rgba(12,22,34,0) 85%)}
@@ -291,6 +291,23 @@ body,.top,.lmenu,.book,.blk,.pk,.ct{transition:background-color .25s,color .25s,
 <style>@media(max-width:700px){:has(>.wc2){grid-template-columns:1fr!important}.wc2{height:auto;aspect-ratio:35/32}.wc2:not(.noimg){background-position:center}}</style>
 <link rel="stylesheet" href="css/header.css?v=20261215t">
 <link rel="stylesheet" href="css/motion.css?v=20261215m">
+<style id="polish">
+/* Card labels stay readable over light photos */
+.wc2::before{background:linear-gradient(180deg,transparent 38%,rgba(20,10,4,.55) 62%,rgba(20,10,4,.92))}
+.wc2 .pin,.wc2 b{text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.wc2:focus-visible{outline:3px solid #8fd16b;outline-offset:3px}
+/* Heading for the photo strip */
+.xmh{display:block;margin:40px 0 0}.xmh h2{margin:0;font-family:"Playfair Display",Georgia,serif;font-size:26px}.xmh p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.xmh+.mas{margin-top:16px}
+/* Phones: two cards per row instead of one very tall column */
+@media(max-width:560px){
+ .wg{grid-template-columns:1fr 1fr!important;gap:10px}
+ .wc2{aspect-ratio:3/4!important;height:auto!important;padding:10px 11px}
+ .wc2 b{font-size:15px;max-width:100%}
+ .wc2 .pin{font-size:12px}
+ .wc2 .go3{display:none}
+}
+</style>
 </head>
 <body>
 <div class="top"><div class="wrap">
@@ -307,7 +324,7 @@ body,.top,.lmenu,.book,.blk,.pk,.ct{transition:background-color .25s,color .25s,
  </div></div>
 <header class="xh"><div class="xim"></div><div class="wrap"><nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / Experiences</nav><span class="eyebrow">Lyamii Experiences</span><h1>Hands-on Workshops</h1><p>Learn traditional crafts, arts and living skills with local masters across India.</p></div></header>
 <main class="wrap" style="padding-top:34px;padding-bottom:10px"><div class="wg" id="wg"></div><div class="pager" id="pg"></div>
-<div class="mas" id="xm"><img src="images/exp-kumartuli.jpg" alt="Photographing idol makers in Kumartuli, Kolkata" loading="lazy"><img src="images/exp-zardozi.jpg" alt="Trying hand embroidery on a wooden frame" loading="lazy"><img src="images/exp-studio.jpg" alt="Travellers looking at a painted cloth in an art studio" loading="lazy"><img src="images/exp-gaushala.jpg" alt="Spending time with a cow at a shelter" loading="lazy"><img src="images/exp-miniature.jpg" alt="Trying miniature painting in an art shop" loading="lazy"></div>
+<div class="sh xmh"><h2>Workshop moments</h2><p>Travellers trying their hand alongside local makers.</p></div><div class="mas" id="xm"><img src="images/exp-kumartuli.jpg" alt="Photographing idol makers in Kumartuli, Kolkata" loading="lazy"><img src="images/exp-zardozi.jpg" alt="Trying hand embroidery on a wooden frame" loading="lazy"><img src="images/exp-studio.jpg" alt="Travellers looking at a painted cloth in an art studio" loading="lazy"><img src="images/exp-gaushala.jpg" alt="Spending time with a cow at a shelter" loading="lazy"><img src="images/exp-miniature.jpg" alt="Trying miniature painting in an art shop" loading="lazy"></div>
 <div class="cta2"><div><h3>Want a workshop for your group or trip?</h3><p>Tell us your dates and interests and we’ll add a hands-on experience to your journey.</p></div><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn green" href="plan-my-trip.html">Plan my trip</a><a class="btn wa2" href="https://wa.me/917319234506" target="_blank" rel="noopener">✆ Chat on WhatsApp</a></div></div></main>
 <footer id="contact"><div class="wrap">
  <div class="fg">
