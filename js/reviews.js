@@ -3,7 +3,16 @@
    Reviews page: #rv-all lists every review with a summary and filter. */
 (function () {
   "use strict";
-  var R = (window.LYAMII_REVIEWS || []).filter(function (r) { return r && r.name && r.text && r.rating; });
+  /* Preview: with ?preview=reviews and no real reviews yet, load clearly labelled sample reviews
+     (data/reviews-sample.js) so the design can be checked. Normal visitors never see them. */
+  var real = (window.LYAMII_REVIEWS || []).filter(function (r) { return r && r.name && r.text && r.rating; });
+  if (!real.length && /[?&]preview=reviews\b/.test(location.search) && !window.LYAMII_SAMPLE_REVIEWS) {
+    var sc = document.createElement("script"); sc.src = "data/reviews-sample.js?v=20261215a";
+    sc.onload = function () { run(window.LYAMII_SAMPLE_REVIEWS || [], true); };
+    document.body.appendChild(sc);
+  } else { run(real, false); }
+  function run(R, SAMPLE) {
+  R = R.filter(function (r) { return r && r.name && r.text && r.rating; });
   function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
   function flag(cc) {
     cc = String(cc || "").toUpperCase(); if (!/^[A-Z]{2}$/.test(cc)) { return ""; }
@@ -22,7 +31,7 @@
   function card(r) {
     var av = r.photo ? '<img src="' + esc(r.photo) + '" alt="" loading="lazy" width="56" height="56">' : '<span>' + esc(initials(r.name)) + '</span>';
     var trip = r.trip ? (r.tripUrl ? '<a href="' + esc(r.tripUrl) + '">' + esc(r.trip) + '</a>' : esc(r.trip)) : "";
-    return '<article class="rv-card"><header class="rv-who"><div class="rv-av">' + av + '</div><div><b>' + esc(r.name) + '</b>' +
+    return '<article class="rv-card">' + (SAMPLE ? '<span class="rv-sample">Sample</span>' : "") + '<header class="rv-who"><div class="rv-av">' + av + '</div><div><b>' + esc(r.name) + '</b>' +
       '<small>' + (flag(r.cc) ? '<span class="rv-flag" aria-hidden="true">' + flag(r.cc) + '</span> ' : "") + esc(r.country || "") + '</small></div></header>' +
       stars(r.rating) + (r.title ? '<h3>' + esc(r.title) + '</h3>' : "") + '<p>' + esc(r.text) + '</p>' +
       '<div class="rv-meta">' + trip + (trip && month(r.date) ? ' · ' : "") + esc(month(r.date)) + '</div></article>';
@@ -55,5 +64,11 @@
     }
     function draw() { var t = sel ? sel.value : ""; all.innerHTML = R.filter(function (r) { return !t || r.trip === t; }).map(card).join(""); }
     draw();
+  }
+  if (SAMPLE) {
+    var note = document.createElement("div"); note.className = "rv-preview-note"; note.setAttribute("role", "status");
+    note.textContent = "Preview: these are sample reviews for checking the design. Only visitors using the ?preview=reviews link see them.";
+    document.body.appendChild(note);
+  }
   }
 })();
