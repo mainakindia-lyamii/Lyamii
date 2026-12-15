@@ -25,6 +25,7 @@ $labels = array(
     'plan'       => 'Plan my trip',
     'notify'     => 'Notify me',
     'newsletter' => 'Newsletter signup',
+    'review'     => 'Guest review (check before publishing)',
     'contact'    => 'Contact'
 );
 $type = isset($in['type']) ? clean_line($in['type'], 30) : 'enquiry';

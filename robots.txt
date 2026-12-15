@@ -6,3 +6,4 @@ Disallow: /private/
 Disallow: /login.html
 
 Sitemap: https://lyamii.in/sitemap.xml
+Disallow: /data/reviews-sample.js
