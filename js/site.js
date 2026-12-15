@@ -39,8 +39,8 @@
   }
 
   /* Enquiry forms */
-  var TYPES = { ef: "enquiry", pf: "plan", nt: "notify", nf: "newsletter" };
-  var SUBJ = { ef: "Travel enquiry", pf: "Trip planning request", nt: "Notify me", nf: "Newsletter signup" };
+  var TYPES = { ef: "enquiry", pf: "plan", nt: "notify", nf: "newsletter", rf: "review" };
+  var SUBJ = { ef: "Travel enquiry", pf: "Trip planning request", nt: "Notify me", nf: "Newsletter signup", rf: "Guest review" };
 
   Object.keys(TYPES).forEach(function (id) {
     var f = document.getElementById(id);
@@ -80,6 +80,12 @@
       return "Hello Lyamii! Please keep me posted about " + document.title.split("|")[0].trim() + ".\nName: " + (o.name || "") + "\nContact: " + (o.contact || "");
     }
     if (id === "nf") { return "Please add me to the Lyamii newsletter: " + (o.contact || ""); }
+    if (id === "rf") {
+      return ["Hello Lyamii! Here is my review.", "", "Name: " + (o.name || ""), "Country: " + (o.country || ""),
+        "Trip: " + (o.trip || ""), "Travelled: " + (o.travelled || ""), "Rating: " + (o.rating || "") + " / 5",
+        o.title ? "Headline: " + o.title : "", "", o.review || "", "", "Consent to publish: " + (o.consent || "No"),
+        "Contact: " + (o.contact || "")].filter(function (x, i, a) { return x !== "" || a[i - 1] !== ""; }).join("\n");
+    }
     return ["Hello Lyamii! I\u2019d like to enquire" + (o.topic ? " about " + o.topic : "") + ".",
       "Name: " + (o.name || ""), "Contact: " + (o.contact || ""),
       o.dates ? "When: " + o.dates : "", o.travellers ? "Travellers: " + o.travellers : "",
@@ -117,7 +123,7 @@
       .then(function (r) { return r.json().then(function (j) { return { r: r, j: j }; }); })
       .then(function (x) {
         if (x.j && x.j.ok) {
-          status(f, "Thank you! We have your message and will reply soon.", "ok");
+          status(f, id === "rf" ? "Thank you for your review! We\u2019ll publish it once we\u2019ve read it." : "Thank you! We have your message and will reply soon.", "ok");
           f.reset();
           if (id === "ef") { setTimeout(function () { var d = f.closest("dialog"); if (d && d.open) { d.close(); } }, 2200); }
         } else if (x.r.status === 422 || x.r.status === 429) {
