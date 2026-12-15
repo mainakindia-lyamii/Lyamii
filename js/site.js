@@ -80,7 +80,10 @@
       return "Hello Lyamii! Please keep me posted about " + document.title.split("|")[0].trim() + ".\nName: " + (o.name || "") + "\nContact: " + (o.contact || "");
     }
     if (id === "nf") { return "Please add me to the Lyamii newsletter: " + (o.contact || ""); }
-    return "Hello Lyamii! I\u2019d like to enquire" + (o.topic ? " about " + o.topic : "") + ".\nName: " + (o.name || "") + "\nContact: " + (o.contact || "") + "\n" + (o.note || "");
+    return ["Hello Lyamii! I\u2019d like to enquire" + (o.topic ? " about " + o.topic : "") + ".",
+      "Name: " + (o.name || ""), "Contact: " + (o.contact || ""),
+      o.dates ? "When: " + o.dates : "", o.travellers ? "Travellers: " + o.travellers : "",
+      o.country ? "Country: " + o.country : "", o.note || ""].filter(Boolean).join("\n");
   }
 
   function status(form, text, kind) {
@@ -174,4 +177,71 @@ fill();new MutationObserver(fill).observe(document.body,{childList:true,subtree:
   }, 180); }, { passive: true });
   addEventListener("beforeprint", function () { list.forEach(done); });
   document.addEventListener("focusin", function (e) { var el = e.target.closest(".rv"); if (el) { done(el); } });
+})();
+
+/* Currency: show euro prices in the visitor's chosen currency (approximate).
+   Rates live in site-config.js. The choice is remembered on this device. */
+(function () {
+  var R = window.LYAMII_RATES; if (!R) { return; }
+  var SYM = { EUR: "€", USD: "US$", GBP: "£", AUD: "A$", CAD: "C$", INR: "₹" };
+  var KEY = "lyamii-cur", cur = "EUR";
+  try { cur = localStorage.getItem(KEY) || "EUR"; } catch (e) {}
+  if (!R[cur]) { cur = "EUR"; }
+  var RX = /€\s?(\d[\d,]*)/g;
+
+  function fmt(eur) {
+    if (cur === "EUR") { return "€" + eur.toLocaleString("en-GB"); }
+    var v = eur * R[cur], step = cur === "INR" ? 1000 : 10;
+    v = Math.round(v / step) * step;
+    return "≈ " + SYM[cur] + v.toLocaleString(cur === "INR" ? "en-IN" : "en-GB");
+  }
+  function walk(root) {
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n, todo = [];
+    while ((n = w.nextNode())) {
+      if (n.parentNode && (n.parentNode.closest(".cur-pick") || n.parentNode.tagName === "SCRIPT")) { continue; }
+      if (n.__eur === undefined && RX.test(n.nodeValue)) { n.__eur = n.nodeValue; }
+      RX.lastIndex = 0;
+      if (n.__eur !== undefined) { todo.push(n); }
+    }
+    todo.forEach(function (t) {
+      var out = t.__eur.replace(RX, function (_, d) { return fmt(parseInt(d.replace(/,/g, ""), 10)); });
+      if (t.nodeValue !== out) { t.nodeValue = out; }
+    });
+  }
+  function picker() {
+    var wrap = document.createElement("label"); wrap.className = "cur-pick";
+    var s = document.createElement("select"); s.setAttribute("aria-label", "Show prices in");
+    Object.keys(R).forEach(function (c) { var o = document.createElement("option"); o.value = c; o.textContent = c; if (c === cur) { o.selected = true; } s.appendChild(o); });
+    s.addEventListener("change", function () {
+      cur = s.value; try { localStorage.setItem(KEY, cur); } catch (e) {}
+      document.querySelectorAll(".cur-pick select").forEach(function (x) { x.value = cur; });
+      walk(document.body);
+    });
+    wrap.appendChild(document.createTextNode("Prices in ")); wrap.appendChild(s);
+    return wrap;
+  }
+  function note() {
+    var p = document.createElement("small"); p.className = "cur-note";
+    p.textContent = "Other currencies are approximate. We quote and confirm prices in euros.";
+    return p;
+  }
+  var book = document.querySelector(".book .pr");
+  if (book) { book.parentNode.insertBefore(picker(), book.nextSibling); }
+  var copy = document.querySelector("footer .copy");
+  if (copy) { var d = document.createElement("div"); d.className = "cur-foot"; d.appendChild(picker()); d.appendChild(note()); copy.parentNode.insertBefore(d, copy); }
+  walk(document.body);
+  var busy = false;
+  new MutationObserver(function () {
+    if (busy) { return; } busy = true;
+    requestAnimationFrame(function () { walk(document.body); busy = false; });
+  }).observe(document.body, { childList: true, subtree: true });
+})();
+
+/* Accessibility: a "skip to content" link for keyboard users. */
+(function () {
+  var m = document.querySelector("main"); if (!m) { return; }
+  if (!m.id) { m.id = "main"; }
+  if (!m.hasAttribute("tabindex")) { m.setAttribute("tabindex", "-1"); }
+  var a = document.createElement("a"); a.className = "skip"; a.href = "#" + m.id; a.textContent = "Skip to content";
+  document.body.insertBefore(a, document.body.firstChild);
 })();
