@@ -10,6 +10,13 @@ Require all denied
 </IfModule>
 </Files>
 
+# Keep internal planning notes (Markdown) private
+<FilesMatch "\.md$">
+<IfModule mod_authz_core.c>
+Require all denied
+</IfModule>
+</FilesMatch>
+
 # Turn on after SSL is active for your domain (Hostinger hPanel > SSL), then remove the leading # on the next 3 lines:
 # RewriteEngine On
 # RewriteCond %{HTTPS} off
