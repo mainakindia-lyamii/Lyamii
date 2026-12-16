@@ -184,6 +184,59 @@ html.r-wait .ra,html.r-wait .rhero h1 .ln>span{animation-play-state:paused}
 .rkit small{display:block;margin-top:14px;font-size:11.5px;opacity:.7}
 @media(max-width:900px){.rfinal .rw{grid-template-columns:1fr}.rtiers{grid-template-columns:1fr}}
 
+/* ---------- royal hub: journeys, stays, steps, faq ---------- */
+.rjny{padding:clamp(70px,10vw,130px) 0 clamp(50px,7vw,90px);background:var(--bg)}
+.rjny .rw>.rlead{margin-bottom:0}
+.rflt{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0}
+.rflt button{font:700 13px "Plus Jakarta Sans",sans-serif;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:10px 20px;cursor:pointer;transition:all .25s}
+.rflt button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.rcards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:28px}
+.rcard{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:24px;overflow:hidden;transition:translate .45s var(--rease),box-shadow .45s}
+.rcard[hidden]{display:none}
+.rcard:hover{translate:0 -8px;box-shadow:0 22px 48px rgba(0,0,0,.16)}
+.rcard .ph{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--chip)}
+.rcard .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:scale 1s var(--rease)}
+.rcard:hover .ph img{scale:1.08}
+.rcard .tag{position:absolute;top:14px;left:14px;background:rgba(13,9,7,.8);color:#f6dd96;border-radius:999px;padding:5px 12px;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.rcard .bd{padding:20px 22px 22px;display:flex;flex-direction:column;gap:6px;flex:1}
+.rcard h3{font:600 27px/1.05 var(--rserif);margin:0}
+.rcard .rt{font-size:13px;color:var(--muted);margin:0}.rcard .nt{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--rgold)}
+.rcard .ft{margin-top:auto;padding-top:14px;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted)}
+.rcard .ft b{font:600 26px/1 var(--rserif);color:var(--ink)}
+.rcard .go{width:40px;height:40px;border-radius:50%;border:1px solid var(--rgold);color:var(--rgold);display:grid;place-items:center;transition:all .3s}
+.rcard:hover .go{background:var(--rgold);color:#fff}
+.rcard a.cover{position:absolute;inset:0;z-index:1}
+.rnote{font-size:12.5px;color:var(--muted);margin:22px 0 0}
+@media(max-width:900px){.rcards{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding:6px 20px 18px;scrollbar-width:none}.rcard{scroll-snap-align:center}}
+.rstay{background:#0d0907;color:#f6efe6;padding:clamp(70px,10vw,130px) 0}
+.rstay .reyebrow{color:#e3b95a}.rstay .rlead{color:rgba(246,239,230,.78)}
+.rstay-g{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:270px 270px;gap:14px;margin-top:36px}
+.rst{position:relative;border-radius:26px;overflow:hidden;isolation:isolate;margin:0}
+.rst:first-child{grid-column:span 2;grid-row:span 2}
+.rst img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:scale 1.2s var(--rease)}
+.rst:hover img{scale:1.07}
+.rst::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 45%,rgba(8,4,3,.88))}
+.rst figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 24px}
+.rst h3{font:600 clamp(24px,2.4vw,34px)/1.05 var(--rserif);margin:0 0 6px}.rst p{margin:0;font-size:13px;color:rgba(246,239,230,.8);max-width:380px}
+.rst .k{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#e3b95a;font-weight:700;margin-bottom:8px}
+.rstay .rcta{margin-top:34px;justify-content:center}
+@media(max-width:900px){.rstay-g{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:220px}.rst:first-child{grid-column:span 2;grid-row:span 1;height:300px}}
+@media(max-width:520px){.rstay-g{grid-template-columns:1fr}.rst:first-child{grid-column:auto}}
+.rsteps{padding:clamp(70px,10vw,130px) 0 clamp(40px,6vw,70px);background:var(--bg)}
+.rsteps ol{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:22px;position:relative;counter-reset:st}
+.rsteps ol::before{content:"";position:absolute;top:27px;left:6%;right:6%;height:2px;background:repeating-linear-gradient(90deg,var(--rgold) 0 8px,transparent 8px 16px);opacity:.55}
+.rsteps li{position:relative;counter-increment:st;text-align:center;padding:0 8px}
+.rsteps li::before{content:counter(st);position:relative;display:grid;place-items:center;width:56px;height:56px;margin:0 auto 18px;border-radius:50%;background:var(--bg);border:2px solid var(--rgold);font:600 26px var(--rserif);color:var(--rgold);z-index:1}
+.rsteps h3{font:600 26px/1.05 var(--rserif);margin:0 0 8px}.rsteps p{margin:0;font-size:14px;color:var(--muted)}
+@media(max-width:800px){.rsteps ol{grid-template-columns:1fr;gap:26px}.rsteps ol::before{display:none}.rsteps li{text-align:left;padding-left:76px}.rsteps li::before{position:absolute;left:0;top:0;margin:0}}
+.rfaq{max-width:860px;margin:0 auto;padding-top:clamp(30px,5vw,60px);padding-bottom:20px}
+.rfaq h2{text-align:center}
+.rfaq details{background:var(--surface);border:1px solid var(--line);border-radius:18px;margin-bottom:12px;overflow:hidden}
+.rfaq summary{padding:18px 22px;font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.rfaq summary::-webkit-details-marker{display:none}
+.rfaq summary::after{content:"+";color:var(--rgold);font-size:24px;line-height:1}.rfaq details[open] summary::after{content:"\2013"}
+.rfaq p{padding:0 22px 20px;margin:0;color:var(--muted)}
+
 /* ---------- sticky mobile bar, reveals ---------- */
 .rbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:none;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(13,9,7,.94);backdrop-filter:blur(12px);color:#fff;border-top:1px solid rgba(227,185,90,.4);translate:0 110%;transition:translate .5s var(--rease)}
 .rbar.on{translate:0 0}.rbar small{display:block;font-size:11px;opacity:.75}.rbar b{font:600 24px/1 var(--rserif);color:#f6dd96}
@@ -199,3 +252,7 @@ html.r-ok .r-rev.in{opacity:1;translate:0 0;transition:opacity .9s ease,translat
  html.r-ok .r-rev{opacity:1;translate:none}
  .rs-sc,.rs-ghost,.rc,.rj{transition:none}
 }
+
+/* the Royal hub page has a global nav{position:fixed} rule: keep the header nav inside its centred wrapper */
+.royal-page .top nav{position:static;transform:none!important;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:10px 0}
+.rst:not(:first-child) .k{display:none}

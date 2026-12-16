@@ -185,33 +185,46 @@
   /* ---------- personaliser -> enquiry ---------- */
   var kit = $(".rkit");
   if (kit) {
-    var st = { who: "", style: "", leg: "", tier: "", extras: [] }, sum = $(".rsum"), wa = $("#rwa"), send = $("#rsend");
-    function text() {
+    var ORDER = [["who", "Travelling as"], ["when", "Travel window"], ["month", "Planned month"], ["dest", "Interested in"], ["interests", "Experiences"], ["style", "Style"], ["tier", "Stay level"], ["budget", "Investment per person, excluding flights"], ["leg", "Jaisalmer to Udaipur"], ["extras", "Extras"]];
+    var st = {}, sum = $(".rsum"), wa = $("#rwa"), send = $("#rsend"), intro = wa && wa.dataset.intro || "Hello Lyamii, I\u2019d like to plan a journey.";
+    var text = function () {
       var l = [];
-      if (st.who) { l.push("Travelling as: " + st.who); }
-      if (st.style) { l.push("Style: " + st.style); }
-      if (window.RMONTH && window.RMONTH_SET) { l.push("Planned month: " + window.RMONTH); }
-      if (st.tier) { l.push("Stay level: " + st.tier); }
-      if (st.leg) { l.push("Jaisalmer to Udaipur: " + st.leg); }
-      if (st.extras.length) { l.push("Extras: " + st.extras.join(", ")); }
+      ORDER.forEach(function (o) {
+        var v = o[0] === "month" ? (window.RMONTH_SET ? window.RMONTH : "") : st[o[0]];
+        if (v && v.length) { l.push(o[1] + ": " + (Array.isArray(v) ? v.join(", ") : v)); }
+      });
       return l;
-    }
-    function render() {
+    };
+    var render = function () {
       var l = text();
-      sum.textContent = l.length ? l.join("  ·  ") : "Choose what suits you. Every choice is optional, and we tailor the rest with you.";
-      if (wa) { wa.href = "https://wa.me/917319234506?text=" + encodeURIComponent("Hello Lyamii, I’m interested in the Royal Rajasthan Explorer tour." + (l.length ? "\n" + l.join("\n") : "")); }
-    }
-    document.addEventListener("royal:month", function () { window.RMONTH_SET = window.RMONTH_SET || false; render(); });
+      sum.textContent = l.length ? l.join("  \u00b7  ") : "Choose what suits you. Every choice is optional, and we tailor the rest with you.";
+      if (wa) { wa.href = "https://wa.me/917319234506?text=" + encodeURIComponent(intro + (l.length ? "\n" + l.join("\n") : "")); }
+    };
     mBox && mBox.addEventListener("click", function () { window.RMONTH_SET = true; render(); });
     kit.addEventListener("click", function (e) {
       var b = e.target.closest("button[data-k]"); if (!b) { return; }
-      var k = b.dataset.k, v = b.dataset.v, on = b.getAttribute("aria-pressed") === "true";
-      if (k === "extras") { b.setAttribute("aria-pressed", on ? "false" : "true"); st.extras = $$('button[data-k="extras"][aria-pressed="true"]', kit).map(function (x) { return x.dataset.v; }); }
-      else { $$('button[data-k="' + k + '"]', kit).forEach(function (x) { x.setAttribute("aria-pressed", "false"); }); if (!on) { b.setAttribute("aria-pressed", "true"); st[k] = v; } else { st[k] = ""; } }
+      var k = b.dataset.k, on = b.getAttribute("aria-pressed") === "true", multi = b.dataset.m === "1" || k === "extras";
+      if (multi) {
+        b.setAttribute("aria-pressed", on ? "false" : "true");
+        st[k] = $$('button[data-k="' + k + '"][aria-pressed="true"]', kit).map(function (x) { return x.dataset.v; });
+      } else {
+        $$('button[data-k="' + k + '"]', kit).forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
+        if (!on) { b.setAttribute("aria-pressed", "true"); st[k] = b.dataset.v; } else { st[k] = ""; }
+      }
       render();
     });
     if (send) { send.addEventListener("click", function () { var n = document.getElementById("eno"); if (n) { n.value = text().join("\n"); } }); }
     render();
+  }
+
+  /* ---------- journey filter ---------- */
+  var flt = $(".rflt");
+  if (flt) {
+    flt.addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-f]"); if (!b) { return; }
+      $$("button", flt).forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      $$(".rcard").forEach(function (c) { c.hidden = b.dataset.f !== "all" && c.dataset.cat.split(" ").indexOf(b.dataset.f) < 0; });
+    });
   }
 
   /* ---------- sticky mobile bar ---------- */
