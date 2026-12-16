@@ -7,7 +7,7 @@ window.LYAMII_WORKSHOPS=[
 {"city": "Vrindavan", "title": "Gaushala Visit & Cow Care", "icon": "🐄", "img": "images/workshop-gaushala.jpg"},
 {"city": "Jaipur", "title": "Blue Pottery", "icon": "🏺", "img": "images/workshop-blue-pottery.jpg"},
 {"city": "Jaipur", "title": "Hand Block Printing", "icon": "🖐️", "img": "images/workshop-jaipur-hand-block.jpg"},
-{"city": "Delhi", "title": "Indian Cooking Masterclass", "icon": "🍛", "img": "images/experience-himachali-food.jpg"},
+{"city": "Delhi", "title": "Indian Cooking Masterclass", "icon": "🍛", "img": "images/experience-delhi-cooking.jpg"},
 {"city": "Varanasi", "title": "Banarasi Silk Weaving", "icon": "🧵", "img": "images/workshop-banarasi-silk.jpg"},
 {"city": "Varanasi", "title": "Brass Aarti Lamp Making", "icon": "🪔", "img": "images/experience-brass-aarti-lamp.jpg"},
 {"city": "Mumbai", "title": "Bollywood Dance Class", "icon": "💃", "img": "images/ws-10.jpg"},
@@ -31,12 +31,12 @@ window.LYAMII_WORKSHOPS=[
 {"city": "Hyderabad", "title": "Bidri Metal Craft", "icon": "⚒️", "img": "images/experience-bidri-metal-craft.jpg"},
 {"city": "Panaji, Goa", "title": "Goan Cooking Class", "icon": "🦐", "img": "images/experience-goan-cooking.jpg"},
 {"city": "Hampi", "title": "Stone Craft", "icon": "🗿", "img": "images/experience-hampi-stone-craft.jpg"},
-{"city": "Bengaluru", "title": "South Indian Filter Coffee", "icon": "☕", "img": "images/ws-31.jpg"},
+{"city": "Bengaluru", "title": "South Indian Filter Coffee", "icon": "☕", "img": "images/experience-filter-coffee.jpg"},
 {"city": "Mysuru", "title": "Incense Making", "icon": "🌸", "img": "images/experience-incense-making.jpg"},
 {"city": "Chennai", "title": "Kolam Floor Art", "icon": "🌀", "img": "images/experience-kolam-floor-art.jpg"},
-{"city": "Puducherry", "title": "Pottery Studio", "icon": "🏺", "img": "images/ws-34.jpg"},
-{"city": "Madurai", "title": "Flower Garland Making", "icon": "🌼", "img": "images/ws-35.jpg"},
-{"city": "Kochi", "title": "Kathakali Makeup", "icon": "🎭", "img": "images/ws-36.jpg"},
-{"city": "Munnar", "title": "Spice Garden Walk", "icon": "🌶️", "img": "images/ws-37.jpg"},
-{"city": "Alleppey", "title": "Coir Making", "icon": "🥥", "img": "images/ws-38.jpg"}
+{"city": "Puducherry", "title": "Pottery Studio", "icon": "🏺", "img": "images/experience-puducherry-pottery.jpg"},
+{"city": "Madurai", "title": "Flower Garland Making", "icon": "🌼", "img": "images/experience-flower-garland.jpg"},
+{"city": "Kochi", "title": "Kathakali Makeup", "icon": "🎭", "img": "images/experience-kathakali-makeup.jpg"},
+{"city": "Munnar", "title": "Spice Garden Walk", "icon": "🌶️", "img": "images/experience-munnar-spices.jpg"},
+{"city": "Alleppey", "title": "Coir Making", "icon": "🥥", "img": "images/experience-coir-making.jpg"}
 ];
