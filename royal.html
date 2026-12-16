@@ -343,125 +343,135 @@ body{background:linear-gradient(180deg,#f8f7f3 0%,#f4f5f1 100%);color:var(--roya
 <script src="js/pwa.js?v=20261216q" defer></script>
 <style>.maintenance-overlay{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(14,18,16,.2);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}.maintenance-card{width:min(560px,100%);padding:42px 34px;text-align:center;border:1px solid rgba(255,255,255,.35);border-radius:28px;background:linear-gradient(145deg,rgba(24,35,27,.94),rgba(10,15,12,.92));color:#fff;box-shadow:0 24px 80px rgba(0,0,0,.45)}.maintenance-crown{font-size:38px;line-height:1;margin-bottom:16px}.maintenance-card h2{margin:0 0 12px;font-family:Playfair Display,serif;font-size:clamp(28px,5vw,44px);font-weight:700}.maintenance-card p{margin:0 auto 22px;max-width:430px;color:rgba(255,255,255,.82);font-size:14px;line-height:1.7}.maintenance-card .btn{display:inline-flex;justify-content:center;background:#4f9d2d;color:#fff;border:1px solid #72bd50}.maintenance-card .btn:hover{background:#3d8120}</style>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
-<style id="ry-css">
-.ry{--serif:'Cormorant Garamond',Georgia,serif;--gold:#e8c47a;position:relative;overflow:hidden;color:#f4ead6;text-align:center;padding:124px 0 64px;
-background:radial-gradient(ellipse 70% 55% at 50% 78%,#2b3558 0,#18203a 45%,#0e1326 100%)}
-.ry::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;
-background-image:radial-gradient(1px 1px at 12% 18%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 28% 9%,#fff6 50%,transparent 51%),radial-gradient(1.4px 1.4px at 44% 22%,#fff7 50%,transparent 51%),radial-gradient(1px 1px at 63% 12%,#fff6 50%,transparent 51%),radial-gradient(1.2px 1.2px at 77% 26%,#fff7 50%,transparent 51%),radial-gradient(1px 1px at 91% 15%,#fff5 50%,transparent 51%),radial-gradient(1px 1px at 6% 40%,#fff5 50%,transparent 51%),radial-gradient(1px 1px at 96% 44%,#fff5 50%,transparent 51%)}
-.ry .wrap{position:relative}
-.ry-k{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--gold);margin:0 0 6px}
-.ry h1{font-family:var(--serif);font-weight:500;font-size:clamp(40px,5.4vw,70px);line-height:1.02;letter-spacing:-.5px;margin:0 auto 18px;max-width:19ch;color:#fbf3e2}
-.ry h1 span{display:block;font-style:italic;color:var(--gold)}
-.ry-lead{max-width:54ch;margin:0 auto 14px;font-size:17px;line-height:1.65;opacity:.9}
-.ry-price{font-size:15px;margin:0 0 22px;opacity:.9}.ry-price b{font-family:var(--serif);font-size:26px;font-weight:600;color:var(--gold);margin:0 2px}
-.ry-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.ry-ghost{border:1px solid rgba(244,234,214,.45);color:#f4ead6;background:transparent}.ry-ghost:hover{background:rgba(244,234,214,.1)}
-.ry-stage{position:relative;max-width:1200px;margin:88px auto 0;padding:0 12px}
-.ry-art{display:block;width:100%;height:auto;overflow:visible}
-.ry-ln{fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:ryDraw 1.9s cubic-bezier(.5,0,.2,1) forwards;animation-delay:var(--d)}
-.ry-w{fill:url(#ryWin);opacity:0;animation:ryLight 1.4s ease-out forwards;animation-delay:var(--d)}.ry-w.dim{animation-name:ryDim}
-.ry-refl{opacity:.6}
-.ry-moon{fill:#f6e7c1;filter:url(#ryGlow);opacity:.85}
-.ry-ripple{fill:none;stroke:#e8c47a;stroke-width:1;stroke-linecap:round;opacity:.35;stroke-dasharray:24 18;animation:ryRip 9s linear infinite}
-@keyframes ryDraw{to{stroke-dashoffset:0}}
-@keyframes ryLight{0%{opacity:0}55%{opacity:.8}100%{opacity:.6}}@keyframes ryDim{to{opacity:.1}}
-@keyframes ryRip{to{stroke-dashoffset:-168}}
-.ry-strip{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:0 auto;padding:22px 0 30px;border-top:1px solid rgba(232,196,122,.25);text-align:left}
-.ry-strip li{padding:0 18px;font-size:14px;line-height:1.45;opacity:.82;border-left:1px solid rgba(232,196,122,.2)}.ry-strip li:first-child{border-left:0}
-.ry-strip b{display:block;font-family:var(--serif);font-size:20px;font-weight:600;color:#fbf3e2;opacity:1;margin-bottom:2px}
-@media(max-width:800px){.ry{padding-top:104px;padding-bottom:40px}.ry-lead{font-size:16px;padding:0 6px}.ry-stage{margin-top:48px;padding:0}.ry-art{width:150%;margin-left:-25%}
-.ry-strip{grid-template-columns:1fr 1fr;row-gap:18px;padding:20px 16px 26px}.ry-strip li:nth-child(3){border-left:0}}
-@media(max-width:800px){.ry-strip b{font-size:18px}.ry-strip li{font-size:13px;padding:0 12px}}
-@media(prefers-reduced-motion:reduce){.ry-ln{animation:none;stroke-dashoffset:0}.ry-w{animation:none;opacity:.6}.ry-w.dim{opacity:.1}.ry-ripple{animation:none}}
-</style>
-<style id="rp-css">
-:root{--rp-cream:#F6EFE1;--rp-sand:#EFE4CD;--rp-ink:#1c1a24;--rp-gold:#b98a3a;--rp-gold-l:#e8c47a;--rp-night:#141a30}
-#rpMain{display:block;padding:0}
-.rp-sec{padding:84px 0}.rp-cream{background:var(--rp-cream)}.rp-sand{background:var(--rp-sand)}
-.rp-night{position:relative;color:#f4ead6;text-align:center;background:radial-gradient(ellipse 80% 70% at 50% 100%,#26305a 0,#18203a 50%,#0e1326 100%)}
-.rp-night::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(1px 1px at 9% 14%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 31% 8%,#fff6 50%,transparent 51%),radial-gradient(1.3px 1.3px at 58% 16%,#fff7 50%,transparent 51%),radial-gradient(1px 1px at 82% 10%,#fff6 50%,transparent 51%),radial-gradient(1px 1px at 94% 30%,#fff5 50%,transparent 51%)}
-.rp-sec h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:clamp(34px,4vw,52px);line-height:1.08;letter-spacing:-.3px;margin:0 0 14px;color:var(--rp-ink)}
-.rp-night h2{color:#fbf3e2}
-.rp-k{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:20px;color:var(--rp-gold);margin:0 0 4px}
-.rp-night .rp-k{color:var(--rp-gold-l)}
-.rp-cream>.wrap>.rp-k,.rp-cream>.wrap>h2,.rp-sand .rp-k,.rp-sand h2{text-align:center}
-.rp-in{max-width:58ch;margin:0 auto;text-align:center;line-height:1.65;color:#5c5648}.rp-night .rp-in{color:#f4ead6;opacity:.85}
-.rp-c{text-align:center}
-/* pillars card */
-.rp-pills{list-style:none;position:relative;z-index:3;display:grid;grid-template-columns:repeat(5,1fr);max-width:1160px;margin:-46px auto 0;padding:26px 8px;background:#FBF7EE;border:1px solid rgba(185,138,58,.35);border-radius:18px;box-shadow:0 18px 40px -22px rgba(20,26,48,.45)}
-.rp-pills li{display:flex;flex-direction:column;align-items:center;text-align:center;padding:4px 10px;border-left:1px solid rgba(185,138,58,.22)}.rp-pills li:first-child{border-left:0}
-.rp-pills svg{width:26px;height:26px;fill:none;stroke:var(--rp-gold);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;margin-bottom:8px}
-.rp-pills b{font-family:'Cormorant Garamond',Georgia,serif;font-size:21px;font-weight:600;color:var(--rp-ink);line-height:1.15}
-.rp-pills span{font-size:13px;color:#7a7160;margin-top:2px}
-/* arch frames */
-.rp-arch,.rp-win{position:relative}
-.rp-wimg{position:absolute;inset:0;background:#2a2a35 center/cover no-repeat;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20140%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M2%2C140V57.2A11.63%2C11.63%200%200%201%205.46%2C36.72A11.63%2C11.63%200%200%201%2015.45%2C18.5A11.63%2C11.63%200%200%201%2030.87%2C4.58A11.63%2C11.63%200%200%201%2050%2C-3.52A11.63%2C11.63%200%200%201%2069.13%2C4.58A11.63%2C11.63%200%200%201%2084.55%2C18.5A11.63%2C11.63%200%200%201%2094.54%2C36.72A11.63%2C11.63%200%200%201%2098%2C57.2V140Z%22/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20140%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M2%2C140V57.2A11.63%2C11.63%200%200%201%205.46%2C36.72A11.63%2C11.63%200%200%201%2015.45%2C18.5A11.63%2C11.63%200%200%201%2030.87%2C4.58A11.63%2C11.63%200%200%201%2050%2C-3.52A11.63%2C11.63%200%200%201%2069.13%2C4.58A11.63%2C11.63%200%200%201%2084.55%2C18.5A11.63%2C11.63%200%200%201%2094.54%2C36.72A11.63%2C11.63%200%200%201%2098%2C57.2V140Z%22/%3E%3C/svg%3E") center/100% 100% no-repeat}
-.rp-fr{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-.rp-fr2{inset:-10px;width:calc(100% + 20px);height:calc(100% + 20px);opacity:.45}
-.rp-fr path{fill:none;stroke:var(--rp-gold);stroke-width:1.6;vector-effect:non-scaling-stroke}
-.rp-night .rp-fr path{stroke:var(--rp-gold-l)}
+<style id="m-css">
+/* Lyamii Royal, editorial style: ivory, big serif, one accent, hairlines, arches. */
+.mpage{--m-bg:#f4f0e8;--m-ink:#15110e;--m-mute:#6e655a;--m-line:rgba(21,17,14,.16);--m-acc:#a8321c;--m-card:#ebe5d9;
+ --m-serif:"Cormorant Garamond","Cormorant",Georgia,"Times New Roman",serif;--m-ease:cubic-bezier(.19,1,.22,1)}
+:root[data-theme="warm"] .mpage{--m-bg:#efe2c8;--m-ink:#2b1c10;--m-mute:#7b6551;--m-line:rgba(43,28,16,.2);--m-acc:#8f3a16;--m-card:#e6d5b4}
+:root[data-theme="dark"] .mpage{--m-bg:#0f0d0b;--m-ink:#f1ebe0;--m-mute:#a09686;--m-line:rgba(241,235,224,.18);--m-acc:#e58a6c;--m-card:#1a1612}
+body.mpage{background:var(--m-bg)!important;color:var(--m-ink)}
+.mpage ::selection{background:var(--m-acc);color:#fff}
+.mpage :focus-visible{outline:2px solid var(--m-acc);outline-offset:4px;border-radius:4px}
+.mpage{font-variant-numeric:lining-nums}
+.m-main{display:block}
+.m-w{max-width:1320px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
+.m-sec{padding:clamp(80px,11vw,170px) 0 0}
+.m-lab{display:flex;gap:14px;align-items:baseline;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--m-mute);font-weight:600}
+.m-lab b{color:var(--m-acc);font-weight:700}
+.mpage .m-h2{font:500 clamp(40px,6vw,92px)/.95 var(--m-serif);letter-spacing:-.025em;margin:18px 0 0;color:var(--m-ink)}
+.m-h2 em{font-style:italic;color:var(--m-acc)}
+.m-link{display:inline-flex;gap:10px;align-items:center;font-weight:600;font-size:14px;letter-spacing:.04em;border-bottom:1px solid currentColor;padding-bottom:4px;color:var(--m-ink);text-decoration:none;transition:gap .35s var(--m-ease),color .25s}
+.m-link:hover{gap:18px;color:var(--m-acc)}
+.m-btn{display:inline-flex;align-items:center;gap:12px;font:600 14px "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:.04em;padding:17px 30px;border-radius:999px;border:1px solid var(--m-ink);background:var(--m-ink);color:var(--m-bg);cursor:pointer;text-decoration:none;transition:background .3s,color .3s,border-color .3s,translate .4s var(--m-ease)}
+.m-btn:hover{background:var(--m-acc);border-color:var(--m-acc);color:#fff;translate:0 -3px}
+.m-btn.ghost{background:none;color:var(--m-ink)}.m-btn.ghost:hover{background:var(--m-ink);border-color:var(--m-ink);color:var(--m-bg)}
+/* reveal */
+.m-rv{opacity:0;translate:0 34px;transition:opacity 1.1s ease,translate 1.2s var(--m-ease);transition-delay:var(--d,0s)}
+.m-rv.in{opacity:1;translate:0 0}
+html:not(.m-js) .m-rv{opacity:1;translate:none}
+html.m-js .mw{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .06em .14em;margin:0 -.06em -.14em}
+html.m-js .mw>span{display:inline-block;translate:0 112%;rotate:3deg;transform-origin:left bottom;transition:translate 1.2s var(--m-ease),rotate 1.2s var(--m-ease);transition-delay:calc(var(--i,0)*55ms)}
+html.m-js .in .mw>span,html.m-js .m-h2.in .mw>span{translate:0 0;rotate:0deg}
+/* hero */
+.m-hero{min-height:100vh;min-height:100svh;padding:150px 0 34px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;background:var(--m-bg);color:var(--m-ink)}
+.m-hero>.m-w:nth-child(2){width:100%;display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(20px,4vw,70px);align-items:end}
+.m-top{position:absolute;left:0;right:0;top:112px;display:flex;justify-content:space-between;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--m-mute);font-weight:600}
+.mpage .m-hero h1{font:500 clamp(58px,8.2vw,132px)/.86 var(--m-serif);letter-spacing:-.035em;margin:0;position:relative;z-index:2;color:var(--m-ink)}
+.m-hero h1 .l{display:block;overflow:hidden;padding:.04em 0 .1em}
+.m-hero h1 .l>span{display:block;animation:mUp 1.3s var(--m-ease) both;animation-delay:var(--d,0s)}
+.m-hero h1 em{font-style:italic;color:var(--m-acc);margin-left:.5em}
+@keyframes mUp{from{translate:0 105%}to{translate:0 0}}
+.m-sub{max-width:440px;font-size:clamp(15px,1.3vw,17px);line-height:1.65;color:var(--m-mute);margin:28px 0 30px;animation:mFade 1.4s ease .7s both}
+.m-sub b{font:600 1.35em var(--m-serif);color:var(--m-ink)}
+.m-cta{display:flex;flex-wrap:wrap;gap:26px;align-items:center;animation:mFade 1.4s ease .9s both}
+@keyframes mFade{from{opacity:0;translate:0 16px}to{opacity:1;translate:0 0}}
+.m-archw{position:relative;justify-self:end;width:min(100%,460px)}
+.m-archw::before{content:"";position:absolute;inset:-12px -12px 0;border:1px solid var(--m-acc);border-bottom:0;border-radius:999px 999px 0 0;opacity:0;animation:mFade 1.6s ease 1.4s forwards}
+.m-arch{position:relative;width:100%;aspect-ratio:3/4.2;border-radius:999px 999px 0 0;overflow:hidden;clip-path:inset(100% 0 0 0);animation:mClip 1.8s var(--m-ease) .2s forwards;background:var(--m-card)}
+.m-arch img{position:absolute;inset:-6% 0;width:100%;height:112%;object-fit:cover;object-position:35% 50%;will-change:transform}
+.m-cap{position:absolute;left:0;right:0;bottom:-30px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--m-mute);display:flex;justify-content:space-between}
+@keyframes mClip{to{clip-path:inset(0 0 0 0)}}
+.m-strip{margin-top:70px;border-top:1px solid var(--m-line);padding-top:18px;display:flex;flex-wrap:wrap;gap:10px 34px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--m-mute);font-weight:600}
 /* experience */
-.rp-exp{display:grid;grid-template-columns:minmax(260px,.85fr) 1fr;gap:72px;align-items:center}
-.rp-big{aspect-ratio:100/128;max-width:440px;width:100%;justify-self:center}
-.rp-big,.rp-view{filter:drop-shadow(0 22px 28px rgba(20,26,48,.28))}
-.rp-big .rp-wimg{background-size:auto 124%;background-position:40% 50%}
-.rp-tx p{line-height:1.7;color:#4d483d;max-width:46ch;font-size:17px}
-.rp-tx h2{text-align:left}
-.rp-minis{list-style:none;padding:22px 0 0;margin:22px 0 0;border-top:1px solid rgba(185,138,58,.3);display:flex;flex-wrap:wrap;gap:14px 30px}
-.rp-minis li{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;color:var(--rp-ink)}
-.rp-minis svg{width:24px;height:24px;fill:none;stroke:var(--rp-gold);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-/* palace facade */
-.rp-facade{position:relative;margin:54px auto 40px;max-width:1080px}
-.rp-cornice,.rp-plinth{height:12px;border-top:1px solid var(--rp-gold-l);border-bottom:1px solid var(--rp-gold-l);opacity:.75}
-.rp-plinth{height:8px;margin-top:-1px}
-.rp-wins{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border-left:1px solid rgba(232,196,122,.55);border-right:1px solid rgba(232,196,122,.55)}
-.rp-win{margin:0;padding:34px 18px 16px;border-left:1px solid rgba(232,196,122,.22)}.rp-win:first-child{border-left:0}
-.rp-aw{position:relative;aspect-ratio:100/140;max-width:170px;margin:0 auto}
-.rp-win .rp-wimg{filter:brightness(.72) saturate(.9);transition:filter .5s}
-.rp-win:hover .rp-wimg{filter:none}
-.rp-win figcaption{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:18px;margin-top:14px;color:#f4ead6;opacity:.9}
-.rp-gline{border:1px solid var(--rp-gold-l);color:#fbf3e2;background:transparent}.rp-gline:hover{background:rgba(232,196,122,.12)}
-/* steps */
-.rp-steps{list-style:none;padding:0;margin:52px 0 24px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px;position:relative}
-.rp-steps::before{content:"";position:absolute;top:30px;left:16%;right:16%;border-top:1px dashed rgba(185,138,58,.6)}
-.rp-steps li{text-align:center;position:relative}
-.rp-badge{width:48px;height:64px;display:block;margin:0 auto 14px;overflow:visible}
-.rp-badge path{fill:var(--rp-cream);stroke:var(--rp-gold);stroke-width:1.3}
-.rp-badge text{font-family:'Cormorant Garamond',Georgia,serif;font-size:19px;font-weight:600;fill:var(--rp-gold)}
-.rp-steps h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:25px;font-weight:600;margin:0 0 8px;color:var(--rp-ink)}
-.rp-steps p{margin:0 auto;max-width:32ch;line-height:1.65;color:#5c5648}
-.rp-note{text-align:center;font-size:14px;color:#7a7160;margin:8px 0 0}
-/* tiers */
-.rp-tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px;align-items:stretch}
-.rp-tier{position:relative;display:flex;flex-direction:column;padding:30px 28px 26px;background:#FBF7EE;border:1px solid rgba(185,138,58,.3);border-radius:16px;color:var(--rp-ink);text-decoration:none;transition:transform .25s,box-shadow .25s}
-a.rp-tier:hover{transform:translateY(-3px);box-shadow:0 16px 30px -20px rgba(20,26,48,.5)}
-.rp-tn{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:18px;color:var(--rp-gold)}
-.rp-tier h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:28px;font-weight:600;margin:2px 0 10px;line-height:1.1}
-.rp-tier p{color:#5c5648;line-height:1.6;margin:0 0 18px;flex:1}
-.rp-tp{font-weight:600;font-size:14px;padding-top:14px;border-top:1px solid rgba(185,138,58,.25)}
-.rp-go{margin-top:10px;font-size:14px;font-weight:600;color:var(--rp-gold);text-decoration:underline;text-underline-offset:3px}
-.rp-on{background:radial-gradient(ellipse at 50% 120%,#26305a 0,#141a30 70%);color:#f4ead6;border-color:var(--rp-gold-l);box-shadow:0 20px 40px -24px rgba(20,26,48,.7)}
-.rp-on .rp-tn{color:var(--rp-gold-l)}.rp-on h3{color:#fbf3e2}.rp-on p{color:#f4ead6;opacity:.85}.rp-on .rp-tp{border-color:rgba(232,196,122,.3)}.rp-on .rp-tp b{font-family:'Cormorant Garamond',Georgia,serif;font-size:22px;color:var(--rp-gold-l)}
-.rp-here{position:absolute;top:-12px;right:20px;background:var(--rp-gold-l);color:#2a1b06;font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px}
-/* final */
-.rp-endsec{padding-bottom:96px}
-.rp-final{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;background:radial-gradient(ellipse 80% 90% at 80% 100%,#26305a 0,#18203a 50%,#0e1326 100%);border-radius:24px;padding:64px 64px;color:#f4ead6;overflow:hidden;position:relative}
-.rp-final h2{color:#fbf3e2;text-align:left}.rp-final .rp-k{color:var(--rp-gold-l)}
-.rp-final .rp-ftx>p:not(.rp-k){opacity:.88;line-height:1.65;max-width:40ch;margin:0 0 24px}
-.rp-left{justify-content:flex-start}
-.rp-view{aspect-ratio:100/128;max-width:290px;width:100%;justify-self:center}
-.rp-view .rp-wimg{background-position:62% 55%}
-.rp-view .rp-fr path{stroke:var(--rp-gold-l)}
-@media(max-width:900px){.rp-sec{padding:60px 0}.rp-pills{grid-template-columns:repeat(3,1fr);row-gap:18px;margin:-30px 16px 0}.rp-pills li:nth-child(4){border-left:0}
-.rp-exp{grid-template-columns:1fr;gap:44px}.rp-big{max-width:320px}.rp-tx h2,.rp-tx .rp-k{text-align:center}.rp-tx p{margin-left:auto;margin-right:auto;text-align:center}.rp-minis{justify-content:center}
-.rp-wins{grid-template-columns:repeat(5,minmax(150px,1fr));overflow-x:auto;scroll-snap-type:x mandatory;border:0;scrollbar-width:none}.rp-win{scroll-snap-align:center}
-.rp-steps{grid-template-columns:1fr;gap:34px}.rp-steps::before{display:none}
-.rp-tiers{grid-template-columns:1fr;max-width:520px;margin-left:auto;margin-right:auto}
-.rp-final{grid-template-columns:1fr;padding:40px 24px;text-align:center}.rp-final h2{text-align:center}.rp-final .rp-ftx>p:not(.rp-k){margin-left:auto;margin-right:auto}.rp-left{justify-content:center}.rp-view{max-width:240px;order:-1}}
-@media(max-width:560px){.rp-pills{grid-template-columns:1fr 1fr}.rp-pills li:nth-child(odd){border-left:0}.rp-pills li:nth-child(4){border-left:1px solid rgba(185,138,58,.22)}.rp-pills li:last-child{grid-column:1/-1}}
+.m-atx{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,6vw,100px);margin-top:10px;align-items:start}
+.m-lead{font-size:clamp(16px,1.35vw,19px);line-height:1.7;color:var(--m-mute);margin:30px 0 40px;max-width:560px}
+.m-pl{list-style:none;margin:0;padding:0;border-top:1px solid var(--m-ink)}
+.m-pl li{display:grid;grid-template-columns:70px 1fr;gap:10px 20px;padding:clamp(22px,2.4vw,34px) 0;border-bottom:1px solid var(--m-line);transition:opacity .4s}
+.m-pl:hover li{opacity:.4}.m-pl li:hover{opacity:1}
+.m-pl .no{font:italic 500 clamp(28px,2.8vw,40px)/1 var(--m-serif);color:var(--m-acc)}
+.mpage .m-pl h3{font:500 clamp(24px,2.4vw,34px)/1.08 var(--m-serif);letter-spacing:-.01em;margin:0 0 8px;color:var(--m-ink);transition:font-style .3s,translate .6s var(--m-ease)}
+.m-pl li:hover h3{font-style:italic;translate:10px 0}
+.m-pl p{margin:0;color:var(--m-mute);font-size:15px;line-height:1.6;max-width:560px}
+.m-atx .m-fig{width:min(100%,420px);justify-self:end;margin-top:60px}
+/* figures */
+.m-fig{margin:0;position:relative}
+.m-fig .im{position:relative;overflow:hidden;clip-path:inset(0 0 100% 0);transition:clip-path 1.5s var(--m-ease)}
+.m-fig.in .im{clip-path:inset(0 0 0 0)}
+.m-fig img{width:100%;height:100%;object-fit:cover;display:block;scale:1.15;transition:scale 2s var(--m-ease)}.m-fig.in img{scale:1}
+.m-fig figcaption{display:flex;gap:12px;align-items:baseline;margin-top:12px;font-size:13px;color:var(--m-mute)}.m-fig figcaption b{color:var(--m-acc);font:italic 500 17px var(--m-serif)}
+.m-fig.a .im{aspect-ratio:4/5;border-radius:999px 999px 0 0}
+.m-fig.a .im::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--m-acc) 40%,transparent);pointer-events:none}
+.m-atx .m-fig.a img{object-position:42% 50%}
+/* stays */
+.m-stays{display:grid;grid-template-columns:repeat(12,1fr);gap:70px 24px;margin-top:30px;align-items:start}
+.m-stays-t{grid-column:1/6;grid-row:1;align-self:center;max-width:460px}.m-stays-t p{color:var(--m-mute);line-height:1.7;margin:24px 0 28px}
+.m-stays .m-fig.b{grid-column:7/13;grid-row:1}.m-fig.b .im{aspect-ratio:16/10}
+.m-stays .m-fig.a{grid-column:2/7;grid-row:2}
+.m-stays .m-fig.a img{object-position:50% 50%}
+.m-kinds{grid-column:8/12;grid-row:2;align-self:center;list-style:none;margin:0;padding:0;border-top:1px solid var(--m-ink)}
+.m-kinds li{font:500 clamp(28px,3vw,46px)/1.15 var(--m-serif);letter-spacing:-.015em;padding:18px 0;border-bottom:1px solid var(--m-line)}
+.m-kinds em{color:var(--m-acc)}
+/* how it works */
+.m-cu{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,6vw,110px);align-items:start}
+.m-cu-l{position:sticky;top:110px}
+.m-cu-l p{color:var(--m-mute);max-width:380px;margin:22px 0 0;line-height:1.65}
+.m-ways{list-style:none;margin:0;padding:0;border-top:1px solid var(--m-ink)}
+.m-ways li{padding:clamp(24px,2.6vw,38px) 0;border-bottom:1px solid var(--m-line);display:grid;grid-template-columns:70px 1fr;gap:6px 20px;font-size:15px;color:var(--m-mute)}
+.m-ways li p{grid-column:2;margin:0;line-height:1.65;max-width:520px}
+.m-ways b{color:var(--m-ink);font:500 clamp(26px,2.6vw,38px)/1.08 var(--m-serif);grid-column:2;letter-spacing:-.01em}
+.m-ways span{color:var(--m-acc);font:italic 500 clamp(26px,2.6vw,38px)/1.08 var(--m-serif);grid-row:1}
+/* tiers index */
+.m-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:46px}
+.m-head p{max-width:400px;color:var(--m-mute);font-size:15px;line-height:1.65;margin:0}
+.m-list{border-top:1px solid var(--m-ink)}
+.m-tr{position:relative;display:grid;grid-template-columns:64px 1.15fr 1.7fr 120px 140px 34px;gap:20px;align-items:center;padding:clamp(22px,3vw,38px) 0;border-bottom:1px solid var(--m-line);color:var(--m-ink);text-decoration:none;transition:opacity .4s}
+.m-list:hover .m-tr{opacity:.3}.m-list .m-tr:hover{opacity:1}
+.m-tr .n{font:500 15px var(--m-serif);color:var(--m-acc);letter-spacing:.08em}
+.m-tr .t{font:500 clamp(30px,3.6vw,56px)/1 var(--m-serif);letter-spacing:-.02em;transition:translate .6s var(--m-ease)}
+.m-tr:hover .t{translate:16px 0;font-style:italic}
+.m-tr .r{font-size:13.5px;color:var(--m-mute);line-height:1.55}
+.m-tr .d{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--m-mute);font-weight:600}
+.m-tr .p{font:500 28px var(--m-serif);text-align:right}.m-tr .p small{display:block;font:600 10px "Plus Jakarta Sans",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--m-mute)}
+.m-tr .go{display:block;font-size:22px;transition:rotate .5s var(--m-ease),color .3s}a.m-tr:hover .go{rotate:-45deg;color:var(--m-acc)}
+.m-tr.here .t{font-style:italic;color:var(--m-acc)}.m-tr.here .d{color:var(--m-acc)}.m-tr.here .go{color:var(--m-acc);font-size:16px}
+html.m-js .m-list{border-top-color:transparent;position:relative}
+html.m-js .m-list::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--m-ink);scale:0 1;transform-origin:left;transition:scale 1.6s var(--m-ease)}
+html.m-js .m-list.in::before{scale:1 1}
+/* closing */
+.m-end{padding:clamp(100px,14vw,220px) 0 clamp(60px,8vw,120px);text-align:center;border-top:1px solid var(--m-line);margin-top:clamp(80px,11vw,170px)}
+.m-big{display:block;font:italic 500 clamp(110px,24vw,360px)/.8 var(--m-serif);letter-spacing:-.05em;color:var(--m-ink);text-decoration:none;padding-bottom:.2em;transition:color .5s}
+.m-big:hover{color:var(--m-acc)}
+.m-end .m-cta{justify-content:center;margin-top:44px;animation:none}
+.m-tag{font:italic 500 clamp(20px,2.2vw,30px)/1.3 var(--m-serif);color:var(--m-ink);max-width:640px;margin:10px auto 0}
+@media(max-width:900px){
+ .m-hero{min-height:auto;padding:120px 0 30px}
+ .m-hero>.m-w:nth-child(2){grid-template-columns:1fr}.m-archw{justify-self:start;width:min(78%,340px);margin-top:40px}.m-top{display:none}.mpage .m-hero h1{font-size:clamp(52px,15vw,100px)}.m-strip{margin-top:60px}
+ .m-atx{grid-template-columns:1fr}.m-atx .m-fig{justify-self:start;width:78%;margin-top:10px}
+ .m-stays{grid-template-columns:1fr;gap:34px 0}.m-stays-t,.m-stays .m-fig.a,.m-stays .m-fig.b,.m-kinds{grid-column:1;grid-row:auto}.m-stays .m-fig.a{width:78%}
+ .m-cu{grid-template-columns:1fr}.m-cu-l{position:static}.m-ways li,.m-pl li{grid-template-columns:48px 1fr}
+ .m-tr{grid-template-columns:42px 1fr 34px;gap:6px 14px;padding:26px 0}.m-tr .r,.m-tr .d{grid-column:2}.m-tr .p{grid-column:2;text-align:left}.m-tr .go{grid-column:3;grid-row:1}
+ .m-list:hover .m-tr{opacity:1}.m-tr:hover .t{translate:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .m-hero h1 .l>span,.m-sub,.m-cta,.m-archw::before{animation:none!important;opacity:1}
+ .m-arch{animation:none;clip-path:none}.m-rv{opacity:1;translate:none;transition:none}
+ .m-fig .im{clip-path:none;transition:none}.m-fig img{scale:1;transition:none}
+ html.m-js .mw>span{translate:none;rotate:none;transition:none}html.m-js .m-list::before{scale:1 1;transition:none}
+}
+
 </style>
 </head>
-<body>
+<body class="mpage">
 <div class="maintenance-overlay" role="status" aria-label="Royal page under maintenance"><div class="maintenance-card"><div class="maintenance-crown" aria-hidden="true">♛</div><h2>Royal is being refined</h2><p>We’re sorry for any inconvenience caused. We’re carefully preparing this experience and will be back soon. For assistance, please contact us directly.</p><button type="button" class="btn" data-enq>Contact us directly</button></div></div>
 
 <div class="top"><div class="wrap">
@@ -476,54 +486,59 @@ a.rp-tier:hover{transform:translateY(-3px);box-shadow:0 16px 30px -20px rgba(20,
    <a class="btn green sm" href="login.html">Login</a>
   </nav>
  </div></div>
-<header class="ry" id="ryHero">
-<div class="wrap ry-top">
-<p class="ry-k">Lyamii Royal</p>
-<h1>India, experienced <span>like royalty.</span></h1>
-<p class="ry-lead">Private journeys hosted in India's heritage palaces and royal residences, with private transfers and a real person looking after you from arrival to departure.</p>
-<p class="ry-price">From <b>€4,000</b> per guest</p>
-<div class="ry-cta"><a class="btn gold" href="#" data-tour="Lyamii Royal">Plan my Royal journey</a><a class="btn ry-ghost" href="https://wa.me/917319234506?text=Hello%20Lyamii!%20I%E2%80%99d%20like%20to%20ask%20about%20a%20Royal%20journey." target="_blank" rel="noopener">Chat on WhatsApp</a></div>
+<header class="m-hero" id="top">
+<div class="m-w m-top"><span>Lyamii Royal</span><span>Palace stays · Private journeys</span></div>
+<div class="m-w">
+<div class="m-ht">
+<h1><span class="l"><span style="--d:.1s">India, experienced</span></span><span class="l"><span style="--d:.25s"><em>like royalty.</em></span></span></h1>
+<p class="m-sub">Private journeys hosted in India's heritage palaces and royal residences, crafted around you. From <b>€4,000</b> per guest.</p>
+<div class="m-cta"><a class="m-btn" href="#" data-tour="Lyamii Royal">Plan my Royal journey</a><a class="m-link" href="https://wa.me/917319234506?text=Hello%20Lyamii!%20I%E2%80%99d%20like%20to%20ask%20about%20a%20Royal%20journey." target="_blank" rel="noopener">Chat on WhatsApp <span aria-hidden="true">→</span></a></div>
 </div>
-<div class="ry-stage"><svg class="ry-art" viewBox="0 0 1200 380" role="img" aria-label="Line drawing of a lake palace at dusk, its windows lighting up one by one">
-<defs><linearGradient id="ryFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-<mask id="ryRefl" maskUnits="userSpaceOnUse" x="0" y="268" width="1200" height="120"><rect x="0" y="268" width="1200" height="120" fill="url(#ryFade)"/></mask>
-<radialGradient id="ryWin" cx=".5" cy=".75" r=".8"><stop offset="0" stop-color="#ffd27a"/><stop offset=".6" stop-color="#e89a3c" stop-opacity=".75"/><stop offset="1" stop-color="#b0602a" stop-opacity=".25"/></radialGradient><filter id="ryGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-<path class="ry-moon" d="M942,20A26,26 0 1 0 956,64A21,21 0 1 1 942,20Z"/><g id="ryPal"><path class="ry-w" style="--d:4.82s" d="M121.4,254V230.2A6.9,6.9 0 0 1 125.4,218.6A6.9,6.9 0 0 1 135.8,211.9A6.9,6.9 0 0 1 146.2,218.6A6.9,6.9 0 0 1 150.3,230.2V254"/><path class="ry-w dim" style="--d:3.11s" d="M173,254V230.2A6.9,6.9 0 0 1 177.1,218.6A6.9,6.9 0 0 1 187.5,211.9A6.9,6.9 0 0 1 197.9,218.6A6.9,6.9 0 0 1 202,230.2V254"/><path class="ry-w" style="--d:4.01s" d="M224.7,254V230.2A6.9,6.9 0 0 1 228.8,218.6A6.9,6.9 0 0 1 239.2,211.9A6.9,6.9 0 0 1 249.6,218.6A6.9,6.9 0 0 1 253.6,230.2V254"/><path class="ry-w" style="--d:5.00s" d="M276.4,254V230.2A6.9,6.9 0 0 1 280.4,218.6A6.9,6.9 0 0 1 290.8,211.9A6.9,6.9 0 0 1 301.2,218.6A6.9,6.9 0 0 1 305.3,230.2V254"/><path class="ry-w dim" style="--d:4.91s" d="M328,254V230.2A6.9,6.9 0 0 1 332.1,218.6A6.9,6.9 0 0 1 342.5,211.9A6.9,6.9 0 0 1 352.9,218.6A6.9,6.9 0 0 1 357,230.2V254"/><path class="ry-w" style="--d:2.75s" d="M379.7,254V230.2A6.9,6.9 0 0 1 383.8,218.6A6.9,6.9 0 0 1 394.2,211.9A6.9,6.9 0 0 1 404.6,218.6A6.9,6.9 0 0 1 408.6,230.2V254"/><path class="ry-w" style="--d:2.93s" d="M121.4,199V178.2A6.9,6.9 0 0 1 125.4,166.5A6.9,6.9 0 0 1 135.8,159.9A6.9,6.9 0 0 1 146.2,166.5A6.9,6.9 0 0 1 150.3,178.2V199"/><path class="ry-w dim" style="--d:4.28s" d="M173,199V178.2A6.9,6.9 0 0 1 177.1,166.5A6.9,6.9 0 0 1 187.5,159.9A6.9,6.9 0 0 1 197.9,166.5A6.9,6.9 0 0 1 202,178.2V199"/><path class="ry-w" style="--d:2.30s" d="M224.7,199V178.2A6.9,6.9 0 0 1 228.8,166.5A6.9,6.9 0 0 1 239.2,159.9A6.9,6.9 0 0 1 249.6,166.5A6.9,6.9 0 0 1 253.6,178.2V199"/><path class="ry-w dim" style="--d:3.56s" d="M276.4,199V178.2A6.9,6.9 0 0 1 280.4,166.5A6.9,6.9 0 0 1 290.8,159.9A6.9,6.9 0 0 1 301.2,166.5A6.9,6.9 0 0 1 305.3,178.2V199"/><path class="ry-w" style="--d:3.02s" d="M328,199V178.2A6.9,6.9 0 0 1 332.1,166.5A6.9,6.9 0 0 1 342.5,159.9A6.9,6.9 0 0 1 352.9,166.5A6.9,6.9 0 0 1 357,178.2V199"/><path class="ry-w" style="--d:3.65s" d="M379.7,199V178.2A6.9,6.9 0 0 1 383.8,166.5A6.9,6.9 0 0 1 394.2,159.9A6.9,6.9 0 0 1 404.6,166.5A6.9,6.9 0 0 1 408.6,178.2V199"/><path class="ry-w" style="--d:4.37s" d="M791.4,254V230.2A6.9,6.9 0 0 1 795.4,218.6A6.9,6.9 0 0 1 805.8,211.9A6.9,6.9 0 0 1 816.2,218.6A6.9,6.9 0 0 1 820.3,230.2V254"/><path class="ry-w dim" style="--d:4.46s" d="M843,254V230.2A6.9,6.9 0 0 1 847.1,218.6A6.9,6.9 0 0 1 857.5,211.9A6.9,6.9 0 0 1 867.9,218.6A6.9,6.9 0 0 1 872,230.2V254"/><path class="ry-w" style="--d:4.19s" d="M894.7,254V230.2A6.9,6.9 0 0 1 898.8,218.6A6.9,6.9 0 0 1 909.2,211.9A6.9,6.9 0 0 1 919.6,218.6A6.9,6.9 0 0 1 923.6,230.2V254"/><path class="ry-w" style="--d:3.47s" d="M946.4,254V230.2A6.9,6.9 0 0 1 950.4,218.6A6.9,6.9 0 0 1 960.8,211.9A6.9,6.9 0 0 1 971.2,218.6A6.9,6.9 0 0 1 975.3,230.2V254"/><path class="ry-w" style="--d:4.55s" d="M998,254V230.2A6.9,6.9 0 0 1 1002.1,218.6A6.9,6.9 0 0 1 1012.5,211.9A6.9,6.9 0 0 1 1022.9,218.6A6.9,6.9 0 0 1 1027,230.2V254"/><path class="ry-w dim" style="--d:4.73s" d="M1049.7,254V230.2A6.9,6.9 0 0 1 1053.8,218.6A6.9,6.9 0 0 1 1064.2,211.9A6.9,6.9 0 0 1 1074.6,218.6A6.9,6.9 0 0 1 1078.6,230.2V254"/><path class="ry-w" style="--d:2.84s" d="M791.4,199V178.2A6.9,6.9 0 0 1 795.4,166.5A6.9,6.9 0 0 1 805.8,159.9A6.9,6.9 0 0 1 816.2,166.5A6.9,6.9 0 0 1 820.3,178.2V199"/><path class="ry-w" style="--d:3.74s" d="M843,199V178.2A6.9,6.9 0 0 1 847.1,166.5A6.9,6.9 0 0 1 857.5,159.9A6.9,6.9 0 0 1 867.9,166.5A6.9,6.9 0 0 1 872,178.2V199"/><path class="ry-w" style="--d:4.64s" d="M894.7,199V178.2A6.9,6.9 0 0 1 898.8,166.5A6.9,6.9 0 0 1 909.2,159.9A6.9,6.9 0 0 1 919.6,166.5A6.9,6.9 0 0 1 923.6,178.2V199"/><path class="ry-w" style="--d:3.92s" d="M946.4,199V178.2A6.9,6.9 0 0 1 950.4,166.5A6.9,6.9 0 0 1 960.8,159.9A6.9,6.9 0 0 1 971.2,166.5A6.9,6.9 0 0 1 975.3,178.2V199"/><path class="ry-w" style="--d:3.29s" d="M998,199V178.2A6.9,6.9 0 0 1 1002.1,166.5A6.9,6.9 0 0 1 1012.5,159.9A6.9,6.9 0 0 1 1022.9,166.5A6.9,6.9 0 0 1 1027,178.2V199"/><path class="ry-w" style="--d:2.57s" d="M1049.7,199V178.2A6.9,6.9 0 0 1 1053.8,166.5A6.9,6.9 0 0 1 1064.2,159.9A6.9,6.9 0 0 1 1074.6,166.5A6.9,6.9 0 0 1 1078.6,178.2V199"/><path class="ry-w" style="--d:3.83s" d="M552,260V168A11.6,11.6 0 0 1 555.5,147.5A11.6,11.6 0 0 1 565.4,129.3A11.6,11.6 0 0 1 580.9,115.4A11.6,11.6 0 0 1 600,107.3A11.6,11.6 0 0 1 619.1,115.4A11.6,11.6 0 0 1 634.6,129.3A11.6,11.6 0 0 1 644.5,147.5A11.6,11.6 0 0 1 648,168V260"/><path class="ry-w" style="--d:2.48s" d="M462,236V210A9.6,9.6 0 0 1 467.6,193.9A9.6,9.6 0 0 1 482,184.7A9.6,9.6 0 0 1 496.4,193.9A9.6,9.6 0 0 1 502,210V236"/><path class="ry-w" style="--d:2.39s" d="M462,168V142A9.6,9.6 0 0 1 467.6,125.9A9.6,9.6 0 0 1 482,116.7A9.6,9.6 0 0 1 496.4,125.9A9.6,9.6 0 0 1 502,142V168"/><path class="ry-w" style="--d:4.10s" d="M698,236V210A9.6,9.6 0 0 1 703.6,193.9A9.6,9.6 0 0 1 718,184.7A9.6,9.6 0 0 1 732.4,193.9A9.6,9.6 0 0 1 738,210V236"/><path class="ry-w" style="--d:3.38s" d="M698,168V142A9.6,9.6 0 0 1 703.6,125.9A9.6,9.6 0 0 1 718,116.7A9.6,9.6 0 0 1 732.4,125.9A9.6,9.6 0 0 1 738,142V168"/><path class="ry-w" style="--d:2.66s" d="M88,200V177A3.3,3.3 0 0 1 90,171.4A3.3,3.3 0 0 1 95,168.1A3.3,3.3 0 0 1 100,171.4A3.3,3.3 0 0 1 102,177V200"/><path class="ry-w dim" style="--d:3.20s" d="M1098,200V177A3.3,3.3 0 0 1 1100,171.4A3.3,3.3 0 0 1 1105,168.1A3.3,3.3 0 0 1 1110,171.4A3.3,3.3 0 0 1 1112,177V200"/><path class="ry-ln" pathLength="1" style="--d:0.00s" d="M40,268H1160"/><path class="ry-ln" pathLength="1" style="--d:0.04s" d="M90,268V260H1110V268"/><path class="ry-ln" pathLength="1" style="--d:0.07s" d="M110,260V150H420V260"/><path class="ry-ln" pathLength="1" style="--d:0.11s" d="M104,150H426M104,144H426"/><path class="ry-ln" pathLength="1" style="--d:0.14s" d="M110,205.0H420"/><path class="ry-ln" pathLength="1" style="--d:0.18s" d="M121.4,254V230.2A6.9,6.9 0 0 1 125.4,218.6A6.9,6.9 0 0 1 135.8,211.9A6.9,6.9 0 0 1 146.2,218.6A6.9,6.9 0 0 1 150.3,230.2V254"/><path class="ry-ln" pathLength="1" style="--d:0.21s" d="M173,254V230.2A6.9,6.9 0 0 1 177.1,218.6A6.9,6.9 0 0 1 187.5,211.9A6.9,6.9 0 0 1 197.9,218.6A6.9,6.9 0 0 1 202,230.2V254"/><path class="ry-ln" pathLength="1" style="--d:0.25s" d="M224.7,254V230.2A6.9,6.9 0 0 1 228.8,218.6A6.9,6.9 0 0 1 239.2,211.9A6.9,6.9 0 0 1 249.6,218.6A6.9,6.9 0 0 1 253.6,230.2V254"/><path class="ry-ln" pathLength="1" style="--d:0.28s" d="M276.4,254V230.2A6.9,6.9 0 0 1 280.4,218.6A6.9,6.9 0 0 1 290.8,211.9A6.9,6.9 0 0 1 301.2,218.6A6.9,6.9 0 0 1 305.3,230.2V254"/><path class="ry-ln" pathLength="1" style="--d:0.32s" d="M328,254V230.2A6.9,6.9 0 0 1 332.1,218.6A6.9,6.9 0 0 1 342.5,211.9A6.9,6.9 0 0 1 352.9,218.6A6.9,6.9 0 0 1 357,230.2V254"/><path class="ry-ln" pathLength="1" style="--d:0.35s" d="M379.7,254V230.2A6.9,6.9 0 0 1 383.8,218.6A6.9,6.9 0 0 1 394.2,211.9A6.9,6.9 0 0 1 404.6,218.6A6.9,6.9 0 0 1 408.6,230.2V254"/><path class="ry-ln" pathLength="1" style="--d:0.39s" d="M121.4,199V178.2A6.9,6.9 0 0 1 125.4,166.5A6.9,6.9 0 0 1 135.8,159.9A6.9,6.9 0 0 1 146.2,166.5A6.9,6.9 0 0 1 150.3,178.2V199"/><path class="ry-ln" pathLength="1" style="--d:0.42s" d="M173,199V178.2A6.9,6.9 0 0 1 177.1,166.5A6.9,6.9 0 0 1 187.5,159.9A6.9,6.9 0 0 1 197.9,166.5A6.9,6.9 0 0 1 202,178.2V199"/><path class="ry-ln" pathLength="1" style="--d:0.46s" d="M224.7,199V178.2A6.9,6.9 0 0 1 228.8,166.5A6.9,6.9 0 0 1 239.2,159.9A6.9,6.9 0 0 1 249.6,166.5A6.9,6.9 0 0 1 253.6,178.2V199"/><path class="ry-ln" pathLength="1" style="--d:0.49s" d="M276.4,199V178.2A6.9,6.9 0 0 1 280.4,166.5A6.9,6.9 0 0 1 290.8,159.9A6.9,6.9 0 0 1 301.2,166.5A6.9,6.9 0 0 1 305.3,178.2V199"/><path class="ry-ln" pathLength="1" style="--d:0.53s" d="M328,199V178.2A6.9,6.9 0 0 1 332.1,166.5A6.9,6.9 0 0 1 342.5,159.9A6.9,6.9 0 0 1 352.9,166.5A6.9,6.9 0 0 1 357,178.2V199"/><path class="ry-ln" pathLength="1" style="--d:0.56s" d="M379.7,199V178.2A6.9,6.9 0 0 1 383.8,166.5A6.9,6.9 0 0 1 394.2,159.9A6.9,6.9 0 0 1 404.6,166.5A6.9,6.9 0 0 1 408.6,178.2V199"/><path class="ry-ln" pathLength="1" style="--d:0.60s" d="M117,144H147M121,144V127.5M143,144V127.5M114,127.5L150,127.5L145,122.5H119ZM122.8,122.5C121.4,112.8 129.7,111.4 132,105.4C134.3,111.4 142.6,112.8 141.2,122.5ZM132,105.4V100.8"/><path class="ry-ln" pathLength="1" style="--d:0.63s" d="M383,144H413M387,144V127.5M409,144V127.5M380,127.5L416,127.5L411,122.5H385ZM388.8,122.5C387.4,112.8 395.7,111.4 398,105.4C400.3,111.4 408.6,112.8 407.2,122.5ZM398,105.4V100.8"/><path class="ry-ln" pathLength="1" style="--d:0.67s" d="M780,260V150H1090V260"/><path class="ry-ln" pathLength="1" style="--d:0.70s" d="M774,150H1096M774,144H1096"/><path class="ry-ln" pathLength="1" style="--d:0.74s" d="M780,205.0H1090"/><path class="ry-ln" pathLength="1" style="--d:0.77s" d="M791.4,254V230.2A6.9,6.9 0 0 1 795.4,218.6A6.9,6.9 0 0 1 805.8,211.9A6.9,6.9 0 0 1 816.2,218.6A6.9,6.9 0 0 1 820.3,230.2V254"/><path class="ry-ln" pathLength="1" style="--d:0.81s" d="M843,254V230.2A6.9,6.9 0 0 1 847.1,218.6A6.9,6.9 0 0 1 857.5,211.9A6.9,6.9 0 0 1 867.9,218.6A6.9,6.9 0 0 1 872,230.2V254"/><path class="ry-ln" pathLength="1" style="--d:0.84s" d="M894.7,254V230.2A6.9,6.9 0 0 1 898.8,218.6A6.9,6.9 0 0 1 909.2,211.9A6.9,6.9 0 0 1 919.6,218.6A6.9,6.9 0 0 1 923.6,230.2V254"/><path class="ry-ln" pathLength="1" style="--d:0.88s" d="M946.4,254V230.2A6.9,6.9 0 0 1 950.4,218.6A6.9,6.9 0 0 1 960.8,211.9A6.9,6.9 0 0 1 971.2,218.6A6.9,6.9 0 0 1 975.3,230.2V254"/><path class="ry-ln" pathLength="1" style="--d:0.91s" d="M998,254V230.2A6.9,6.9 0 0 1 1002.1,218.6A6.9,6.9 0 0 1 1012.5,211.9A6.9,6.9 0 0 1 1022.9,218.6A6.9,6.9 0 0 1 1027,230.2V254"/><path class="ry-ln" pathLength="1" style="--d:0.95s" d="M1049.7,254V230.2A6.9,6.9 0 0 1 1053.8,218.6A6.9,6.9 0 0 1 1064.2,211.9A6.9,6.9 0 0 1 1074.6,218.6A6.9,6.9 0 0 1 1078.6,230.2V254"/><path class="ry-ln" pathLength="1" style="--d:0.98s" d="M791.4,199V178.2A6.9,6.9 0 0 1 795.4,166.5A6.9,6.9 0 0 1 805.8,159.9A6.9,6.9 0 0 1 816.2,166.5A6.9,6.9 0 0 1 820.3,178.2V199"/><path class="ry-ln" pathLength="1" style="--d:1.02s" d="M843,199V178.2A6.9,6.9 0 0 1 847.1,166.5A6.9,6.9 0 0 1 857.5,159.9A6.9,6.9 0 0 1 867.9,166.5A6.9,6.9 0 0 1 872,178.2V199"/><path class="ry-ln" pathLength="1" style="--d:1.05s" d="M894.7,199V178.2A6.9,6.9 0 0 1 898.8,166.5A6.9,6.9 0 0 1 909.2,159.9A6.9,6.9 0 0 1 919.6,166.5A6.9,6.9 0 0 1 923.6,178.2V199"/><path class="ry-ln" pathLength="1" style="--d:1.09s" d="M946.4,199V178.2A6.9,6.9 0 0 1 950.4,166.5A6.9,6.9 0 0 1 960.8,159.9A6.9,6.9 0 0 1 971.2,166.5A6.9,6.9 0 0 1 975.3,178.2V199"/><path class="ry-ln" pathLength="1" style="--d:1.12s" d="M998,199V178.2A6.9,6.9 0 0 1 1002.1,166.5A6.9,6.9 0 0 1 1012.5,159.9A6.9,6.9 0 0 1 1022.9,166.5A6.9,6.9 0 0 1 1027,178.2V199"/><path class="ry-ln" pathLength="1" style="--d:1.16s" d="M1049.7,199V178.2A6.9,6.9 0 0 1 1053.8,166.5A6.9,6.9 0 0 1 1064.2,159.9A6.9,6.9 0 0 1 1074.6,166.5A6.9,6.9 0 0 1 1078.6,178.2V199"/><path class="ry-ln" pathLength="1" style="--d:1.19s" d="M787,144H817M791,144V127.5M813,144V127.5M784,127.5L820,127.5L815,122.5H789ZM792.8,122.5C791.4,112.8 799.7,111.4 802,105.4C804.3,111.4 812.6,112.8 811.2,122.5ZM802,105.4V100.8"/><path class="ry-ln" pathLength="1" style="--d:1.23s" d="M1053,144H1083M1057,144V127.5M1079,144V127.5M1050,127.5L1086,127.5L1081,122.5H1055ZM1058.8,122.5C1057.4,112.8 1065.7,111.4 1068,105.4C1070.3,111.4 1078.6,112.8 1077.2,122.5ZM1068,105.4V100.8"/><path class="ry-ln" pathLength="1" style="--d:1.26s" d="M430,260V96H770V260"/><path class="ry-ln" pathLength="1" style="--d:1.30s" d="M422,96H778M422,89H778"/><path class="ry-ln" pathLength="1" style="--d:1.33s" d="M552,260V168A11.6,11.6 0 0 1 555.5,147.5A11.6,11.6 0 0 1 565.4,129.3A11.6,11.6 0 0 1 580.9,115.4A11.6,11.6 0 0 1 600,107.3A11.6,11.6 0 0 1 619.1,115.4A11.6,11.6 0 0 1 634.6,129.3A11.6,11.6 0 0 1 644.5,147.5A11.6,11.6 0 0 1 648,168V260"/><path class="ry-ln" pathLength="1" style="--d:1.37s" d="M538,260V158A12,12 0 0 1 540.9,136.7A12,12 0 0 1 549.3,116.9A12,12 0 0 1 562.6,100A12,12 0 0 1 579.9,87.3A12,12 0 0 1 600,79.6A12,12 0 0 1 620.1,87.3A12,12 0 0 1 637.4,100A12,12 0 0 1 650.7,116.9A12,12 0 0 1 659.1,136.7A12,12 0 0 1 662,158V260"/><path class="ry-ln" pathLength="1" style="--d:1.40s" d="M462,236V210A9.6,9.6 0 0 1 467.6,193.9A9.6,9.6 0 0 1 482,184.7A9.6,9.6 0 0 1 496.4,193.9A9.6,9.6 0 0 1 502,210V236"/><path class="ry-ln" pathLength="1" style="--d:1.44s" d="M454,236H510L504,244H460Z"/><path class="ry-ln" pathLength="1" style="--d:1.47s" d="M458,186Q482,172 506,186"/><path class="ry-ln" pathLength="1" style="--d:1.51s" d="M462,168V142A9.6,9.6 0 0 1 467.6,125.9A9.6,9.6 0 0 1 482,116.7A9.6,9.6 0 0 1 496.4,125.9A9.6,9.6 0 0 1 502,142V168"/><path class="ry-ln" pathLength="1" style="--d:1.54s" d="M454,168H510L504,176H460Z"/><path class="ry-ln" pathLength="1" style="--d:1.58s" d="M458,118Q482,104 506,118"/><path class="ry-ln" pathLength="1" style="--d:1.61s" d="M698,236V210A9.6,9.6 0 0 1 703.6,193.9A9.6,9.6 0 0 1 718,184.7A9.6,9.6 0 0 1 732.4,193.9A9.6,9.6 0 0 1 738,210V236"/><path class="ry-ln" pathLength="1" style="--d:1.65s" d="M690,236H746L740,244H696Z"/><path class="ry-ln" pathLength="1" style="--d:1.68s" d="M694,186Q718,172 742,186"/><path class="ry-ln" pathLength="1" style="--d:1.72s" d="M698,168V142A9.6,9.6 0 0 1 703.6,125.9A9.6,9.6 0 0 1 718,116.7A9.6,9.6 0 0 1 732.4,125.9A9.6,9.6 0 0 1 738,142V168"/><path class="ry-ln" pathLength="1" style="--d:1.75s" d="M690,168H746L740,176H696Z"/><path class="ry-ln" pathLength="1" style="--d:1.79s" d="M694,118Q718,104 742,118"/><path class="ry-ln" pathLength="1" style="--d:1.82s" d="M530,89V76H670V89"/><path class="ry-ln" pathLength="1" style="--d:1.86s" d="M542,76C533.3,15.1 585.5,6.4 600,-31.3C614.5,6.4 666.7,15.1 658,76ZM600,-31.3V-60.3"/><path class="ry-ln" pathLength="1" style="--d:1.89s" d="M445,89H483M449,89V66.5M479,89V66.5M442,66.5L486,66.5L481,61.5H447ZM451.4,61.5C449.5,48.3 460.9,46.4 464,38.2C467.1,46.4 478.5,48.3 476.6,61.5ZM464,38.2V31.9"/><path class="ry-ln" pathLength="1" style="--d:1.93s" d="M717,89H755M721,89V66.5M751,89V66.5M714,66.5L758,66.5L753,61.5H719ZM723.4,61.5C721.5,48.3 732.9,46.4 736,38.2C739.1,46.4 750.5,48.3 748.6,61.5ZM736,38.2V31.9"/><path class="ry-ln" pathLength="1" style="--d:1.96s" d="M81,260V128H109V260M76,128H114"/><path class="ry-ln" pathLength="1" style="--d:2.00s" d="M80,128C77.8,112.2 91.2,110 95,100.2C98.8,110 112.2,112.2 110,128ZM95,100.2V92.8"/><path class="ry-ln" pathLength="1" style="--d:2.03s" d="M88,200V177A3.3,3.3 0 0 1 90,171.4A3.3,3.3 0 0 1 95,168.1A3.3,3.3 0 0 1 100,171.4A3.3,3.3 0 0 1 102,177V200"/><path class="ry-ln" pathLength="1" style="--d:2.07s" d="M1091,260V128H1119V260M1086,128H1124"/><path class="ry-ln" pathLength="1" style="--d:2.10s" d="M1090,128C1087.8,112.2 1101.2,110 1105,100.2C1108.8,110 1122.2,112.2 1120,128ZM1105,100.2V92.8"/><path class="ry-ln" pathLength="1" style="--d:2.14s" d="M1098,200V177A3.3,3.3 0 0 1 1100,171.4A3.3,3.3 0 0 1 1105,168.1A3.3,3.3 0 0 1 1110,171.4A3.3,3.3 0 0 1 1112,177V200"/></g>
-<g mask="url(#ryRefl)"><use href="#ryPal" transform="translate(0,536) scale(1,-1)" class="ry-refl"/></g>
-<path class="ry-ripple" d="M150,286H330M470,294H730M860,284H1060M300,320H520M700,328H900"/>
-<path class="ry-ln" pathLength="1" d="M210,302Q240,314 280,302M228,302V280L256,298"/></svg></div>
+<div class="m-archw"><div class="m-arch"><img src="images/royal-jodhpur.jpg" alt="Mehrangarh Fort above the blue houses of Jodhpur, seen from a carved sandstone balcony" width="1200" height="900" fetchpriority="high"></div><div class="m-cap"><span>Jodhpur</span><span>Rajasthan</span></div></div>
+</div>
+<div class="m-w"><div class="m-strip"><span>Palace stays</span><span>Curated journeys</span><span>Authentic experiences</span><span>Seamless travel</span><span>Personal care</span></div></div>
 </header>
-<ul class="rp-pills" aria-label="What every Royal journey includes"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/></svg><b>Palace Stays</b><span>Heritage &amp; Luxury</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h9M17 18h3"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="15" cy="18" r="2"/></svg><b>Curated Journeys</b><span>Tailored to You</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.6 0 4.5 2 4.5 5"/></svg><b>Authentic Experiences</b><span>People, Culture &amp; Traditions</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-3l2-5h12l2 5v3"/><path d="M3 15h18v3H3z"/><path d="M7 18v2M17 18v2"/></svg><b>Seamless Travel</b><span>From Arrival to Departure</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><b>Personal Care</b><span>Thoughtful &amp; Reliable</span></li></ul>
-<main id="rpMain">
-<section class="rp-sec rp-cream"><div class="wrap rp-exp">
-<div class="rp-arch rp-big"><div class="rp-wimg" role="img" aria-label="Guests arriving at a palace gate, welcomed with decorated horses" style="background-image:url(images/plus-1.jpg)"></div><svg class="rp-fr " viewBox="0 0 100 140" preserveAspectRatio="none" aria-hidden="true"><path d="M2,140V57.2A11.63,11.63 0 0 1 5.46,36.72A11.63,11.63 0 0 1 15.45,18.5A11.63,11.63 0 0 1 30.87,4.58A11.63,11.63 0 0 1 50,-3.52A11.63,11.63 0 0 1 69.13,4.58A11.63,11.63 0 0 1 84.55,18.5A11.63,11.63 0 0 1 94.54,36.72A11.63,11.63 0 0 1 98,57.2V140Z"/></svg><svg class="rp-fr rp-fr2" viewBox="0 0 100 140" preserveAspectRatio="none" aria-hidden="true"><path d="M2,140V57.2A11.63,11.63 0 0 1 5.46,36.72A11.63,11.63 0 0 1 15.45,18.5A11.63,11.63 0 0 1 30.87,4.58A11.63,11.63 0 0 1 50,-3.52A11.63,11.63 0 0 1 69.13,4.58A11.63,11.63 0 0 1 84.55,18.5A11.63,11.63 0 0 1 94.54,36.72A11.63,11.63 0 0 1 98,57.2V140Z"/></svg></div>
-<div class="rp-tx"><p class="rp-k">The Royal experience</p><h2>Luxury is in every detail.</h2>
-<p>From a personal airport welcome to the doors of your chosen palace, your experience of India begins long before the first destination.</p>
-<ul class="rp-minis"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13l18-8-5 15-4-6z"/><path d="M12 14l-3 5"/></svg>Private Transfers</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V10l9-6 9 6v10zM9 20v-6h6v6"/></svg>Exceptional Residences</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16a9 9 0 0 1 18 0zM2 19h20M12 7V5"/></svg>Thoughtful Hospitality</li></ul></div></div></section>
-<section class="rp-sec rp-night" id="stays"><div class="wrap">
-<p class="rp-k">Where you could stay</p><h2>Palace stays across India</h2>
-<p class="rp-in">A handpicked collection of heritage palaces, royal residences and boutique retreats we can include in your journey, subject to availability.</p>
-<div class="rp-facade"><div class="rp-cornice" aria-hidden="true"></div><div class="rp-wins"><figure class="rp-win"><div class="rp-aw"><div class="rp-wimg" role="img" aria-label="A white heritage palace lit at dusk, with fountains and gardens" style="background-image:url(images/h1.jpg)"></div><svg class="rp-fr " viewBox="0 0 100 140" preserveAspectRatio="none" aria-hidden="true"><path d="M2,140V57.2A11.63,11.63 0 0 1 5.46,36.72A11.63,11.63 0 0 1 15.45,18.5A11.63,11.63 0 0 1 30.87,4.58A11.63,11.63 0 0 1 50,-3.52A11.63,11.63 0 0 1 69.13,4.58A11.63,11.63 0 0 1 84.55,18.5A11.63,11.63 0 0 1 94.54,36.72A11.63,11.63 0 0 1 98,57.2V140Z"/></svg></div><figcaption>Palace gardens</figcaption></figure><figure class="rp-win"><div class="rp-aw"><div class="rp-wimg" role="img" aria-label="The arched front of a heritage palace glowing at sunset" style="background-image:url(images/h2.jpg)"></div><svg class="rp-fr " viewBox="0 0 100 140" preserveAspectRatio="none" aria-hidden="true"><path d="M2,140V57.2A11.63,11.63 0 0 1 5.46,36.72A11.63,11.63 0 0 1 15.45,18.5A11.63,11.63 0 0 1 30.87,4.58A11.63,11.63 0 0 1 50,-3.52A11.63,11.63 0 0 1 69.13,4.58A11.63,11.63 0 0 1 84.55,18.5A11.63,11.63 0 0 1 94.54,36.72A11.63,11.63 0 0 1 98,57.2V140Z"/></svg></div><figcaption>Courtyard arches</figcaption></figure><figure class="rp-win"><div class="rp-aw"><div class="rp-wimg" role="img" aria-label="A domed sandstone palace under an evening sky" style="background-image:url(images/h3.jpg)"></div><svg class="rp-fr " viewBox="0 0 100 140" preserveAspectRatio="none" aria-hidden="true"><path d="M2,140V57.2A11.63,11.63 0 0 1 5.46,36.72A11.63,11.63 0 0 1 15.45,18.5A11.63,11.63 0 0 1 30.87,4.58A11.63,11.63 0 0 1 50,-3.52A11.63,11.63 0 0 1 69.13,4.58A11.63,11.63 0 0 1 84.55,18.5A11.63,11.63 0 0 1 94.54,36.72A11.63,11.63 0 0 1 98,57.2V140Z"/></svg></div><figcaption>Domed palace</figcaption></figure><figure class="rp-win"><div class="rp-aw"><div class="rp-wimg" role="img" aria-label="A heritage residence with lit colonnades and verandahs" style="background-image:url(images/h4.jpg)"></div><svg class="rp-fr " viewBox="0 0 100 140" preserveAspectRatio="none" aria-hidden="true"><path d="M2,140V57.2A11.63,11.63 0 0 1 5.46,36.72A11.63,11.63 0 0 1 15.45,18.5A11.63,11.63 0 0 1 30.87,4.58A11.63,11.63 0 0 1 50,-3.52A11.63,11.63 0 0 1 69.13,4.58A11.63,11.63 0 0 1 84.55,18.5A11.63,11.63 0 0 1 94.54,36.72A11.63,11.63 0 0 1 98,57.2V140Z"/></svg></div><figcaption>Colonnaded residence</figcaption></figure><figure class="rp-win"><div class="rp-aw"><div class="rp-wimg" role="img" aria-label="A red-roofed estate house among green hills" style="background-image:url(images/h5.jpg)"></div><svg class="rp-fr " viewBox="0 0 100 140" preserveAspectRatio="none" aria-hidden="true"><path d="M2,140V57.2A11.63,11.63 0 0 1 5.46,36.72A11.63,11.63 0 0 1 15.45,18.5A11.63,11.63 0 0 1 30.87,4.58A11.63,11.63 0 0 1 50,-3.52A11.63,11.63 0 0 1 69.13,4.58A11.63,11.63 0 0 1 84.55,18.5A11.63,11.63 0 0 1 94.54,36.72A11.63,11.63 0 0 1 98,57.2V140Z"/></svg></div><figcaption>Hill-country estate</figcaption></figure></div><div class="rp-plinth" aria-hidden="true"></div></div>
-<div class="rp-c"><a class="btn rp-gline" href="#" data-tour="Lyamii Royal: palace stays">Ask about palace stays</a></div>
-</div></section>
-<section class="rp-sec rp-cream"><div class="wrap">
-<p class="rp-k">How it works</p><h2>Your Royal journey, step by step</h2>
-<ol class="rp-steps"><li><svg class="rp-badge" viewBox="0 0 44 60" aria-hidden="true"><path d="M2,56V25A6.44,6.44 0 0 1 4.54,13.79A6.44,6.44 0 0 1 11.67,4.76A6.44,6.44 0 0 1 22,-0.3A6.44,6.44 0 0 1 32.33,4.76A6.44,6.44 0 0 1 39.46,13.79A6.44,6.44 0 0 1 42,25V56Z"/><text x="22" y="44" text-anchor="middle">I</text></svg><h3>Tell us your wishes</h3><p>Share your dates, the regions you would love to see and how you like to travel.</p></li><li><svg class="rp-badge" viewBox="0 0 44 60" aria-hidden="true"><path d="M2,56V25A6.44,6.44 0 0 1 4.54,13.79A6.44,6.44 0 0 1 11.67,4.76A6.44,6.44 0 0 1 22,-0.3A6.44,6.44 0 0 1 32.33,4.76A6.44,6.44 0 0 1 39.46,13.79A6.44,6.44 0 0 1 42,25V56Z"/><text x="22" y="44" text-anchor="middle">II</text></svg><h3>Receive your palace itinerary</h3><p>We design a private route through palaces and royal residences, subject to availability, and send you a personal quote.</p></li><li><svg class="rp-badge" viewBox="0 0 44 60" aria-hidden="true"><path d="M2,56V25A6.44,6.44 0 0 1 4.54,13.79A6.44,6.44 0 0 1 11.67,4.76A6.44,6.44 0 0 1 22,-0.3A6.44,6.44 0 0 1 32.33,4.76A6.44,6.44 0 0 1 39.46,13.79A6.44,6.44 0 0 1 42,25V56Z"/><text x="22" y="44" text-anchor="middle">III</text></svg><h3>Travel, cared for</h3><p>From a personal airport welcome to your final departure, with private transfers and a real person on WhatsApp day and night.</p></li></ol>
-<p class="rp-note">Free and no obligation. We reply within 24 hours, usually the same day (India time, GMT+5:30).</p>
-</div></section>
-<section class="rp-sec rp-sand" id="tiers"><div class="wrap">
-<p class="rp-k">Three ways to travel</p><h2>Choose how you see India</h2>
-<p class="rp-in">Every Lyamii journey is planned by local experts. The difference is how private and how grand you would like it to be.</p>
-<div class="rp-tiers">
-<a class="rp-tier" href="tours.html"><span class="rp-tn">Lyamii Tours</span><h3>Handpicked journeys</h3><p>Planned routes across India and Asia, with local experts and support throughout.</p><span class="rp-tp">Indicative starting prices on every tour</span><span class="rp-go">See all tours</span></a>
-<a class="rp-tier" href="plus.html"><span class="rp-tn">Lyamii Plus</span><h3>Luxury and private</h3><p>Private journeys tailored to you, with exceptional residences and palace stays you can add, subject to availability.</p><span class="rp-tp">Price on request</span><span class="rp-go">Explore Plus</span></a>
-<div class="rp-tier rp-on" aria-current="page"><span class="rp-here">You are here</span><span class="rp-tn">Lyamii Royal</span><h3>Palace-hosted, private</h3><p>Your journey is hosted in heritage palaces and royal residences, with private transfers and personal care throughout.</p><span class="rp-tp">From <b>€4,000</b> per guest</span></div>
+<main class="m-main">
+<section class="m-sec" id="experience"><div class="m-w"><div class="m-lab m-rv"><b>01</b>The Royal experience</div>
+<div class="m-atx">
+<div><h2 class="m-h2 m-rv"><span class="mw"><span style="--i:0">Luxury</span></span> <span class="mw"><span style="--i:1">is</span></span> <span class="mw"><span style="--i:2">in</span></span> <em><span class="mw"><span style="--i:0">every</span></span> <span class="mw"><span style="--i:1">detail.</span></span></em></h2>
+<p class="m-lead m-rv">From a personal airport welcome to the doors of your chosen palace, your experience of India begins long before the first destination.</p>
+<ol class="m-pl">
+<li class="m-rv"><span class="no">i</span><div><h3>Private transfers</h3><p>Your own car and driver, from a personal welcome at the airport to your final departure.</p></div></li>
+<li class="m-rv"><span class="no">ii</span><div><h3>Exceptional residences</h3><p>Heritage palaces, royal residences and boutique retreats, handpicked for your route and subject to availability.</p></div></li>
+<li class="m-rv"><span class="no">iii</span><div><h3>Thoughtful hospitality</h3><p>A real person on WhatsApp day and night, who knows your plans and looks after the details.</p></div></li>
+</ol></div>
+<figure class="m-fig a"><div class="im"><img src="images/royal-arrival.jpg" alt="Guests arriving at a palace gate, welcomed with decorated horses" width="1400" height="747" loading="lazy"></div><figcaption><b>i</b>A palace welcome</figcaption></figure>
 </div></div></section>
-<section class="rp-sec rp-cream rp-endsec"><div class="wrap"><div class="rp-final">
-<div class="rp-ftx"><p class="rp-k">Lyamii Royal</p><h2>Begin your Royal journey</h2><p>Tell us when you would like to travel and we will shape a private palace itinerary around you.</p>
-<div class="ry-cta rp-left"><a class="btn gold" href="#" data-tour="Lyamii Royal">Plan my Royal journey</a><a class="btn ry-ghost" href="https://wa.me/917319234506?text=Hello%20Lyamii!%20I%E2%80%99d%20like%20to%20ask%20about%20a%20Royal%20journey." target="_blank" rel="noopener">Chat on WhatsApp</a></div></div>
-<div class="rp-arch rp-view"><div class="rp-wimg" role="img" aria-label="Sunset over a lake palace, seen through a carved stone window" style="background-image:url(images/plus-2.jpg)"></div><svg class="rp-fr " viewBox="0 0 100 140" preserveAspectRatio="none" aria-hidden="true"><path d="M2,140V57.2A11.63,11.63 0 0 1 5.46,36.72A11.63,11.63 0 0 1 15.45,18.5A11.63,11.63 0 0 1 30.87,4.58A11.63,11.63 0 0 1 50,-3.52A11.63,11.63 0 0 1 69.13,4.58A11.63,11.63 0 0 1 84.55,18.5A11.63,11.63 0 0 1 94.54,36.72A11.63,11.63 0 0 1 98,57.2V140Z"/></svg><svg class="rp-fr rp-fr2" viewBox="0 0 100 140" preserveAspectRatio="none" aria-hidden="true"><path d="M2,140V57.2A11.63,11.63 0 0 1 5.46,36.72A11.63,11.63 0 0 1 15.45,18.5A11.63,11.63 0 0 1 30.87,4.58A11.63,11.63 0 0 1 50,-3.52A11.63,11.63 0 0 1 69.13,4.58A11.63,11.63 0 0 1 84.55,18.5A11.63,11.63 0 0 1 94.54,36.72A11.63,11.63 0 0 1 98,57.2V140Z"/></svg></div>
+
+<section class="m-sec" id="stays"><div class="m-w"><div class="m-lab m-rv"><b>02</b>Where you could stay</div>
+<div class="m-stays">
+<div class="m-stays-t m-rv"><h2 class="m-h2"><span class="mw"><span style="--i:0">Palace</span></span> <span class="mw"><span style="--i:1">stays</span></span> <em><span class="mw"><span style="--i:0">across</span></span> <span class="mw"><span style="--i:1">India.</span></span></em></h2><p>A handpicked collection of heritage palaces, royal residences and boutique retreats we can include in your journey, subject to availability.</p><a class="m-link" href="#" data-tour="Lyamii Royal: palace stays">Ask about palace stays <span aria-hidden="true">→</span></a></div>
+<figure class="m-fig b"><div class="im"><img src="images/plus-2.jpg" alt="Sunset over a lake palace, seen through a carved stone window" width="1600" height="900" loading="lazy"></div><figcaption><b>i</b>Lake palace views at sunset</figcaption></figure>
+<figure class="m-fig a"><div class="im"><img src="images/royal-lobby.jpg" alt="The arcaded lobby of a heritage palace hotel with hanging lanterns" width="1200" height="750" loading="lazy"></div><figcaption><b>ii</b>Arcaded courtyards and lantern-lit halls</figcaption></figure>
+<ul class="m-kinds m-rv"><li>Heritage palaces</li><li><em>Royal residences</em></li><li>Boutique retreats</li></ul>
 </div></div></section>
+
+<section class="m-sec" id="how"><div class="m-w"><div class="m-cu">
+<div class="m-cu-l m-rv"><div class="m-lab"><b>03</b>How it works</div><h2 class="m-h2"><span class="mw"><span style="--i:0">Your</span></span> <span class="mw"><span style="--i:1">Royal</span></span> <span class="mw"><span style="--i:2">journey,</span></span> <em><span class="mw"><span style="--i:0">step</span></span> <span class="mw"><span style="--i:1">by</span></span> <span class="mw"><span style="--i:2">step.</span></span></em></h2><p>Free and no obligation. We reply within 24 hours, usually the same day (India time, GMT+5:30).</p></div>
+<ol class="m-ways m-big-ways">
+<li class="m-rv"><span>I</span><b>Tell us your wishes</b><p>Share your dates, the regions you would love to see and how you like to travel.</p></li>
+<li class="m-rv"><span>II</span><b>Receive your palace itinerary</b><p>We design a private route through palaces and royal residences, subject to availability, and send you a personal quote.</p></li>
+<li class="m-rv"><span>III</span><b>Travel, cared for</b><p>From a personal airport welcome to your final departure, with private transfers and a real person on WhatsApp day and night.</p></li>
+</ol></div></div></section>
+
+<section class="m-sec" id="tiers"><div class="m-w"><div class="m-head m-rv"><div><div class="m-lab"><b>04</b>Three ways to travel</div><h2 class="m-h2"><span class="mw"><span style="--i:0">Choose</span></span> <span class="mw"><span style="--i:1">how</span></span> <em><span class="mw"><span style="--i:0">you</span></span> <span class="mw"><span style="--i:1">see</span></span> <span class="mw"><span style="--i:2">India.</span></span></em></h2></div><p>Every Lyamii journey is planned by local experts. The difference is how private and how grand you would like it to be.</p></div>
+<div class="m-list">
+<a class="m-tr" href="tours.html"><span class="n">01</span><span class="t">Lyamii Tours</span><span class="r">Handpicked journeys. Planned routes across India and Asia, with local experts and support throughout.</span><span class="d">Planned routes</span><span class="p">Per tour<small>Prices on each tour</small></span><span class="go" aria-hidden="true">→</span></a>
+<a class="m-tr" href="plus.html"><span class="n">02</span><span class="t">Lyamii Plus</span><span class="r">Luxury and private. Journeys tailored to you, with exceptional residences and palace stays you can add, subject to availability.</span><span class="d">Private</span><span class="p">On request<small>Personal quote</small></span><span class="go" aria-hidden="true">→</span></a>
+<div class="m-tr here" aria-current="page"><span class="n">03</span><span class="t">Lyamii Royal</span><span class="r">Palace-hosted and private. Hosted in heritage palaces and royal residences, with private transfers and personal care throughout.</span><span class="d">You are here</span><span class="p">€4,000<small>From, per guest</small></span><span class="go" aria-hidden="true">✦</span></div>
+</div></div></section>
+
+<section class="m-end"><div class="m-w"><div class="m-lab" style="justify-content:center"><b>05</b>Lyamii Royal</div>
+<a class="m-big" href="#" data-tour="Lyamii Royal" aria-label="Begin: plan my Royal journey">Begin.</a>
+<p class="m-tag">Tell us when you would like to travel and we will shape a private palace itinerary around you.</p>
+<div class="m-cta"><a class="m-btn" href="#" data-tour="Lyamii Royal">Plan my Royal journey</a><a class="m-btn ghost" href="https://wa.me/917319234506?text=Hello%20Lyamii!%20I%E2%80%99d%20like%20to%20ask%20about%20a%20Royal%20journey." target="_blank" rel="noopener">Chat on WhatsApp</a></div>
+</div></section>
 </main>
 <footer id="contact"><div class="wrap">
  <div class="fg">
@@ -590,5 +605,13 @@ document.querySelectorAll(".car").forEach(c=>{const t=c.querySelector(".track"),
 <script src="js/motion.js?v=20261215m"></script>
 <script src="js/site.js?v=20261216b"></script>
 <script src="js/translate.js?v=20261215b"></script>
+<script id="m-js">(function(){var d=document.documentElement;d.classList.add('m-js');
+var els=[].slice.call(document.querySelectorAll('.m-rv,.m-fig,.m-list,.m-h2,.m-pl li,.m-ways li'));
+if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -12% 0px'});
+els.forEach(function(e){io.observe(e)});
+var img=document.querySelector('.m-arch img'),rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(img&&!rm){var t=0;addEventListener('scroll',function(){if(t)return;t=requestAnimationFrame(function(){t=0;var y=Math.min(scrollY,700)/700;img.style.transform='translateY('+(y*5).toFixed(2)+'%)'})},{passive:true})}
+})()</script>
 </body>
 </html>
