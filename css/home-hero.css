@@ -1,0 +1,94 @@
+/* Homepage hero: a journey across India. Photos travel, the route map follows, search sits on a boarding pass */
+.jh{position:relative;color:#fff;background:#0d0f12;overflow:hidden;isolation:isolate;padding:132px 0 84px}
+.jh-ph{position:absolute;inset:0;z-index:-2}
+.jh-ph i{position:absolute;inset:-2%;background-size:cover;background-position:center;opacity:0;transition:opacity 1.8s ease;will-change:opacity,transform}
+.jh-ph i.on{opacity:1;animation:jhKen 9s ease-out both}
+@keyframes jhKen{from{transform:scale(1.12) translate3d(1.5%,1%,0)}to{transform:scale(1.02) translate3d(0,0,0)}}
+.jh::before{content:"";position:absolute;inset:0;z-index:-1;background:
+ linear-gradient(90deg,rgba(7,9,12,.86) 0%,rgba(7,9,12,.62) 38%,rgba(7,9,12,.18) 70%,rgba(7,9,12,.35) 100%),
+ linear-gradient(180deg,rgba(7,9,12,.55) 0%,rgba(7,9,12,0) 26%,rgba(7,9,12,0) 55%,rgba(7,9,12,.88) 100%)}
+.jh-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:end}
+.jh-kick{font-family:Playball,cursive;font-size:23px;color:#f1c97b;margin:0 0 4px}
+.jh h1{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:clamp(40px,5.6vw,78px);line-height:1.02;letter-spacing:-.02em;margin:0 0 20px;text-wrap:balance}
+.jh h1 span{display:block;font-style:italic;font-weight:500;color:#f6e6c4}
+.jh-lead{font-size:17.5px;line-height:1.6;max-width:500px;margin:0 0 26px;color:rgba(255,255,255,.88)}
+.jh-cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:28px}
+.jh-cta .btn{padding:14px 24px;font-size:15.5px;border-radius:12px}
+.jh-cta .ghost{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.5);color:#fff;backdrop-filter:blur(6px)}
+.jh-cta .ghost:hover{background:rgba(255,255,255,.16)}
+.jh-trust{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0;padding:0;list-style:none;font-size:13.5px;color:rgba(255,255,255,.86)}
+.jh-trust li{display:flex;align-items:center;gap:8px}
+.jh-trust svg{width:17px;height:17px;flex:none;fill:none;stroke:#9bd97a;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* route card */
+.jh-card{position:relative;justify-self:end;width:100%;max-width:430px;background:rgba(12,15,19,.58);border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:18px 20px 16px;backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.jh-map{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:center}
+.jh-svg{width:150px;height:auto;display:block;overflow:visible}
+.jh-svg .land{fill:rgba(255,255,255,.07);stroke:rgba(241,201,123,.55);stroke-width:1.4;stroke-linejoin:round}
+.jh-svg .route{fill:none;stroke:rgba(241,201,123,.3);stroke-width:1.6;stroke-dasharray:3 5;stroke-linecap:round}
+.jh-svg .leg{fill:none;stroke:#f1c97b;stroke-width:2.2;stroke-linecap:round}
+.jh-svg .dot{fill:#0d0f12;stroke:rgba(241,201,123,.8);stroke-width:2}
+.jh-svg .dot.on{fill:#f1c97b;stroke:#fff}
+.jh-svg .pulse{fill:none;stroke:#f1c97b;stroke-width:1.5;transform-box:fill-box;transform-origin:center;animation:jhPulse 2s ease-out infinite}
+@keyframes jhPulse{from{opacity:.9;transform:scale(.6)}to{opacity:0;transform:scale(2.6)}}
+.jh-svg .plane{fill:#fff;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+.jh-now small{display:block;font-size:12px;color:rgba(255,255,255,.66);font-variant-numeric:tabular-nums}
+.jh-now b{display:block;font-family:"Playfair Display",Georgia,serif;font-size:27px;line-height:1.1;margin:4px 0 6px;color:#fff}
+.jh-now p{margin:0;font-size:13.5px;line-height:1.45;color:rgba(255,255,255,.8);min-height:2.9em}
+.jh-now b,.jh-now p,.jh-now small{transition:opacity .45s,transform .45s}
+.jh-now.swap b,.jh-now.swap p,.jh-now.swap small{opacity:0;transform:translateY(6px)}
+.jh-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.12)}
+.jh-foot a{font-size:13.5px;font-weight:600;color:#f1c97b}.jh-foot a:hover{text-decoration:underline}
+.jh-nav{display:flex;gap:6px}
+.jh-nav button{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.06);color:#fff;font-size:15px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.jh-nav button:hover{background:rgba(255,255,255,.16)}
+.jh-nav button:focus-visible,.jh-pass :focus-visible{outline:2px solid #f1c97b;outline-offset:2px}
+.jh-bar{position:absolute;left:20px;right:20px;bottom:0;height:2px;background:rgba(255,255,255,.1);border-radius:2px;overflow:hidden}
+.jh-bar i{display:block;height:100%;width:0;background:#f1c97b}
+.jh-bar i.run{animation:jhBar var(--d,7s) linear forwards}
+@keyframes jhBar{to{width:100%}}
+
+/* boarding pass search */
+.jh-pass{display:grid;grid-template-columns:190px 1fr;margin-top:44px;background:#fbf7ee;color:#1b1f1c;border-radius:18px;box-shadow:0 24px 50px rgba(0,0,0,.4);position:relative}
+.jh-stub{position:relative;padding:18px 20px;border-right:2px dashed #d9cdb2;display:flex;flex-direction:column;justify-content:center}
+.jh-stub::before,.jh-stub::after{content:"";position:absolute;right:-12px;width:22px;height:22px;border-radius:50%;background:#0d0f12}
+.jh-stub::before{top:-11px}.jh-stub::after{bottom:-11px}
+.jh-stub small{font-size:11.5px;color:#7a6c52;font-weight:600}
+.jh-stub b{font-family:"Playfair Display",Georgia,serif;font-size:21px;line-height:1.15;margin-top:3px}
+.jh-stub .fl{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:13px;font-weight:700;color:#3a3226}
+.jh-stub .fl svg{width:16px;height:16px;fill:#b07d2a}
+.jh-fields{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr auto;align-items:stretch}
+.jh-f{padding:14px 18px;border-right:1px solid #e8dfcc;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.jh-f label{font-size:12px;font-weight:700;color:#7a6c52;margin-bottom:4px}
+.jh-f input,.jh-f select{border:0;background:transparent;font:inherit;font-size:15.5px;font-weight:600;color:#1b1f1c;padding:2px 0;width:100%;min-width:0;outline:none;-webkit-appearance:none;appearance:none}
+.jh-f select{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%237a6c52' stroke-width='1.6'/%3E%3C/svg%3E") right 2px center/11px no-repeat;padding-right:18px;cursor:pointer}
+.jh-f input::placeholder{color:#9b927f;font-weight:500}
+.jh-f:focus-within{background:#f4ecda}
+.jh-go{display:flex;align-items:center;padding:12px}
+.jh-go .btn{height:100%;min-height:54px;border-radius:12px;padding:0 24px;font-size:15.5px;white-space:nowrap}
+.jh-go .btn{justify-content:center}
+@media(max-width:1100px){.jh-go .btn{width:100%}}
+.jh-go .btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+:root[data-theme="dark"] .jh-go .btn{color:#0b1a07}
+
+@media(max-width:1100px){.jh-fields{grid-template-columns:1fr 1fr 1fr}.jh-f:first-child{grid-column:1/-1;border-bottom:1px solid #e8dfcc}.jh-go{grid-column:1/-1;padding:0 12px 12px}.jh-f:nth-child(4){border-right:0}}
+@media(max-width:900px){
+ .jh{padding:96px 0 84px;min-height:0}
+ .jh-grid{grid-template-columns:1fr;gap:26px}
+ .jh-card{justify-self:stretch;max-width:none}
+ .jh-pass{grid-template-columns:1fr;margin-top:28px}
+ .jh-stub{border-right:0;border-bottom:2px dashed #d9cdb2;flex-direction:row;align-items:center;justify-content:space-between;padding:14px 18px}
+ .jh-stub::before,.jh-stub::after{top:auto;bottom:-12px;right:auto}.jh-stub::before{left:-11px}.jh-stub::after{right:-11px}
+ .jh-stub b{font-size:18px}.jh-stub .fl{margin:0}
+}
+@media(max-width:560px){
+ .jh::before{background:linear-gradient(180deg,rgba(7,9,12,.6) 0%,rgba(7,9,12,.45) 35%,rgba(7,9,12,.9) 100%)}
+ .jh h1{font-size:40px}.jh-lead{font-size:16px}
+ .jh-cta .btn{flex:1;justify-content:center;padding:13px 14px}
+ .jh-map{grid-template-columns:104px 1fr;gap:12px}.jh-svg{width:104px}
+ .jh-now b{font-size:22px}.jh-now p{font-size:13px}
+ .jh-fields{grid-template-columns:1fr 1fr}.jh-f:first-child{grid-column:1/-1}.jh-f:nth-child(3){border-right:0}.jh-f:nth-child(4){grid-column:1/-1;border-top:1px solid #e8dfcc;border-right:0}
+ .jh-stub small{display:none}
+ .jh-trust{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){.jh-ph i.on{animation:none}.jh-svg .pulse{animation:none}.jh-bar i.run{animation:none}}
