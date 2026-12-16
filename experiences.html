@@ -304,13 +304,12 @@ body,.top,.lmenu,.book,.blk,.pk,.ct{transition:background-color .25s,color .25s,
 /* Heading for the photo strip */
 .xmh{display:block;margin:40px 0 0}.xmh h2{margin:0;font-family:"Playfair Display",Georgia,serif;font-size:26px}.xmh p{margin:4px 0 0;color:var(--muted);font-size:14px}
 .xmh+.mas{margin-top:16px}
-/* Phones: two cards per row instead of one very tall column */
+/* Workshop cards keep a 4:3 shape on every screen size */
+.wc2{aspect-ratio:4/3!important;height:auto!important}
+/* Phones: one 4:3 card per row */
 @media(max-width:560px){
- .wg{grid-template-columns:1fr 1fr!important;gap:10px}
- .wc2{aspect-ratio:3/4!important;height:auto!important;padding:10px 11px}
- .wc2 b{font-size:15px;max-width:100%}
- .wc2 .pin{font-size:12px}
- .wc2 .go3{display:none}
+ .wg{grid-template-columns:1fr!important;gap:14px}
+ .wc2{padding:14px 16px}
 }
 </style>
 <script src="analytics.js" defer></script>
