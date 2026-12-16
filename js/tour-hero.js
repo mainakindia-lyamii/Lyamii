@@ -3,7 +3,7 @@
    as its landmark on a horizon, and links them with the journey line. */
 (function () {
   "use strict";
-  var H = document.querySelector("header.th, header.phero");
+  var H = document.querySelector("header.th, header.phero, header.wh");
   if (!H) return;
   var routeEl = H.querySelector(".route"), wrap = H.querySelector(".wrap");
   var ds = H.getAttribute("data-stops");
@@ -272,7 +272,7 @@
       return { h: 40, svg: o };
     },
     elephant: function () {
-      var o = '<ellipse class="l" cx="-4" cy="-26" rx="26" ry="15"/>' + R(-25, -18, 8, 18) + R(-14, -16, 7, 16) + R(7, -18, 8, 18) + R(16, -16, 7, 16);
+      var o = '<ellipse class="l" cx="-4" cy="-26" rx="26" ry="15"/>' + R(-25, -18, 8, 18) + R(-14, -16, 7, 16) + R(4, -18, 8, 18) + R(12, -16, 7, 16);
       o += '<circle class="l" cx="24" cy="-32" r="11"/><circle class="l" cx="22" cy="-38" r="7"/>' + '<path class="tr" style="stroke-width:5" d="M32 -30C38 -22 36 -12 38 -5C39 0 42 0 43 -3"/>';
       o += '<path class="l ear" d="M13 -38C6 -36 6 -21 13 -17C18 -15 22 -21 20 -30Z"/>' + '<path fill="none" stroke="' + T.snow + '" stroke-width="1.6" stroke-linecap="round" d="M30 -24Q35 -20 40 -22"/>' + '<path class="tr" style="stroke-width:1.2" d="M-29 -30Q-34 -22 -32 -13"/>';
       return { h: 43, svg: tree(-48, 9, 16) + tree(50, 8, 12) + R(-56, -1.5, 112, 1.5) + o };
@@ -621,6 +621,7 @@
   }
   function start() { if (!rafId) rafId = requestAnimationFrame(frame); }
 
+  if (H.classList.contains("wh")) { window.LyTX = { shape: function (t) { return (SH[t] || SH.city)(); }, themes: TH, ridge: ridge }; return; }
   render();
   var rt;
   window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(render, 120); });
