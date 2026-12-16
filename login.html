@@ -283,7 +283,7 @@ body,.top,.lmenu,.book,.blk,.pk,.ct{transition:background-color .25s,color .25s,
 <form id="au-fr" hidden><label for="au-n2">Your name</label><input id="au-n2" type="text" autocomplete="name" required><label for="au-e2">Email</label><input id="au-e2" type="email" autocomplete="email" required><label for="au-p2">Password (at least 8 characters)</label><input id="au-p2" type="password" autocomplete="new-password" minlength="8" required><button class="btn green" type="submit">Create account</button></form>
 <p class="sm" style="text-align:center">By continuing you agree to our <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>.</p>
 </div>
-<div id="au-in" hidden><h2>Welcome, <span id="au-name"></span></h2><p class="sm" id="au-who"></p><div style="display:grid;gap:10px;margin-top:18px"><a class="btn green" href="plan-my-trip.html" style="justify-content:center">Plan my trip</a><a class="btn ghost" href="tours.html" style="justify-content:center;color:var(--ink);border-color:var(--line)">Browse tours</a><button class="btn ghost" type="button" id="au-out-btn" style="justify-content:center;color:var(--ink);border-color:var(--line)">Log out</button></div></div>
+<div id="au-in" hidden><h2>Welcome, <span id="au-name"></span></h2><p class="sm" id="au-who"></p><div style="display:grid;gap:10px;margin-top:18px"><a class="btn green" href="profile.html" style="justify-content:center">Open my profile</a><a class="btn ghost" href="plan-my-trip.html" style="justify-content:center;color:var(--ink);border-color:var(--line)">Plan my trip</a><a class="btn ghost" href="tours.html" style="justify-content:center;color:var(--ink);border-color:var(--line)">Browse tours</a><button class="btn ghost" type="button" id="au-out-btn" style="justify-content:center;color:var(--ink);border-color:var(--line)">Log out</button></div></div>
 <div id="au-msg" role="status"></div>
 </div></main>
 <footer id="contact"><div class="wrap">
@@ -330,10 +330,10 @@ function show(u){el("au-out").hidden=!!u;el("au-in").hidden=!u;if(u){el("au-name
 function prov(p,id){var a=el(id);if(p){return}a.setAttribute("aria-disabled","true");a.removeAttribute("href");a.insertAdjacentHTML("beforeend",' <small>(coming soon)</small>')}
 var ERR={google_not_set_up:"Google sign-in isn\u2019t switched on yet.",instagram_not_set_up:"Instagram sign-in isn\u2019t switched on yet.",cancelled:"Sign-in was cancelled.",failed:"We couldn\u2019t sign you in. Please try again."};
 var q=new URLSearchParams(location.search);if(q.get("error"))say(ERR[q.get("error")]||ERR.failed,"err");
-api("me").then(function(j){if(!j||j.ok!==true)throw 0;CSRF=j.csrf;show(j.user);prov(j.providers.google,"au-g");prov(j.providers.instagram,"au-i");if(j.user&&q.get("welcome"))say("You\u2019re signed in.","ok")}).catch(function(){say("Sign-in isn\u2019t available on this page yet. Please email us at namaste@lyamii.in.","err");["au-fi","au-fr"].forEach(function(f){Array.prototype.forEach.call(el(f).elements,function(x){x.disabled=true})});prov(false,"au-g");prov(false,"au-i")});
+api("me").then(function(j){if(!j||j.ok!==true)throw 0;CSRF=j.csrf;show(j.user);prov(j.providers.google,"au-g");prov(j.providers.instagram,"au-i");if(j.user&&q.get("next")==="profile"){location.replace("profile.html");return}if(j.user&&q.get("welcome"))say("You\u2019re signed in.","ok")}).catch(function(){say("Sign-in isn\u2019t available on this page yet. Please email us at namaste@lyamii.in.","err");["au-fi","au-fr"].forEach(function(f){Array.prototype.forEach.call(el(f).elements,function(x){x.disabled=true})});prov(false,"au-g");prov(false,"au-i")});
 function tab(n){el("au-t1").classList.toggle("on",n===1);el("au-t2").classList.toggle("on",n===2);el("au-fi").hidden=n!==1;el("au-fr").hidden=n!==2;say("")}
 el("au-t1").onclick=function(){tab(1)};el("au-t2").onclick=function(){tab(2)};
-function send(action,body,btn){if(busy)return;busy=true;btn.disabled=true;say("Please wait\u2026");api(action,body).then(function(j){if(j.ok){location.href="login.html?welcome=1"}else{say(j.error||"Something went wrong. Please try again.","err")}}).catch(function(){say("We couldn\u2019t reach the server. Please try again.","err")}).then(function(){busy=false;btn.disabled=false})}
+function send(action,body,btn){if(busy)return;busy=true;btn.disabled=true;say("Please wait\u2026");api(action,body).then(function(j){if(j.ok){location.href="profile.html"}else{say(j.error||"Something went wrong. Please try again.","err")}}).catch(function(){say("We couldn\u2019t reach the server. Please try again.","err")}).then(function(){busy=false;btn.disabled=false})}
 el("au-fi").onsubmit=function(e){e.preventDefault();send("login",{email:el("au-e1").value,password:el("au-p1").value},e.submitter||el("au-fi").querySelector("button"))};
 el("au-fr").onsubmit=function(e){e.preventDefault();send("register",{name:el("au-n2").value,email:el("au-e2").value,password:el("au-p2").value},e.submitter||el("au-fr").querySelector("button"))};
 el("au-out-btn").onclick=function(){api("logout",{}).then(function(){location.href="login.html"})};
@@ -358,7 +358,7 @@ document.querySelectorAll(".car").forEach(c=>{const t=c.querySelector(".track"),
 </script>
 <script src="site-config.js?v=20261215t"></script>
 <script src="js/motion.js?v=20261215m"></script>
-<script src="js/site.js?v=20261216b"></script>
+<script src="js/site.js?v=20261216p"></script>
 <script src="js/translate.js?v=20261215b"></script>
 </body>
 </html>

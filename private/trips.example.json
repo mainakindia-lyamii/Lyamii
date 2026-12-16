@@ -1,0 +1,29 @@
+{
+  "_how_to_use": [
+    "This is a TEMPLATE. The website reads private/trips.json, not this file.",
+    "To show a booked trip on a guest's My profile page: copy this file to trips.json (Hostinger File Manager), then add one block per trip.",
+    "email: the exact email the guest signs in with. id: any unique code, e.g. your booking reference.",
+    "start and end: YYYY-MM-DD. The page shows the trip as Upcoming, Live or Past by itself, using India time.",
+    "tour (optional): the tour page file name, e.g. golden-triangle.html. route, payment, note, guide and days are optional.",
+    "Check the file at jsonlint.com before saving: one missing comma hides every trip."
+  ],
+  "trips": [
+    {
+      "id": "LY-2027-014",
+      "email": "guest@example.com",
+      "title": "Golden Triangle & Varanasi",
+      "tour": "golden-triangle-varanasi.html",
+      "start": "2027-03-04",
+      "end": "2027-03-14",
+      "travellers": 2,
+      "route": ["Delhi", "Agra", "Jaipur", "Varanasi"],
+      "payment": "Deposit received",
+      "note": "Your driver meets you at arrivals with a Lyamii sign.",
+      "guide": { "name": "Arjun Mehta", "phone": "+91 73192 34506" },
+      "days": [
+        { "day": 1, "title": "Arrive in Delhi", "place": "Delhi", "plan": "Airport pick-up and hotel check-in. Evening walk in Lodhi Garden." },
+        { "day": 2, "title": "Old and New Delhi", "place": "Delhi", "plan": "Jama Masjid, Chandni Chowk rickshaw ride, Humayun's Tomb." }
+      ]
+    }
+  ]
+}

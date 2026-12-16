@@ -70,3 +70,16 @@ LYAMII WEBSITE: UPLOAD AND SETUP GUIDE
    - Pages a visitor has opened are kept for offline use. Enquiry forms, sign-in and translation always need internet.
    - If you ever change sw.js, raise VERSION at the top by one (v1 -> v2).
    - To replace the app icon: put a square PNG at images/icons/icon-512.png (512x512) and icon-192.png (192x192).
+
+9. MY PROFILE PAGE (profile.html)
+   - Guests open it from "Hi, <name>" in the header after signing in. Signed-out visitors are sent to the sign-in page.
+   - It shows: Live trip (today's plan, call the guide, message Lyamii, emergency 112), Upcoming trips
+     (dates, route, countdown, and a "Ready to travel?" checklist the guest ticks off), Past trips (with
+     "Write a review" and "Go again"), My details (phone, country, food and health needs, interests,
+     travel pace, room) and Help.
+   - To show a booked trip: in Hostinger File Manager, copy private/trips.example.json to private/trips.json
+     and add one block per trip. "email" must be the email the guest signs in with. The page decides by
+     itself whether a trip is Upcoming, Live or Past, using India time.
+   - Check trips.json at jsonlint.com before saving: one missing comma hides every trip.
+   - The guest's details and checklist ticks are stored in private/lyamii.sqlite with their account.
+   - The upload zip never contains private/trips.json, so uploading a new zip won't wipe your trips.

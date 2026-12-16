@@ -5,3 +5,4 @@ private/rate/*.json
 .playwright-mcp/
 *.zip
 previews/
+private/trips.json

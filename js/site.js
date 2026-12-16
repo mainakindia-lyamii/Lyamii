@@ -34,7 +34,7 @@
   var nm = cookie("lyamii_name");
   if (nm) {
     document.querySelectorAll(".top nav>a.btn.green, a.mlogin").forEach(function (a) {
-      a.textContent = "Hi, " + nm; a.href = "login.html";
+      a.textContent = "Hi, " + nm; a.href = "profile.html";
     });
   }
 
