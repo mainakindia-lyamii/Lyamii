@@ -258,6 +258,36 @@ body,.top,.lmenu,.book,.blk,.pk,.ct{transition:background-color .25s,color .25s,
 <meta name="apple-mobile-web-app-title" content="Lyamii">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <script src="js/pwa.js?v=20261216q" defer></script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+/* Essentials hero: a passport page of stamps */
+.ess{--serif:'Cormorant Garamond',Georgia,serif;background:#F3EAD3;color:#16201a;padding:128px 0 0;overflow:hidden;text-align:center}
+.ess-crumb{display:block;padding:0;font-size:13px;color:#6b6a5c;margin:0 0 18px}
+.ess-crumb a{text-decoration:underline;text-underline-offset:3px}
+.ess h1{font-family:var(--serif);font-weight:500;font-size:clamp(38px,4.6vw,66px);line-height:1.04;letter-spacing:-.01em;margin:0 auto 20px;max-width:20ch}
+.ess h1 span{display:block;font-style:italic;color:#7a5a1e}
+.ess p{max-width:600px;margin:0 auto 28px;font-size:17px;line-height:1.65;color:#4a5048}
+.ess-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.ess .btn.o{border-color:#1c3524;color:#1c3524;background:transparent}
+.ess .btn.o:hover{background:#1c3524;color:#fff}
+.ess-page{margin-top:44px;padding:34px 0 30px;border-top:1px dashed rgba(122,90,30,.35);background:repeating-radial-gradient(ellipse at 50% 160%,transparent 0 13px,rgba(122,90,30,.075) 13px 14px),#ECDDB8}
+.ess-stamps{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 26px}
+.st{display:block;width:150px;color:var(--ink);opacity:.88;transform:rotate(var(--r));transition:transform .25s ease,opacity .25s;animation:esspress .5s cubic-bezier(.2,1.4,.4,1) var(--d) backwards}
+.st:hover,.st:focus-visible{opacity:1;transform:rotate(0) scale(1.06)}
+.st svg{display:block;width:100%;height:auto}
+.st .t{font:600 9.5px 'Plus Jakarta Sans',sans-serif;letter-spacing:.04em}
+.st .b{font-family:var(--serif);font-weight:600}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ess-when{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);background:#12251a;color:#F7F2E7;text-align:left;counter-reset:w}
+.ess-when li{padding:16px 18px 22px;border-left:1px solid rgba(247,242,231,.12);font-size:13.5px;line-height:1.45;color:rgba(247,242,231,.72)}
+.ess-when li:first-child{border-left:0}
+.ess-when b{display:block;font:500 21px/1.15 var(--serif);color:#F7F2E7;margin-bottom:4px}
+@keyframes esspress{0%{opacity:0;transform:rotate(var(--r)) scale(1.5)}100%{opacity:.88;transform:rotate(var(--r)) scale(1)}}
+@keyframes essrise{from{opacity:0;transform:translateY(14px)}}
+.ess-rise{animation:essrise .9s cubic-bezier(.22,1,.36,1) backwards}
+@media(max-width:860px){.ess{padding-top:116px}.ess-stamps{gap:4px 14px}.st{width:30%;max-width:140px}.ess-when{grid-template-columns:repeat(2,1fr)}.ess-when li:nth-child(3){border-left:0}.ess-when li:nth-child(n+3){border-top:1px solid rgba(247,242,231,.12)}}
+@media(prefers-reduced-motion:reduce){.st,.ess-rise{animation:none}}
+</style>
 </head>
 <body>
 <div class="top"><div class="wrap">
@@ -272,7 +302,31 @@ body,.top,.lmenu,.book,.blk,.pk,.ct{transition:background-color .25s,color .25s,
    <a class="btn green sm" href="login.html">Login</a>
   </nav>
  </div></div>
-<header class="phero s"><div class="wrap"><nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / Essentials</nav><h1>Essentials: India Essentials</h1><p class="route" style="margin-bottom:0">Everything a first-time visitor should sort out before landing in India.</p></div></header>
+<header class="ess">
+<div class="wrap">
+<nav class="ess-crumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / Essentials</nav>
+<h1 class="ess-rise" style="animation-delay:.1s">India travel essentials, <span>sorted before you fly.</span></h1>
+<p class="ess-rise" style="animation-delay:.25s">Visa, arrival card, money, SIM, trains and safety: everything a first-time visitor should sort out before landing in India.</p>
+<div class="ess-row ess-rise" style="animation-delay:.4s"><a class="btn green" href="#checklist">Start the checklist</a><a class="btn o" href="#emergency">Emergency numbers</a></div>
+</div>
+<div class="ess-page">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="essink"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4"/></filter></svg>
+<div class="wrap ess-stamps">
+<a class="st" href="#visa" style="--ink:#a3392b;--r:-8deg;--d:0.55s"><svg viewBox="0 0 150 120" aria-hidden="true"><g filter="url(#essink)" fill="none" stroke="currentColor"><circle cx="75" cy="60" r="54" stroke-width="3"/><circle cx="75" cy="60" r="47" stroke-width="1.2"/></g><g fill="currentColor" text-anchor="middle" filter="url(#essink)"><text x="75" y="42" class="t">Approved</text><text x="75" y="65" class="b" font-size="27">e-Visa</text><text x="75" y="83" class="t">2–4 weeks</text></g></svg><span class="vh">Getting your visa</span></a>
+<a class="st" href="#arrival" style="--ink:#2c5a86;--r:5deg;--d:0.7s"><svg viewBox="0 0 150 120" aria-hidden="true"><g filter="url(#essink)" fill="none" stroke="currentColor"><rect x="8" y="16" width="134" height="88" rx="5" stroke-width="3"/><rect x="14" y="22" width="122" height="76" rx="2" stroke-width="1.2"/></g><g fill="currentColor" text-anchor="middle" filter="url(#essink)"><text x="75" y="42" class="t">Free, online</text><text x="75" y="65" class="b" font-size="22">Arrival card</text><text x="75" y="83" class="t">72 hours before</text></g></svg><span class="vh">The e-Arrival card</span></a>
+<a class="st" href="#money" style="--ink:#2f6b34;--r:-3deg;--d:0.85s"><svg viewBox="0 0 150 120" aria-hidden="true"><g filter="url(#essink)" fill="none" stroke="currentColor"><path d="M50 6H100L135 34V86L100 114H50L15 86V34Z" stroke-width="3"/><path d="M53 13H97L128 37V83L97 107H53L22 83V37Z" stroke-width="1.2"/></g><g fill="currentColor" text-anchor="middle" filter="url(#essink)"><text x="75" y="42" class="t">Money</text><text x="75" y="65" class="b" font-size="25">₹ &amp; UPI</text><text x="75" y="83" class="t">carry some cash</text></g></svg><span class="vh">Money, cards and UPI</span></a>
+<a class="st" href="#sim" style="--ink:#5f3a7d;--r:7deg;--d:1.0s"><svg viewBox="0 0 150 120" aria-hidden="true"><g filter="url(#essink)" fill="none" stroke="currentColor"><path d="M26 12H106L128 34V108H26Z" stroke-width="3" stroke-linejoin="round"/><rect x="38" y="52" width="22" height="18" rx="3" stroke-width="1.2" opacity="0"/></g><g fill="currentColor" text-anchor="middle" filter="url(#essink)"><text x="75" y="42" class="t">Phone</text><text x="75" y="70" class="b" font-size="30">eSIM</text><text x="75" y="83" class="t">works on landing</text></g></svg><span class="vh">Phone, SIM and eSIM</span></a>
+<a class="st" href="#trains" style="--ink:#1d6464;--r:-6deg;--d:1.15s"><svg viewBox="0 0 150 120" aria-hidden="true"><g filter="url(#essink)" fill="none" stroke="currentColor"><ellipse cx="75" cy="60" rx="68" ry="50" stroke-width="3"/><ellipse cx="75" cy="60" rx="61" ry="43" stroke-width="1.2"/></g><g fill="currentColor" text-anchor="middle" filter="url(#essink)"><text x="75" y="42" class="t">Tourist quota</text><text x="75" y="65" class="b" font-size="27">Trains</text><text x="75" y="83" class="t">book weeks early</text></g></svg><span class="vh">Booking Indian trains</span></a>
+<a class="st" href="#emergency" style="--ink:#b0402b;--r:4deg;--d:1.3s"><svg viewBox="0 0 150 120" aria-hidden="true"><g filter="url(#essink)" fill="none" stroke="currentColor"><circle cx="75" cy="60" r="55" stroke-width="2.4" stroke-dasharray="5 4"/><circle cx="75" cy="60" r="46" stroke-width="3"/></g><g fill="currentColor" text-anchor="middle" filter="url(#essink)"><text x="75" y="42" class="t">Help</text><text x="75" y="70" class="b" font-size="36">112</text><text x="75" y="83" class="t">emergency</text></g></svg><span class="vh">Emergency numbers</span></a>
+</div>
+</div>
+<ol class="ess-when">
+<li><b>Several weeks before</b>See a travel clinic about vaccines and medicines.</li>
+<li><b>Two to four weeks before</b>Apply for your e-Visa on the official .gov.in site.</li>
+<li><b>72 hours before</b>Fill in the free e-Arrival card online.</li>
+<li><b>On landing</b>Get some cash, switch on your SIM, meet your driver.</li>
+</ol>
+</header>
 <main class="cs tg"><p><b>Last checked: December 2026.</b> Rules for visas, arrival and payments change. We link to official sources wherever we can, so please check them before you travel.</p>
 <div class="toc"><a href="#checklist">Checklist</a><a href="#visa">Visa</a><a href="#arrival">Arrival card</a><a href="#airport">At the airport</a><a href="#money">Money and UPI</a><a href="#sim">SIM and eSIM</a><a href="#transport">Getting around</a><a href="#trains">Trains</a><a href="#scams">Common scams</a><a href="#solo">Solo and women travellers</a><a href="#emergency">Emergencies</a></div>
 <h2 id="checklist">Your pre-departure checklist</h2><ul>
