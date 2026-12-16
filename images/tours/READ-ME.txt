@@ -3,20 +3,19 @@ Put photos in the folder images/tours/ (4:3 shape, about 1200 x 900).
 Name each file exactly as below. Other shapes are centre-cropped.
 
 golden-triangle.jpg                       Golden Triangle
-royal-rajasthan.jpg                       Royal Rajasthan Explorer
-kerala.jpg                                Kerala Country Tour
-himalayan-escape.jpg                      Himalayan Escape
-northeast-india.jpg                       Incredible Northeast India
-varanasi.jpg                              Varanasi & the Spiritual Ganges
-kashmir.jpg                               Kashmir – Paradise on Earth
-goa.jpg                                   Goa – Tropical India
-andaman.jpg                               Andaman Islands – Tropical Paradise
-ladakh.jpg                                Ladakh – The Land of High Passes
-south-india-temples.jpg                   South India Temple & Heritage Trail
-buddhist-india.jpg                        Buddhist India – In the Footsteps of Buddha
-central-india-wildlife.jpg                Central India Wildlife Safari
-darjeeling-sikkim.jpg                     Darjeeling & Sikkim Himalayan Journey
-karnataka.jpg                             Karnataka – Lost Kingdoms & Coffee Hills
+royal-rajasthan.jpg                       Rajasthan Royals
+kerala.jpg                                Kerala Backwaters
+himalayan-escape.jpg                      Himachal
+northeast-india.jpg                       Northeast India
+varanasi.jpg                              Varanasi
+kashmir.jpg                               Kashmir
+goa.jpg                                   Goa
+andaman.jpg                               Andaman Islands
+ladakh.jpg                                Leh Ladakh
+south-india-temples.jpg                   Tamil Nadu
+buddhist-india.jpg                        Buddha Circuit
+darjeeling-sikkim.jpg                     The Himalayas
+karnataka.jpg                             Karnataka
 nepal.jpg                                 Nepal Himalayan Highlights
 bhutan.jpg                                Bhutan: Land of the Thunder Dragon
 sri-lanka.jpg                             Sri Lanka Cultural Circle
@@ -24,18 +23,16 @@ japan.jpg                                 Japan Highlights
 thailand.jpg                              Thailand: Temples, Hills & Beaches
 south-korea.jpg                           South Korea: Seoul to Busan
 indonesia.jpg                             Bali Escape, Indonesia
-golden-triangle-ranthambore.jpg           Golden Triangle with Tigers
-golden-triangle-varanasi.jpg              Golden Triangle & Varanasi
-mumbai-ajanta-ellora.jpg                  Mumbai, Ajanta & Ellora Caves
+golden-triangle-ranthambore.jpg           Golden Triangle + Safari
+golden-triangle-varanasi.jpg              Golden Triangle + Varanasi
+mumbai-ajanta-ellora.jpg                  Ajanta Ellora Caves
 amritsar-dharamshala.jpg                  Golden Temple & Dharamshala
-rishikesh-yoga-retreat.jpg                Rishikesh Yoga & Wellness
-kerala-ayurveda-wellness.jpg              Kerala Ayurveda & Backwaters
-grand-south-india.jpg                     Grand South India: Temples to Backwaters
-spiti-valley.jpg                          Spiti Valley Road Adventure
-gujarat-kutch-gir.jpg                     Gujarat: White Desert & Lions
-madhya-pradesh-heritage.jpg               Heart of India Heritage
-odisha-temples-crafts.jpg                 Odisha Temples & Craft Villages
-kolkata-sundarbans.jpg                    Kolkata & the Sundarbans
-hampi-goa.jpg                             Hampi Ruins & Goa Beaches
-hyderabad-telangana.jpg                   Hyderabad Food & Heritage
-rajasthan-honeymoon.jpg                   Udaipur & Jodhpur Romance
+rishikesh-yoga-retreat.jpg                Rishikesh
+kerala-ayurveda-wellness.jpg              Kerala Ayurveda
+grand-south-india.jpg                     Grand South India
+spiti-valley.jpg                          Spiti Valley
+gujarat-kutch-gir.jpg                     Gujarat Lions
+madhya-pradesh-heritage.jpg               Khajuraho
+odisha-temples-crafts.jpg                 Odisha
+kolkata-sundarbans.jpg                    City of Joy + Sundarbans
+hampi-goa.jpg                             West Coast + Hampi
