@@ -483,6 +483,5 @@ document.querySelectorAll(".car").forEach(c=>{const t=c.querySelector(".track"),
 <script src="js/translate.js?v=20261215b"></script>
 <script>document.querySelectorAll('.cmx-fam a[data-cat]').forEach(a=>a.addEventListener('click',()=>{const s=document.getElementById('fcat');if(s){s.value=a.dataset.cat;s.dispatchEvent(new Event('input'))}}))</script>
 <script>(function(){var g=document.querySelector('.cmx-grid'),pg=document.querySelector('.cmx-page');if(!g||!pg||matchMedia('(prefers-reduced-motion:reduce)').matches||!matchMedia('(hover:hover)').matches)return;pg.addEventListener('pointermove',function(e){var b=pg.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;g.style.setProperty('--ry',(x*8).toFixed(2)+'deg');g.style.setProperty('--rx',(-y*6).toFixed(2)+'deg')});pg.addEventListener('pointerleave',function(){g.style.setProperty('--ry','0deg');g.style.setProperty('--rx','0deg')})})()</script>
-<script src="js/night-footer.js?v=2" defer></script>
 </body>
 </html>
