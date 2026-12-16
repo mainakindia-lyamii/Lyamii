@@ -1,57 +1,38 @@
-/* Homepage hero: a journey across India. Photos travel, the route map follows, search sits on a boarding pass */
-.jh{position:relative;color:#fff;background:#0d0f12;overflow:hidden;isolation:isolate;padding:132px 0 84px}
-.jh-ph{position:absolute;inset:0;z-index:-2}
-.jh-ph i{position:absolute;inset:-2%;background-size:cover;background-position:center;opacity:0;transition:opacity 1.8s ease;will-change:opacity,transform}
-.jh-ph i.on{opacity:1;animation:jhKen 9s ease-out both}
-@keyframes jhKen{from{transform:scale(1.12) translate3d(1.5%,1%,0)}to{transform:scale(1.02) translate3d(0,0,0)}}
-.jh::before{content:"";position:absolute;inset:0;z-index:-1;background:
- linear-gradient(90deg,rgba(7,9,12,.86) 0%,rgba(7,9,12,.62) 38%,rgba(7,9,12,.18) 70%,rgba(7,9,12,.35) 100%),
- linear-gradient(180deg,rgba(7,9,12,.55) 0%,rgba(7,9,12,0) 26%,rgba(7,9,12,0) 55%,rgba(7,9,12,.88) 100%)}
-.jh-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:end}
-.jh-kick{font-family:Playball,cursive;font-size:23px;color:#f1c97b;margin:0 0 4px}
-.jh h1{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:clamp(40px,5.6vw,78px);line-height:1.02;letter-spacing:-.02em;margin:0 0 20px;text-wrap:balance}
-.jh h1 span{display:block;font-style:italic;font-weight:500;color:#f6e6c4}
-.jh-lead{font-size:17.5px;line-height:1.6;max-width:500px;margin:0 0 26px;color:rgba(255,255,255,.88)}
+/* Homepage hero: a kolam (doorstep welcome drawing) draws itself while hello changes language, region by region. No photos. */
+@property --acc{syntax:"<color>";inherits:true;initial-value:#f4b942}
+.jh{--acc:#f4b942;--acc2:#ff7a59;position:relative;color:#fff;overflow:hidden;isolation:isolate;padding:128px 0 84px;
+ background:radial-gradient(120% 90% at 78% 38%,color-mix(in srgb,var(--acc) 16%,#14123a) 0%,#100f2c 45%,#0a0a1c 100%);transition:--acc 1.2s ease}
+.jh::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+ background-image:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1.3px);background-size:26px 26px;
+ -webkit-mask-image:radial-gradient(80% 70% at 30% 40%,#000 0%,transparent 75%);mask-image:radial-gradient(80% 70% at 30% 40%,#000 0%,transparent 75%)}
+.jh::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-1px;height:160px;z-index:-1;background:linear-gradient(180deg,transparent,#0a0a1c)}
+.jh-grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:36px;align-items:center}
+.jh-hello{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:0 0 10px;min-height:56px}
+.jh-hello b{font-family:Playball,cursive;font-weight:400;font-size:44px;line-height:1;color:var(--acc);text-shadow:0 0 28px color-mix(in srgb,var(--acc) 45%,transparent);transition:color .8s,opacity .5s,transform .5s}
+.jh-hello small{font-size:13.5px;color:rgba(255,255,255,.7);transition:opacity .5s}
+.jh-hello.swap b{opacity:0;transform:translateY(8px)}.jh-hello.swap small{opacity:0}
+.jh h1{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:clamp(40px,5.4vw,76px);line-height:1.02;letter-spacing:-.02em;margin:0 0 20px;text-wrap:balance}
+.jh h1 span{display:block;font-style:italic;font-weight:500;color:#f6e9d2}
+.jh-lead{font-size:17.5px;line-height:1.6;max-width:500px;margin:0 0 26px;color:rgba(255,255,255,.84)}
+.jh-lead b{color:#fff}
 .jh-cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:28px}
 .jh-cta .btn{padding:14px 24px;font-size:15.5px;border-radius:12px}
-.jh-cta .ghost{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.5);color:#fff;backdrop-filter:blur(6px)}
-.jh-cta .ghost:hover{background:rgba(255,255,255,.16)}
-.jh-trust{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0;padding:0;list-style:none;font-size:13.5px;color:rgba(255,255,255,.86)}
+.jh-cta .ghost{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.42);color:#fff}
+.jh-cta .ghost:hover{background:rgba(255,255,255,.14)}
+.jh-trust{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0;padding:0;list-style:none;font-size:13.5px;color:rgba(255,255,255,.8)}
 .jh-trust li{display:flex;align-items:center;gap:8px}
-.jh-trust svg{width:17px;height:17px;flex:none;fill:none;stroke:#9bd97a;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-
-/* route card */
-.jh-card{position:relative;justify-self:end;width:100%;max-width:430px;background:rgba(12,15,19,.58);border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:18px 20px 16px;backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 30px 60px rgba(0,0,0,.35)}
-.jh-map{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:center}
-.jh-svg{width:150px;height:auto;display:block;overflow:visible}
-.jh-svg .land{fill:rgba(255,255,255,.07);stroke:rgba(241,201,123,.55);stroke-width:1.4;stroke-linejoin:round}
-.jh-svg .route{fill:none;stroke:rgba(241,201,123,.3);stroke-width:1.6;stroke-dasharray:3 5;stroke-linecap:round}
-.jh-svg .leg{fill:none;stroke:#f1c97b;stroke-width:2.2;stroke-linecap:round}
-.jh-svg .dot{fill:#0d0f12;stroke:rgba(241,201,123,.8);stroke-width:2}
-.jh-svg .dot.on{fill:#f1c97b;stroke:#fff}
-.jh-svg .pulse{fill:none;stroke:#f1c97b;stroke-width:1.5;transform-box:fill-box;transform-origin:center;animation:jhPulse 2s ease-out infinite}
-@keyframes jhPulse{from{opacity:.9;transform:scale(.6)}to{opacity:0;transform:scale(2.6)}}
-.jh-svg .plane{fill:#fff;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
-.jh-now small{display:block;font-size:12px;color:rgba(255,255,255,.66);font-variant-numeric:tabular-nums}
-.jh-now b{display:block;font-family:"Playfair Display",Georgia,serif;font-size:27px;line-height:1.1;margin:4px 0 6px;color:#fff}
-.jh-now p{margin:0;font-size:13.5px;line-height:1.45;color:rgba(255,255,255,.8);min-height:2.9em}
-.jh-now b,.jh-now p,.jh-now small{transition:opacity .45s,transform .45s}
-.jh-now.swap b,.jh-now.swap p,.jh-now.swap small{opacity:0;transform:translateY(6px)}
-.jh-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.12)}
-.jh-foot a{font-size:13.5px;font-weight:600;color:#f1c97b}.jh-foot a:hover{text-decoration:underline}
-.jh-nav{display:flex;gap:6px}
-.jh-nav button{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.06);color:#fff;font-size:15px;line-height:1;cursor:pointer;display:grid;place-items:center}
-.jh-nav button:hover{background:rgba(255,255,255,.16)}
-.jh-nav button:focus-visible,.jh-pass :focus-visible{outline:2px solid #f1c97b;outline-offset:2px}
-.jh-bar{position:absolute;left:20px;right:20px;bottom:0;height:2px;background:rgba(255,255,255,.1);border-radius:2px;overflow:hidden}
-.jh-bar i{display:block;height:100%;width:0;background:#f1c97b}
-.jh-bar i.run{animation:jhBar var(--d,7s) linear forwards}
-@keyframes jhBar{to{width:100%}}
+.jh-trust svg{width:17px;height:17px;flex:none;fill:none;stroke:var(--acc);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:stroke .8s}
+.jh-art{position:relative;margin:0;justify-self:center;width:100%;max-width:580px}
+.jh-art canvas{display:block;width:100%;aspect-ratio:1;touch-action:pan-y}
+.jh-art figcaption{display:flex;gap:12px;align-items:flex-start;max-width:440px;margin:-6px auto 0;font-size:13px;line-height:1.5;color:rgba(255,255,255,.68)}
+.jh-art figcaption b{color:#fff;font-weight:600}
+.jh-art figcaption i{flex:none;width:8px;height:8px;border-radius:50%;margin-top:6px;background:var(--acc);box-shadow:0 0 12px var(--acc);transition:background .8s,box-shadow .8s}
+.jh-reg{display:block;margin-top:2px;color:var(--acc);font-weight:600;transition:color .8s}
 
 /* boarding pass search */
 .jh-pass{display:grid;grid-template-columns:190px 1fr;margin-top:44px;background:#fbf7ee;color:#1b1f1c;border-radius:18px;box-shadow:0 24px 50px rgba(0,0,0,.4);position:relative}
 .jh-stub{position:relative;padding:18px 20px;border-right:2px dashed #d9cdb2;display:flex;flex-direction:column;justify-content:center}
-.jh-stub::before,.jh-stub::after{content:"";position:absolute;right:-12px;width:22px;height:22px;border-radius:50%;background:#0d0f12}
+.jh-stub::before,.jh-stub::after{content:"";position:absolute;right:-12px;width:22px;height:22px;border-radius:50%;background:#0a0a1c}
 .jh-stub::before{top:-11px}.jh-stub::after{bottom:-11px}
 .jh-stub small{font-size:11.5px;color:#7a6c52;font-weight:600}
 .jh-stub b{font-family:"Playfair Display",Georgia,serif;font-size:21px;line-height:1.15;margin-top:3px}
@@ -73,22 +54,18 @@
 
 @media(max-width:1100px){.jh-fields{grid-template-columns:1fr 1fr 1fr}.jh-f:first-child{grid-column:1/-1;border-bottom:1px solid #e8dfcc}.jh-go{grid-column:1/-1;padding:0 12px 12px}.jh-f:nth-child(4){border-right:0}}
 @media(max-width:900px){
- .jh{padding:96px 0 84px;min-height:0}
- .jh-grid{grid-template-columns:1fr;gap:26px}
- .jh-card{justify-self:stretch;max-width:none}
+ .jh{padding:100px 0 80px}
+ .jh-grid{grid-template-columns:1fr;gap:10px}
+ .jh-art{max-width:440px}
  .jh-pass{grid-template-columns:1fr;margin-top:28px}
  .jh-stub{border-right:0;border-bottom:2px dashed #d9cdb2;flex-direction:row;align-items:center;justify-content:space-between;padding:14px 18px}
  .jh-stub::before,.jh-stub::after{top:auto;bottom:-12px;right:auto}.jh-stub::before{left:-11px}.jh-stub::after{right:-11px}
  .jh-stub b{font-size:18px}.jh-stub .fl{margin:0}
 }
 @media(max-width:560px){
- .jh::before{background:linear-gradient(180deg,rgba(7,9,12,.6) 0%,rgba(7,9,12,.45) 35%,rgba(7,9,12,.9) 100%)}
- .jh h1{font-size:40px}.jh-lead{font-size:16px}
+ .jh h1{font-size:40px}.jh-lead{font-size:16px}.jh-hello b{font-size:36px}.jh-hello{min-height:46px}
  .jh-cta .btn{flex:1;justify-content:center;padding:13px 14px}
- .jh-map{grid-template-columns:104px 1fr;gap:12px}.jh-svg{width:104px}
- .jh-now b{font-size:22px}.jh-now p{font-size:13px}
+ .jh-trust{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;font-size:13px}
  .jh-fields{grid-template-columns:1fr 1fr}.jh-f:first-child{grid-column:1/-1}.jh-f:nth-child(3){border-right:0}.jh-f:nth-child(4){grid-column:1/-1;border-top:1px solid #e8dfcc;border-right:0}
  .jh-stub small{display:none}
- .jh-trust{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;font-size:13px}
 }
-@media(prefers-reduced-motion:reduce){.jh-ph i.on{animation:none}.jh-svg .pulse{animation:none}.jh-bar i.run{animation:none}}

@@ -1,6 +1,6 @@
 /* Lyamii service worker: makes the site installable and keeps pages you have opened available offline.
    After changing this file, raise VERSION by one so every visitor gets the new version. */
-var VERSION = "v16";
+var VERSION = "v17";
 var CORE = "lyamii-core-" + VERSION;
 var PAGES = "lyamii-pages";
 var ASSETS = "lyamii-assets-" + VERSION;
