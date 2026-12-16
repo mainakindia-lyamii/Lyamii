@@ -1,10 +1,10 @@
 /* Lyamii service worker: makes the site installable and keeps pages you have opened available offline.
    After changing this file, raise VERSION by one so every visitor gets the new version. */
-var VERSION = "v10";
+var VERSION = "v11";
 var CORE = "lyamii-core-" + VERSION;
 var PAGES = "lyamii-pages";
 var ASSETS = "lyamii-assets-" + VERSION;
-var IMAGES = "lyamii-images";
+var IMAGES = "lyamii-images-" + VERSION;
 var LIMITS = {};
 LIMITS[PAGES] = 40;
 LIMITS[IMAGES] = 120;
