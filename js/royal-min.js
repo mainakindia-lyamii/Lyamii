@@ -57,8 +57,8 @@
     };
     list.addEventListener("mousemove", function (e) { tx = e.clientX; ty = e.clientY; });
     list.addEventListener("mouseover", function (e) {
-      var r = e.target.closest(".m-tr"); if (!r || !r.dataset.img) { pv.classList.remove("on"); return; }
-      if (im.getAttribute("src") !== r.dataset.img) { im.src = r.dataset.img; }
+      var r = e.target.closest(".m-tr"); var ri = r && r.querySelector("img"); var src = r && (r.dataset.img || (ri && ri.getAttribute("src"))); if (!src) { pv.classList.remove("on"); return; }
+      if (im.getAttribute("src") !== src) { im.src = src; }
       if (!run) { cx = tx; cy = ty; run = true; requestAnimationFrame(loop); }
       pv.classList.add("on");
     });
@@ -94,7 +94,7 @@
       else { h += S.from === "adapt" ? ", adapted from " + e("one of our journeys") : ", combining " + e("our journeys"); }
       if (S.interests.length) { h += ", with a focus on " + e(list_(S.interests.map(function (x) { return x.toLowerCase(); }))); }
       if (S.stay) { h += ", staying in " + e(STAY[S.stay]); }
-      sum.innerHTML = h + ".";
+      sum.innerHTML = h + "."; sum.classList.remove("tick"); void sum.offsetWidth; sum.classList.add("tick");
       out.textContent = S.days;
       pickRow.hidden = S.from === "blank"; hint.textContent = HINT[S.from]; hint.hidden = S.from === "blank";
       if (wa) { wa.href = "https://wa.me/917319234506?text=" + encodeURIComponent("Hello Lyamii, I’d like a custom Royal itinerary.\n" + lines().join("\n")); }
@@ -123,5 +123,83 @@
     if (send) { send.addEventListener("click", function () { var n = document.getElementById("eno"); if (n) { n.value = lines().join("\n"); } }); }
     var d0 = $('button[data-k="from"][data-v="blank"]', kit); if (d0) { d0.setAttribute("aria-pressed", "true"); }
     render();
+  }
+
+  /* ================= polish + motion ================= */
+  /* split headings into masked words, the big word into letters */
+  function splitWords(el) {
+    var i = 0;
+    (function walk(n) {
+      Array.prototype.slice.call(n.childNodes).forEach(function (c) {
+        if (c.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          c.textContent.split(/(\s+)/).forEach(function (t) {
+            if (!t) { return; }
+            if (/^\s+$/.test(t)) { frag.appendChild(document.createTextNode(" ")); return; }
+            var w = document.createElement("span"); w.className = "mw";
+            var s = document.createElement("span"); s.style.setProperty("--i", i++); s.textContent = t; w.appendChild(s); frag.appendChild(w);
+          });
+          c.parentNode.replaceChild(frag, c);
+        } else if (c.nodeType === 1) { walk(c); }
+      });
+    })(el);
+  }
+  if (de.classList.contains("m-js") && !RM) {
+    var splitIo = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); splitIo.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -10% 0px", threshold: 0.1 });
+    $$(".m-h2, .m-big2, .m-sig").forEach(function (h) { splitWords(h); splitIo.observe(h); });
+    $$(".m-big").forEach(function (b) {
+      var t = b.textContent; b.setAttribute("aria-label", t); b.textContent = "";
+      t.split("").forEach(function (ch, i) { var s = document.createElement("span"); s.className = "mch"; s.setAttribute("aria-hidden", "true"); s.style.setProperty("--i", i); s.textContent = ch; b.appendChild(s); });
+      splitIo.observe(b);
+    });
+    $$(".m-list, .m-pl li, .m-ways li").forEach(function (l) { splitIo.observe(l); });
+  }
+
+  /* progress hairline, and a header that steps aside while reading */
+  var prog = document.createElement("div"); prog.className = "m-prog"; prog.setAttribute("aria-hidden", "true"); document.body.appendChild(prog);
+  var topbar = $(".top"), lastY = scrollY, pt = false;
+  addEventListener("scroll", function () {
+    if (pt) { return; } pt = true;
+    requestAnimationFrame(function () {
+      pt = false; var y = scrollY, mxs = document.documentElement.scrollHeight - innerHeight;
+      prog.style.scale = (mxs > 0 ? clamp(y / mxs, 0, 1) : 0) + " 1";
+      if (topbar && !RM) {
+        var open = topbar.querySelector(".links.open");
+        topbar.classList.toggle("mh", !open && y > lastY + 3 && y > 420);
+        if (y < lastY - 3 || y < 200) { topbar.classList.remove("mh"); }
+      }
+      lastY = y;
+    });
+  }, { passive: true });
+
+  /* cursor ring and magnetic buttons (fine pointers only) */
+  if (matchMedia("(hover:hover) and (pointer:fine)").matches && !RM) {
+    var cur = document.createElement("div"); cur.className = "m-cur"; cur.setAttribute("aria-hidden", "true");
+    var lab = document.createElement("span"); cur.appendChild(lab); document.body.appendChild(cur);
+    var mx = 0, my = 0, cx = 0, cy = 0, started = false;
+    addEventListener("mousemove", function (e) {
+      mx = e.clientX; my = e.clientY;
+      if (!started) {
+        started = true; cx = mx; cy = my; cur.classList.add("on");
+        (function loop() { cx += (mx - cx) * 0.2; cy += (my - cy) * 0.2; cur.style.transform = "translate3d(" + cx.toFixed(1) + "px," + cy.toFixed(1) + "px,0)"; requestAnimationFrame(loop); })();
+      }
+      var t = e.target.closest ? e.target.closest("[data-cur],a,button,input,label") : null;
+      var named = !!(t && t.dataset && t.dataset.cur);
+      cur.classList.toggle("view", named);
+      cur.classList.toggle("hov", !!t && !named);
+      if (named) { lab.textContent = t.dataset.cur; }
+    }, { passive: true });
+    document.addEventListener("mouseleave", function () { cur.classList.remove("on"); started = false; });
+    $$(".m-btn").forEach(function (b) {
+      b.addEventListener("mousemove", function (e) {
+        var r = b.getBoundingClientRect();
+        b.style.transform = "translate(" + ((e.clientX - r.left - r.width / 2) * 0.22).toFixed(1) + "px," + ((e.clientY - r.top - r.height / 2) * 0.3).toFixed(1) + "px)";
+      });
+      b.addEventListener("mouseleave", function () { b.style.transform = ""; });
+    });
+    var arch = $(".m-arch");
+    if (arch) { addEventListener("mousemove", function (e) { if (scrollY < innerHeight) { arch.style.rotate = ((e.clientX / innerWidth - 0.5) * 1.6).toFixed(2) + "deg"; } }, { passive: true }); }
   }
 })();
