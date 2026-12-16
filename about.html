@@ -38,6 +38,27 @@
 <script src="js/pwa.js?v=20261216q" defer></script>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("lyamii-theme")||"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
 <link rel="stylesheet" href="css/header.css?v=20261216r">
+<style>
+/* About us: one horizon line from the Himalaya to the Kerala coast instead of a photo */
+.ab{background:#F3EAD3;color:var(--ink);padding:128px 0 0;overflow:hidden}
+.ab .wrap{text-align:center}
+.ab h1{font-family:var(--serif);font-weight:500;font-size:clamp(38px,4.6vw,66px);line-height:1.04;letter-spacing:-.01em;margin:0 auto 20px;max-width:22ch}
+.ab h1 span{display:block;font-style:italic;color:#7a5a1e}
+.ab p{max-width:600px;margin:0 auto 28px;font-size:17px;line-height:1.65;color:#4a5048}
+.ab .row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.ab .btn.o{border-color:var(--deep);color:var(--deep)}
+.ab .btn.o:hover{background:var(--deep);color:#fff}
+.ab-land{margin:36px 0 0;position:relative}
+.ab-land svg{display:block;width:100%;height:auto;animation:abreveal 2.6s var(--ease) .5s backwards}
+.ab-legend{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);background:var(--deep2);color:#F7F2E7}
+.ab-legend li{padding:16px 14px 22px;border-left:1px solid rgba(247,242,231,.12);font-size:13px;line-height:1.45;color:rgba(247,242,231,.72)}
+.ab-legend li:first-child{border-left:0}
+.ab-legend b{display:block;font:500 20px/1.15 var(--serif);color:#F7F2E7;margin-bottom:3px}
+@keyframes abreveal{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@media(max-width:860px){.ab{padding-top:120px}.ab-land{margin-top:44px}.ab-legend{grid-template-columns:repeat(3,1fr)}.ab-legend li:nth-child(4){border-left:0}.ab-legend li{border-top:1px solid rgba(247,242,231,.12)}}
+@media(max-width:520px){.ab-legend{grid-template-columns:repeat(2,1fr)}.ab-legend li:nth-child(odd){border-left:0}.ab-legend li:nth-child(4){border-left:1px solid rgba(247,242,231,.12)}}
+@media(prefers-reduced-motion:reduce){.ab-land svg{animation:none}}
+</style>
 </head>
 <body><div class="home-shell"><div class="top"><div class="wrap">
 <nav>
@@ -56,16 +77,43 @@
 
 
 
-<header class="hero">
-<div class="bg" id="heroBg"><img alt="The Taj Mahal framed by a palace arch at sunset" src="images/about-banner.jpg" fetchpriority="high"/></div>
+<header class="ab">
 <div class="wrap">
-<div class="eyebrow rise" style="animation-delay:.1s">About Lyamii</div>
-<h1 class="rise" style="animation-delay:.25s">India is not just a destination. <em>It's a continent in a country.</em></h1>
-<p class="rise" style="animation-delay:.5s">Snowy mountains, golden deserts, ancient cities, lush forests and tropical coasts, all within one extraordinary country. We're here to help you experience it, seamlessly.</p>
-<div class="row rise" style="animation-delay:.7s">
-<a class="btn g" href="tours.html">Explore our journeys →</a>
+<h1 class="rise" style="animation-delay:.1s">India is not just a destination. <span>It's a continent in a country.</span></h1>
+<p class="rise" style="animation-delay:.3s">Snowy mountains, golden deserts, ancient cities, lush forests and tropical coasts, all within one extraordinary country. We're here to help you experience it, seamlessly.</p>
+<div class="row rise" style="animation-delay:.45s">
+<a class="btn g" href="tours.html">Explore our journeys</a>
 <a class="btn o" href="#how">How we work</a>
 </div>
+</div>
+<div class="ab-land">
+<svg viewBox="0 0 1200 230" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="absky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3EAD3" stop-opacity="0"/><stop offset="1" stop-color="#EBDDBA"/></linearGradient></defs>
+<rect width="1200" height="230" fill="url(#absky)"/>
+<path fill="#6d7c86" d="M0 230V128L22 96L34 108L58 52L74 78L92 40L118 92L134 70L152 104L170 84L192 120L214 138V230Z"/>
+<path fill="#F7F2E7" d="M50 66L58 52L66 64L61 62L57 68ZM84 54L92 40L101 58L95 55L90 61ZM129 76L134 70L140 80L135 78Z"/>
+<path fill="#D9B56A" d="M214 230V138C236 124 258 128 280 146C302 126 330 124 352 144C372 130 392 132 412 154V230Z"/>
+<path fill="#c79c4e" d="M248 230C262 190 300 168 340 176C318 186 300 204 290 230Z" opacity=".55"/>
+<path fill="#8fa75a" d="M412 230V154C470 158 540 160 610 162V230Z"/>
+<path fill="none" stroke="#5e8fa3" stroke-width="5" stroke-linecap="round" d="M418 200C450 186 480 212 516 198C552 184 580 206 608 194"/>
+<path fill="#7d9450" d="M482 162V148L486 136L490 148V162ZM498 162V144L503 128L508 144V162ZM514 162V150L518 140L522 150V162Z"/>
+<path fill="#a8733a" d="M610 230V162L640 158L650 130L700 130L712 152L744 148L756 120L800 120L812 150V230Z"/>
+<path fill="#c98d4c" d="M650 130H700L704 138H646ZM756 120H800L804 128H752Z" opacity=".6"/>
+<path fill="#3d6b3a" d="M812 230V150C832 118 856 108 878 126C898 98 932 96 950 124C968 106 996 110 1008 140V230Z"/>
+<path fill="#2f5a2e" d="M840 230C850 170 890 150 920 160C900 180 892 206 888 230Z" opacity=".6"/>
+<path fill="#e7d3a1" d="M1008 230V140C1030 150 1046 162 1062 174H1200V230Z"/>
+<path fill="#3f8c8c" d="M1062 178H1200V230H1040Z"/>
+<path fill="none" stroke="#F7F2E7" stroke-opacity=".6" stroke-width="2" d="M1080 192q10-5 20 0t20 0M1130 206q10-5 20 0t20 0M1090 218q10-5 20 0t20 0"/>
+<path fill="#2f4a2b" d="M1034 168C1036 146 1040 132 1046 122M1046 122C1036 118 1026 122 1020 128M1046 122C1054 114 1064 116 1070 122M1046 122C1044 112 1048 104 1054 100M1046 122C1036 112 1030 110 1024 112" stroke="#2f4a2b" stroke-width="3" stroke-linecap="round"/>
+</svg>
+<ul class="ab-legend" aria-label="India from north to south">
+<li><b>Himalaya</b>Peaks above 8,000 metres</li>
+<li><b>Thar Desert</b>Dunes and desert forts</li>
+<li><b>Ganga plains</b>River towns and ghats</li>
+<li><b>Deccan plateau</b>Rock forts and old capitals</li>
+<li><b>Western Ghats</b>Monsoon forests and tea hills</li>
+<li><b>Kerala coast</b>Backwaters and beaches</li>
+</ul>
 </div>
 </header>
 <div class="pgbar"><div aria-label="About pages" class="pgt" role="navigation"><a aria-current="page" href="about.html">About us</a><a href="team.html">Our team</a></div></div>
