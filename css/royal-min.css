@@ -157,3 +157,4 @@ input[type=range].m-range::-moz-range-thumb{width:14px;height:14px;border-radius
 .m-tag{font:italic 500 clamp(20px,2.2vw,30px)/1.2 var(--m-serif);color:var(--m-ink)!important;max-width:none!important}
 .m-last{font:600 12px "Plus Jakarta Sans",sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--m-acc)!important;margin-top:60px!important}
 @media(max-width:900px){.m-intro p{grid-column:1/-1}.m-atx{grid-template-columns:1fr}.m-atx .m-fig{justify-self:start;width:70%}.m-notes{grid-template-columns:1fr}.m-nc{grid-template-columns:1fr}.m-pl li{grid-template-columns:48px 1fr}}
+.mpage{font-variant-numeric:lining-nums}.mpage [class*="m-"],.mpage .m-pl .no,.mpage .m-tr .n,.mpage .m-tr .p,.mpage .m-days output{font-variant-numeric:lining-nums}
