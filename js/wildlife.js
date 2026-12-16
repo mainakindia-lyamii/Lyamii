@@ -24,46 +24,84 @@
   /* Hero: binoculars that re-focus on a new animal */
   var svg = document.getElementById("whSvg"), hero = document.querySelector("header.wh");
   if (X && svg && hero) {
-    var AN = [["tiger", "dusk"], ["rhino", "jun"], ["lion", "sac"], ["snowleopard", "alp"], ["elephant", "sea"], ["hornbill", "sak"]];
-    var tabs = hero.querySelectorAll(".wh-t"), names = [], parks = [];
-    var U = "M300 57A165 165 0 1 0 300 303A165 165 0 1 0 300 57Z";
-    var o = '<defs><clipPath id="whClip"><path d="' + U + '"/></clipPath>' +
-      '<filter id="whBl" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="16"/></filter></defs><g clip-path="url(#whClip)">';
+    var AN = [
+      ["tiger", "dusk", "Bengal tiger", "Ranthambore, Rajasthan"],
+      ["fishingcat", "jun", "Fishing cat", "Bagnan, Poschimbongo"],
+      ["rhino", "jun", "One-horned rhino", "Kaziranga, Assam"],
+      ["dolphin", "sea", "Gangetic dolphin", "Deulti, Poschimbongo"],
+      ["redpanda", "alp", "Red panda", "Singalila, Poschimbongo"],
+      ["lion", "sac", "Asiatic lion", "Gir, Gujarat"],
+      ["turtle", "sea", "Olive ridley turtle", "Rushikulya, Odisha"],
+      ["slothbear", "dusk", "Sloth bear", "Daroji, Karnataka"],
+      ["snowleopard", "alp", "Snow leopard", "Hemis, Ladakh"],
+      ["elephant", "sea", "Asian elephant", "Periyar, Kerala"],
+      ["tahr", "jun", "Nilgiri tahr", "Eravikulam, Kerala"],
+      ["wildass", "dusk", "Indian wild ass", "Little Rann of Kutch, Gujarat"],
+      ["hornbill", "sak", "Great hornbill", "Eaglenest, Arunachal Pradesh"]
+    ];
+    var LC = [[185, 222], [455, 222]], LR = 116;
+    var defs = '<defs><clipPath id="whCL"><circle cx="' + LC[0][0] + '" cy="' + LC[0][1] + '" r="' + LR + '"/></clipPath><clipPath id="whCR"><circle cx="' + LC[1][0] + '" cy="' + LC[1][1] + '" r="' + LR + '"/></clipPath>' +
+      '<linearGradient id="whRub" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a302c"/><stop offset=".45" stop-color="#121614"/><stop offset="1" stop-color="#050706"/></linearGradient>' +
+      '<linearGradient id="whMet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6d736f"/><stop offset=".35" stop-color="#2b2f2d"/><stop offset=".7" stop-color="#0d0f0e"/><stop offset="1" stop-color="#3a3f3c"/></linearGradient>' +
+      '<radialGradient id="whVg" cx=".5" cy=".5" r=".5"><stop offset=".66" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".7"/></radialGradient>' +
+      '<pattern id="whTex" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r=".9" fill="#fff" opacity=".05"/></pattern>';
+    var scenes = "";
     AN.forEach(function (a, i) {
-      var t = X.themes[a[1]], d = X.shape(a[0]), base = 300, k = Math.min(4.4, 178 / d.h), id = "whs" + i, st = "";
-      for (var j = 0; j < 26; j++) st += '<circle cx="' + ((j * 137 + i * 61) % 600) + '" cy="' + ((j * 71 + i * 29) % 150) + '" r="' + (j % 3 ? 0.8 : 1.3) + '" fill="#fff" opacity="' + (j % 4 ? 0.45 : 0.8) + '"/>';
-      var dcx = i % 2 ? 160 : 440, dcy = t.moon ? 90 : base - 60;
-      o += '<g class="wh-sc' + (i ? "" : " on") + '" style="--land:' + t.land + ";--snow:" + t.snow + ";--acc:" + t.acc + ";--rim:" + t.rim + '">' +
-        '<defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + t.sky[0] + '"/><stop offset=".6" stop-color="' + t.sky[1] + '"/><stop offset="1" stop-color="' + t.sky[2] + '"/></linearGradient>' +
-        '<radialGradient id="' + id + 'g"><stop offset="0" stop-color="' + t.glow + '" stop-opacity=".55"/><stop offset="1" stop-color="' + t.glow + '" stop-opacity="0"/></radialGradient></defs>' +
-        '<rect width="600" height="360" fill="url(#' + id + ')"/>' + st +
-        '<ellipse cx="' + dcx + '" cy="' + dcy + '" rx="230" ry="140" fill="url(#' + id + 'g)"/><circle cx="' + dcx + '" cy="' + dcy + '" r="' + (t.moon ? 22 : 34) + '" fill="' + t.disc + '"/>' +
-        '<path d="' + X.ridge(600, base + 2, t.ridge === "jag" ? 170 : 90, t.ridge, i + 1, function () { return 1; }) + '" fill="' + t.far + '"/>' +
-        '<path d="' + X.ridge(600, base + 2, t.ridge === "jag" ? 90 : 50, t.ridge === "jag" ? "jag" : "soft", i + 4, function () { return 1; }) + '" fill="' + t.near + '"/>' +
-        '<rect y="' + base + '" width="600" height="' + (360 - base) + '" fill="' + (t.water || t.land) + '"/>' +
-        '<g class="wc-art" transform="translate(300 ' + base + ") scale(" + k.toFixed(3) + ')">' + d.svg + "</g></g>";
+      var t = X.themes[a[1]], d = X.shape(a[0]), id = "whs" + i, W = 260, base = 62, k = Math.min(2.9, 140 / d.h, 2.6), st = "";
+      defs += '<linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + t.sky[0] + '"/><stop offset=".6" stop-color="' + t.sky[1] + '"/><stop offset="1" stop-color="' + t.sky[2] + '"/></linearGradient>' +
+        '<radialGradient id="' + id + 'g"><stop offset="0" stop-color="' + t.glow + '" stop-opacity=".55"/><stop offset="1" stop-color="' + t.glow + '" stop-opacity="0"/></radialGradient>';
+      for (var j = 0; j < 16; j++) st += '<circle cx="' + ((j * 97 + i * 41) % 260 - 130) + '" cy="' + ((j * 53 + i * 23) % 100 - 118) + '" r="' + (j % 3 ? 0.7 : 1.2) + '" fill="#fff" opacity="' + (j % 4 ? 0.45 : 0.85) + '"/>';
+      var dcx = i % 2 ? -62 : 64, dcy = t.moon ? -62 : base - 40;
+      var sc = '<rect x="-130" y="-130" width="260" height="260" fill="url(#' + id + ')"/>' + st +
+        '<ellipse cx="' + dcx + '" cy="' + dcy + '" rx="120" ry="80" fill="url(#' + id + 'g)"/><circle cx="' + dcx + '" cy="' + dcy + '" r="' + (t.moon ? 15 : 22) + '" fill="' + t.disc + '"/>' +
+        '<g transform="translate(-130 0)"><path d="' + X.ridge(W, base + 2, t.ridge === "jag" ? 110 : 56, t.ridge, i + 1, function () { return 1; }) + '" fill="' + t.far + '"/>' +
+        '<path d="' + X.ridge(W, base + 2, t.ridge === "jag" ? 56 : 30, t.ridge === "jag" ? "jag" : "soft", i + 4, function () { return 1; }) + '" fill="' + t.near + '"/></g>' +
+        '<rect x="-130" y="' + base + '" width="260" height="' + (130 - base) + '" fill="' + (t.water || t.land) + '"/>' +
+        '<g class="wc-art" transform="translate(0 ' + base + ") scale(" + k.toFixed(3) + ')">' + d.svg + "</g>";
+      var vars = ' style="--land:' + t.land + ";--snow:" + t.snow + ";--acc:" + t.acc + ";--rim:" + t.rim + '"';
+      scenes += '<g class="wh-sc' + (i ? "" : " on") + '" data-i="' + i + '"' + vars + '>' +
+        '<g clip-path="url(#whCL)"><g transform="translate(' + LC[0][0] + " " + LC[0][1] + ')"><g class="wz">' + sc + "</g></g></g>" +
+        '<g clip-path="url(#whCR)"><g transform="translate(' + LC[1][0] + " " + LC[1][1] + ')"><g class="wz">' + sc + "</g></g></g></g>";
     });
-    o += '<path d="' + U + '" fill="none" stroke="#000" stroke-opacity=".6" stroke-width="70" filter="url(#whBl)"/>' +
-      '<path d="M290 180h20M300 170v20" stroke="#fff" stroke-opacity=".35" stroke-width="1"/>' +
-      '<path d="M260 300h80" stroke="#fff" stroke-opacity=".25" stroke-dasharray="1 9" stroke-width="5"/></g>' +
-      '<path d="' + U + '" fill="none" stroke="#020403" stroke-width="16"/><path d="' + U + '" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="1.2" transform="translate(300 180) scale(.955) translate(-300 -180)"/>' +
-      '<path d="M86 96A150 150 0 0 1 170 40" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="3" stroke-linecap="round"/><path d="M306 96A150 150 0 0 1 390 40" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="3" stroke-linecap="round"/>';
-    svg.innerHTML = o;
+    defs += "</defs>";
+    var body = '<ellipse cx="320" cy="388" rx="270" ry="12" fill="#000" opacity=".45"/>';
+    /* centre bridge, hinge and focus wheel */
+    body += '<rect x="262" y="118" width="116" height="132" rx="22" fill="url(#whRub)"/>' +
+      '<rect x="276" y="92" width="88" height="40" rx="16" fill="url(#whMet)"/>' +
+      '<rect x="294" y="62" width="52" height="38" rx="9" fill="#151917"/>';
+    for (var r = 298; r <= 342; r += 4) body += '<rect x="' + r + '" y="64" width="2" height="34" rx="1" fill="#3a403c"/>';
+    body += '<rect x="294" y="62" width="52" height="38" rx="9" fill="none" stroke="#000" stroke-opacity=".5"/>' +
+      '<text x="320" y="182" text-anchor="middle" font-family="Plus Jakarta Sans,system-ui,sans-serif" font-size="11" font-weight="700" fill="#fff" fill-opacity=".38" letter-spacing="1">10×42</text>' +
+      '<circle cx="320" cy="214" r="9" fill="#0b0d0c" stroke="#3a403c" stroke-width="2"/>';
+    LC.forEach(function (c, i) {
+      var x = c[0], y = c[1];
+      body += '<circle cx="' + x + '" cy="' + y + '" r="160" fill="url(#whRub)"/><circle cx="' + x + '" cy="' + y + '" r="160" fill="url(#whTex)"/>' +
+        '<path d="M' + (x - 128) + " " + (y - 96) + "A160 160 0 0 1 " + (x + 20) + " " + (y - 159) + '" fill="none" stroke="#fff" stroke-opacity=".13" stroke-width="3" stroke-linecap="round"/>' +
+        '<circle cx="' + x + '" cy="' + y + '" r="134" fill="url(#whMet)"/><circle cx="' + x + '" cy="' + y + '" r="124" fill="#040505"/>' +
+        '<rect x="' + (i ? x + 152 : x - 166) + '" y="' + (y - 40) + '" width="14" height="30" rx="4" fill="url(#whMet)"/>';
+    });
+    var glass = "";
+    LC.forEach(function (c) {
+      var x = c[0], y = c[1];
+      glass += '<circle cx="' + x + '" cy="' + y + '" r="' + LR + '" fill="url(#whVg)"/>' +
+        '<path d="M' + (x - 92) + " " + (y - 40) + "A100 100 0 0 1 " + (x - 30) + " " + (y - 96) + '" fill="none" stroke="#8fd3ff" stroke-opacity=".28" stroke-width="7" stroke-linecap="round"/>' +
+        '<path d="M' + (x + 60) + " " + (y + 70) + "A100 100 0 0 1 " + (x + 92) + " " + (y + 24) + '" fill="none" stroke="#c99bff" stroke-opacity=".22" stroke-width="5" stroke-linecap="round"/>' +
+        '<ellipse cx="' + (x - 52) + '" cy="' + (y - 62) + '" rx="16" ry="7" transform="rotate(-35 ' + (x - 52) + " " + (y - 62) + ')" fill="#fff" opacity=".22"/>' +
+        '<circle cx="' + x + '" cy="' + y + '" r="' + LR + '" fill="none" stroke="#000" stroke-width="3" stroke-opacity=".8"/>';
+    });
+    svg.innerHTML = defs + body + scenes + glass;
     var scs = svg.querySelectorAll(".wh-sc"), nm = document.getElementById("whName"), pk = document.getElementById("whPark");
-    var DATA = [["Bengal tiger", "Ranthambore, Rajasthan"], ["One-horned rhino", "Kaziranga, Assam"], ["Asiatic lion", "Gir, Gujarat"], ["Snow leopard", "Hemis, Ladakh"], ["Asian elephant", "Periyar, Kerala"], ["Great hornbill", "Eaglenest, Arunachal Pradesh"]];
     var cur = 0, timer = 0, vis = true, reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     function show(i) {
       cur = (i + scs.length) % scs.length;
       scs.forEach(function (g, j) { g.classList.toggle("on", j === cur); });
-      tabs.forEach(function (b, j) { b.classList.toggle("on", j === cur); b.setAttribute("aria-pressed", j === cur); });
-      nm.textContent = DATA[cur][0]; pk.textContent = DATA[cur][1];
+      nm.textContent = AN[cur][2]; pk.textContent = AN[cur][3];
     }
-    function tick() { clearTimeout(timer); if (reduce || !vis) return; timer = setTimeout(function () { show(cur + 1); tick(); }, 4200); }
-    tabs.forEach(function (b, j) { b.addEventListener("click", function () { show(j); tick(); }); });
+    function tick() { clearTimeout(timer); if (reduce || !vis) return; timer = setTimeout(function () { show(cur + 1); tick(); }, 4000); }
     if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { vis = e[0].isIntersecting; tick(); }).observe(hero);
     document.addEventListener("visibilitychange", function () { vis = !document.hidden; tick(); });
     tick();
-    window.__wh = { show: show };
+    window.__wh = { show: show, n: AN.length };
 
     /* night jungle around the copy: grass, watching eyes and fireflies */
     var bg = hero.querySelector(".wh-bg"), g = "", x = 0, r = 7;

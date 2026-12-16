@@ -322,6 +322,52 @@
       o += P("M-4 -46Q6 -51 22 -49Q30 -54 35 -50L37 -46Q31 -44 26 -44Q10 -42 -4 -44Z") + '<path class="tr" style="stroke-width:2" d="M-4 -45Q-10 -36 -8 -24"/>';
       return { h: 64, svg: o };
     },
+    fishingcat: function () {
+      var o = P("M-56 0C-40 -4 -24 -6 -6 -6C4 -6 8 -3 10 0Z") + '<path class="ln" d="M10 1H56M16 5H48M24 9H40"/>';
+      o += '<ellipse class="l" cx="-18" cy="-16" rx="18" ry="8.5"/>' + R(-31, -12, 4.5, 8) + R(-23, -11, 4.5, 7) + R(-12, -12, 4.5, 8);
+      o += '<circle class="l" cx="2" cy="-22" r="7.5"/><circle class="l" cx="-1" cy="-29" r="2.4"/><circle class="l" cx="5.5" cy="-29" r="2.4"/>' + P("M7 -23L12 -19L7 -17Z");
+      o += '<path class="tr" style="stroke-width:4" d="M-35 -17Q-42 -15 -43 -8"/><path class="tr" style="stroke-width:3.5" d="M-2 -14Q8 -12 13 -3"/>';
+      o += '<path class="stp" style="stroke-width:2;stroke-dasharray:.1 4.5" d="M-30 -18H-8M-28 -13H-10"/>' + '<ellipse cx="14" cy="2" rx="7" ry="1.6" fill="none" stroke="' + T.snow + '" stroke-opacity=".5"/>';
+      o += '<path class="tr" style="stroke-width:1.3" d="M-50 0Q-52 -18 -48 -30M-46 0Q-44 -16 -40 -24M-54 0Q-58 -14 -58 -22"/>';
+      return { h: 32, svg: o };
+    },
+    dolphin: function () {
+      var o = '<path class="ln" d="M-56 0H56M-40 6H40M-20 11H22"/>';
+      o += P("M-34 0C-28 -24 6 -34 26 -20C30 -18 34 -17 46 -16L46 -14C36 -14 30 -13 26 -12C8 -22 -18 -16 -24 0Z") + P("M-6 -26Q-2 -31 2 -27Z") + P("M16 -18L22 -10L13 -14Z");
+      o += P("M-44 2L-38 -4L-34 2L-30 -4L-24 2Z");
+      [[-40, -12], [-46, -6], [34, -6], [40, -2], [30, -2]].forEach(function (d) { o += '<circle cx="' + d[0] + '" cy="' + d[1] + '" r="1.3" fill="' + T.snow + '" opacity=".75"/>'; });
+      o += '<ellipse cx="-29" cy="1" rx="10" ry="1.8" fill="none" stroke="' + T.snow + '" stroke-opacity=".5"/>';
+      return { h: 34, svg: o };
+    },
+    redpanda: function () {
+      var o = R(40, -76, 7, 76) + '<circle class="l" cx="44" cy="-82" r="14"/><circle class="l" cx="30" cy="-74" r="10"/>' + '<path class="tr" style="stroke-width:5" d="M-56 -34Q0 -40 44 -30"/>';
+      o += '<ellipse class="l" cx="-2" cy="-44" rx="13" ry="8"/><circle class="l" cx="12" cy="-50" r="7"/>' + P("M7 -55L8 -61L12 -56Z") + P("M14 -56L17 -61L18 -55Z") + P("M17 -51L23 -48L17 -46Z");
+      o += R(-11, -40, 3.5, 7) + R(5, -41, 3.5, 7);
+      o += '<path class="tr" style="stroke-width:7" d="M-14 -42Q-22 -30 -20 -12"/><path class="stp" style="stroke-width:3" d="M-21 -35H-15M-23 -28H-17M-23 -21H-17"/>';
+      o += '<path d="M10 -51h3M15 -51h2" stroke="' + T.snow + '" stroke-width="1" stroke-opacity=".7"/>';
+      return { h: 92, svg: R(-56, -1.5, 112, 1.5) + pine(-44, 26) + pine(-34, 18) + o };
+    },
+    slothbear: function () {
+      var o = '<circle class="l" cx="-40" cy="-6" r="14"/><circle class="l" cx="-26" cy="-4" r="9"/><circle class="l" cx="44" cy="-8" r="12"/>' + P("M-56 0H56V-1H-56Z");
+      o += '<ellipse class="l" cx="-4" cy="-20" rx="22" ry="12"/>' + R(-22, -12, 6, 12) + R(-13, -11, 6, 11) + R(5, -12, 6, 12) + R(13, -11, 6, 11);
+      o += P("M-24 -26L-20 -34L-16 -27L-12 -35L-8 -28L-4 -36L0 -28L4 -35L8 -27L12 -33L14 -24Z");
+      o += '<circle class="l" cx="20" cy="-22" r="7"/>' + P("M24 -25L34 -19L32 -15L24 -16Z") + '<circle class="l" cx="16" cy="-29" r="2.6"/>';
+      o += '<path d="M12 -18Q18 -14 22 -18" fill="none" stroke="' + T.snow + '" stroke-opacity=".6" stroke-width="1.4"/>';
+      return { h: 36, svg: o };
+    },
+    tahr: function () {
+      var o = P("M-56 0V-22C-46 -30 -30 -34 -14 -36C2 -38 14 -32 22 -24C34 -16 46 -8 56 0Z") + '<path class="ln" d="M-40 -18L-30 -10M-10 -26L0 -14M20 -16L28 -8"/>';
+      var g = '<ellipse class="l" cx="0" cy="-14" rx="14" ry="7"/>' + R(-11, -9, 2.6, 10) + R(-5, -9, 2.6, 10) + R(5, -9, 2.6, 10) + R(10, -9, 2.6, 10);
+      g += P("M11 -18L16 -26L22 -24L20 -20L14 -16Z") + '<path class="tr" style="stroke-width:2" d="M16 -26Q12 -32 8 -30"/>' + P("M-14 -16L-17 -12L-13 -13Z");
+      return { h: 74, svg: o + '<g transform="translate(-6 -36)">' + g + "</g>" + '<g transform="translate(30 -20) scale(-.75 .75)">' + g + "</g>" };
+    },
+    turtle: function () {
+      var o = '<path class="ln" d="M-56 -2Q-40 -6 -24 -2T8 -2T40 -2T56 -2M-56 4Q-36 1 -16 4T24 4T56 4"/>' + P("M-56 0H56V-1H-56Z");
+      o += P("M-24 -10C-22 -26 14 -28 20 -12C20 -9 18 -8 14 -8H-20C-24 -8 -25 -9 -24 -10Z") + P("M18 -14C24 -18 30 -16 31 -12C31 -9 26 -9 20 -10Z");
+      o += P("M10 -8L22 -2L16 -2L8 -6Z") + P("M-18 -8L-30 -2L-24 -2L-14 -6Z") + '<path class="stp" d="M-14 -22L-6 -12M0 -24L2 -12M12 -20L8 -11"/>';
+      [[34, -2], [42, -3], [48, -2], [-36, -2]].forEach(function (d) { o += '<ellipse class="l" cx="' + d[0] + '" cy="' + d[1] + '" rx="2.4" ry="1.5"/>'; });
+      return { h: 30, svg: o };
+    },
     cave: function () {
       var o = P("M-56 0V-40C-40 -54 -10 -60 20 -56C40 -54 50 -46 56 -38V0Z");
       [-40, -20, 0, 20, 38].forEach(function (x) { o += P("M" + (x - 5) + " -6V-20A5 5 0 0 1 " + (x + 5) + " -20V-6Z", W).replace('class="w"', 'class="w" opacity=".55"'); });
