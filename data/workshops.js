@@ -6,7 +6,7 @@ window.LYAMII_WORKSHOPS=[
 {"city": "Agra", "title": "Zardozi Embroidery", "icon": "🧵", "img": "images/workshop-zardozi.jpg"},
 {"city": "Vrindavan", "title": "Gaushala Visit & Cow Care", "icon": "🐄", "img": "images/workshop-gaushala.jpg"},
 {"city": "Jaipur", "title": "Blue Pottery", "icon": "🏺", "img": "images/workshop-blue-pottery.jpg"},
-{"city": "Jaipur", "title": "Hand Block Printing", "icon": "🖐️", "img": "images/workshop-jaipur-hand-block.jpg"},
+{"city": "Jaipur", "title": "Hand Block Printing", "icon": "🖐️", "img": ""},
 {"city": "Delhi", "title": "Indian Cooking Masterclass", "icon": "🍛", "img": "images/experience-himachali-food.jpg"},
 {"city": "Varanasi", "title": "Banarasi Silk Weaving", "icon": "🧵", "img": "images/workshop-banarasi-silk.jpg"},
 {"city": "Varanasi", "title": "Brass Aarti Lamp Making", "icon": "🪔", "img": "images/experience-brass-aarti-lamp.jpg"},
