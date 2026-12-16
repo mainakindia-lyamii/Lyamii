@@ -647,6 +647,6 @@ els.forEach(function(e){io.observe(e)});
 var img=document.querySelector('.m-arch img'),rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(img&&!rm){var t=0;addEventListener('scroll',function(){if(t)return;t=requestAnimationFrame(function(){t=0;var y=Math.min(scrollY,700)/700;img.style.transform='translateY('+(y*5).toFixed(2)+'%)'})},{passive:true})}
 })()</script>
-<script src="js/peacock-footer.js?v=1" defer></script>
+<script src="js/peacock-footer.js?v=2" defer></script>
 </body>
 </html>
