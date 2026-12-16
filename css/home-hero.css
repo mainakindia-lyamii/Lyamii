@@ -7,11 +7,11 @@
  -webkit-mask-image:radial-gradient(80% 70% at 30% 40%,#000 0%,transparent 75%);mask-image:radial-gradient(80% 70% at 30% 40%,#000 0%,transparent 75%)}
 .jh::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-1px;height:160px;z-index:-1;background:linear-gradient(180deg,transparent,#0a0a1c)}
 .jh-grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:36px;align-items:center}
-.jh-hello{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:0 0 10px;min-height:56px}
+.jh-hello{display:block;margin:0 0 14px;min-height:84px}.jh-hello b{display:block;white-space:nowrap}.jh-hello small{display:block;margin-top:6px}
 .jh-hello b{font-family:Playball,cursive;font-weight:400;font-size:44px;line-height:1;color:var(--acc);text-shadow:0 0 28px color-mix(in srgb,var(--acc) 45%,transparent);transition:color .8s,opacity .5s,transform .5s}
 .jh-hello small{font-size:13.5px;color:rgba(255,255,255,.7);transition:opacity .5s}
 .jh-hello.swap b{opacity:0;transform:translateY(8px)}.jh-hello.swap small{opacity:0}
-.jh h1{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:clamp(40px,5.4vw,76px);line-height:1.02;letter-spacing:-.02em;margin:0 0 20px;text-wrap:balance}
+.jh h1{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:clamp(40px,5.4vw,76px);line-height:1.02;letter-spacing:-.02em;margin:0 0 30px;text-wrap:balance}
 .jh h1 span{display:block;font-style:italic;font-weight:500;color:#f6e9d2}
 .jh-lead{font-size:17.5px;line-height:1.6;max-width:500px;margin:0 0 26px;color:rgba(255,255,255,.84)}
 .jh-lead b{color:#fff}
@@ -92,7 +92,7 @@
  .jh-stub b{font-size:18px}.jh-stub .fl{margin:0}
 }
 @media(max-width:560px){
- .jh h1{font-size:40px}.jh-lead{font-size:16px}.jh-hello b{font-size:36px}.jh-hello{min-height:46px}
+ .jh h1{font-size:40px}.jh-lead{font-size:16px}.jh-hello b{font-size:36px}.jh-hello{min-height:74px}
  .jh-cta .btn{flex:1;justify-content:center;padding:13px 14px}
  .jh-trust{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;font-size:13px}
  .jh-fields{grid-template-columns:1fr 1fr}.jh-f:first-child{grid-column:1/-1}.jh-f:nth-child(3){border-right:0}.jh-f:nth-child(4){grid-column:1/-1;border-top:1px solid #e8dfcc;border-right:0}
