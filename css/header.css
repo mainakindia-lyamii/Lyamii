@@ -2,6 +2,11 @@
 .soc.fill svg{fill:currentColor;stroke:none}
 .top nav .links a.here{border-color:#8fd16b;color:#a8e286;opacity:1}
 .top nav .links a.monly{display:none}
+.top nav .links a.mlogin{display:none}
+/* signed in: the green header button becomes "My profile" with the guest's initial */
+.top nav>a.btn.green.me{gap:8px;padding-left:6px}
+.me-av{width:24px;height:24px;border-radius:50%;display:inline-grid;place-items:center;background:#fff;color:#2e6619;font-size:12px;font-weight:800;line-height:1}
+@media(max-width:600px){.top nav>a.btn.green.me{display:inline-flex!important;width:38px;height:38px;padding:0;justify-content:center;border-radius:50%}.top nav>a.btn.green.me .me-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.top nav>a.btn.green.me .me-av{width:30px;height:30px;font-size:14px}}
 @media(max-width:1180px){
  .top nav{flex-wrap:wrap}
  .top nav .burger{display:inline-block;margin-left:auto}

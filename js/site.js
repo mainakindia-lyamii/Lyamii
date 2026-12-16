@@ -32,9 +32,25 @@
     try { return decodeURIComponent(m[1].replace(/\+/g, " ")); } catch (e) { return ""; }
   }
   var nm = cookie("lyamii_name");
+  /* phones hide the header button, so the menu always carries a Sign in / My profile link */
+  var nl = document.getElementById("nl");
+  if (nl && !nl.querySelector("a.mlogin")) {
+    var ml = document.createElement("a");
+    ml.className = "mlogin"; ml.href = "login.html"; ml.textContent = "Sign in";
+    nl.appendChild(ml);
+  }
+  var onProfile = /\/profile\.html$/.test(location.pathname);
   if (nm) {
-    document.querySelectorAll(".top nav>a.btn.green, a.mlogin").forEach(function (a) {
-      a.textContent = "Hi, " + nm; a.href = "profile.html";
+    var initial = nm.charAt(0).toUpperCase();
+    document.querySelectorAll(".top nav>a.btn.green").forEach(function (a) {
+      a.classList.add("me"); a.href = "profile.html"; a.title = "Signed in as " + nm;
+      a.innerHTML = '<span class="me-av" aria-hidden="true"></span><span class="me-t">My profile</span>';
+      a.firstChild.textContent = initial;
+      if (onProfile) a.setAttribute("aria-current", "page");
+    });
+    document.querySelectorAll("a.mlogin").forEach(function (a) {
+      a.href = "profile.html"; a.textContent = "My profile (" + nm + ")";
+      if (onProfile) { a.setAttribute("aria-current", "page"); a.classList.add("here"); }
     });
   }
 
