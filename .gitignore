@@ -3,3 +3,4 @@ private/*.sqlite
 private/subscribers.csv
 private/rate/*.json
 .playwright-mcp/
+*.zip
