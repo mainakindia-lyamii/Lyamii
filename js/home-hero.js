@@ -1,198 +1,98 @@
-/* Homepage hero: a kolam that draws itself (Gerdes mirror-curve method), one per region, while "hello" changes language */
+/* Homepage hero: hello changes language region by region, and each region stamps its own ink stamp into a passport page */
 (function () {
-  var cv = document.getElementById("jhK"), hero = document.querySelector(".jh");
-  if (!cv || !cv.getContext) return;
-  var ctx = cv.getContext("2d");
+  var page = document.getElementById("jhPage"), hero = document.querySelector(".jh");
+  if (!page || !hero) return;
   var REG = [
-    { w: "Namaste", lang: "hi", s: "Hello in Hindi, across Delhi and the north", r: "Delhi", c: "#f4b942", c2: "#ff7a3d", n: 6, seed: 11 },
-    { w: "Vanakkam", lang: "ta", s: "Hello in Tamil, in Tamil Nadu", r: "Tamil Nadu", c: "#ffb627", c2: "#ff4f79", n: 7, seed: 29 },
-    { w: "Khamma Ghani", lang: "mwr", s: "A royal hello in Marwari, Rajasthan", r: "Rajasthan", c: "#ff6fa5", c2: "#ffb36b", n: 6, seed: 47 },
-    { w: "Julley", lang: "lbj", s: "Hello in Ladakhi, high in the Himalaya", r: "Ladakh", c: "#7fd4ff", c2: "#c4b5ff", n: 5, seed: 5 },
-    { w: "Namaskaram", lang: "ml", s: "Hello in Malayalam, Kerala", r: "Kerala", c: "#6fe0a0", c2: "#e6f06a", n: 7, seed: 73 },
-    { w: "Nomoskar", lang: "bn", s: "Hello in Bengali, West Bengal", r: "Bengal", c: "#ff6b5e", c2: "#ffe3c2", n: 6, seed: 91 }
+    { w: "Namaste", lang: "hi", s: "Hello in Hindi, across Delhi and the north", r: "Delhi", c: "#f4b942", c2: "#ff7a3d", ink: "#b23a2a", shape: "circle", icon: "gate" },
+    { w: "Vanakkam", lang: "ta", s: "Hello in Tamil, in Tamil Nadu", r: "Tamil Nadu", c: "#ffb627", c2: "#ff4f79", ink: "#b0600d", shape: "rect", icon: "gopuram" },
+    { w: "Khamma Ghani", lang: "mwr", s: "A royal hello in Marwari, Rajasthan", r: "Rajasthan", c: "#ff6fa5", c2: "#ffb36b", ink: "#a8305f", shape: "oval", icon: "mahal" },
+    { w: "Julley", lang: "lbj", s: "Hello in Ladakhi, high in the Himalaya", r: "Ladakh", c: "#7fd4ff", c2: "#c4b5ff", ink: "#2c5aa0", shape: "hex", icon: "peaks" },
+    { w: "Namaskaram", lang: "ml", s: "Hello in Malayalam, Kerala", r: "Kerala", c: "#6fe0a0", c2: "#e6f06a", ink: "#2b7445", shape: "circle2", icon: "boat" },
+    { w: "Nomoskar", lang: "bn", s: "Hello in Bengali, West Bengal", r: "West Bengal", c: "#ff6b5e", c2: "#ffe3c2", ink: "#7d2430", shape: "ticket", icon: "bridge" }
   ];
+  var SLOTS = [[28, 28, -9], [73, 27, 7], [27, 57, 6], [72, 56, -12], [29, 84, -4], [71, 84, 10]];
+  var STEP = 4300;
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var W = 0, DPR = 1, cur = 0, kol = null, prevKol = null, t0 = 0, raf = 0, running = false, visible = true;
-  var mouse = { x: -1e4, y: -1e4, a: 0 };
-  var DOTS_T = 900, DRAW_T = 5200, HOLD_T = 3600, FADE_T = 900, CYCLE = DOTS_T + DRAW_T + HOLD_T;
+  var today = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }).toUpperCase();
 
-  function rng(seed) { return function () { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }; }
-
-  /* mirror curve kolam on an n x n dot grid, mirrors placed with 8-fold symmetry */
-  function buildKolam(n, seed) {
-    var N = 2 * n, rnd = rng(seed), mir = {};
-    function key(x, y) { return x + "," + y; }
-    function images(x, y) { return [[x, y], [N - x, y], [x, N - y], [N - x, N - y], [y, x], [N - y, x], [y, N - x], [N - y, N - x]]; }
-    var done = {};
-    for (var x = 1; x < N; x++) for (var y = 1; y < N; y++) {
-      if ((x + y) % 2 === 0) continue;                 // midpoints: exactly one coordinate odd
-      if (done[key(x, y)]) continue;
-      var on = rnd() < 0.44;
-      images(x, y).forEach(function (p) { done[key(p[0], p[1])] = 1; if (on) mir[key(p[0], p[1])] = 1; });
+  var ICONS = {
+    gate: '<path d="M8 58V20h44v38H40V34q-10-12-20 0v24z"/><path d="M5 20h50M10 20v-6h40v6M18 14V8h24v6"/><path d="M2 58h56M25 26h10"/>',
+    gopuram: '<path d="M14 58h32l-3-12H17zM17 46h26l-3-11H20zM20 35h20l-3-10H23zM23 25h14l-2-8H25z"/><path d="M25 17q5-9 10 0M27 11V7M30 10V5M33 11V7M27 58v-7q3-4 6 0v7M4 58h52"/><path d="M20 52h3M37 52h3M23 41h2M35 41h2"/>',
+    mahal: '<path d="M8 58V30h6v-8h6v-8h6V9h8v5h6v8h6v8h6v28z"/><path d="M25 9q5-7 10 0"/><path d="M12 52v-5q2-3 4 0v5M20 52v-5q2-3 4 0v5M28 52v-5q2-3 4 0v5M36 52v-5q2-3 4 0v5M44 52v-5q2-3 4 0v5M16 40v-4q2-3 4 0v4M24 40v-4q2-3 4 0v4M32 40v-4q2-3 4 0v4M40 40v-4q2-3 4 0v4M22 28v-3q2-3 4 0v3M34 28v-3q2-3 4 0v3M2 58h56"/>',
+    peaks: '<path d="M2 50l16-24 8 10 10-18 22 32"/><path d="M14 32l4-6 4 5M32 24l4-6 5 7"/><path d="M23 58h14v-4H23zM25 54q5-9 10 0M30 45v-6M28 41h4"/><path d="M4 12q16 8 32-2"/><path d="M9 14.5l1 4 3-3M16 16l1 4 3-3.5M23 15.5l1 4 3-4M30 13l1 4 3-4"/><path d="M2 58h56"/>',
+    boat: '<path d="M12 46h34l-4 6H16z"/><path d="M15 46q14-13 28 0M21 44v2M29 40v6M37 44v2"/><path d="M47 46q-2-17-8-28"/><path d="M39 18q-10-4-16 2M39 18q-4-10-12-12M39 18q6-10 14-8M39 18q10-2 16 6"/><path d="M4 56q6-2 12 0t12 0 12 0 12 0"/>',
+    bridge: '<path d="M2 44h56M14 44V16M46 44V16"/><path d="M2 40l12-24 16 18 16-18 12 24"/><path d="M14 16l8 28M46 16l-8 28M8 44l6-14M52 44l-6-14M20 30h20"/><path d="M4 53q8-2 16 0t16 0 16 0"/>'
+  };
+  function esc(t) { return t.replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+  function stamp(reg, i) {
+    var id = "jhs" + i + "_" + Date.now() % 100000, name = esc(reg.r.toUpperCase()), word = esc(reg.w.toUpperCase());
+    var frame = "", text = "";
+    var arcs = '<path id="' + id + 't" d="M30 100a70 70 0 0 1 140 0"/><path id="' + id + 'b" d="M24 100a76 76 0 0 0 152 0"/>';
+    if (reg.shape === "circle" || reg.shape === "circle2") {
+      frame = '<circle cx="100" cy="100" r="94" stroke-width="5"/><circle cx="100" cy="100" r="86" stroke-width="1.6"' + (reg.shape === "circle2" ? ' stroke-dasharray="4 4"' : "") + '/><circle cx="100" cy="100" r="58" stroke-width="2"/>';
+      text = '<text font-size="15" font-weight="800" letter-spacing="3"><textPath href="#' + id + 't" startOffset="50%" text-anchor="middle">' + name + '</textPath></text>' +
+        '<text font-size="12" font-weight="700" letter-spacing="2"><textPath href="#' + id + 'b" startOffset="50%" text-anchor="middle">★ ' + word + ' ★</textPath></text>';
+    } else if (reg.shape === "oval") {
+      frame = '<ellipse cx="100" cy="100" rx="96" ry="78" stroke-width="5"/><ellipse cx="100" cy="100" rx="88" ry="70" stroke-width="1.6"/>';
+      text = '<text x="100" y="52" font-size="15" font-weight="800" letter-spacing="3" text-anchor="middle">' + name + '</text><text x="100" y="162" font-size="11" font-weight="700" letter-spacing="2" text-anchor="middle">' + word + '</text>';
+    } else if (reg.shape === "hex") {
+      frame = '<path d="M100 6l84 47v94l-84 47-84-47V53z" stroke-width="5"/><path d="M100 16l75 42v84l-75 42-75-42V58z" stroke-width="1.6"/>';
+      text = '<text x="100" y="52" font-size="16" font-weight="800" letter-spacing="3" text-anchor="middle">' + name + '</text><text x="100" y="160" font-size="11" font-weight="700" letter-spacing="2" text-anchor="middle">' + word + '</text>';
+    } else if (reg.shape === "rect") {
+      frame = '<rect x="8" y="22" width="184" height="156" rx="16" stroke-width="5"/><rect x="17" y="31" width="166" height="138" rx="10" stroke-width="1.6"/>';
+      text = '<text x="100" y="56" font-size="15" font-weight="800" letter-spacing="3" text-anchor="middle">' + name + '</text><text x="100" y="161" font-size="11" font-weight="700" letter-spacing="2" text-anchor="middle">' + word + '</text>';
+    } else {
+      frame = '<path d="M24 22h152a14 14 0 0 0 14 14v128a14 14 0 0 0-14 14H24a14 14 0 0 0-14-14V36a14 14 0 0 0 14-14z" stroke-width="5"/><path d="M30 32h140v136H30z" stroke-width="1.4" stroke-dasharray="2 4"/>';
+      text = '<text x="100" y="58" font-size="14" font-weight="800" letter-spacing="3" text-anchor="middle">' + name + '</text><text x="100" y="160" font-size="11" font-weight="700" letter-spacing="2" text-anchor="middle">' + word + '</text>';
     }
-    function wall(x, y) { return x <= 0 || y <= 0 || x >= N || y >= N || mir[key(x, y)]; }
-    var used = {}, loops = [];
-    function seg(a, b) { return a[0] < b[0] || (a[0] === b[0] && a[1] < b[1]) ? key(a[0], a[1]) + ">" + key(b[0], b[1]) : key(b[0], b[1]) + ">" + key(a[0], a[1]); }
-    for (x = 1; x < N; x++) for (y = 0; y <= N; y++) {
-      if ((x + y) % 2 === 0) continue;
-      [[1, 1], [1, -1], [-1, 1], [-1, -1]].forEach(function (d0) {
-        var p = [x, y], q = [x + d0[0], y + d0[1]];
-        if (q[0] < 0 || q[1] < 0 || q[0] > N || q[1] > N) return;
-        if (used[seg(p, q)]) return;
-        var pts = [], dx = d0[0], dy = d0[1], cx = x, cy = y, guard = 0;
-        do {
-          pts.push([cx, cy]);
-          var nx = cx + dx, ny = cy + dy;
-          used[seg([cx, cy], [nx, ny])] = 1;
-          cx = nx; cy = ny;
-          if (wall(cx, cy)) { if (cy % 2 === 0) dy = -dy; else dx = -dx; }
-        } while (!(cx === x && cy === y && dx === d0[0] && dy === d0[1]) && ++guard < 4000);
-        if (pts.length > 2) loops.push(pts);
-      });
-    }
-    // straight diagonals where the line passes through, smooth loops where it turns back (quadratic corners)
-    var paths = loops.map(function (pts) {
-      var out = [], L = pts.length;
-      for (var i = 0; i < L; i++) {
-        var a = pts[i], b = pts[(i + 1) % L], c = pts[(i + 2) % L];
-        var m0 = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], m1 = [(b[0] + c[0]) / 2, (b[1] + c[1]) / 2];
-        var turn = (b[0] - a[0]) !== (c[0] - b[0]) || (b[1] - a[1]) !== (c[1] - b[1]);
-        // at a turn, push the control point out so the loop is round, not pointed
-        var cx = b[0], cy = b[1];
-        if (turn) { var mx = (m0[0] + m1[0]) / 2, my = (m0[1] + m1[1]) / 2; cx = mx + (b[0] - mx) * 1.9; cy = my + (b[1] - my) * 1.9; }
-        for (var k = 0; k < 6; k++) {
-          var t = k / 6, it = 1 - t;
-          out.push([it * it * m0[0] + 2 * it * t * cx + t * t * m1[0], it * it * m0[1] + 2 * it * t * cy + t * t * m1[1]]);
-        }
-      }
-      out.push(out[0]);
-      return out;
-    });
-    var dots = [];
-    for (var i = 0; i < n; i++) for (var j = 0; j < n; j++) dots.push([2 * i + 1, 2 * j + 1]);
-    return { n: n, N: N, paths: paths, dots: dots };
+    var date = '<rect x="52" y="124" width="96" height="17" rx="2" stroke-width="1.6"/><text x="100" y="137" font-size="11" font-weight="700" letter-spacing="1.5" text-anchor="middle" stroke="none" fill="' + reg.ink + '">' + today + '</text>';
+    return '<svg viewBox="0 0 200 200"><defs>' + arcs + '</defs><g filter="url(#jhInk)" fill="none" stroke="' + reg.ink + '" stroke-linecap="round" stroke-linejoin="round">' + frame +
+      '<g transform="translate(70 60)" stroke-width="2.4">' + ICONS[reg.icon] + '</g>' + date +
+      '<g fill="' + reg.ink + '" stroke="none" font-family="Plus Jakarta Sans,system-ui,sans-serif">' + text + '</g></g></svg>';
   }
+  // one shared ink filter: wobbly edges and speckled, uneven ink
+  var defs = document.createElement("div");
+  defs.innerHTML = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="jhInk" x="-5%" y="-5%" width="110%" height="110%">' +
+    '<feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="2.6" result="d"/>' +
+    '<feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="2" seed="11" result="s"/><feColorMatrix in="s" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.6 1.9" result="m"/>' +
+    '<feComposite in="d" in2="m" operator="in"/></filter></svg>';
+  document.body.appendChild(defs.firstChild);
 
-  function toPx(k) {           // grid units -> canvas pixels, diamond orientation
-    var u = W * 0.8 / k.N, c = W / 2, h = k.N / 2;
-    return function (p) { return [c + (p[0] - h) * u, c + (p[1] - h) * u]; };
-  }
-  function prep(k) {
-    var f = toPx(k);
-    k.px = k.paths.map(function (pts) { return pts.map(f); });
-    k.dpx = k.dots.map(f);
-    k.u = W * 0.8 / k.N;
-  }
-
-  function resize() {
-    var r = cv.getBoundingClientRect(); W = Math.max(200, Math.round(r.width));
-    DPR = Math.min(2, window.devicePixelRatio || 1);
-    cv.width = W * DPR; cv.height = W * DPR;
-    if (kol) prep(kol); if (prevKol) prep(prevKol);
-  }
-
-  function rgba(hex, a) { var v = parseInt(hex.slice(1), 16); return "rgba(" + (v >> 16) + "," + (v >> 8 & 255) + "," + (v & 255) + "," + a + ")"; }
-
-  function drawKolam(k, reg, prog, alpha, t) {
-    if (alpha <= 0) return;
-    var dp = Math.min(1, prog.dots), lp = prog.line;
-    // dots (pulli)
-    k.dpx.forEach(function (d, i) {
-      var delay = (i % k.n + Math.floor(i / k.n)) / (2 * k.n), a = Math.max(0, Math.min(1, (dp - delay * .6) / .4));
-      if (a <= 0) return;
-      var dm = Math.hypot(d[0] - mouse.x, d[1] - mouse.y), near = Math.max(0, 1 - dm / 90) * mouse.a;
-      var r = (k.u * .12 + near * k.u * .16) * (0.6 + .4 * a);
-      ctx.fillStyle = rgba(reg.c2, alpha * a * (.55 + near * .45));
-      ctx.beginPath(); ctx.arc(d[0], d[1], r, 0, 6.283); ctx.fill();
-      if (near > .05) { ctx.fillStyle = rgba(reg.c, alpha * near * .25); ctx.beginPath(); ctx.arc(d[0], d[1], r * 3, 0, 6.283); ctx.fill(); }
-    });
-    if (lp <= 0) return;
-    var lw = Math.max(1.6, k.u * .06);
-    k.px.forEach(function (pts, li) {
-      var m = Math.max(2, Math.floor(pts.length * lp));
-      // glow + core, drawn as one path each
-      for (var pass = 0; pass < 2; pass++) {
-        ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
-        for (var i = 1; i < m; i++) ctx.lineTo(pts[i][0], pts[i][1]);
-        if (pass === 0) { ctx.strokeStyle = rgba(reg.c, alpha * .16); ctx.lineWidth = lw * 4.2; }
-        else { ctx.strokeStyle = rgba(li % 3 === 1 ? reg.c2 : reg.c, alpha * .95); ctx.lineWidth = lw; }
-        ctx.stroke();
-      }
-      // pen tip while drawing
-      if (lp < 1) {
-        var tip = pts[m - 1];
-        var g = ctx.createRadialGradient(tip[0], tip[1], 0, tip[0], tip[1], lw * 6);
-        g.addColorStop(0, rgba("#ffffff", alpha * .9)); g.addColorStop(.3, rgba(reg.c, alpha * .6)); g.addColorStop(1, rgba(reg.c, 0));
-        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(tip[0], tip[1], lw * 6, 0, 6.283); ctx.fill();
-      }
-      // a light that runs along the finished kolam
-      if (lp >= 1 && !reduce) {
-        var L = pts.length, s = Math.floor(((t / 2600 + li * .37) % 1) * L), span = Math.floor(L * .08);
-        ctx.beginPath();
-        for (var j = 0; j < span; j++) { var q = pts[(s + j) % L]; if (j === 0) ctx.moveTo(q[0], q[1]); else ctx.lineTo(q[0], q[1]); }
-        ctx.strokeStyle = rgba("#fff6e0", alpha * .55); ctx.lineWidth = lw * 1.1; ctx.stroke();
-      }
-    });
-  }
-
-  function ease(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
-
-  function frame(now) {
-    raf = 0;
-    if (!running) return;
-    var t = now - t0;
-    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    ctx.clearRect(0, 0, W, W);
-    // soft halo at the centre and under the pointer
-    var reg = REG[cur];
-    var hg = ctx.createRadialGradient(W / 2, W / 2, 0, W / 2, W / 2, W * .5);
-    hg.addColorStop(0, rgba(reg.c, .10)); hg.addColorStop(1, rgba(reg.c, 0));
-    ctx.fillStyle = hg; ctx.fillRect(0, 0, W, W);
-    mouse.a += ((mouse.x > -1e3 ? 1 : 0) - mouse.a) * .08;
-    if (mouse.a > .02) {
-      var mg = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, 110);
-      mg.addColorStop(0, rgba(reg.c, .16 * mouse.a)); mg.addColorStop(1, rgba(reg.c, 0));
-      ctx.fillStyle = mg; ctx.fillRect(0, 0, W, W);
-    }
-    ctx.globalCompositeOperation = "lighter";
-    ctx.lineCap = "round"; ctx.lineJoin = "round";
-    // slow turn of the whole drawing
-    var rot = reduce ? 0 : Math.sin(now / 9000) * .035;
-    ctx.translate(W / 2, W / 2); ctx.rotate(rot); ctx.translate(-W / 2, -W / 2);
-    if (prevKol && t < FADE_T) drawKolam(prevKol, REG[(cur - 1 + REG.length) % REG.length], { dots: 1, line: 1 }, 1 - t / FADE_T, now);
-    var dots = reduce ? 1 : t / DOTS_T, line = reduce ? 1 : ease(Math.max(0, Math.min(1, (t - DOTS_T * .7) / DRAW_T)));
-    drawKolam(kol, reg, { dots: dots, line: line }, 1, now);
-    ctx.globalCompositeOperation = "source-over";
-    if (!reduce && t > CYCLE) next();
-    if (running) raf = requestAnimationFrame(frame);
-  }
-
-  var hello = document.getElementById("jhHello"), hw = document.getElementById("jhW"), hs = document.getElementById("jhS"), hr = document.getElementById("jhR");
-  function setRegion(i, instant) {
-    var reg = REG[i];
+  var hello = document.getElementById("jhHello"), hw = document.getElementById("jhW"), hs = document.getElementById("jhS"), hr = document.getElementById("jhR"), pn = document.getElementById("jhPn"), pp = document.getElementById("jhPP");
+  var cur = -1, pageNo = 1, timer = null, running = false;
+  function setText(reg, instant) {
     hero.style.setProperty("--acc", reg.c); hero.style.setProperty("--acc2", reg.c2);
-    function text() { hw.textContent = reg.w; hw.lang = reg.lang; hs.textContent = reg.s; hr.textContent = "In the colours of " + reg.r; }
-    if (instant) text();
-    else { hello.classList.add("swap"); setTimeout(function () { text(); hello.classList.remove("swap"); }, 450); }
+    function t() { hw.textContent = reg.w; hw.lang = reg.lang; hs.textContent = reg.s; hr.textContent = "Stamped in " + reg.r; }
+    if (instant) t(); else { hello.classList.add("swap"); setTimeout(function () { t(); hello.classList.remove("swap"); }, 450); }
   }
-  function next() {
+  function place(i, animate) {
+    var reg = REG[i], sl = SLOTS[i], el = document.createElement("div");
+    el.className = "jh-st"; el.style.left = sl[0] + "%"; el.style.top = sl[1] + "%";
+    el.style.setProperty("--r", (sl[2] + (Math.random() * 6 - 3)).toFixed(1) + "deg");
+    el.innerHTML = stamp(reg, i);
+    page.appendChild(el);
+    if (animate) {
+      el.classList.add("in");
+      setTimeout(function () { page.classList.remove("jh-pg-thump"); void page.offsetWidth; page.classList.add("jh-pg-thump"); }, 330);
+    }
+  }
+  function next(first) {
     cur = (cur + 1) % REG.length;
-    prevKol = kol; kol = buildKolam(REG[cur].n, REG[cur].seed); prep(kol);
-    t0 = performance.now(); setRegion(cur);
+    if (cur === 0 && !first) {
+      // page full: clear it with a page turn, then start again
+      page.querySelectorAll(".jh-st").forEach(function (s) { s.classList.add("out"); });
+      pp.classList.add("wipe");
+      setTimeout(function () { page.querySelectorAll(".jh-st").forEach(function (s) { s.remove(); }); pp.classList.remove("wipe"); pn.textContent = "Page " + (++pageNo); place(0, true); }, 800);
+    } else place(cur, !first || true);
+    setText(REG[cur], first);
   }
-  function start() { if (running || !visible) return; running = true; t0 = performance.now() - (t0 ? 0 : 0); raf = requestAnimationFrame(frame); }
-  function stop() { running = false; if (raf) cancelAnimationFrame(raf); raf = 0; }
-
-  cv.addEventListener("pointermove", function (e) { var r = cv.getBoundingClientRect(); mouse.x = (e.clientX - r.left) * W / r.width; mouse.y = (e.clientY - r.top) * W / r.height; });
-  cv.addEventListener("pointerleave", function () { mouse.x = mouse.y = -1e4; });
-
-  resize();
-  kol = buildKolam(REG[0].n, REG[0].seed); prep(kol); setRegion(0, true);
-  t0 = performance.now();
-  var ro = window.ResizeObserver ? new ResizeObserver(function () { resize(); if (!running) frame(performance.now()); }) : null;
-  if (ro) ro.observe(cv); else addEventListener("resize", resize);
-  if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; if (visible) start(); else stop(); }).observe(cv);
-  document.addEventListener("visibilitychange", function () { if (document.hidden) stop(); else { visible = true; start(); } });
-  start();
-  window.__jh = { go: function (i) { cur = (i - 1 + REG.length) % REG.length; next(); }, at: function (ms) { t0 = performance.now() - ms; } };
+  function loop() { clearTimeout(timer); if (running) timer = setTimeout(function () { next(); loop(); }, STEP); }
+  function start() { if (running) return; running = true; loop(); }
+  function stop() { running = false; clearTimeout(timer); }
+  if (reduce) { REG.forEach(function (r, i) { place(i, false); }); cur = 0; setText(REG[0], true); return; }
+  next(true);
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { if (e[0].isIntersecting && !document.hidden) start(); else stop(); }).observe(pp);
+  else start();
+  document.addEventListener("visibilitychange", function () { if (document.hidden) stop(); else start(); });
+  window.__jh = { fill: function (n) { stop(); while (cur < n - 1) next(); }, next: next };
 })();

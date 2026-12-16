@@ -356,7 +356,7 @@ box-shadow:calc(var(--t)*.25) calc(var(--t)*.2) 0 #f4ecd8,calc(var(--t)*.5) calc
 @media(max-width:900px){.hc{grid-template-columns:1fr;padding:28px 20px 22px;text-align:center}.hc p{margin-left:auto;margin-right:auto}.hc .cmbtn{justify-content:center}.hc-shelf{height:300px}.hc-b{width:170px;margin-left:-85px}}
 @media(prefers-reduced-motion:reduce){.hc-b{transition:none}}
 </style>
-<link rel="stylesheet" href="css/home-hero.css?v=2">
+<link rel="stylesheet" href="css/home-hero.css?v=3">
 </head>
 <body>
 <div class="top"><div class="wrap">
@@ -382,8 +382,11 @@ box-shadow:calc(var(--t)*.25) calc(var(--t)*.2) 0 #f4ecd8,calc(var(--t)*.5) calc
     <ul class="jh-trust"><li><svg viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7"/></svg>Tailor-made itineraries</li><li><svg viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7"/></svg>Private &amp; small groups</li><li><svg viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7"/></svg>Transfers and trains arranged</li><li><svg viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7"/></svg>Hidden gems, real local culture</li></ul>
    </div>
    <figure class="jh-art">
-    <canvas id="jhK" aria-hidden="true"></canvas>
-    <figcaption><i></i><span>Every dawn in South India, families draw a <b>kolam</b> at the door to welcome guests. This one is drawn for you.<span class="jh-reg" id="jhR">In the colours of Delhi</span></span></figcaption>
+    <div class="jh-pp" id="jhPP" aria-hidden="true">
+     <div class="jh-cover"></div>
+     <div class="jh-page" id="jhPage"><div class="jh-ph"><span>Arrivals</span><span id="jhPn">Page 1</span></div></div>
+    </div>
+    <figcaption><i></i><span>Every hello is a stamp in your passport. <b>Start collecting yours</b> across India.<span class="jh-reg" id="jhR">Stamped in Delhi</span></span></figcaption>
    </figure>
   </div>
   <form class="jh-pass" id="sf" role="search" aria-label="Find a journey">
@@ -565,7 +568,7 @@ document.querySelectorAll(".car").forEach(c=>{const t=c.querySelector(".track"),
 <script src="js/reviews.js?v=20261216c"></script>
 <script src="js/site.js?v=20261216q"></script>
 <script src="js/world-clocks.js?v=1" defer></script>
-<script src="js/home-hero.js?v=2" defer></script>
+<script src="js/home-hero.js?v=3" defer></script>
 <script src="js/translate.js?v=20261215b"></script>
 <script>(function(){var g=document.getElementById('gal'),a=document.getElementById('galprev'),b=document.getElementById('galnext');if(!g||!a)return;function st(){a.disabled=g.scrollLeft<4;b.disabled=g.scrollLeft+g.clientWidth>=g.scrollWidth-4}function go(d){g.scrollBy({left:d*g.clientWidth*.85,behavior:'smooth'})}a.onclick=function(){go(-1)};b.onclick=function(){go(1)};g.addEventListener('scroll',st,{passive:true});addEventListener('resize',st);g.addEventListener('contextmenu',function(e){if(e.target.tagName==='IMG')e.preventDefault()});g.addEventListener('dragstart',function(e){e.preventDefault()});st()})()</script>
 <script id="hc-js">(function(){var sh=document.getElementById('hcShelf');if(!sh)return;var B=[].slice.call(sh.children),n=B.length,a=0,timer=null,
