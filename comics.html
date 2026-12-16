@@ -351,6 +351,28 @@ body,.top,.lmenu,.book,.blk,.pk,.ct{transition:background-color .25s,color .25s,
 @media(max-width:860px){.cmx{padding-top:116px}.cmx-grid{grid-template-columns:repeat(3,1fr);gap:16px 12px}.cp,.cp:nth-child(even){height:180px;margin-top:0}.cp:nth-child(n+4){margin-top:6px}.cap{font-size:10.5px;padding:3px 6px}.cmx-fam{grid-template-columns:repeat(2,1fr)}.cmx-fam li:nth-child(3){border-left:0}.cmx-fam li:nth-child(n+3){border-top:1px solid rgba(247,242,231,.12)}}
 @media(prefers-reduced-motion:reduce){.cp,.cmx-rise{animation:none}}
 </style>
+<style>
+/* Comics 3D: books in the list, flipping panels in the hero */
+.cgrid{gap:30px 26px}
+.cm{perspective:1200px;overflow:visible!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:6px 6px 0!important}
+.cm .cv{overflow:visible!important;border-radius:2px 7px 7px 2px!important;transform-style:preserve-3d;transform:rotateY(-28deg);transform-origin:40% 50%;transition:transform .55s cubic-bezier(.2,.9,.3,1);background:transparent!important}
+.cm .cv img{position:relative;border-radius:2px 7px 7px 2px;transition:box-shadow .55s!important;transform:none!important;box-shadow:calc(var(--t) * 0.143) calc(var(--t) * 0.143) 0 #fffaf0,calc(var(--t) * 0.286) calc(var(--t) * 0.286) 0 #e4dac2,calc(var(--t) * 0.429) calc(var(--t) * 0.429) 0 #fffaf0,calc(var(--t) * 0.571) calc(var(--t) * 0.571) 0 #e4dac2,calc(var(--t) * 0.714) calc(var(--t) * 0.714) 0 #fffaf0,calc(var(--t) * 0.857) calc(var(--t) * 0.857) 0 #e4dac2,var(--t) var(--t) 0 #3a2a10}
+.cm .cv .pgs{transform:translateZ(1px)}
+.cm .cv{margin-bottom:calc(var(--t) + 8px)}
+.cm .cv:hover,.cm .cv:focus-visible{transform:rotateY(-3deg) translateY(-8px)}
+.cm .cv:hover img,.cm .cv:focus-visible img{box-shadow:calc(var(--t) * 0.143) calc(var(--t) * 0.143) 0 #fffaf0,calc(var(--t) * 0.286) calc(var(--t) * 0.286) 0 #e4dac2,calc(var(--t) * 0.429) calc(var(--t) * 0.429) 0 #fffaf0,calc(var(--t) * 0.571) calc(var(--t) * 0.571) 0 #e4dac2,calc(var(--t) * 0.714) calc(var(--t) * 0.714) 0 #fffaf0,calc(var(--t) * 0.857) calc(var(--t) * 0.857) 0 #e4dac2,var(--t) var(--t) 0 #3a2a10}
+@supports (animation-timeline:view()){
+ .cm .cv{animation:bookin linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+ .cm .cv:hover,.cm .cv:focus-visible{animation:none}
+}
+@keyframes bookin{from{transform:rotateY(-75deg) translateX(-30px);opacity:0}to{transform:rotateY(-28deg);opacity:1}}
+.cmx-grid{perspective:1400px;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .4s ease-out}
+.cp{transform-origin:50% 0;backface-visibility:hidden}
+@keyframes cmxdrop{0%{opacity:0;transform:perspective(900px) rotateX(-80deg) rotate(var(--r))}70%{opacity:1}100%{opacity:1;transform:perspective(900px) rotateX(0) rotate(var(--r))}}
+.cp:hover,.cp:focus-visible{transform:perspective(900px) translateZ(30px) rotate(0) translate(-2px,-2px)}
+@media(prefers-reduced-motion:reduce){.cm .cv,.cm .cv:hover{animation:none!important;transition:none}.cmx-grid{transform:none!important}}
+@media(max-width:640px){.cgrid{gap:24px 18px}.cm .cv{transform:rotateY(-22deg)}}
+</style>
 </head>
 <body>
 <div class="top"><div class="wrap">
@@ -434,7 +456,7 @@ function drawC(){const q=$("#fq").value.trim().toLowerCase(),cat=$("#fcat").valu
  const pages=Math.max(1,Math.ceil(a.length/PER));cp=Math.min(cp,pages);
  $("#cg").innerHTML=a.slice((cp-1)*PER,cp*PER).map(c=>{const r=c.pdf?'href="'+esc(c.pdf)+'" target="_blank" rel="noopener"':'href="#soon" data-soon="'+esc(c.title)+' (PDF)"',d=c.pdf?'href="'+esc(c.pdf)+'" download':'href="#soon" data-soon="'+esc(c.title)+' (PDF download)"';
   const act=c.pdf?'<a '+r+'>'+EYE+'Read PDF</a><a class="db" '+d+'>'+DL+'Download PDF</a>':'<a '+r+'>Coming soon</a>';
-  return '<div class="cm"><a class="cv" '+r+'><img src="'+esc(c.cover)+'" alt="'+esc(c.title)+' comic cover" loading="lazy" onerror="this.parentNode.classList.add(\'nocv\');this.remove()">'+(c.pages>0?'<span class="pgs">'+c.pages+' Pages</span>':'')+'<span class="cvt">'+esc(c.title)+'</span></a><b class="cname">'+esc(c.title)+'</b><div class="cb2">'+act+'</div></div>'}).join("")||'<div class="none2">No comics match your search.</div>';
+  return '<div class="cm" style="--t:'+(4+c.pages*.6).toFixed(1)+'px"><a class="cv" '+r+'><img src="'+esc(c.cover)+'" alt="'+esc(c.title)+' comic cover" loading="lazy" onerror="this.parentNode.classList.add(\'nocv\');this.remove()">'+(c.pages>0?'<span class="pgs">'+c.pages+' Pages</span>':'')+'<span class="cvt">'+esc(c.title)+'</span></a><b class="cname">'+esc(c.title)+'</b><div class="cb2">'+act+'</div></div>'}).join("")||'<div class="none2">No comics match your search.</div>';
  pager($("#cpg"),pages,cp,n=>{cp=n;drawC();$("#browse").scrollIntoView()})}
 ["fcat","flang","fsort","fq"].forEach(i=>$("#"+i).addEventListener("input",()=>{cp=1;drawC()}));drawC();
 
@@ -460,5 +482,6 @@ document.querySelectorAll(".car").forEach(c=>{const t=c.querySelector(".track"),
 <script src="js/site.js?v=20261216b"></script>
 <script src="js/translate.js?v=20261215b"></script>
 <script>document.querySelectorAll('.cmx-fam a[data-cat]').forEach(a=>a.addEventListener('click',()=>{const s=document.getElementById('fcat');if(s){s.value=a.dataset.cat;s.dispatchEvent(new Event('input'))}}))</script>
+<script>(function(){var g=document.querySelector('.cmx-grid'),pg=document.querySelector('.cmx-page');if(!g||!pg||matchMedia('(prefers-reduced-motion:reduce)').matches||!matchMedia('(hover:hover)').matches)return;pg.addEventListener('pointermove',function(e){var b=pg.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;g.style.setProperty('--ry',(x*8).toFixed(2)+'deg');g.style.setProperty('--rx',(-y*6).toFixed(2)+'deg')});pg.addEventListener('pointerleave',function(){g.style.setProperty('--ry','0deg');g.style.setProperty('--rx','0deg')})})()</script>
 </body>
 </html>
