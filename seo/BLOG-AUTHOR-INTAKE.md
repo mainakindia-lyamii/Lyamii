@@ -34,3 +34,6 @@ Replace the byline and author schema, add an author block, remove `noindex`, re-
 | 17 | [Varanasi: A City That Made Me Reflect](varanasi-a-city-that-made-me-reflect.html) | Camille Laurent | |
 | 18 | [Rajasthan Was More Than I Ever Imagined](rajasthan-more-than-i-imagined.html) | Oliver Bennett | |
 | 19 | [My First 48 Hours in India](my-first-48-hours-in-india.html) | Elena Conti | |
+
+## Update 16 Dec 2026
+Five stories were rewritten as practical guides credited to **Lyamii Editorial Team** (no invented people or experiences), made indexable and added to the sitemap: India travel guide for first-time visitors, street food, trains, Holi, Rajasthan. The other 14 stay `noindex` and fictional-labelled until a real author is attached or they get the same rewrite.
