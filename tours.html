@@ -287,6 +287,63 @@ body,.top,.lmenu,.book,.blk,.pk,.ct{transition:background-color .25s,color .25s,
 <meta name="apple-mobile-web-app-title" content="Lyamii">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <script src="js/pwa.js?v=20261216q" defer></script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+/* Tours hero: a 3D map that draws every route */
+.trh{--serif:'Cormorant Garamond',Georgia,serif;position:relative;background:radial-gradient(ellipse 60% 70% at 72% 55%,#1f3b28 0%,#12251a 55%,#0b170f 100%);color:#F7F2E7;padding:118px 0 0;overflow:hidden}
+.trh-in{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:30px;align-items:center}
+.trh-crumb{display:block;padding:0;margin:0 0 18px;font-size:13px;color:rgba(247,242,231,.6)}
+.trh-crumb a{text-decoration:underline;text-underline-offset:3px}
+.trh h1{font-family:var(--serif);font-weight:500;font-size:clamp(40px,5vw,72px);line-height:1.02;letter-spacing:-.01em;margin:0 0 20px;color:#F7F2E7}
+.trh h1 span{display:block;font-style:italic;color:#D9B56A}
+.trh-copy p{max-width:500px;margin:0 0 28px;font-size:17px;line-height:1.65;color:rgba(247,242,231,.78)}
+.trh-row{display:flex;gap:14px;flex-wrap:wrap}
+.trh .btn.o{border:1px solid rgba(247,242,231,.55);color:#F7F2E7;background:transparent}
+.trh .btn.o:hover{background:#F7F2E7;color:#12251a}
+.trh-stage{position:relative;padding:0 0 150px;min-height:600px}
+.trh-view{perspective:1500px;overflow:hidden;padding:30px 0;-webkit-mask-image:radial-gradient(ellipse 54% 50% at 50% 50%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 54% 50% at 50% 50%,#000 55%,transparent 100%)}
+.trh-map{position:relative;width:min(100%,470px);aspect-ratio:352/360;margin:0 auto;transform-style:preserve-3d;transform:rotateX(calc(40deg + var(--tx,0deg))) rotateZ(calc(-12deg + var(--tz,0deg)));transition:transform .5s ease-out;animation:trin 1.6s cubic-bezier(.2,.9,.3,1) .2s backwards}
+.tr-l{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+.tr-top{filter:drop-shadow(0 0 18px rgba(217,181,106,.18))}
+#trOn .rt{fill:none;stroke:#F3D58A;stroke-linecap:round;stroke-linejoin:round;filter:url(#trGlow);stroke-dasharray:1;stroke-dashoffset:1;animation:trdraw 1.6s cubic-bezier(.45,0,.2,1) forwards}
+#trOn .st{transform-box:fill-box;transform-origin:center;animation:trpop .4s cubic-bezier(.2,1.6,.4,1) backwards}
+#trOn text{font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;fill:#F7F2E7;paint-order:stroke;stroke:#0b170f;stroke-linejoin:round}
+.trh-pass{position:absolute;left:4%;bottom:10px;display:flex;width:min(440px,92%);background:#F7F2E7;color:#16201a;border-radius:10px;box-shadow:0 24px 50px rgba(0,0,0,.45);overflow:hidden;transform:rotate(-1.5deg)}
+.tp-main{flex:1;padding:14px 16px 16px;min-width:0}
+.tp-main small{display:block;font-size:11px;color:#7a5a1e;font-weight:600;letter-spacing:.02em}
+.tp-main b{display:block;font:600 23px/1.1 var(--serif);margin:2px 0 4px}
+.tp-main span{display:block;font-size:12.5px;line-height:1.4;color:#4a5048}
+.tp-main em{display:block;font-style:normal;font-size:12.5px;font-weight:700;margin-top:6px;color:#1c3524}
+.tp-stub{width:118px;flex:none;border-left:2px dashed #cdbf9c;padding:14px 12px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;background:#EFE5CC;position:relative}
+.tp-stub::before,.tp-stub::after{content:"";position:absolute;left:-9px;width:16px;height:16px;border-radius:50%;background:#12251a}
+.tp-stub::before{top:-8px}.tp-stub::after{bottom:-8px}
+.tp-stub a{font-weight:700;font-size:13px;color:#1c3524;text-decoration:underline;text-underline-offset:3px}
+.tp-nav{display:flex;gap:6px}
+.tp-nav button{width:30px;height:30px;border-radius:50%;border:1px solid #1c3524;background:transparent;color:#1c3524;font-size:15px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
+.tp-nav button#tpX{font-size:9px;letter-spacing:-1px}
+.tp-nav button:hover{background:#1c3524;color:#F7F2E7}
+.tp-bar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:#B8893A;transform-origin:left;transform:scaleX(0)}
+.tp-bar.run{animation:trbar var(--dur,4.5s) linear forwards}
+.tp-fade{animation:tpfade .45s ease both}
+.trh-c{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(8,1fr);background:rgba(4,10,6,.55);border-top:1px solid rgba(247,242,231,.1)}
+.trh-c li{border-left:1px solid rgba(247,242,231,.1)}.trh-c li:first-child{border-left:0}
+.trh-c button{all:unset;box-sizing:border-box;display:block;width:100%;height:100%;padding:14px 16px 18px;cursor:pointer;color:rgba(247,242,231,.62);font-size:12.5px;transition:background .2s}
+.trh-c button:hover,.trh-c button:focus-visible{background:rgba(247,242,231,.07)}
+.trh-c button:focus-visible{outline:3px solid #8fd16b;outline-offset:-3px}
+.trh-c b{display:block;font:500 20px/1.15 var(--serif);color:#F7F2E7}
+#trh + main .fbar{margin-top:28px}
+@keyframes trin{from{opacity:0;transform:rotateX(70deg) rotateZ(-30deg) translateY(60px)}}
+@keyframes trdraw{to{stroke-dashoffset:0}}
+@keyframes trpop{from{opacity:0;transform:scale(0)}}
+@keyframes trbar{to{transform:scaleX(1)}}
+@keyframes tpfade{from{opacity:0;transform:translateY(6px)}}
+@keyframes trrise{from{opacity:0;transform:translateY(14px)}}
+.trh-rise{animation:trrise .9s cubic-bezier(.22,1,.36,1) backwards}
+@media(max-width:1100px){.trh-c{grid-template-columns:repeat(4,1fr)}.trh-c li:nth-child(5){border-left:0}.trh-c li:nth-child(n+5){border-top:1px solid rgba(247,242,231,.1)}}
+@media(max-width:900px){.trh{padding-top:110px}.trh-in{grid-template-columns:1fr;gap:6px}.trh-stage{min-height:0;padding-bottom:0}.trh-map{width:min(92%,440px);transform:rotateX(34deg) rotateZ(-8deg)}.trh-view{-webkit-mask-image:radial-gradient(ellipse 50% 46% at 50% 50%,#000 45%,transparent 100%);mask-image:radial-gradient(ellipse 50% 46% at 50% 50%,#000 45%,transparent 100%)}.trh-pass{position:relative;left:auto;bottom:auto;margin:14px auto 0;transform:none;width:100%}}
+@media(max-width:520px){.trh-c{grid-template-columns:repeat(2,1fr)}.trh-c li:nth-child(odd){border-left:0}.trh-c li:nth-child(n+3){border-top:1px solid rgba(247,242,231,.1)}.tp-stub{width:104px}}
+@media(prefers-reduced-motion:reduce){.trh-map{transition:none!important}.trh-map,.trh-rise,#trOn .rt,#trOn .st,.tp-fade{animation:none!important}#trOn .rt{stroke-dashoffset:0}.trh-map{transition:none}}
+</style>
 </head>
 <body>
 <div class="top"><div class="wrap">
@@ -301,10 +358,35 @@ body,.top,.lmenu,.book,.blk,.pk,.ct{transition:background-color .25s,color .25s,
    <a class="btn green sm" href="login.html">Login</a>
   </nav>
  </div></div>
-<header class="phero s"><div class="wrap">
-<nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / All Tours</nav>
-<h1>All Tours</h1><p class="route">Handpicked journeys across India and Asia</p>
-</div></header>
+<header class="trh" id="trh">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="trIndia" d="M67.9 7.8 L75.7 5.8 L82.3 4.6 L88.5 6.6 L95.1 10.6 L100.7 15.6 L106.8 19.8 L114.0 23.4 L120.7 24.0 L124.1 18.6 L130.2 17.4 L137.4 21.6 L141.9 27.0 L142.4 34.8 L138.5 42.0 L133.0 48.6 L131.8 55.2 L129.1 59.4 L125.2 61.2 L124.1 65.4 L125.2 70.8 L126.3 76.2 L129.1 78.6 L134.6 78.6 L140.2 81.0 L144.6 84.6 L141.9 90.0 L140.2 94.2 L141.3 100.2 L145.2 104.4 L150.8 108.6 L155.8 112.8 L164.7 117.0 L174.7 121.2 L181.4 121.8 L189.1 125.4 L198.0 128.4 L205.8 130.6 L214.7 132.8 L222.5 133.2 L229.8 131.4 L228.6 127.8 L228.1 124.2 L228.6 119.4 L230.3 115.8 L232.0 114.6 L236.4 112.8 L238.7 115.8 L237.5 120.6 L238.1 123.6 L238.7 127.2 L244.8 129.4 L252.6 127.8 L260.4 128.6 L268.1 128.2 L273.1 127.2 L270.4 124.2 L268.4 118.8 L272.0 116.4 L277.6 114.6 L280.4 112.2 L285.9 108.0 L294.8 102.0 L301.0 98.4 L309.3 98.4 L316.5 100.2 L322.1 106.2 L326.6 110.4 L331.6 111.6 L332.1 115.2 L328.8 119.4 L323.8 122.4 L317.1 123.6 L311.5 127.2 L307.6 131.4 L305.4 136.8 L302.1 143.4 L301.5 148.8 L297.6 154.8 L296.0 159.6 L292.1 165.0 L288.7 169.2 L287.1 174.6 L284.3 180.6 L282.0 186.0 L276.5 180.6 L275.4 173.4 L272.0 174.0 L266.5 174.6 L263.1 168.6 L263.1 161.4 L268.1 160.2 L273.1 157.2 L275.4 152.4 L272.6 150.0 L267.6 148.2 L259.2 148.2 L251.5 147.6 L248.7 146.4 L248.7 139.8 L248.7 136.8 L244.2 135.6 L239.8 133.8 L235.3 133.8 L234.2 137.4 L233.1 142.2 L231.4 147.0 L233.1 151.2 L229.8 155.4 L232.0 159.6 L236.4 160.2 L235.9 165.0 L237.5 169.8 L237.0 174.6 L235.9 179.4 L238.7 183.0 L239.8 187.8 L237.0 190.8 L231.4 191.4 L228.1 190.2 L223.1 190.8 L217.5 192.6 L215.8 197.4 L215.3 201.6 L213.6 205.8 L209.2 211.4 L204.2 212.9 L199.2 216.0 L195.3 218.4 L190.3 223.2 L184.7 229.8 L178.6 234.6 L175.2 237.6 L169.1 242.4 L165.2 246.6 L164.7 250.8 L159.1 255.0 L152.4 257.4 L148.5 261.0 L143.5 263.4 L140.2 267.6 L140.2 273.6 L140.7 280.2 L141.9 285.6 L142.4 292.2 L141.3 298.8 L138.0 306.6 L137.4 313.2 L137.4 319.2 L137.4 326.4 L133.0 328.2 L129.1 331.8 L130.2 337.2 L132.6 339.4 L126.8 340.2 L121.3 343.2 L117.9 345.0 L113.5 349.8 L111.9 353.4 L105.7 349.8 L103.5 344.4 L100.1 340.8 L97.4 334.8 L96.5 329.4 L94.6 323.4 L91.2 315.6 L86.8 307.2 L82.9 300.6 L81.2 295.2 L79.6 288.6 L76.8 280.8 L73.4 272.4 L71.2 265.8 L69.5 261.6 L66.8 254.4 L64.5 246.0 L62.9 238.8 L60.6 230.4 L58.7 222.6 L59.0 216.0 L58.4 208.8 L58.4 201.6 L59.0 195.6 L56.7 189.0 L55.6 183.0 L52.3 186.6 L51.2 192.6 L45.6 198.0 L39.5 201.4 L34.7 200.6 L30.9 200.4 L27.8 195.6 L23.4 190.2 L19.5 186.0 L16.7 181.2 L23.4 180.6 L30.0 176.4 L28.9 174.2 L24.5 175.0 L20.0 175.8 L15.6 173.4 L12.8 171.6 L9.5 166.8 L7.8 163.8 L12.8 159.0 L20.6 158.4 L27.3 153.0 L28.9 144.6 L28.4 136.2 L30.0 127.8 L31.2 118.8 L38.4 113.4 L47.3 107.4 L56.2 102.6 L64.5 97.8 L71.2 91.2 L74.0 84.6 L78.4 78.6 L79.0 71.4 L82.9 66.6 L84.0 61.8 L80.1 58.2 L77.3 55.8 L67.9 54.6 L65.6 49.2 L66.2 43.8 L62.9 37.8 L60.6 31.2 L59.0 25.2 L62.3 20.4 L66.2 15.0 L67.3 10.8Z"/>
+<filter id="trGlow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg>
+<div class="wrap trh-in">
+<div class="trh-copy">
+<nav class="trh-crumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / All Tours</nav>
+<h1 class="trh-rise" style="animation-delay:.1s">Draw your India, <span>one route at a time.</span></h1>
+<p class="trh-rise" style="animation-delay:.25s">37 handpicked tours: 30 across India, plus Nepal, Bhutan, Sri Lanka, Japan, Thailand, South Korea and Bali. Watch each route draw itself on the map, then pick the one that feels like yours.</p>
+<div class="trh-row trh-rise" style="animation-delay:.4s"><a class="btn green" href="#fb">Browse all tours</a><button class="btn o" type="button" data-enq>Plan a custom trip</button></div>
+</div>
+<div class="trh-stage" id="trStage">
+<div class="trh-view"><div class="trh-map" id="trMap">
+<svg class="tr-l" viewBox="-14 -12 352 360" style="transform:translateZ(-16px)" aria-hidden="true"><use href="#trIndia" fill="#06100a"/></svg><svg class="tr-l" viewBox="-14 -12 352 360" style="transform:translateZ(-13px)" aria-hidden="true"><use href="#trIndia" fill="#0a170f"/></svg><svg class="tr-l" viewBox="-14 -12 352 360" style="transform:translateZ(-10px)" aria-hidden="true"><use href="#trIndia" fill="#0d1d13"/></svg><svg class="tr-l" viewBox="-14 -12 352 360" style="transform:translateZ(-7px)" aria-hidden="true"><use href="#trIndia" fill="#102417"/></svg><svg class="tr-l" viewBox="-14 -12 352 360" style="transform:translateZ(-4px)" aria-hidden="true"><use href="#trIndia" fill="#132a1b"/></svg><svg class="tr-l" viewBox="-14 -12 352 360" style="transform:translateZ(-2px)" aria-hidden="true"><use href="#trIndia" fill="#7a5a1e"/></svg>
+<svg class="tr-l tr-top" viewBox="-14 -12 352 360" aria-hidden="true">
+<use id="trOut" href="#trIndia" fill="#1c3524" stroke="#D9B56A" stroke-width="1.6" stroke-linejoin="round"/>
+<g class="tr-grat" fill="none" stroke="#D9B56A" stroke-opacity=".08" stroke-width=".8"><path d="M-20 330H360"/><path d="M-20 270H360"/><path d="M-20 210H360"/><path d="M-20 150H360"/><path d="M-20 90H360"/><path d="M-20 30H360"/><path d="M28 -10V360"/><path d="M83 -10V360"/><path d="M139 -10V360"/><path d="M195 -10V360"/><path d="M250 -10V360"/><path d="M306 -10V360"/></g>
+<g id="trAll" fill="none" stroke="#D9B56A" stroke-opacity=".32" stroke-width="1.1" stroke-linecap="round"></g>
+<g id="trOn"></g>
+</svg>
+</div></div>
+<div class="trh-pass" id="trPass" aria-live="polite">
+<div class="tp-main"><small id="tpN">Tour 1 of 30</small><b id="tpT">Golden Triangle</b><span id="tpR">Delhi → Agra → Jaipur</span><em id="tpM">6 days · from €599</em></div>
+<div class="tp-stub"><a id="tpL" href="golden-triangle.html">See this tour</a><div class="tp-nav"><button type="button" id="tpP" aria-label="Previous tour">‹</button><button type="button" id="tpX" aria-label="Pause the route tour">❚❚</button><button type="button" id="tpF" aria-label="Next tour">›</button></div></div>
+<i class="tp-bar" id="tpB"></i>
+</div>
+</div>
+</div>
+<ul class="trh-c" id="trC"></ul>
+</header>
 <main class="wrap">
 <form class="fbar" id="fb" onsubmit="return false"><div class="frow">
 <div><label for="fq">Search</label><input id="fq" type="search" placeholder="Destination, city or tour name"></div>
@@ -439,5 +521,53 @@ document.querySelectorAll(".car").forEach(c=>{const t=c.querySelector(".track"),
 <script src="js/motion.js?v=20261215m"></script>
 <script src="js/site.js?v=20261216b"></script>
 <script src="js/translate.js?v=20261215b"></script>
+<script>
+(function(){
+var C={"Delhi": [108.0, 106.7], "Agra": [116.9, 123.8], "Jaipur": [92.2, 127.1], "Pushkar": [78.4, 132.1], "Jodhpur": [61.4, 135.1], "Jaisalmer": [37.9, 127.0], "Udaipur": [69.1, 155.0], "Kochi": [97.6, 330.8], "Munnar": [106.4, 328.9], "Thekkady": [107.5, 334.8], "Marari": [97.9, 334.8], "Alleppey": [98.4, 336.1], "Rishikesh": [119.8, 88.9], "Mussoorie": [117.5, 84.6], "Shimla": [107.6, 76.8], "Guwahati": [269.7, 136.3], "Shillong": [271.4, 143.0], "Cherrapunji": [269.6, 146.4], "Dawki": [272.8, 147.7], "Kaziranga": [285.6, 131.0], "Varanasi": [172.1, 146.2], "Sarnath": [172.7, 145.4], "Srinagar": [81.2, 41.0], "Gulmarg": [76.5, 41.4], "Pahalgam": [87.0, 41.8], "Sonamarg": [86.8, 38.4], "Panjim": [70.4, 264.0], "Old Goa": [71.3, 264.0], "North Goa": [69.5, 262.6], "South Goa": [71.8, 267.6], "Palolem": [72.5, 269.9], "Port Blair": [280.7, 310.6], "Havelock Island": [283.6, 306.4], "Neil Island": [284.1, 308.0], "Leh": [112.2, 40.2], "Nubra Valley": [111.9, 34.8], "Pangong Lake": [123.5, 45.0], "Chennai": [142.1, 293.0], "Mahabalipuram": [141.2, 298.6], "Pondicherry": [137.0, 306.7], "Thanjavur": [129.5, 320.5], "Madurai": [118.2, 330.8], "Rameswaram": [131.4, 338.5], "Bodh Gaya": [194.6, 153.6], "Rajgir": [199.4, 149.6], "Nalanda": [199.6, 148.3], "Kushinagar": [182.4, 129.1], "Jabalpur": [138.5, 171.8], "Kanha National Park": [145.9, 182.0], "Bandhavgarh National Park": [150.2, 165.6], "Khajuraho": [138.3, 151.8], "Bagdogra": [231.6, 129.8], "Darjeeling": [231.0, 125.5], "Pelling": [230.8, 122.4], "Gangtok": [234.9, 122.0], "Tsomgo Lake": [236.5, 121.6], "Bengaluru": [112.3, 294.4], "Mysuru": [101.7, 302.4], "Coorg": [91.7, 301.0], "Hampi": [99.7, 265.9], "Badami": [91.0, 259.0], "Ranthambore": [100.1, 137.8], "Mumbai": [59.9, 221.0], "Aurangabad": [87.2, 211.4], "Ellora": [85.4, 209.6], "Ajanta": [91.2, 203.4], "Amritsar": [82.0, 70.4], "Dharamshala": [98.1, 63.4], "McLeod Ganj": [98.1, 63.0], "Haridwar": [118.6, 90.6], "Kumarakom": [99.4, 334.6], "Varkala": [102.6, 345.2], "Manali": [107.8, 63.1], "Kaza": [117.6, 63.2], "Key": [116.9, 62.4], "Tabo": [121.1, 64.9], "Ahmedabad": [56.4, 173.8], "Bhuj": [24.1, 171.1], "Rann of Kutch": [25.6, 165.6], "Gir": [36.6, 196.6], "Diu": [38.7, 201.5], "Gwalior": [118.8, 135.4], "Orchha": [123.9, 145.8], "Sanchi": [113.9, 168.2], "Bhopal": [110.3, 170.9], "Bhubaneswar": [203.8, 206.4], "Puri": [203.9, 212.3], "Konark": [206.8, 211.3], "Chilika": [198.3, 213.4], "Kolkata": [232.1, 179.2], "Sundarbans": [238.1, 186.6], "Shantiniketan": [224.5, 165.8], "Gokarna": [75.9, 275.4], "Goa": [71.0, 265.2], "Hyderabad": [122.3, 241.3], "Warangal": [134.5, 234.4], "Ramappa": [138.4, 230.9], "Kumbhalgarh": [67.6, 148.2]},R=matchMedia('(prefers-reduced-motion:reduce)').matches,NS='http://www.w3.org/2000/svg';
+if(typeof T==='undefined')return;
+var list=T.filter(function(x){return x[1]==='India'});
+function pts(x){return x[2].replace(/&amp;/g,'&').split('→').map(function(s){return s.trim()}).map(function(n){return C[n]?{n:n,p:C[n]}:null}).filter(Boolean)}
+function d(ps){if(!ps.length)return '';var s='M'+ps[0].p[0]+' '+ps[0].p[1];for(var i=1;i<ps.length;i++){var a=ps[i-1].p,b=ps[i].p,dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy);if(L<.5)continue;var k=Math.min(.32,9/L+.12),mx=(a[0]+b[0])/2-dy*k,my=(a[1]+b[1])/2+dx*k*-1;s+=' Q'+mx.toFixed(1)+' '+my.toFixed(1)+' '+b[0]+' '+b[1]}return s}
+var all=document.getElementById('trAll'),on=document.getElementById('trOn');
+list.forEach(function(x){var e=document.createElementNS(NS,'path');e.setAttribute('d',d(pts(x)));all.appendChild(e)});
+var $=function(i){return document.getElementById(i)},i=0,timer=null,paused=false,hover=false,vis=true,DUR=6200;
+function esc(t){return String(t)}
+var first=true,gr=document.querySelector('.tr-grat'),VB=[-14,-12,352,360],cur=VB.slice(),za=0,svgs=[].slice.call(document.querySelectorAll('#trMap .tr-l'));
+function box(b){return [b[0]+b[2]/2,b[1]+b[3]/2,b[2]]}
+function zoomTo(t,wait){var from=cur.slice(),fc=box(from),tc=box(t),x0=Math.min(from[0],t[0]),y0=Math.min(from[1],t[1]),x1=Math.max(from[0]+from[2],t[0]+t[2]),y1=Math.max(from[1]+from[3],t[1]+t[3]),mw=Math.min(352,Math.max((x1-x0)*1.25,(y1-y0)*1.25*352/360)),mid=[(x0+x1)/2-mw/2,(y0+y1)/2-mw*180/352,mw,mw*360/352],far=mw>Math.max(from[2],t[2])*1.15;
+ var t0=performance.now()+(wait||0),D=R?0:(far?1700:1300);cancelAnimationFrame(za);
+ function ease(k){return k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2}
+ function lerp(a,b,k){return a.map(function(v,i){return v+(b[i]-v)*k})}
+ function f(now){var k=D?Math.max(0,Math.min(1,(now-t0)/D)):1;
+  if(far){cur=k<.45?lerp(from,mid,ease(k/.45)):lerp(mid,t,ease((k-.45)/.55))}else cur=lerp(from,t,ease(k));
+  var vs=cur.map(function(v){return v.toFixed(2)}).join(' ');svgs.forEach(function(e){e.setAttribute('viewBox',vs)});var q=cur[2]/352;$('trOut').setAttribute('stroke-width',(1.6*q).toFixed(3));all.setAttribute('stroke-width',(1.1*q).toFixed(3));gr.setAttribute('stroke-width',(.8*q).toFixed(3));
+  if(k<1)za=requestAnimationFrame(f)}
+ za=requestAnimationFrame(f);return far?1700:1300}
+function show(k){i=(k+list.length)%list.length;var x=list[i],ps=pts(x),dd=d(ps);on.innerHTML='';
+ var xs=ps.map(function(o){return o.p[0]}),ys=ps.map(function(o){return o.p[1]}),w=Math.max.apply(0,xs)-Math.min.apply(0,xs),h=Math.max.apply(0,ys)-Math.min.apply(0,ys),cx=(Math.max.apply(0,xs)+Math.min.apply(0,xs))/2,cy=(Math.max.apply(0,ys)+Math.min.apply(0,ys))/2;
+ var Z=Math.max(1,Math.min(9,90/Math.max(w,h,1)));if(Z<1.25){Z=1;cx=162;cy=168}var W0=first&&!R?1300:0,Dz=zoomTo([cx-176/Z,cy-180/Z,352/Z,360/Z],W0),lag=R?0:(W0+Dz*.6)/1000;first=false;var u=1/Z;
+ var rt=document.createElementNS(NS,'path');rt.setAttribute('class','rt');rt.setAttribute('d',dd);rt.setAttribute('pathLength','1');rt.style.strokeWidth=(3.2*u).toFixed(2);rt.style.animationDelay=lag+'s';on.appendChild(rt);
+ ps.forEach(function(s,j){if(j&&ps.slice(0,j).some(function(o){return o.n===s.n}))return;var g=document.createElementNS(NS,'g');g.setAttribute('class','st');g.style.animationDelay=(R?0:lag+.15+j*1.4/Math.max(1,ps.length-1))+'s';
+  g.innerHTML='<circle cx="'+s.p[0]+'" cy="'+s.p[1]+'" r="'+(7*u)+'" fill="#D9B56A" fill-opacity=".25"/><circle cx="'+s.p[0]+'" cy="'+s.p[1]+'" r="'+(3.2*u)+'" fill="#F7F2E7"/><text x="'+(s.p[0]+7*u)+'" y="'+(j%2?s.p[1]+14*u:s.p[1]-6*u)+'" font-size="'+(10.5*u).toFixed(2)+'" stroke-width="'+(3.2*u).toFixed(2)+'">'+s.n.replace(' National Park','')+'</text>';on.appendChild(g)});
+ if(!R&&dd){var c=document.createElementNS(NS,'circle');c.setAttribute('r',(4.5*u).toFixed(2));c.setAttribute('fill','#fff');c.setAttribute('filter','url(#trGlow)');var m=document.createElementNS(NS,'animateMotion');m.setAttribute('dur','1.6s');m.setAttribute('begin','indefinite');m.setAttribute('fill','freeze');m.setAttribute('path',dd);m.setAttribute('calcMode','spline');m.setAttribute('keyTimes','0;1');m.setAttribute('keySplines','.45 0 .2 1');c.appendChild(m);on.appendChild(c);setTimeout(function(){try{m.beginElement()}catch(e){}},lag*1000)}
+ var pm=document.querySelector('.tp-main');pm.classList.remove('tp-fade');void pm.offsetWidth;pm.classList.add('tp-fade');
+ $('tpN').textContent='India tour '+(i+1)+' of '+list.length;$('tpT').innerHTML=x[0];$('tpR').innerHTML=x[2];
+ $('tpM').textContent=x[4]+' days · '+(x[5]?'from €'+x[5].toLocaleString('en-US'):'price on request');
+ var L=$('tpL');if(x[11]){L.href=x[11];L.textContent='See this tour';L.removeAttribute('data-tour')}else{L.href='#';L.textContent='Ask about it';L.setAttribute('data-tour',x[0].replace(/&amp;/g,'&'))}
+ run()}
+function run(){clearTimeout(timer);var b=$('tpB');b.classList.remove('run');void b.offsetWidth;if(paused||hover||!vis||R)return;b.style.setProperty('--dur',DUR/1000+'s');b.classList.add('run');timer=setTimeout(function(){show(i+1)},DUR)}
+$('tpF').onclick=function(){show(i+1)};$('tpP').onclick=function(){show(i-1)};
+$('tpX').onclick=function(){paused=!paused;this.textContent=paused?'▶':'❚❚';this.setAttribute('aria-label',paused?'Play the route tour':'Pause the route tour');run()};
+if(R){paused=true;$('tpX').textContent='▶'}
+var st=$('trStage');st.addEventListener('mouseenter',function(){hover=true;run()});st.addEventListener('mouseleave',function(){hover=false;run()});
+st.addEventListener('focusin',function(){hover=true;run()});st.addEventListener('focusout',function(){hover=false;run()});
+if('IntersectionObserver' in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting;run()}).observe(st);
+if(!R&&matchMedia('(hover:hover)').matches){var mp=$('trMap');document.getElementById('trh').addEventListener('pointermove',function(e){var r=st.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;mp.style.setProperty('--tz',(x*10).toFixed(2)+'deg');mp.style.setProperty('--tx',(-y*8).toFixed(2)+'deg')})}
+var cnt={};T.forEach(function(x){cnt[x[1]]=(cnt[x[1]]||0)+1});
+$('trC').innerHTML=Object.keys(cnt).map(function(k){return '<li><button type="button" data-c="'+k+'"><b>'+(k==='Indonesia'?'Bali':k)+'</b>'+cnt[k]+(cnt[k]>1?' tours':' tour')+'</button></li>'}).join('');
+$('trC').addEventListener('click',function(e){var b=e.target.closest('button[data-c]');if(!b)return;var ch=document.querySelector('#chips [data-c="'+b.dataset.c+'"]');if(ch)ch.click();var f=document.getElementById('fb');if(f)f.scrollIntoView({behavior:R?'auto':'smooth'})});
+show(0);
+})();
+</script>
 </body>
 </html>
