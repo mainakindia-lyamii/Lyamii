@@ -4,3 +4,4 @@ private/subscribers.csv
 private/rate/*.json
 .playwright-mcp/
 *.zip
+previews/
