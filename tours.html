@@ -389,7 +389,8 @@ const cs=["All",...new Set(T.map(x=>x[1]))];let cc="All";
 const fq=$("#fq"),ft=$("#ft"),fd=$("#fd"),fb=$("#fb2"),fs=$("#fs"),tg=$("#tg"),ch=$("#chips");
 const eur=n=>"€"+n.toLocaleString("en-US");
 function chips(){ch.innerHTML=cs.map(c=>'<button type="button" class="chip'+(c===cc?" on":"")+'" data-c="'+c+'">'+c+'</button>').join("")}
-const tcard=x=>'<a class="tc'+(x[13]?' ph '+x[13]:'')+'" href="'+(x[11]||"#")+'"'+(x[11]?"":' data-tour="'+x[0]+'"')+(x[13]?'':' style="background:linear-gradient(160deg,'+x[9]+','+x[10]+')"')+'>'+(x[8]?'<span class="tag">'+x[8]+'</span>':"")+'<h3>'+x[0]+'</h3><div class="rt">'+x[2]+'</div><small>'+x[3]+'</small><div class="pf">'+(x[5]?'<span>From <b>'+(x[12]||eur(x[5]))+'</b>':'<span><b>Price on request</b>')+(x[6]?'<s>'+eur(x[6])+'</s>':"")+'</span><span class="vb">'+(x[11]?"View tour →":"Enquire →")+'</span></div></a>';
+const RO={"nepal.html":4,"bhutan.html":3,"sri-lanka.html":3,"japan.html":3,"thailand.html":3,"south-korea.html":4,"indonesia.html":3};
+const tcard=x=>'<a class="tc'+(x[13]?' ph '+x[13]:'')+'" href="'+(x[11]||"#")+'"'+(x[11]?"":' data-tour="'+x[0]+'"')+(x[13]?'':' style="background:linear-gradient(160deg,'+x[9]+','+x[10]+')"')+'>'+(x[8]?'<span class="tag">'+x[8]+'</span>':"")+'<h3>'+x[0]+'</h3><div class="rt">'+x[2]+'</div><small>'+x[3]+(RO[x[11]]?' · <b>+'+RO[x[11]]+' more routes</b>':'')+'</small><div class="pf">'+(x[5]?'<span>From <b>'+(x[12]||eur(x[5]))+'</b>':'<span><b>Price on request</b>')+(x[6]?'<s>'+eur(x[6])+'</s>':"")+'</span><span class="vb">'+(x[11]?"View tour →":"Enquire →")+'</span></div></a>';
 function show(){
  const q=fq.value.trim().toLowerCase();
  let a=T.filter(x=>{const hay=(x[0]+" "+x[1]+" "+x[2]+" "+x[7]).toLowerCase();
