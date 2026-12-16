@@ -21,8 +21,8 @@ wellness:["Wellbeing","#1f5d6e","#07161c","ring",["Solo travellers","Couples","A
 document.title=w.title+", "+w.city+" | Lyamii Experiences";
 const set=(q,v)=>{const e=document.querySelector(q);if(e)e.setAttribute(e.tagName==="LINK"?"href":"content",v)};
 set('meta[name=description]',d.intro);set('meta[property="og:title"]',w.title+", "+w.city);set('meta[property="og:description"]',d.intro);
-set('link[rel=canonical]',"https://lyamii.in/experience.html?x="+id);set('meta[property="og:url"]',"https://lyamii.in/experience.html?x="+id);
-if(w.img)set('meta[property="og:image"]',"https://lyamii.in/"+w.img);
+set('link[rel=canonical]',"https://lyamii.com/experience.html?x="+id);set('meta[property="og:url"]',"https://lyamii.com/experience.html?x="+id);
+if(w.img)set('meta[property="og:image"]',"https://lyamii.com/"+w.img);
 const topic=esc("Workshop: "+w.city+", "+w.title),wa="https://wa.me/917319234506?text="+encodeURIComponent("Hello Lyamii! I'd like to know about "+w.title+" in "+w.city+".");
 const PIN='<svg viewBox="0 0 24 24"><path d="M12 21s7-5.5 7-11a7 7 0 0 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>';
 const steps=[["Meet your host","Say hello, hear their story and see the space."]].concat(d.steps);

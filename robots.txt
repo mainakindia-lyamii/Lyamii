@@ -5,4 +5,4 @@ Disallow: /api/
 Disallow: /private/
 Disallow: /login.html
 
-Sitemap: https://lyamii.in/sitemap.xml
+Sitemap: https://lyamii.com/sitemap.xml

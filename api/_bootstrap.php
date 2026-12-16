@@ -15,7 +15,7 @@ function cfg_nested($a, $b) {
 }
 
 function base_url() {
-    return rtrim((string)cfg('site_url', 'https://lyamii.in'), '/');
+    return rtrim((string)cfg('site_url', 'https://lyamii.com'), '/');
 }
 
 function json_out($data, $code = 200) {

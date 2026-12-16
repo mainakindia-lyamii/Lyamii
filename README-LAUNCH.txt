@@ -16,7 +16,7 @@ LYAMII WEBSITE: UPLOAD AND SETUP GUIDE
 3. SET UP ENQUIRY EMAILS (so every enquiry reaches you)
    - hPanel > Emails: create the mailbox no-reply@lyamii.in (and make sure namaste@lyamii.in exists).
    - Open private/config.php and check mail_to (where enquiries arrive) and mail_from.
-   - Test: open https://lyamii.in/api/health.php in your browser. Every line should say true.
+   - Test: open https://lyamii.com/api/health.php in your browser. Every line should say true.
      Add ?send=1 to the address to email yourself a test message, and check your inbox and spam.
    - When the test works, DELETE api/health.php.
    - Enquiry forms email you through api/enquiry.php. If the server is unavailable the form
@@ -28,9 +28,9 @@ LYAMII WEBSITE: UPLOAD AND SETUP GUIDE
      Accounts are stored in private/lyamii.sqlite. Download a copy now and then as a backup.
    - Google sign-in: go to console.cloud.google.com > APIs and Services > Credentials >
      Create credentials > OAuth client ID > Web application. Under "Authorized redirect URIs" add
-     https://lyamii.in/api/google.php  then paste the client ID and secret into private/config.php.
+     https://lyamii.com/api/google.php  then paste the client ID and secret into private/config.php.
    - Instagram sign-in: create an app at developers.facebook.com, add "Instagram API with Instagram
-     Login", add the redirect URL https://lyamii.in/api/instagram.php, and paste the app ID and
+     Login", add the redirect URL https://lyamii.com/api/instagram.php, and paste the app ID and
      secret into private/config.php. Note: this works for Instagram Business or Creator accounts only,
      and Meta may need to review your app before the public can use it. Instagram does not share
      an email address.
@@ -47,7 +47,7 @@ LYAMII WEBSITE: UPLOAD AND SETUP GUIDE
    - 'daily_chars' is a safety limit (default 500,000 characters a day). Raise or lower it as you like.
    - Until a key is added, choosing a language shows "Translation isn't switched on yet".
    - Translations happen in the visitor's browser, so Google does not index translated pages.
-   - Share a translated link with ?lang=, for example https://lyamii.in/?lang=it
+   - Share a translated link with ?lang=, for example https://lyamii.com/?lang=it
 
 5. SOCIAL LINKS
    - Open site-config.js, paste each full web address between the quotes and save.
@@ -59,5 +59,5 @@ LYAMII WEBSITE: UPLOAD AND SETUP GUIDE
    - Comics: data/comics.js (put PDF files in the comics folder and set the pdf path)
 
 7. AFTER LAUNCH
-   - Add the site to Google Search Console and submit https://lyamii.in/sitemap.xml
+   - Add the site to Google Search Console and submit https://lyamii.com/sitemap.xml
    - Keep private/ and api/ exactly as uploaded. The private folder is blocked from the web.
