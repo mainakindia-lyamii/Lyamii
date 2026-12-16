@@ -72,7 +72,7 @@
     var sum = $(".m-sum"), out = $("#mdays"), range = $("#mrange"), hint = $("#mhint"), pickRow = $("#mpicks"), wa = $("#mwa"), send = $("#msend");
     var JNAME = {};
     $$("#mpicks button").forEach(function (b) { JNAME[b.dataset.v] = b.textContent; });
-    var STAY = { heritage: "heritage hotels", palace: "palaces", advise: "whatever we advise" };
+    var STAY = { hotels: "luxury hotels", palace: "heritage palaces", boutique: "boutique properties", resort: "distinguished resorts", advise: "whatever we advise" };
     var list_ = function (a) { return a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]; };
     var e = function (t) { return "<em>" + t + "</em>"; };
     var HINT = { blank: "", adapt: "Choose the journey you would like us to reshape.", combine: "Choose two or more and we will weave them into one." };
