@@ -110,6 +110,7 @@
     sac: { sky: ["#140716", "#421537", "#d0792b"], glow: "#ffae3a", disc: "#ffd07a", moon: 0, far: "#59233f", near: "#35122a", land: "#190712", rim: "#7c3446", snow: "#ffe1b0", acc: "#ffc659", water: "#2a0f26", ridge: "soft" },
     sak: { sky: ["#0a0e25", "#2b2250", "#d27890"], glow: "#ff9fb5", disc: "#ffe4ea", moon: 0, far: "#3a2f5f", near: "#251d44", land: "#110d25", rim: "#57497e", snow: "#fdeef3", acc: "#f6c77a", water: "#141336", ridge: "soft" }
   };
+  var thO = H.getAttribute("data-th"); if (thO && TH[thO]) fam = thO;
   var T = TH[fam];
   if (stops.some(function (s) { return s.type === "ghat"; }) && fam === "sac") T.water = "#2a0f26";
   H.setAttribute("data-tx", fam);
