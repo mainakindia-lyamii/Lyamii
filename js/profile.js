@@ -57,8 +57,32 @@
   }
   var CHECK_SVG = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 
+  /* ---------- first trip ideas (new guests) ---------- */
+  var IDEAS = [
+    { id: "golden-triangle", t: "Golden Triangle", s: "Delhi, Agra and Jaipur in one easy loop", d: 6, k: ["Heritage", "Food", "Photography"], r: ["Delhi", "Agra", "Jaipur"] },
+    { id: "kerala", t: "Kerala", s: "Tea hills, spice gardens and a night on a houseboat", d: 8, k: ["Beaches", "Wellness", "Food", "Mountains"], r: ["Kochi", "Munnar", "Thekkady", "Alleppey"] },
+    { id: "varanasi", t: "Varanasi", s: "Ganga aarti at dusk and the stupas of Sarnath", d: 6, k: ["Spiritual", "Heritage", "Photography"], r: ["Varanasi", "Sarnath"] },
+    { id: "royal-rajasthan", t: "Rajasthan", s: "Forts, a desert camp and the lakes of Udaipur", d: 11, k: ["Heritage", "Festivals", "Crafts", "Photography"], r: ["Jaipur", "Jodhpur", "Jaisalmer", "Udaipur"] },
+    { id: "ladakh", t: "Ladakh", s: "Leh, Nubra Valley and Pangong Lake", d: 8, k: ["Mountains", "Photography", "Spiritual"], r: ["Leh", "Nubra", "Pangong"] },
+    { id: "rishikesh-yoga-retreat", t: "Rishikesh yoga retreat", s: "Morning yoga by the Ganga in the foothills", d: 7, k: ["Wellness", "Spiritual", "Mountains"], r: ["Haridwar", "Rishikesh"] },
+    { id: "central-india-wildlife", t: "Tiger safari", s: "Kanha, Bandhavgarh and the temples of Khajuraho", d: 9, k: ["Wildlife", "Heritage", "Photography"], r: ["Kanha", "Bandhavgarh", "Khajuraho"] },
+    { id: "goa", t: "Goa", s: "Old Goa churches, spice farms and quiet beaches", d: 6, k: ["Beaches", "Food", "Festivals"], r: ["Goa"] },
+    { id: "odisha-temples-crafts", t: "Odisha", s: "Konark Sun Temple and villages of painters", d: 6, k: ["Crafts", "Heritage", "Spiritual"], r: ["Bhubaneswar", "Konark", "Puri"] },
+    { id: "gujarat-kutch-gir", t: "Gujarat", s: "The white Rann of Kutch and the lions of Gir", d: 10, k: ["Crafts", "Wildlife", "Festivals"], r: ["Ahmedabad", "Bhuj", "Gir"] }
+  ];
+  function andList(a) { return a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]; }
+  function pickIdeas(likes) {
+    return IDEAS.map(function (x, i) {
+      var hit = x.k.filter(function (k) { return likes.indexOf(k) > -1; });
+      return { x: x, hit: hit, score: hit.length * 100 - i };
+    }).sort(function (a, b) { return b.score - a.score; }).slice(0, 3);
+  }
+  function likesNow() {
+    return Array.prototype.map.call($("pfForm").querySelectorAll("[name=interests]:checked"), function (x) { return x.value; });
+  }
+
   /* ---------- hero map ---------- */
-  function renderMap(trips) {
+  function renderMap(trips, ideas) {
     var out = '<defs><pattern id="pxDots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r=".9" fill="rgba(184,243,155,.28)"/></pattern></defs>' +
       '<path class="px-land-glow" d="' + INDIA + '"/><path class="px-land" d="' + INDIA + '"/>';
     var pts = "", lbl = "", order = { past: 0, upcoming: 1, live: 2 }, any = false;
@@ -86,9 +110,27 @@
         lbl += '<text class="px-lbl" x="' + (xy[0].p[0] + 7).toFixed(1) + '" y="' + (xy[0].p[1] + 3.5).toFixed(1) + '">' + esc(xy[0].n) + "</text>";
       }
     });
+    if (!any && ideas) {
+      ideas.forEach(function (o) {
+        var xy = o.x.r.map(geo).filter(Boolean).map(proj);
+        if (xy.length > 1) {
+          var d = "M" + xy[0][0].toFixed(1) + " " + xy[0][1].toFixed(1);
+          for (var i = 1; i < xy.length; i++) {
+            var a = xy[i - 1], b = xy[i], mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
+            d += " Q" + (mx - (b[1] - a[1]) * 0.18).toFixed(1) + " " + (my + (b[0] - a[0]) * 0.18).toFixed(1) + " " + b[0].toFixed(1) + " " + b[1].toFixed(1);
+          }
+          out += '<path class="px-rt idea" d="' + d + '"/>';
+        }
+        xy.forEach(function (q) { pts += '<circle class="px-pt idea" cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="2.6"/>'; });
+        var e = xy[xy.length - 1];
+        lbl += '<text class="px-lbl idea" x="' + (e[0] + 7).toFixed(1) + '" y="' + (e[1] + 3.5).toFixed(1) + '">' + esc(o.x.t) + "</text>";
+      });
+    }
     $("pfMap").innerHTML = out + pts + lbl;
-    $("pfMapTip").hidden = any;
-    $("pfLegend").hidden = !any;
+    $("pfMapTip").hidden = any || !!ideas;
+    $("pfLegend").innerHTML = any ? '<span class="l-live">Now</span><span class="l-up">Upcoming</span><span class="l-past">Visited</span>' :
+      '<span class="l-idea">Ideas to start with</span><span class="l-note">Your own trips will show here</span>';
+    $("pfLegend").hidden = !any && !ideas;
   }
 
   /* ---------- live trip ---------- */
@@ -161,6 +203,43 @@
       '<div class="px-btns"><a class="btn green" href="' + rv + '">Write a review</a><a class="btn soft" href="' + esc(t.tour || "plan-my-trip.html") + '">Go again</a></div></article>';
   }
 
+  /* ---------- new guest: getting started ---------- */
+  var TICK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  function renderStart() {
+    var p = D.profile, u = D.user;
+    var steps = [
+      { done: true, t: "Create your account", s: $("pfVia").textContent ? $("pfVia").textContent + "." : "You’re signed in." },
+      { done: !!(p.phone && p.country), t: "Add your contact details", s: "Your phone or WhatsApp and the country you live in, so your trip planner can reach you.", a: '<a class="btn soft sm" href="#details" data-go="pf-phone">Add details</a>' },
+      { done: (p.interests || []).length > 0, t: "Pick what you love", s: "Choose a few interests and we’ll suggest trips that suit you.", a: '<a class="btn soft sm" href="#details" data-go="pfInt">Choose interests</a>' },
+      { done: false, t: "Plan your first trip", s: "Tell us your dates and ideas. We reply within 24 hours.", a: '<a class="btn green sm" href="plan-my-trip.html">Plan my trip</a>' }
+    ];
+    var n = steps.filter(function (x) { return x.done; }).length, next = -1;
+    steps.forEach(function (x, i) { if (!x.done && next < 0) next = i; });
+    return '<div class="px-start"><div class="px-start-top"><h3>' + (n === 1 ? "Your account is ready" : n === 3 ? "One step to go" : "Nicely done") + "</h3>" +
+      '<div class="px-meter"><i><b style="width:' + (n / 4 * 100) + '%"></b></i><span>' + n + " of 4 done</span></div></div>" +
+      '<ol class="px-steps">' + steps.map(function (x, i) {
+        return '<li class="' + (x.done ? "done" : i === next ? "next" : "") + '"><span class="px-sn">' + (x.done ? TICK : i + 1) + "</span><b>" + x.t + "</b><p>" + esc(x.s) + "</p>" +
+          (x.done ? '<span class="px-did">Done</span>' : x.a) + "</li>";
+      }).join("") + "</ol></div>";
+  }
+  function renderIdeas() {
+    var likes = likesNow(), picks = pickIdeas(likes);
+    var any = picks.some(function (o) { return o.hit.length; });
+    $("ideaSub").textContent = any ? "Picked for what you love: " + andList(likes) + "." :
+      "Where most of our guests start. Pick what you love in My details and these will change to suit you.";
+    $("ideaBox").innerHTML = '<div class="px-ideas">' + picks.map(function (o) {
+      var x = o.x;
+      return '<a class="px-idea" href="' + x.id + '.html"><figure><img src="images/tours/card/' + x.id + '.webp" alt="" width="640" height="480" loading="lazy"><span>' + x.d + " days</span></figure>" +
+        "<div><h3>" + esc(x.t) + "</h3><p>" + esc(x.s) + "</p>" + (o.hit.length ? "<em>Matches " + esc(andList(o.hit)) + "</em>" : "<em>View tour</em>") + "</div></a>";
+    }).join("") + "</div>";
+    renderMap([], picks);
+  }
+  function ghostPassport() {
+    return '<div class="px-passport px-blank"><article class="px-stamp"><div class="px-ink ghost" style="--r:-6deg"><div><b>YOUR FIRST TRIP</b><small>STAMP</small></div></div></article>' +
+      '<article class="px-stamp" aria-hidden="true"><div class="px-ink ghost" style="--r:8deg"></div></article><article class="px-stamp" aria-hidden="true"><div class="px-ink ghost" style="--r:-3deg"></div></article>' +
+      '<p class="px-blank-note"><strong>Your passport is still empty</strong>Every trip you finish with Lyamii adds a stamp here, with a quick way to review it or book it again.</p></div>';
+  }
+
   /* ---------- counting numbers ---------- */
   function countUp(el, to) {
     if (reduce || to < 2) { el.textContent = to; return; }
@@ -180,8 +259,13 @@
     var past = trips.filter(function (t) { return t.status === "past"; }).reverse();
     var first = (u.name || "").split(" ")[0] || "traveller";
     $("pfAv").textContent = first.charAt(0).toUpperCase();
+    var isNew = !trips.length;
+    document.body.classList.toggle("px-new", isNew);
     $("pfHello").textContent = "Namaste, " + first;
-    $("pfSub").textContent = u.since ? "Travelling with Lyamii since " + fmt(u.since, { month: "long", year: "numeric" }) : "Welcome back";
+    var joinedToday = u.since && day(u.since).toDateString() === new Date().toDateString();
+    $("pfSub").textContent = isNew ? (joinedToday ? "Joined Lyamii today" : u.since ? "Joined Lyamii in " + fmt(u.since, { month: "long", year: "numeric" }) : "Welcome to Lyamii") :
+      u.since ? "Travelling with Lyamii since " + fmt(u.since, { month: "long", year: "numeric" }) : "Welcome back";
+    $("pfCta").hidden = !isNew;
 
     var st = $("pfStatus"), sp = st.querySelector("span");
     st.hidden = false;
@@ -192,7 +276,7 @@
       var n = up[0].days_to_go;
       st.className = "pf-status"; sp.textContent = up[0].title + (n <= 1 ? " starts tomorrow" : " starts in " + n + " days");
     } else {
-      st.className = "pf-status calm"; sp.textContent = past.length ? "Welcome back. Where to next?" : "No trips booked yet";
+      st.className = "pf-status calm"; sp.textContent = "Your account is ready";
     }
 
     // numbers: trips, places, days on the road (finished days only)
@@ -203,16 +287,20 @@
     $("pfStats").hidden = !trips.length;
     countUp($("sTrips"), trips.length); countUp($("sPlaces"), Object.keys(places).length); countUp($("sDays"), daysOn);
 
-    renderMap(trips);
+    fillForm();
+    if (!isNew) renderMap(trips);
     $("liveBox").innerHTML = live.map(renderLive).join("");
     $("upHead").hidden = !up.length && live.length > 0;
-    $("upBox").innerHTML = up.length ? up.map(renderUp).join("") : (live.length ? "" :
+    $("upHead").querySelector("h2").textContent = isNew ? "Get started" : "Upcoming trips";
+    $("upHead").querySelector("p").textContent = isNew ? "Four quick steps, and we can plan a trip that fits you." : "Your booked trips, and what to sort out before you fly.";
+    $("upBox").innerHTML = up.length ? up.map(renderUp).join("") : isNew ? renderStart() : (live.length ? "" :
       '<div class="px-empty"><p><strong>No upcoming trips</strong>Once you book with us, your dates, route and a checklist to get ready appear here.</p><div class="px-btns"><a class="btn green" href="plan-my-trip.html">Plan my trip</a><a class="btn soft" href="tours.html">Browse tours</a></div></div>');
-    $("nUp").textContent = live.length + up.length;
-    $("nPast").textContent = past.length;
-    $("pastBox").innerHTML = past.length ? '<div class="px-passport">' + past.map(renderStamp).join("") + "</div>" :
-      '<div class="px-empty"><p><strong>Your passport is still empty</strong>Every trip you finish with Lyamii gets a stamp here.</p></div>';
-    fillForm();
+    $("ideaHead").hidden = $("ideaBox").hidden = !isNew;
+    if (isNew) renderIdeas();
+    $("nUp").textContent = live.length + up.length; $("nUp").hidden = !(live.length + up.length);
+    $("nPast").textContent = past.length; $("nPast").hidden = !past.length;
+    $("pastBox").innerHTML = past.length ? '<div class="px-passport">' + past.map(renderStamp).join("") + "</div>" : ghostPassport();
+    $("detSub").textContent = isNew ? "Fill these in once. We use them for every trip you plan with us." : "We use these to plan your trips, so you don’t have to repeat yourself.";
     $("pfState").hidden = true; $("pf").hidden = false; $("pfTabs").hidden = false;
     tabs();
   }
@@ -293,7 +381,19 @@
     });
   });
   $("pfForm").addEventListener("input", dirty);
-  $("pfDiscard").addEventListener("click", function () { fillForm(); });
+  $("pfDiscard").addEventListener("click", function () { fillForm(); if (document.body.classList.contains("px-new")) renderIdeas(); });
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("[data-go]");
+    if (!a) return;
+    e.preventDefault();
+    var el = $(a.getAttribute("data-go")), box = el.closest(".px-card") || el;
+    el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+    box.classList.remove("px-flash"); void box.offsetWidth; box.classList.add("px-flash");
+    setTimeout(function () { (el.matches("input") ? el : el.querySelector("input")).focus({ preventScroll: true }); }, reduce ? 0 : 600);
+  });
+  $("pfForm").addEventListener("change", function (e) {
+    if (e.target.name === "interests" && document.body.classList.contains("px-new")) renderIdeas();
+  });
 
   $("pfForm").addEventListener("submit", function (e) {
     e.preventDefault();
@@ -306,6 +406,7 @@
       saved = snapshot(); dirty();
       var first = body.name.split(" ")[0];
       $("pfHello").textContent = "Namaste, " + first; $("pfAv").textContent = first.charAt(0).toUpperCase();
+      if (document.body.classList.contains("px-new")) { $("upBox").innerHTML = renderStart(); renderIdeas(); }
       toast("Your details are saved");
     }).catch(function () {
       toast("We couldn’t reach the server. Please try again.", true);

@@ -280,6 +280,53 @@ body,.top,.lmenu,.book,.blk,.pk,.ct{transition:background-color .25s,color .25s,
 .px-legend .l-live{color:var(--px-live)}.px-legend .l-up{color:var(--px-up)}.px-legend .l-past{color:var(--px-past)}
 .px-maptip{position:absolute;left:50%;bottom:44%;transform:translateX(-50%);font-size:13px;color:#cfe3c7;background:rgba(7,18,10,.7);border:1px solid rgba(255,255,255,.12);padding:8px 14px;border-radius:999px;white-space:nowrap}
 
+/* new guest */
+.px-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.btn.px-ghost{background:rgba(255,255,255,.06);color:#eef4ec;border-color:rgba(255,255,255,.26)}
+.btn.px-ghost:hover{border-color:var(--px-live);color:#fff}
+.px-new .pf-status{display:none!important}
+.px-rt.idea{stroke:#f1dfae;stroke-width:1.8;stroke-dasharray:3 3;opacity:.95;filter:drop-shadow(0 0 3px rgba(241,223,174,.55));animation:pxdash 1.6s linear infinite}
+.px-pt.idea{fill:#f1dfae;stroke-width:1}
+.px-lbl.idea{font-size:9.5px;fill:#f6ecd0}
+.px-legend .l-idea{color:#f1dfae}
+.px-legend .l-note{color:#a9c9a0}.px-legend .l-note::before{display:none}
+.px-start{border:1px solid var(--line);border-radius:var(--px-r);background:var(--surface);padding:24px;box-shadow:0 1px 0 rgba(0,0,0,.02),0 24px 48px -34px rgba(20,60,20,.35)}
+.px-start-top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.px-start-top h3{margin:0;font-size:19px;letter-spacing:-.3px}
+.px-meter{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--muted);font-weight:700}
+.px-meter i{display:block;width:180px;height:8px;border-radius:99px;background:var(--chip);overflow:hidden}
+.px-meter i b{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--green),#8fd16b);transition:width .7s cubic-bezier(.3,.7,.2,1)}
+.px-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.px-steps li{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:18px;border-radius:16px;border:1px solid var(--line);background:color-mix(in srgb,var(--chip) 45%,var(--surface))}
+.px-steps li.next{background:var(--surface);border-color:var(--green);box-shadow:0 0 0 4px color-mix(in srgb,var(--green) 13%,transparent)}
+.px-steps li.done{background:transparent;border-style:dashed}
+.px-sn{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;margin-bottom:4px;font-size:13px;font-weight:800;background:var(--surface);border:1.5px solid var(--line);color:var(--ink)}
+.px-steps li.next .px-sn{background:var(--green);border-color:var(--green);color:#fff}
+.px-steps li.done .px-sn{background:color-mix(in srgb,var(--green) 16%,var(--surface));border-color:transparent;color:var(--green)}
+.px-sn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.px-steps b{font-size:15px;line-height:1.3}
+.px-steps li.done b{color:var(--muted)}
+.px-steps p{margin:0 0 6px;font-size:13px;line-height:1.5;color:var(--muted);flex:1}
+.px-did{font-size:13px;font-weight:700;color:var(--green)}
+#ideaHead{margin-top:44px}
+.px-more{font-size:14px;font-weight:700;color:var(--green)}
+.px-ideas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}
+.px-idea{display:flex;flex-direction:column;border-radius:var(--px-r);overflow:hidden;background:var(--surface);border:1px solid var(--line);color:var(--ink);text-decoration:none;transition:transform .3s cubic-bezier(.3,.7,.2,1),box-shadow .3s}
+.px-idea:hover{transform:translateY(-4px);box-shadow:0 22px 40px -24px rgba(0,0,0,.45)}
+.px-idea figure{margin:0;aspect-ratio:4/3;overflow:hidden;position:relative;background:var(--chip)}
+.px-idea img{width:100%;height:100%;object-fit:cover;display:block}
+.px-idea figure span{position:absolute;left:12px;top:12px;background:rgba(8,18,10,.72);color:#fff;font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;backdrop-filter:blur(6px)}
+.px-idea div{padding:16px 18px 18px;display:flex;flex-direction:column;gap:4px;flex:1}
+.px-idea h3{margin:0;font-size:18px;letter-spacing:-.3px}
+.px-idea p{margin:0;font-size:13.5px;line-height:1.5;color:var(--muted)}
+.px-idea em{font-style:normal;font-size:13px;font-weight:700;color:var(--green);margin-top:auto;padding-top:12px}
+.px-ink.ghost{--c:color-mix(in srgb,var(--muted) 55%,transparent);border-style:dashed;border-width:2px;mix-blend-mode:normal;opacity:.8}
+.px-ink.ghost::before{opacity:.5}
+.px-blank .px-stamp+.px-stamp .px-ink{opacity:.4}
+.px-blank-note{grid-column:1/-1;margin:0;text-align:center;font-size:14px;color:var(--muted)}
+.px-blank-note strong{display:block;color:var(--ink);font-size:16px;margin-bottom:2px}
+@keyframes pxflash{0%,100%{box-shadow:0 0 0 0 transparent}30%{box-shadow:0 0 0 5px color-mix(in srgb,var(--green) 35%,transparent)}}
+.px-flash{animation:pxflash 1.4s ease-out}
 /* tabs */
 .px-tabs{position:sticky;top:64px;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
 .px-tabs .wrap{display:flex;align-items:center;gap:16px;justify-content:space-between}
@@ -471,6 +518,7 @@ body,.top,.lmenu,.book,.blk,.pk,.ct{transition:background-color .25s,color .25s,
 .px-toast.err{background:#5c1a14}
 
 @media(max-width:1000px){
+ .px-steps{grid-template-columns:1fr 1fr}
  .px-hero-in{grid-template-columns:1fr;gap:10px}
  .px-map{justify-self:center;max-width:360px;margin-top:6px}
  .px-up{grid-template-columns:1fr}
@@ -497,10 +545,16 @@ body,.top,.lmenu,.book,.blk,.pk,.ct{transition:background-color .25s,color .25s,
  .px-passport{grid-template-columns:1fr 1fr;padding:16px;gap:10px}
  .px-ink{width:104px;height:104px}
  .px-stamp .px-btns{flex-direction:column;align-items:stretch}.px-stamp .btn{justify-content:center}
+ .px-steps{grid-template-columns:1fr}
+ .px-meter i{width:120px}
+ .px-ideas{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-right:-16px;padding-right:16px;scrollbar-width:none}
+ .px-ideas::-webkit-scrollbar{display:none}
+ .px-idea{flex:0 0 78%;scroll-snap-align:start}
+ .px-blank .px-stamp:nth-child(3){display:none}
  .px-savebar{gap:8px;padding:8px 8px 8px 14px}.px-savebar span{font-size:13px}.px-savebar .btn{padding-left:12px;padding-right:12px}
  .px-help{grid-template-columns:1fr}
 }
-@media(prefers-reduced-motion:reduce){.pf-status i,.px-tag i,.px-here,.px-rt.up{animation:none}.px-skel div{animation:none}}
+@media(prefers-reduced-motion:reduce){.pf-status i,.px-tag i,.px-here,.px-rt.up,.px-rt.idea,.px-flash{animation:none}.px-idea,.px-meter i b{transition:none}.px-skel div{animation:none}}
 </style>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("lyamii-theme")||"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
 <link rel="canonical" href="https://lyamii.in/profile.html">
@@ -542,6 +596,7 @@ body,.top,.lmenu,.book,.blk,.pk,.ct{transition:background-color .25s,color .25s,
   <nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / My profile</nav>
   <div class="px-who"><div class="px-av" id="pfAv" aria-hidden="true"></div><div><p class="px-kicker" id="pfSub">Loading your trips…</p><h1 id="pfHello">My profile</h1></div></div>
   <div class="pf-status calm" id="pfStatus" role="status" hidden><i></i><span></span></div>
+  <div class="px-cta" id="pfCta" hidden><a class="btn green" href="plan-my-trip.html">Plan my first trip</a><a class="btn px-ghost" href="tours.html">Browse all tours</a></div>
   <dl class="px-stats" id="pfStats" hidden><div><dt>Trips</dt><dd id="sTrips">0</dd></div><div><dt>Places</dt><dd id="sPlaces">0</dd></div><div><dt>Days travelled</dt><dd id="sDays">0</dd></div></dl>
  </div>
  <figure class="px-map"><svg id="pfMap" viewBox="10 0 305 335" role="img" aria-label="Map of India showing your trips"></svg><p class="px-maptip" id="pfMapTip" hidden>Your trips will appear on this map</p><figcaption class="px-legend" id="pfLegend" hidden><span class="l-live">Now</span><span class="l-up">Upcoming</span><span class="l-past">Visited</span></figcaption></figure>
@@ -556,19 +611,21 @@ body,.top,.lmenu,.book,.blk,.pk,.ct{transition:background-color .25s,color .25s,
   <div id="liveBox"></div>
   <div class="px-head" id="upHead"><div><h2>Upcoming trips</h2><p>Your booked trips, and what to sort out before you fly.</p></div></div>
   <div id="upBox"></div>
+  <div class="px-head" id="ideaHead" hidden><div><h2>Ideas for your first trip</h2><p id="ideaSub"></p></div><a class="px-more" href="tours.html">See all tours</a></div>
+  <div id="ideaBox" hidden></div>
  </section>
  <section class="px-sec" id="past">
   <div class="px-head"><div><h2>Past trips</h2><p>A stamp for every journey you’ve finished with us.</p></div></div>
   <div id="pastBox"></div>
  </section>
  <section class="px-sec" id="details">
-  <div class="px-head"><div><h2>My details</h2><p>We use these to plan your trips, so you don’t have to repeat yourself.</p></div></div>
+  <div class="px-head"><div><h2>My details</h2><p id="detSub">We use these to plan your trips, so you don’t have to repeat yourself.</p></div></div>
   <form class="px-form px-f" id="pfForm" novalidate>
    <div class="px-card"><h3>About you</h3>
     <div><label for="pf-name">Full name</label><input id="pf-name" name="name" autocomplete="name" required maxlength="80"></div>
     <div><label for="pf-email">Email</label><input id="pf-email" name="email" readonly></div>
     <div class="px-2"><div><label for="pf-phone">Phone or WhatsApp</label><input id="pf-phone" name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="+49 151 2345 6789"></div>
-    <div><label for="pf-country">Country you live in</label><input id="pf-country" name="country" autocomplete="country-name" maxlength="60"></div></div>
+    <div><label for="pf-country">Country you live in</label><input id="pf-country" name="country" autocomplete="country-name" maxlength="60" placeholder="e.g. Germany"></div></div>
    </div>
    <div class="px-card"><h3>How you like to travel</h3>
     <div><span class="lb" id="lbInt">What you love on a trip</span><div class="px-chips" id="pfInt" role="group" aria-labelledby="lbInt"></div></div>
@@ -654,6 +711,6 @@ document.querySelectorAll(".car").forEach(c=>{const t=c.querySelector(".track"),
 <script src="js/motion.js?v=20261215m"></script>
 <script src="js/site.js?v=20261216q"></script>
 <script src="js/translate.js?v=20261215b"></script>
-<script src="js/profile.js?v=2" defer></script>
+<script src="js/profile.js?v=3" defer></script>
 </body>
 </html>
