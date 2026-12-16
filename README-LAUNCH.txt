@@ -39,7 +39,11 @@ LYAMII WEBSITE: UPLOAD AND SETUP GUIDE
 4b. TRANSLATION (100 languages)
    - Every page has a "100 languages" button in the footer (and "100 languages..." at the bottom of the
      header language menu). It opens a searchable list; the visitor's choice is remembered.
-   - Text is translated on demand through api/translate.php. Add a key to private/config.php under 'translate':
+   - IT WORKS WITH NO SETUP: without a key, the site uses Google's free Translate widget (no account, no cost).
+     Note: Google no longer supports this widget officially; it still works but could stop one day. If it ever does,
+     or if a visitor's ad blocker stops it, the page simply stays in English. Adding a key (below) avoids this.
+   - OPTIONAL, for more control: add a key and text is translated on our own server through api/translate.php
+     instead (the widget is then not used). Add the key to private/config.php under 'translate':
        Google Cloud Translation (needed for all 100 languages): enable "Cloud Translation API" at
          console.cloud.google.com, create an API key, then set 'provider' => 'google' and 'google_key' => 'your-key'
        DeepL covers only about 30 of the 100 languages. If you prefer DeepL for those, set 'provider' => 'deepl' and
@@ -47,7 +51,6 @@ LYAMII WEBSITE: UPLOAD AND SETUP GUIDE
          (Without a google_key, languages DeepL lacks show "couldn't translate" and the page stays English.)
    - Every sentence is translated once and saved in private/lyamii.sqlite, so later visitors cost nothing.
    - 'daily_chars' is a safety limit (default 500,000 characters a day). With 100 languages you may want to raise it.
-   - Until a key is added, choosing a language shows "Translation isn't switched on yet".
    - Arabic, Hebrew, Persian, Urdu, Pashto, Sindhi and Yiddish switch the page to right-to-left automatically.
    - Translations happen in the visitor's browser, so Google does not index translated pages.
    - Share a translated link with ?lang=, for example https://lyamii.in/?lang=hi

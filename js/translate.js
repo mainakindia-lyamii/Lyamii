@@ -1,6 +1,8 @@
 /* Lyamii website translation: 100 languages, chosen from a button in the footer (and the header menu).
-   Text is translated on demand through api/translate.php. Add or remove a language in LIST below
-   and in $LANGS in api/translate.php. Format: code, name in its own script, English name, [rtl]. */
+   Two ways to translate, chosen automatically:
+     1. If api/translate.php has a DeepL or Google Cloud key, text is translated and cached on our server.
+     2. Otherwise the free Google Translate website widget is used (no key, no account needed).
+   Add or remove a language in LIST below and in $LANGS in api/translate.php. Format: code, name in its own script, English name, [rtl]. */
 (function () {
   "use strict";
   var LIST = [
@@ -30,7 +32,8 @@
   var KEY = "lyamii-lang", API = "api/translate.php";
   var MSG = {
     translating: "Translating\u2026", auto: "Translated automatically. Some wording may differ.",
-    off: "Translation isn\u2019t switched on yet. Showing English.", fail: "We couldn\u2019t translate this page right now. Showing English."
+    off: "Translation isn\u2019t switched on yet. Showing English.", google: "Translated automatically by Google. Some wording may differ.",
+    gfail: "The translator couldn\u2019t load (an ad blocker may be stopping it). Showing English.", fail: "We couldn\u2019t translate this page right now. Showing English."
   };
 
   function store(k, v) { try { if (v === undefined) { return localStorage.getItem(k); } localStorage.setItem(k, v); } catch (e) { return null; } }
@@ -53,6 +56,7 @@
   var ll = document.getElementById("ll"), lm = document.getElementById("lm");
   if (ll) { ll.textContent = lang.toUpperCase(); }
   if (lm) {
+    lm.classList.add("notranslate");
     var more = document.createElement("button");
     more.type = "button"; more.className = "lmore"; more.setAttribute("data-more", "1"); more.textContent = "🌐 100 languages…";
     lm.appendChild(more);
@@ -83,7 +87,7 @@
   var dlg = null, search = null, items = [];
   function buildDialog() {
     if (dlg) { return dlg; }
-    dlg = document.createElement("dialog"); dlg.id = "langdlg"; dlg.setAttribute("translate", "no"); dlg.setAttribute("aria-labelledby", "langdlg-t");
+    dlg = document.createElement("dialog"); dlg.id = "langdlg"; dlg.setAttribute("translate", "no"); dlg.className = "notranslate"; dlg.setAttribute("aria-labelledby", "langdlg-t");
     dlg.innerHTML = '<div class="lh"><h3 id="langdlg-t">Choose your language · ' + LIST.length + ' languages</h3><button type="button" class="lx" aria-label="Close">✕</button></div>' +
       '<input class="ls" type="search" placeholder="Search your language…" aria-label="Search languages" autocomplete="off">' +
       '<ul class="lg"></ul><p class="lnone">No language found. Try another spelling.</p>' +
@@ -120,7 +124,7 @@
   }
   function addFooterButton() {
     var copy = document.querySelector("footer .copy"); if (!copy || document.getElementById("lang-foot")) { return; }
-    var wrap = document.createElement("div"); wrap.className = "footlang"; wrap.setAttribute("translate", "no");
+    var wrap = document.createElement("div"); wrap.className = "footlang notranslate"; wrap.setAttribute("translate", "no");
     wrap.innerHTML = '<button type="button" id="lang-foot" class="lang-foot" aria-haspopup="dialog"><span aria-hidden="true">🌐</span> <span class="lf-name"></span> <b>· ' + LIST.length + ' languages</b></button>';
     wrap.querySelector(".lf-name").textContent = LANGS[lang];
     copy.parentNode.insertBefore(wrap, copy);
@@ -137,17 +141,25 @@
     choose(b.getAttribute("data-lang"));
   }, true);
 
-  /* Show the language button only when the server has a translation key. */
-  fetch(API).then(function (r) { return r.json(); }).then(function (j) {
-    if (j && j.configured) { document.documentElement.classList.add("tr-on"); }
-  }).catch(function () {});
+  /* ---- which translator to use ---- */
+  /* Google widget codes that differ from ours. */
+  var GT = { zh: "zh-CN", "zh-TW": "zh-TW", he: "iw", jv: "jw", fil: "tl" };
+  function setGT(v) {
+    /* The widget reads (and sometimes writes) a "googtrans" cookie on the host and on the parent domain. */
+    var h = location.hostname, bare = h.replace(/^www\./, ""), doms = ["", h, "." + bare], exp = v ? "" : ";expires=Thu, 01 Jan 1970 00:00:00 GMT";
+    doms.forEach(function (d) { document.cookie = "googtrans=" + (v || "") + ";path=/" + (d && d.indexOf(".") > -1 ? ";domain=" + d : "") + exp; });
+  }
+  var mode = fetch(API).then(function (r) { return r.json(); })
+    .then(function (j) { return (j && j.configured) ? "api" : "widget"; })
+    .catch(function () { return "widget"; });
+  document.documentElement.classList.add("tr-on");
 
-  if (lang === "en") { return; }
+  if (lang === "en") { setGT(""); return; }
   document.documentElement.lang = HL[lang] || lang;
   if (RTL[lang]) { document.documentElement.dir = "rtl"; }
 
   /* ---- toast ---- */
-  var toast = document.createElement("div"); toast.id = "tr-toast"; toast.setAttribute("role", "status"); toast.setAttribute("translate", "no");
+  var toast = document.createElement("div"); toast.id = "tr-toast"; toast.setAttribute("role", "status"); toast.setAttribute("translate", "no"); toast.className = "notranslate";
   document.body.appendChild(toast);
   var toastT;
   function say(t, ms) { clearTimeout(toastT); toast.textContent = t; toast.style.display = "block"; if (ms) { toastT = setTimeout(function () { toast.style.display = "none"; }, ms); } }
@@ -289,6 +301,35 @@
     obs = new MutationObserver(function () { clearTimeout(tm); tm = setTimeout(run, 220); });
     obs.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS });
   }
-  if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", start); } else { start(); }
-  window.LYAMII_TRANSLATE = { lang: lang, run: run };
+
+  /* ---- free Google Translate widget (used when the server has no key) ---- */
+  function startWidget() {
+    var st = document.createElement("style");
+    st.textContent = "#gt-el,.goog-te-banner-frame,iframe.skiptranslate,.skiptranslate>iframe,#goog-gt-tt,.goog-te-balloon-frame,.goog-tooltip,.VIpgJd-ZVi9od-ORHb-OEVmcd,.VIpgJd-ZVi9od-aZ2wEe-wOHMyf,.VIpgJd-yAWNEb-L7lbkb{display:none!important}" +
+      "body{top:0!important;position:static!important}.goog-text-highlight,font[style]{background:none!important;box-shadow:none!important}";
+    document.head.appendChild(st);
+    var el = document.createElement("div"); el.id = "gt-el"; document.body.appendChild(el);
+    setGT("/en/" + (GT[lang] || lang));
+    var failT = setTimeout(fail, 15000);
+    function fail() {
+      clearTimeout(failT); setGT(""); store(KEY, "en");
+      document.documentElement.lang = "en"; document.documentElement.removeAttribute("dir");
+      say(MSG.gfail, 7000);
+    }
+    window.lyamiiGTInit = function () {
+      try {
+        new window.google.translate.TranslateElement({ pageLanguage: "en", autoDisplay: false }, "gt-el");
+        clearTimeout(failT); say(MSG.google, 4500);
+      } catch (e) { fail(); }
+    };
+    var sc = document.createElement("script");
+    sc.src = "https://translate.google.com/translate_a/element.js?cb=lyamiiGTInit"; sc.async = true; sc.onerror = fail;
+    document.head.appendChild(sc);
+  }
+
+  function begin() {
+    mode.then(function (m) { if (m === "api") { start(); } else { startWidget(); } });
+  }
+  if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", begin); } else { begin(); }
+  window.LYAMII_TRANSLATE = { lang: lang, run: run, mode: mode };
 })();
