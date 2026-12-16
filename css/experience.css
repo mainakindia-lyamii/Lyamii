@@ -64,3 +64,6 @@
  body{padding-bottom:70px}
 }
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.ring,.flip>span{transition:none}}
+/* Keep the drifting petals away from the hero text so it stays easy to read */
+.ex-hero canvas{-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 38%,rgba(0,0,0,.6) 52%,#000 66%);mask-image:linear-gradient(90deg,transparent 0,transparent 38%,rgba(0,0,0,.6) 52%,#000 66%)}
+@media(max-width:900px){.ex-hero canvas{-webkit-mask-image:linear-gradient(180deg,transparent 0,transparent 48%,#000 62%);mask-image:linear-gradient(180deg,transparent 0,transparent 48%,#000 62%)}}

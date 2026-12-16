@@ -16,9 +16,8 @@ LYAMII WEBSITE: UPLOAD AND SETUP GUIDE
 3. SET UP ENQUIRY EMAILS (so every enquiry reaches you)
    - hPanel > Emails: create the mailbox no-reply@lyamii.in (and make sure namaste@lyamii.in exists).
    - Open private/config.php and check mail_to (where enquiries arrive) and mail_from.
-   - Test: open https://lyamii.in/api/health.php in your browser. Every line should say true.
-     Add ?send=1 to the address to email yourself a test message, and check your inbox and spam.
-   - When the test works, DELETE api/health.php.
+   - Test: on the live site click "Enquire Now", fill in the form and press "Send enquiry".
+     The message should reach namaste@lyamii.in within a few minutes (check spam too).
    - Enquiry forms email you through api/enquiry.php. If the server is unavailable the form
      opens the visitor's email app instead, so nothing is lost.
    - Newsletter sign-ups are also saved in private/subscribers.csv (download it from File Manager).
@@ -61,3 +60,13 @@ LYAMII WEBSITE: UPLOAD AND SETUP GUIDE
 7. AFTER LAUNCH
    - Add the site to Google Search Console and submit https://lyamii.in/sitemap.xml
    - Keep private/ and api/ exactly as uploaded. The private folder is blocked from the web.
+
+8. INSTALLABLE APP (PWA)
+   - Files: manifest.webmanifest (app name, colours, icons), sw.js (offline behaviour),
+     offline.html (shown when there is no internet), js/pwa.js (install link), images/icons/.
+   - The app works only on https://lyamii.in (SSL must be active).
+   - Android: visitors see "Install the Lyamii app" in the footer, or use the browser menu > Install app.
+     iPhone: the footer link shows how to use Share > Add to Home Screen.
+   - Pages a visitor has opened are kept for offline use. Enquiry forms, sign-in and translation always need internet.
+   - If you ever change sw.js, raise VERSION at the top by one (v1 -> v2).
+   - To replace the app icon: put a square PNG at images/icons/icon-512.png (512x512) and icon-192.png (192x192).
