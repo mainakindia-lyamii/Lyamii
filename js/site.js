@@ -48,7 +48,7 @@
     var h = document.createElement("input");
     h.type = "text"; h.name = "website"; h.tabIndex = -1; h.autocomplete = "off";
     h.setAttribute("aria-hidden", "true");
-    h.style.cssText = "position:absolute;left:-9999px;width:1px;height:1px;opacity:0";
+    h.style.cssText = "position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip-path:inset(50%);pointer-events:none";
     f.appendChild(h);
   });
 

@@ -1,9 +1,32 @@
-/* Lyamii website translation (English to Italian, French, Spanish, Russian, German,
-   Chinese, Japanese and Portuguese). Text is translated through api/translate.php. */
+/* Lyamii website translation: 100 languages, chosen from a button in the footer (and the header menu).
+   Text is translated on demand through api/translate.php. Add or remove a language in LIST below
+   and in $LANGS in api/translate.php. Format: code, name in its own script, English name, [rtl]. */
 (function () {
   "use strict";
-  var LANGS = { en: "English", it: "Italiano", fr: "Français", es: "Español", ru: "Русский", de: "Deutsch", zh: "中文", ja: "日本語", pt: "Português" };
-  var HL = { en: "en", it: "it", fr: "fr", es: "es", ru: "ru", de: "de", zh: "zh-CN", ja: "ja", pt: "pt" };
+  var LIST = [
+    ["en","English","English"],["zh","中文（简体）","Chinese (Simplified)"],["zh-TW","中文（繁體）","Chinese (Traditional)"],["hi","हिन्दी","Hindi"],
+    ["es","Español","Spanish"],["fr","Français","French"],["ar","العربية","Arabic",1],["bn","বাংলা","Bengali"],["pt","Português","Portuguese"],
+    ["ru","Русский","Russian"],["ur","اردو","Urdu",1],["id","Bahasa Indonesia","Indonesian"],["de","Deutsch","German"],["ja","日本語","Japanese"],
+    ["pa","ਪੰਜਾਬੀ","Punjabi"],["mr","मराठी","Marathi"],["te","తెలుగు","Telugu"],["tr","Türkçe","Turkish"],["ta","தமிழ்","Tamil"],
+    ["vi","Tiếng Việt","Vietnamese"],["ko","한국어","Korean"],["it","Italiano","Italian"],["th","ไทย","Thai"],["gu","ગુજરાતી","Gujarati"],
+    ["fa","فارسی","Persian",1],["pl","Polski","Polish"],["uk","Українська","Ukrainian"],["kn","ಕನ್ನಡ","Kannada"],["ml","മലയാളം","Malayalam"],
+    ["or","ଓଡ଼ିଆ","Odia"],["my","မြန်မာ","Burmese"],["nl","Nederlands","Dutch"],["ro","Română","Romanian"],["el","Ελληνικά","Greek"],
+    ["hu","Magyar","Hungarian"],["cs","Čeština","Czech"],["sv","Svenska","Swedish"],["he","עברית","Hebrew",1],["sw","Kiswahili","Swahili"],
+    ["ne","नेपाली","Nepali"],["si","සිංහල","Sinhala"],["km","ខ្មែរ","Khmer"],["ms","Bahasa Melayu","Malay"],["fil","Filipino","Filipino"],
+    ["af","Afrikaans","Afrikaans"],["am","አማርኛ","Amharic"],["az","Azərbaycan","Azerbaijani"],["be","Беларуская","Belarusian"],["bg","Български","Bulgarian"],
+    ["bs","Bosanski","Bosnian"],["ca","Català","Catalan"],["ceb","Cebuano","Cebuano"],["cy","Cymraeg","Welsh"],["da","Dansk","Danish"],
+    ["eo","Esperanto","Esperanto"],["et","Eesti","Estonian"],["eu","Euskara","Basque"],["fi","Suomi","Finnish"],["fy","Frysk","Frisian"],
+    ["ga","Gaeilge","Irish"],["gd","Gàidhlig","Scottish Gaelic"],["gl","Galego","Galician"],["ha","Hausa","Hausa"],["hr","Hrvatski","Croatian"],
+    ["ht","Kreyòl ayisyen","Haitian Creole"],["hy","Հայերեն","Armenian"],["ig","Igbo","Igbo"],["is","Íslenska","Icelandic"],["jv","Basa Jawa","Javanese"],
+    ["ka","ქართული","Georgian"],["kk","Қазақ тілі","Kazakh"],["ku","Kurdî","Kurdish"],["ky","Кыргызча","Kyrgyz"],["lb","Lëtzebuergesch","Luxembourgish"],
+    ["lo","ລາວ","Lao"],["lt","Lietuvių","Lithuanian"],["lv","Latviešu","Latvian"],["mg","Malagasy","Malagasy"],["mi","Māori","Maori"],
+    ["mk","Македонски","Macedonian"],["mn","Монгол","Mongolian"],["mt","Malti","Maltese"],["ny","Chichewa","Chichewa"],["ps","پښتو","Pashto",1],
+    ["sd","سنڌي","Sindhi",1],["sk","Slovenčina","Slovak"],["sl","Slovenščina","Slovenian"],["sn","chiShona","Shona"],["so","Soomaali","Somali"],
+    ["sq","Shqip","Albanian"],["sr","Српски","Serbian"],["st","Sesotho","Sesotho"],["su","Basa Sunda","Sundanese"],["tg","Тоҷикӣ","Tajik"],
+    ["tk","Türkmen","Turkmen"],["uz","Oʻzbek","Uzbek"],["xh","isiXhosa","Xhosa"],["yi","ייִדיש","Yiddish",1],["yo","Yorùbá","Yoruba"],["zu","isiZulu","Zulu"]
+  ];
+  var LANGS = {}, RTL = {}, HL = { zh: "zh-CN", "zh-TW": "zh-TW" };
+  LIST.forEach(function (x) { LANGS[x[0]] = x[1]; if (x[3]) { RTL[x[0]] = 1; } });
   var KEY = "lyamii-lang", API = "api/translate.php";
   var MSG = {
     translating: "Translating\u2026", auto: "Translated automatically. Some wording may differ.",
@@ -18,19 +41,100 @@
   }
   var lang = pickLang();
 
-  /* ---- language menu (works on every page) ---- */
-  var ll = document.getElementById("ll");
-  if (ll) { ll.textContent = lang.toUpperCase(); }
-  Array.prototype.forEach.call(document.querySelectorAll("#lm [data-lang]"), function (b) { b.classList.toggle("on", b.getAttribute("data-lang") === lang); });
-  document.addEventListener("click", function (e) {
-    var b = e.target.closest && e.target.closest("#lm [data-lang]");
-    if (!b) { return; }
-    e.preventDefault(); e.stopImmediatePropagation();
-    var l = b.getAttribute("data-lang"), m = document.getElementById("lm"); if (m) { m.hidden = true; }
-    if (l === lang) { return; }
+  /* ---- choosing a language ---- */
+  function choose(l) {
+    if (!LANGS[l] || l === lang) { return; }
     store(KEY, l);
     if (window.history && history.replaceState) { var u = new URL(location.href); u.searchParams.delete("lang"); history.replaceState(null, "", u.toString()); }
     location.reload();
+  }
+
+  /* Header menu (the nine most requested languages) plus a "More languages" entry. */
+  var ll = document.getElementById("ll"), lm = document.getElementById("lm");
+  if (ll) { ll.textContent = lang.toUpperCase(); }
+  if (lm) {
+    var more = document.createElement("button");
+    more.type = "button"; more.className = "lmore"; more.setAttribute("data-more", "1"); more.textContent = "🌐 100 languages…";
+    lm.appendChild(more);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("#lm [data-lang]"), function (b) { b.classList.toggle("on", b.getAttribute("data-lang") === lang); });
+
+  /* ---- footer button and the 100-language picker ---- */
+  var css = document.createElement("style");
+  css.textContent =
+    ".lang-foot{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;padding:9px 18px;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:rgba(255,255,255,.06);color:#fff;font-weight:600;font-size:13px;line-height:1;font-family:inherit;cursor:pointer;transition:background .2s,border-color .2s}" +
+    ".lang-foot:hover,.lang-foot:focus-visible{background:rgba(255,255,255,.16);border-color:#fff}.lang-foot b{font-weight:600;opacity:.75}" +
+    ".footlang{text-align:center;margin-top:22px}.footlang+.copy{margin-top:0}" +
+    "#langdlg{border:0;border-radius:18px;padding:0;width:min(760px,94vw);max-height:86vh;color:var(--text,#16201b);background:var(--card,#fff);box-shadow:0 24px 70px rgba(0,0,0,.4)}" +
+    "#langdlg::backdrop{background:rgba(8,14,11,.6)}#langdlg[open]{display:flex;flex-direction:column}" +
+    "#langdlg .lh{display:flex;align-items:center;gap:12px;padding:18px 20px 12px}#langdlg .lh h3{margin:0;font-size:18px;flex:1}" +
+    "#langdlg .lx{border:0;background:none;font-size:20px;cursor:pointer;color:inherit;padding:4px 8px}" +
+    "#langdlg .ls{box-sizing:border-box;width:calc(100% - 40px);margin:0 20px 12px;padding:11px 14px;border:1px solid rgba(128,128,128,.4);border-radius:10px;font:inherit;font-size:15px;background:transparent;color:inherit}" +
+    "#langdlg .lg{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:6px;padding:0 20px 18px;overflow:auto;margin:0;list-style:none}" +
+    "#langdlg .lg button{width:100%;text-align:left;display:flex;flex-direction:column;gap:1px;padding:9px 12px;border:1px solid rgba(128,128,128,.25);border-radius:10px;background:transparent;color:inherit;font:inherit;cursor:pointer}" +
+    "#langdlg .lg button:hover,#langdlg .lg button:focus-visible{border-color:var(--green,#1f7a4d);background:rgba(31,122,77,.08)}" +
+    "#langdlg .lg button.on{border-color:var(--green,#1f7a4d);box-shadow:inset 0 0 0 1px var(--green,#1f7a4d)}" +
+    "#langdlg .lg strong{font-size:15px;font-weight:600}#langdlg .lg small{font-size:12px;opacity:.65}" +
+    "#langdlg .lnone{padding:0 20px 20px;margin:0;opacity:.7;display:none}" +
+    "#langdlg .lnote{padding:10px 20px 14px;margin:0;font-size:12px;opacity:.65;border-top:1px solid rgba(128,128,128,.2)}" +
+    ".lmenu .lmore{border-top:1px solid rgba(128,128,128,.25);font-weight:600}";
+  document.head.appendChild(css);
+
+  var dlg = null, search = null, items = [];
+  function buildDialog() {
+    if (dlg) { return dlg; }
+    dlg = document.createElement("dialog"); dlg.id = "langdlg"; dlg.setAttribute("translate", "no"); dlg.setAttribute("aria-labelledby", "langdlg-t");
+    dlg.innerHTML = '<div class="lh"><h3 id="langdlg-t">Choose your language · ' + LIST.length + ' languages</h3><button type="button" class="lx" aria-label="Close">✕</button></div>' +
+      '<input class="ls" type="search" placeholder="Search your language…" aria-label="Search languages" autocomplete="off">' +
+      '<ul class="lg"></ul><p class="lnone">No language found. Try another spelling.</p>' +
+      '<p class="lnote">Pages are translated automatically as you browse. Some wording may differ from the English original.</p>';
+    var ul = dlg.querySelector(".lg");
+    LIST.forEach(function (x) {
+      var li = document.createElement("li"), b = document.createElement("button");
+      b.type = "button"; b.setAttribute("data-pick", x[0]); b.setAttribute("lang", x[0]);
+      if (x[0] === lang) { b.className = "on"; b.setAttribute("aria-current", "true"); }
+      b.innerHTML = "<strong></strong><small></small>";
+      b.firstChild.textContent = x[1]; b.lastChild.textContent = x[2];
+      li.appendChild(b); ul.appendChild(li);
+      items.push({ li: li, q: (x[1] + " " + x[2] + " " + x[0]).toLowerCase() });
+    });
+    search = dlg.querySelector(".ls");
+    search.addEventListener("input", function () {
+      var q = search.value.trim().toLowerCase(), n = 0;
+      items.forEach(function (it) { var ok = !q || it.q.indexOf(q) > -1; it.li.hidden = !ok; if (ok) { n++; } });
+      dlg.querySelector(".lnone").style.display = n ? "none" : "block";
+    });
+    dlg.addEventListener("click", function (e) {
+      if (e.target === dlg || e.target.closest(".lx")) { dlg.close(); return; }
+      var b = e.target.closest("[data-pick]"); if (b) { dlg.close(); choose(b.getAttribute("data-pick")); }
+    });
+    document.body.appendChild(dlg);
+    return dlg;
+  }
+  function openPicker() {
+    var d = buildDialog(), m = document.getElementById("lm"); if (m) { m.hidden = true; }
+    if (!d.open) { d.showModal(); }
+    search.value = ""; search.dispatchEvent(new Event("input"));
+    var cur = d.querySelector(".lg .on"); if (cur && cur.scrollIntoView) { cur.scrollIntoView({ block: "center" }); }
+    search.focus({ preventScroll: true });
+  }
+  function addFooterButton() {
+    var copy = document.querySelector("footer .copy"); if (!copy || document.getElementById("lang-foot")) { return; }
+    var wrap = document.createElement("div"); wrap.className = "footlang"; wrap.setAttribute("translate", "no");
+    wrap.innerHTML = '<button type="button" id="lang-foot" class="lang-foot" aria-haspopup="dialog"><span aria-hidden="true">🌐</span> <span class="lf-name"></span> <b>· ' + LIST.length + ' languages</b></button>';
+    wrap.querySelector(".lf-name").textContent = LANGS[lang];
+    copy.parentNode.insertBefore(wrap, copy);
+  }
+  if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", addFooterButton); } else { addFooterButton(); }
+
+  document.addEventListener("click", function (e) {
+    var t = e.target; if (!t || !t.closest) { return; }
+    if (t.closest("#lang-foot") || t.closest("#lm [data-more]")) { e.preventDefault(); e.stopImmediatePropagation(); openPicker(); return; }
+    var b = t.closest("#lm [data-lang]");
+    if (!b) { return; }
+    e.preventDefault(); e.stopImmediatePropagation();
+    var m = document.getElementById("lm"); if (m) { m.hidden = true; }
+    choose(b.getAttribute("data-lang"));
   }, true);
 
   /* Show the language button only when the server has a translation key. */
@@ -39,7 +143,8 @@
   }).catch(function () {});
 
   if (lang === "en") { return; }
-  document.documentElement.lang = HL[lang];
+  document.documentElement.lang = HL[lang] || lang;
+  if (RTL[lang]) { document.documentElement.dir = "rtl"; }
 
   /* ---- toast ---- */
   var toast = document.createElement("div"); toast.id = "tr-toast"; toast.setAttribute("role", "status"); toast.setAttribute("translate", "no");

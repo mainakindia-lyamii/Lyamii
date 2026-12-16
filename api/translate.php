@@ -5,13 +5,20 @@
 define('LYAMII', 1);
 require __DIR__ . '/_bootstrap.php';
 
-$LANGS = array('it', 'fr', 'es', 'ru', 'de', 'zh', 'ja', 'pt');
+// The 100 languages offered on the website (keep in step with LIST in js/translate.js).
+$LANGS = explode(' ', 'zh zh-TW hi es fr ar bn pt ru ur id de ja pa mr te tr ta vi ko it th gu fa pl uk kn ml or my nl ro el hu cs sv he sw ne si km ms fil af am az be bg bs ca ceb cy da eo et eu fi fy ga gd gl ha hr ht hy ig is jv ka kk ku ky lb lo lt lv mg mi mk mn mt ny ps sd sk sl sn so sq sr st su tg tk uz xh yi yo zu');
+// Languages DeepL can do. Everything else goes to Google Cloud Translation (which covers all 100).
+$DEEPL = array('zh' => 'ZH-HANS', 'zh-TW' => 'ZH-HANT', 'es' => 'ES', 'fr' => 'FR', 'pt' => 'PT-BR', 'ar' => 'AR', 'ru' => 'RU', 'id' => 'ID', 'de' => 'DE', 'ja' => 'JA',
+    'tr' => 'TR', 'ko' => 'KO', 'it' => 'IT', 'pl' => 'PL', 'uk' => 'UK', 'nl' => 'NL', 'ro' => 'RO', 'el' => 'EL', 'hu' => 'HU', 'cs' => 'CS', 'sv' => 'SV',
+    'bg' => 'BG', 'da' => 'DA', 'et' => 'ET', 'fi' => 'FI', 'lt' => 'LT', 'lv' => 'LV', 'sk' => 'SK', 'sl' => 'SL');
 $tc = cfg('translate', array());
 if (!is_array($tc)) { $tc = array(); }
 $provider  = isset($tc['provider']) ? strtolower((string)$tc['provider']) : '';
 $deeplKey  = isset($tc['deepl_key']) ? trim((string)$tc['deepl_key']) : '';
 $googleKey = isset($tc['google_key']) ? trim((string)$tc['google_key']) : '';
-$configured = ($provider === 'deepl' && $deeplKey !== '') || ($provider === 'google' && $googleKey !== '');
+// Google alone covers all 100 languages. With DeepL, add google_key too so the languages DeepL lacks still work.
+$configured = ($provider === 'deepl' && $deeplKey !== '') || $googleKey !== '';
+if ($provider !== 'deepl' || $deeplKey === '') { $provider = 'google'; }
 
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     json_out(array('ok' => true, 'configured' => $configured, 'languages' => $LANGS));
@@ -89,8 +96,10 @@ if ($chars > 0) {
             $chunk = array_slice($idx, $off, 40);
             $texts = array();
             foreach ($chunk as $i) { $texts[] = $rows[$i]['t']; }
-            $out = ($provider === 'deepl')
-                ? tr_deepl($texts, $lang, $mode === '1', $deeplKey, isset($tc['pt_variant']) ? (string)$tc['pt_variant'] : 'PT-BR')
+            $useDeepl = ($provider === 'deepl' && isset($DEEPL[$lang]));
+            if (!$useDeepl && $googleKey === '') { json_out(array('ok' => false, 'error' => 'language_unavailable'), 503); }
+            $out = $useDeepl
+                ? tr_deepl($texts, $lang, $mode === '1', $deeplKey, $DEEPL[$lang], isset($tc['pt_variant']) ? (string)$tc['pt_variant'] : 'PT-BR')
                 : tr_google($texts, $lang, $mode === '1', $googleKey);
             if (!is_array($out) || count($out) !== count($texts)) {
                 json_out(array('ok' => false, 'error' => 'provider_failed'), 502);
@@ -129,11 +138,10 @@ function tr_post($url, $payload, $headers) {
     return ($res === false || $res === null) ? null : json_decode($res, true);
 }
 
-function tr_deepl($texts, $lang, $html, $key, $pt) {
-    $targets = array('it' => 'IT', 'fr' => 'FR', 'es' => 'ES', 'ru' => 'RU', 'de' => 'DE', 'zh' => 'ZH', 'ja' => 'JA', 'pt' => ($pt === 'PT-PT' ? 'PT-PT' : 'PT-BR'));
+function tr_deepl($texts, $lang, $html, $key, $target, $pt) {
     $free = (substr($key, -3) === ':fx');
     $url = $free ? 'https://api-free.deepl.com/v2/translate' : 'https://api.deepl.com/v2/translate';
-    $payload = array('text' => array_values($texts), 'target_lang' => $targets[$lang], 'source_lang' => 'EN');
+    $payload = array('text' => array_values($texts), 'target_lang' => ($lang === 'pt' && $pt === 'PT-PT') ? 'PT-PT' : $target, 'source_lang' => 'EN');
     if ($html) { $payload['tag_handling'] = 'html'; }
     $res = tr_post($url, $payload, array('Authorization: DeepL-Auth-Key ' . $key));
     if (!is_array($res) || empty($res['translations'])) { return null; }
@@ -143,9 +151,10 @@ function tr_deepl($texts, $lang, $html, $key, $pt) {
 }
 
 function tr_google($texts, $lang, $html, $key) {
-    $targets = array('it' => 'it', 'fr' => 'fr', 'es' => 'es', 'ru' => 'ru', 'de' => 'de', 'zh' => 'zh-CN', 'ja' => 'ja', 'pt' => 'pt');
+    $special = array('zh' => 'zh-CN', 'zh-TW' => 'zh-TW');
+    $target = isset($special[$lang]) ? $special[$lang] : $lang;
     $url = 'https://translation.googleapis.com/language/translate/v2?key=' . urlencode($key);
-    $res = tr_post($url, array('q' => array_values($texts), 'source' => 'en', 'target' => $targets[$lang], 'format' => $html ? 'html' : 'text'), array());
+    $res = tr_post($url, array('q' => array_values($texts), 'source' => 'en', 'target' => $target, 'format' => $html ? 'html' : 'text'), array());
     if (!is_array($res) || empty($res['data']['translations'])) { return null; }
     $out = array();
     foreach ($res['data']['translations'] as $t) { $out[] = isset($t['translatedText']) ? $t['translatedText'] : ''; }

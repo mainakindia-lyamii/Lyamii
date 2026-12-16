@@ -36,18 +36,22 @@ LYAMII WEBSITE: UPLOAD AND SETUP GUIDE
      an email address.
    - Until a provider is set up, its button shows "(coming soon)".
 
-4b. TRANSLATION (Italian, French, Spanish, Russian, German, Chinese, Japanese, Portuguese)
-   - The language button in the header translates the whole site on demand through api/translate.php.
-   - Choose ONE provider and paste its key into private/config.php under 'translate':
-       DeepL (recommended, free plan available): create an API key at deepl.com/pro-api, then set
-         'provider' => 'deepl' and 'deepl_key' => 'your-key'   (free keys end in :fx)
-       Google Cloud Translation: enable "Cloud Translation API" at console.cloud.google.com, create an
-         API key, then set 'provider' => 'google' and 'google_key' => 'your-key'
+4b. TRANSLATION (100 languages)
+   - Every page has a "100 languages" button in the footer (and "100 languages..." at the bottom of the
+     header language menu). It opens a searchable list; the visitor's choice is remembered.
+   - Text is translated on demand through api/translate.php. Add a key to private/config.php under 'translate':
+       Google Cloud Translation (needed for all 100 languages): enable "Cloud Translation API" at
+         console.cloud.google.com, create an API key, then set 'provider' => 'google' and 'google_key' => 'your-key'
+       DeepL covers only about 30 of the 100 languages. If you prefer DeepL for those, set 'provider' => 'deepl' and
+         'deepl_key' => 'your-key' AND ALSO 'google_key' => 'your-key' so the other languages still work.
+         (Without a google_key, languages DeepL lacks show "couldn't translate" and the page stays English.)
    - Every sentence is translated once and saved in private/lyamii.sqlite, so later visitors cost nothing.
-   - 'daily_chars' is a safety limit (default 500,000 characters a day). Raise or lower it as you like.
+   - 'daily_chars' is a safety limit (default 500,000 characters a day). With 100 languages you may want to raise it.
    - Until a key is added, choosing a language shows "Translation isn't switched on yet".
+   - Arabic, Hebrew, Persian, Urdu, Pashto, Sindhi and Yiddish switch the page to right-to-left automatically.
    - Translations happen in the visitor's browser, so Google does not index translated pages.
-   - Share a translated link with ?lang=, for example https://lyamii.in/?lang=it
+   - Share a translated link with ?lang=, for example https://lyamii.in/?lang=hi
+   - To add or remove a language: edit LIST in js/translate.js and $LANGS in api/translate.php (keep them in step).
 
 5. SOCIAL LINKS
    - Open site-config.js, paste each full web address between the quotes and save.
