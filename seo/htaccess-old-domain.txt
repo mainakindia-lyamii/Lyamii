@@ -1,0 +1,11 @@
+# Put this in the .htaccess that serves lyamii.in AFTER the new site is live and tested.
+# Every path and query string is kept, so experience.html?x=... lands on the same page.
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^(www\.)?lyamii\.in$ [NC]
+RewriteRule ^(.*)$ https://lyamii.com/$1 [R=301,L]
+
+# Also put this in the NEW site's .htaccess (one canonical host, https only):
+# RewriteEngine On
+# RewriteCond %{HTTP_HOST} ^www\. [NC,OR]
+# RewriteCond %{HTTPS} off
+# RewriteRule ^(.*)$ https://lyamii.com/$1 [R=301,L]
