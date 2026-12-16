@@ -6,14 +6,15 @@
   var H = document.querySelector("header.th, header.phero");
   if (!H) return;
   var routeEl = H.querySelector(".route"), wrap = H.querySelector(".wrap");
-  if (!routeEl || !wrap) return;
+  var ds = H.getAttribute("data-stops");
+  if ((!routeEl && !ds) || !wrap) return;
   var NS = "http://www.w3.org/2000/svg";
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   var bandMQ = window.matchMedia ? matchMedia("(max-width: 1099px)") : { matches: false };
   H.classList.add("txh");
 
   /* ---------- stops ---------- */
-  var names = routeEl.textContent.split("→").map(function (s) { return s.trim(); }).filter(Boolean);
+  var names = (ds ? ds.split("|") : routeEl.textContent.split("→")).map(function (s) { return s.trim(); }).filter(Boolean);
   var stops = [], ret = -1;
   names.forEach(function (n, i) {
     var j = -1;
@@ -53,7 +54,9 @@
     [/kyoto|osaka|gyeongju/, "pagoda"], [/hakone|fuji/, "fuji"], [/ubud/, "gate"], [/tokyo/, "tower"],
     [/mumbai|bengaluru|bangalore|seoul|colombo/, "city"]
   ];
-  stops.forEach(function (s) {
+  var dTypes = (H.getAttribute("data-types") || "").split("|"), dSub = (H.getAttribute("data-sub") || "").split("|");
+  stops.forEach(function (s, i) {
+    if (dTypes[i]) { s.type = dTypes[i]; return; }
     s.type = "city";
     for (var i = 0; i < MAP.length; i++) if (MAP[i][0].test(s.full)) { s.type = MAP[i][1]; break; }
   });
@@ -87,7 +90,7 @@
   /* ---------- theme ---------- */
   var FAM = { monastery: "alp", peaks: "alp", lake: "alp", tea: "alp", fort: "dusk", dome: "dusk", golden: "dusk", palace: "dusk",
     minar: "dusk", charminar: "dusk", hut: "dusk", city: "dusk", bridge: "dusk", church: "sea", beach: "sea", houseboat: "sea",
-    net: "sea", rock: "sea", forest: "jun", tiger: "jun", lakepalace: "dusk", wall: "dusk", tigernest: "alp", toytrain: "alp", boat: "sea", dunes: "alp", hawa: "dusk", hillfort: "dusk", camelfort: "dusk", vimana: "sac", lighthouse: "sea", jail: "sea", arch: "sea", shikhara: "sac", gopuram: "sac", stupa: "sac", ghat: "sac", cave: "sac",
+    net: "sea", rock: "sea", forest: "jun", tiger: "jun", rhino: "jun", lion: "jun", snowleopard: "alp", flamingo: "sea", croc: "sea", hornbill: "jun", wildass: "dusk", elephant: "jun", leopard: "jun", lakepalace: "dusk", wall: "dusk", tigernest: "alp", toytrain: "alp", boat: "sea", dunes: "alp", hawa: "dusk", hillfort: "dusk", camelfort: "dusk", vimana: "sac", lighthouse: "sea", jail: "sea", arch: "sea", shikhara: "sac", gopuram: "sac", stupa: "sac", ghat: "sac", cave: "sac",
     pagoda: "sak", fuji: "sak", gate: "sak", tower: "sak" };
   var cnt = {};
   stops.forEach(function (s, i) { var f = FAM[s.type] || "dusk"; cnt[f] = (cnt[f] || 0) + (i === 0 && stops.length > 3 ? 0.6 : 1); });
@@ -263,49 +266,61 @@
       return { h: 54, svg: o };
     },
     tiger: function () {
-      var o = tree(-40, 12, 26) + tree(-18, 10, 20) + tree(40, 13, 28) + R(-56, -2, 112, 2);
-      o += P("M-14 -14Q-10 -21 2 -20L22 -20Q29 -23 33 -21L37 -19Q40 -17 39 -14L35 -13L33 -9L32 0H29L28 -9L23 -11L2 -11L-2 -7L-2 0H-5L-6 -9Q-10 -11 -12 -11L-12 0H-15L-15 -13Q-21 -13 -23 -21Q-25 -27 -21 -29Q-22 -23 -19 -19Z");
-      return { h: 54, svg: o };
+      var o = tree(-48, 10, 22) + tree(50, 9, 18) + R(-56, -1.5, 112, 1.5);
+      o += P("M-22 -20C-20 -26 -8 -27 4 -26C12 -25 18 -27 22 -27L25 -30L27 -33L29 -29C33 -29 37 -26 37 -22L38 -19C36 -16 32 -16 30 -16L27 -14L26 -8L27 0H24L22 -9L19 -12L18 -4L19 0H16L14 -8L13 -12H-8L-11 -6L-10 0H-13L-15 -8L-17 -11L-19 -3L-18 0H-21L-22 -9C-23 -13 -23 -17 -22 -20Z");
+      o += '<path class="tr" style="stroke-width:2.2" d="M-21 -19C-29 -18 -33 -10 -31 -3C-30 0 -27 0 -27 -2"/>' + '<path class="stp" d="M-6 -26L-4 -19M1 -26L3 -18M8 -26L9 -19M15 -26L15 -20M-13 -24L-12 -17"/>';
+      return { h: 40, svg: o };
     },
-    tigernest: function () {
-      var o = P("M-20 0L-24 -40C-22 -66 -6 -88 10 -92L30 -90C38 -70 44 -36 52 0Z") + R(-14, -64, 20, 12) + P("M-17 -64L-4 -70L9 -64Z", G) + R(-4, -52, 14, 10) + P("M-7 -52L3 -58L13 -52Z", G);
-      o += R(-11, -60, 3, 3, W) + R(-2, -60, 3, 3, W) + R(2, -48, 3, 3, W) + pine(-36, 18) + pine(-44, 12) + flags(-30, -8, -12, -52, 7);
-      return { h: 92, svg: o };
+    elephant: function () {
+      var o = '<ellipse class="l" cx="-4" cy="-26" rx="26" ry="15"/>' + R(-25, -18, 8, 18) + R(-14, -16, 7, 16) + R(7, -18, 8, 18) + R(16, -16, 7, 16);
+      o += '<circle class="l" cx="24" cy="-32" r="11"/><circle class="l" cx="22" cy="-38" r="7"/>' + '<path class="tr" style="stroke-width:5" d="M32 -30C38 -22 36 -12 38 -5C39 0 42 0 43 -3"/>';
+      o += '<path class="l ear" d="M13 -38C6 -36 6 -21 13 -17C18 -15 22 -21 20 -30Z"/>' + '<path fill="none" stroke="' + T.snow + '" stroke-width="1.6" stroke-linecap="round" d="M30 -24Q35 -20 40 -22"/>' + '<path class="tr" style="stroke-width:1.2" d="M-29 -30Q-34 -22 -32 -13"/>';
+      return { h: 43, svg: tree(-48, 9, 16) + tree(50, 8, 12) + R(-56, -1.5, 112, 1.5) + o };
     },
-    toytrain: function () {
-      var o = P("M-56 0C-40 -30 -10 -46 10 -46C30 -46 46 -30 56 0Z");
-      ["M-44 -10C-22 -24 22 -24 46 -10", "M-34 -22C-14 -34 16 -34 36 -22"].forEach(function (d) { o += '<path class="row" d="' + d + '"/>'; });
-      o += R(-40, -54, 18, 8) + R(-38, -60, 4, 6) + R(-22, -53, 14, 7) + R(-6, -53, 14, 7) + R(-42, -46, 52, 1.5);
-      o += R(-19, -51, 3, 3, W) + R(-13, -51, 3, 3, W) + R(-3, -51, 3, 3, W) + R(3, -51, 3, 3, W);
-      o += '<circle cx="-36" cy="-66" r="3" fill="#fff" opacity=".18"/><circle cx="-32" cy="-72" r="4" fill="#fff" opacity=".12"/>' + tree(30, 7, 40);
-      return { h: 76, svg: o };
+    rhino: function () {
+      var o = '<ellipse class="l" cx="-6" cy="-20" rx="26" ry="13"/><circle class="l" cx="8" cy="-24" r="12"/>' + R(-27, -14, 8, 14) + R(-17, -12, 7, 12) + R(3, -14, 8, 14) + R(12, -12, 7, 12);
+      o += P("M14 -29C22 -31 30 -24 36 -16L40 -12C40 -8 36 -6 32 -8L22 -12C17 -14 13 -19 14 -24Z") + P("M34 -15L41 -28L38 -13Z") + P("M27 -19L30 -26L32 -18Z") + P("M17 -28L17 -36L21 -29Z");
+      o += '<path class="stp" d="M-4 -32Q-7 -20 -3 -8M12 -35Q9 -24 11 -13M-20 -30Q-22 -22 -19 -12"/>' + '<path class="tr" style="stroke-width:1.2" d="M-31 -22Q-35 -16 -33 -10"/>';
+      return { h: 37, svg: '<path class="ln" d="M-56 -1H56"/>' + o + '<path class="ln" d="M-50 -4q4 -6 8 0M46 -3q3 -5 6 0"/>' };
     },
-    boat: function () {
-      var o = P("M-40 -2Q-24 4 22 3Q34 2 42 -8Q32 -2 -30 -2Q-38 -3 -44 -9Z") + R(-14, -11, 24, 8) + P("M-17 -11Q-2 -18 13 -11Z") + R(-12, -8, 4, 3, W);
-      o += '<path class="ln" d="M24 -2L32 -16M-30 -40q3 -3 6 0q3 -3 6 0M-14 -48q2 -2 4 0q2 -2 4 0M8 -36q3 -3 6 0q3 -3 6 0"/>' + tree(-46, 8, 12) + tree(48, 9, 14);
-      return { h: 50, svg: o };
+    lion: function () {
+      var o = '<ellipse class="l" cx="-5" cy="-25" rx="24" ry="9"/>' + R(-25, -21, 5, 21) + R(-17, -19, 5, 19) + R(9, -21, 5, 21) + R(16, -19, 5, 19);
+      o += '<circle class="l" cx="13" cy="-27" r="9"/><ellipse class="l" cx="22" cy="-30" rx="10" ry="13"/><circle class="l" cx="25" cy="-36" r="9"/>' + P("M30 -40L39 -36L40 -30L33 -28Z") + '<circle class="l" cx="23" cy="-45" r="2.6"/>';
+      o += '<path class="tr" style="stroke-width:1.6" d="M-28 -27Q-39 -23 -37 -10"/><circle class="l" cx="-37" cy="-9" r="2.6"/>';
+      return { h: 46, svg: P("M-56 0C-40 -6 -10 -4 0 -2C20 -4 44 -6 56 0Z") + o };
     },
-    lakepalace: function () {
-      var o = R(-52, -22, 104, 22) + R(-36, -32, 72, 10);
-      for (var x = -46; x <= 42; x += 8) o += P("M" + x + " -4V-12A3 3 0 0 1 " + (x + 6) + " -12V-4Z", W).replace('class="w"', 'class="w" opacity=".7"');
-      [-30, -10, 10, 30].forEach(function (x) { o += P("M" + (x - 6) + " -32Q" + x + " -42 " + (x + 6) + " -32Z"); });
-      o += R(-8, -48, 16, 16) + P("M-9 -48Q0 -60 9 -48Z") + R(-0.4, -66, 0.8, 8) + R(-4, -26, 8, 4, W);
-      return { h: 66, svg: o };
+    snowleopard: function () {
+      var rock = P("M-56 0C-52 -10 -36 -18 -14 -18C8 -20 30 -16 40 -10C48 -6 54 -2 56 0Z") + P("M-14 -18L-8 -22L0 -18Z", S) + P("M-44 -8L-36 -12L-30 -8Z", S);
+      var cat = P("M-18 -12Q-14 -22 -2 -22H18Q24 -26 30 -24L34 -20Q36 -16 32 -14L28 -14L26 -8V0H23V-10H0L-4 -6V0H-7V-10Q-12 -12 -14 -12V0H-17V-12Z") + '<path class="tr" style="stroke-width:5" d="M-17 -16Q-34 -18 -36 -6Q-37 2 -28 1"/>';
+      return { h: 58, svg: peaks(0.62).replace("<g ", '<g opacity=".5" ') + rock + '<g transform="translate(0 -17)">' + cat + "</g>" };
     },
-    wall: function () {
-      var o = P("M-56 0C-40 -20 -24 -34 -6 -36C12 -38 30 -24 56 0Z"), d = "M-50 -8", x;
-      for (x = -50; x <= 50; x += 4) { var y = -8 - (36 - Math.abs(x + 4) * 0.6) * (x < 40 ? 1 : 0.7); d += "L" + x + " " + Math.min(-6, y).toFixed(1) + "l0 -4l2 0l0 4"; }
-      o += '<path class="ln2" d="' + d + '"/>';
-      [-30, -4, 24].forEach(function (x) { var y = Math.min(-6, -8 - (36 - Math.abs(x + 4) * 0.6)); o += R(x - 5, y - 14, 10, 14) + P("M" + (x - 6) + " " + (y - 14) + "Q" + x + " " + (y - 22) + " " + (x + 6) + " " + (y - 14) + "Z"); });
-      o += R(-8, -66, 16, 14) + R(-5, -62, 3, 3, W) + R(1, -62, 3, 3, W);
-      return { h: 74, svg: o };
-    },
-    dunes: function () {
-      var o = P("M-56 0C-44 -14 -30 -20 -16 -18C-2 -26 18 -30 30 -22C40 -18 50 -10 56 0Z");
-      [[-10, 1], [22, 0.8]].forEach(function (c) {
-        o += '<g transform="translate(' + c[0] + ' -14) scale(' + c[1] + ')">' + P("M-14 -18Q-12 -26 -7 -22Q-4 -30 0 -22Q3 -30 7 -22Q10 -20 12 -24L16 -32Q18 -34 21 -31L18 -27Q14 -16 10 -14L10 0H8L7 -12H-8L-9 0H-11L-12 -12Q-16 -14 -14 -18Z") + "</g>";
+    flamingo: function () {
+      var o = '<path class="ln" d="M-56 -1H56"/>';
+      [[-26, 1], [2, 0.86], [28, 0.95]].forEach(function (b) {
+        var g = '<ellipse class="l" cx="0" cy="-30" rx="9" ry="5.5"/>' + '<path class="tr" style="stroke-width:2.2" d="M6 -32Q15 -40 8 -50Q3 -58 10 -61"/>' + '<circle class="l" cx="10.5" cy="-61" r="2.8"/>' + P("M12.5 -62L16 -58L13 -58.5Z") + '<path class="ln2" style="stroke-width:1.2" d="M0 -26V0M2 -26L5 -15L0 -13"/>';
+        o += '<g transform="translate(' + b[0] + ' 0) scale(' + (b[1] * (b[0] > 0 ? -1 : 1)) + " " + b[1] + ')">' + g + "</g>";
       });
-      return { h: 50, svg: o };
+      return { h: 62, svg: o };
+    },
+    croc: function () {
+      var o = tree(-42, 11, 18) + '<path class="ln2" style="stroke-width:1.4" d="M-48 0L-44 -10M-38 0L-40 -9M-36 0L-32 -10"/>' + tree(38, 12, 22) + '<path class="ln2" style="stroke-width:1.4" d="M32 0L36 -12M44 0L40 -12"/>';
+      o += P("M-50 -1Q-38 -7 -18 -8H18Q32 -8 48 -5L52 -3Q36 -2 20 -3L18 0H14L12 -3H-8L-10 0H-14L-16 -3Q-34 -3 -50 -1Z");
+      for (var x = -14; x <= 16; x += 5) o += P("M" + x + " -8L" + (x + 1.5) + " -10.5L" + (x + 3) + " -8Z");
+      return { h: 34, svg: o };
+    },
+    hornbill: function () {
+      var o = R(-46, -60, 6, 60) + '<circle class="l" cx="-43" cy="-66" r="14"/><circle class="l" cx="-30" cy="-60" r="10"/>' + '<path class="tr" style="stroke-width:3" d="M-42 -34Q0 -38 50 -30"/>';
+      o += '<ellipse class="l" cx="4" cy="-44" rx="11" ry="7"/>' + P("M-6 -42L-22 -24L-14 -24L-2 -38Z") + '<circle class="l" cx="14" cy="-52" r="5"/>' + P("M17 -54Q31 -54 33 -45Q24 -49 17 -49Z", G) + P("M15 -56Q24 -60 28 -54Q22 -55 17 -54Z", G) + R(-12, -36, 2, 4, 'class="dk"');
+      return { h: 70, svg: o };
+    },
+    wildass: function () {
+      var a = P("M-26 0V-14C-28 -20 -22 -26 -12 -26H10L18 -36Q21 -40 25 -37L30 -30Q32 -26 28 -26L24 -24L18 -18V0H15V-14H-10L-12 0H-15L-16 -14Q-20 -14 -22 -12V0Z") + P("M19 -36L20 -42L22 -37Z") + '<path class="tr" style="stroke-width:1.4" d="M-26 -22Q-32 -16 -30 -8"/>';
+      return { h: 42, svg: '<path class="ln" d="M-56 -1H56"/>' + '<g transform="translate(-24 0)">' + a + "</g>" + '<g transform="translate(40 0) scale(.72)">' + a + "</g>" };
+    },
+    leopard: function () {
+      var o = P("M-40 0L-34 -30Q-20 -42 0 -44L44 -46L44 -42L2 -40Q-24 -36 -26 -20L-24 0Z") + '<circle class="l" cx="-36" cy="-48" r="14"/><circle class="l" cx="-22" cy="-54" r="11"/><circle class="l" cx="44" cy="-50" r="9"/>';
+      o += P("M-4 -46Q6 -51 22 -49Q30 -54 35 -50L37 -46Q31 -44 26 -44Q10 -42 -4 -44Z") + '<path class="tr" style="stroke-width:2" d="M-4 -45Q-10 -36 -8 -24"/>';
+      return { h: 64, svg: o };
     },
     cave: function () {
       var o = P("M-56 0V-40C-40 -54 -10 -60 20 -56C40 -54 50 -46 56 -38V0Z");
@@ -450,7 +465,7 @@
     if (band) { x0 = wl - 4; x1 = wrR + 4; baseY = h - (stag ? 80 : 66); kmax = 1.25; }
     else { x0 = Math.max(textR + 40, w * 0.48); x1 = Math.min(w - 30, wrR + 60); baseY = h - 86; kmax = 1.75; }
     var span = x1 - x0, sp = span / N;
-    var k = Math.min(kmax, (sp * (band ? 0.95 : 1.08)) / 100);
+    var k = Math.min(kmax, (sp * (band ? 0.95 : 1.08) * (H.getAttribute("data-types") ? 1.2 : 1)) / 100);
     if (band) k = Math.min(k, 150 / 104);
     var fs = band ? (sp < 70 ? 10.5 : 11.5) : 12.5;
 
@@ -503,7 +518,7 @@
       lm += '<g class="tx-lm" transform="translate(' + cx.toFixed(1) + " " + baseY + ") scale(" + (kk * sx).toFixed(3) + " " + kk.toFixed(3) + ')">' + d.svg + "</g>";
       tops.push(s.top);
     });
-    var lmStyle = '<style>.tx-svg .l{fill:url(#txLg)}.tx-svg .s{fill:' + T.snow + '}.tx-svg .g{fill:' + T.acc + '}.tx-svg .w{fill:#ffd58a}.tx-svg .tr{fill:none;stroke:' + T.land + ';stroke-width:2.6;stroke-linecap:round}.tx-svg .ln{fill:none;stroke:' + T.rim + ';stroke-width:.8}.tx-svg .ln2{fill:none;stroke:' + T.land + ';stroke-width:2.2;stroke-linecap:round}.tx-svg .row{fill:none;stroke:#6f9a63;stroke-width:1.6;stroke-opacity:.55;stroke-linecap:round;stroke-dasharray:1.2 2.6}.tx-svg .tor{fill:#e0583f}.tx-svg .dk{fill:#000;opacity:.35}</style>';
+    var lmStyle = '<style>.tx-svg .l{fill:url(#txLg)}.tx-svg .s{fill:' + T.snow + '}.tx-svg .g{fill:' + T.acc + '}.tx-svg .w{fill:#ffd58a}.tx-svg .tr{fill:none;stroke:' + T.land + ';stroke-width:2.6;stroke-linecap:round}.tx-svg .ln{fill:none;stroke:' + T.rim + ';stroke-width:.8}.tx-svg .ln2{fill:none;stroke:' + T.land + ';stroke-width:2.2;stroke-linecap:round}.tx-svg .row{fill:none;stroke:#6f9a63;stroke-width:1.6;stroke-opacity:.55;stroke-linecap:round;stroke-dasharray:1.2 2.6}.tx-svg .tor{fill:#e0583f}.tx-svg .dk{fill:#000;opacity:.35}.tx-svg .ear{stroke:' + T.rim + ';stroke-width:.9}.tx-svg .stp{fill:none;stroke:' + T.rim + ';stroke-width:1.4;stroke-linecap:round;opacity:.8}</style>';
     o += lmStyle + '<g id="txLm">' + lm + "</g>";
     if (T.water) {
       o += '<g mask="url(#txRM)"><g transform="translate(0 ' + 2 * baseY + ') scale(1 -1)" opacity=".5">' + lm + "</g></g>";
@@ -549,7 +564,7 @@
       if (stag) lines = [s.label];
       var lx = Math.max(6 + longest(lines) * fs * 0.31, Math.min(w - 6 - longest(lines) * fs * 0.31, p[0]));
       lines.forEach(function (ln, j) { lbl += '<text class="tx-name" x="' + lx.toFixed(1) + '" y="' + (ly + j * (fs + 2)) + '" font-size="' + fs + '">' + ln.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</text>"; });
-      var sub = s.day ? "Day " + s.day : "";
+      var sub = dSub[i] || (s.day ? "Day " + s.day : "");
       var ny = ly + lines.length * (fs + 2) + 1;
       if (sub) lbl += '<text class="tx-day" x="' + lx.toFixed(1) + '" y="' + ny + '" font-size="' + (fs - 1.5) + '">' + sub + "</text>";
       if (s.nights && !stag) {
@@ -612,5 +627,6 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { render(); });
   if ("IntersectionObserver" in window) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; if (visible && !reduce) start(); }).observe(H);
   document.addEventListener("visibilitychange", function () { visible = !document.hidden; if (visible && !reduce) start(); });
+  window.LyTX = { shape: function (t) { return (SH[t] || SH.city)(); }, themes: TH, ridge: ridge };
   window.__tx = { stops: stops, fam: fam, render: function () { lastW = 0; render(); } };
 })();
