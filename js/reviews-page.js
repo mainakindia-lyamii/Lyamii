@@ -44,16 +44,18 @@
   function safeUrl(u) { u = String(u || ""); return /^(https?:\/\/|[a-z0-9][\w\-\/.]*\.(html|jpe?g|png|webp)$)/i.test(u) ? u : ""; }
   function trip(r) { if (!r.trip) { return ""; } var u = safeUrl(r.tripUrl); return u ? '<a class="rw-trip" href="' + esc(u) + '">' + esc(r.trip) + "</a>" : '<span class="rw-trip">' + esc(r.trip) + "</span>"; }
   function avatar(r) { var p = safeUrl(r.photo); return '<span class="rw-av">' + (p ? '<img src="' + esc(p) + '" alt="" loading="lazy" width="46" height="46">' : esc(initials(r.name))) + "</span>"; }
-  var QM = '<svg class="rw-qm" viewBox="0 0 48 36" aria-hidden="true"><path d="M0 36V22C0 9 7 1.5 19 0l2 5c-7 2-10 6-10.5 12H20v19zm27 0V22C27 9 34 1.5 46 0l2 5c-7 2-10 6-10.5 12H47v19z"/></svg>';
+  var QM = '<svg class="rx-wm" viewBox="0 0 48 36" aria-hidden="true"><path d="M0 36V22C0 9 7 1.5 19 0l2 5c-7 2-10 6-10.5 12H20v19zm27 0V22C27 9 34 1.5 46 0l2 5c-7 2-10 6-10.5 12H47v19z"/></svg>';
+  var WA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>';
   function card(r) {
     var f = flag(r.cc);
-    return '<article class="rw-card clip">' + (r.sample ? '<span class="rw-sample">Sample</span>' : "") +
-      (f ? '<span class="rw-flagb" aria-hidden="true">' + f + "</span>" : "") +
-      '<div class="rw-top">' + QM + (+r.rating > 0 ? stars(r.rating) : "") + "</div>" +
+    var src = r.source ? '<span class="rx-src">' + (/whatsapp/i.test(r.source) ? WA : "") + "Shared on " + esc(r.source) + "</span>" : '<span class="rx-src">Lyamii guest</span>';
+    return '<article class="rx">' + (r.sample ? '<span class="rw-sample">Sample</span>' : "") + QM +
+      '<div class="rx-h"><span class="rx-avw">' + avatar(r) + (f ? '<i class="rx-fl" aria-hidden="true">' + f + "</i>" : "") + "</span>" +
+      '<span class="rx-id"><b>' + esc(r.name) + "</b><small>" + esc([r.country, month(r.date)].filter(Boolean).join(" · ")) + "</small></span></div>" +
+      (+r.rating > 0 ? stars(r.rating) : "") +
       (r.title ? "<h3>" + esc(r.title) + "</h3>" : "") + '<p class="rw-q">' + esc(r.text) + "</p>" +
       '<button type="button" class="rw-more" hidden>Read more</button>' +
-      '<div class="rw-who">' + avatar(r) + "<div><b>" + esc(r.name) + "</b><small>" + esc([r.country, month(r.date)].filter(Boolean).join(" · ")) +
-      (r.source ? '<span class="rw-src">via ' + esc(r.source) + "</span>" : "") + "</small></div>" + trip(r) + "</div></article>";
+      '<div class="rx-f">' + src + trip(r) + "</div></article>";
   }
   function blank() {
     return '<article class="rw-card blank" aria-label="Review slot, coming soon"><div class="rw-top">' + stars(0) + '<span class="rw-stamp" aria-hidden="true">Soon</span></div>' +
@@ -64,14 +66,6 @@
   R.sort(function (a, b) { return String(b.date || "").localeCompare(String(a.date || "")); });
   var spot = document.getElementById("rwSpot"), sum = document.getElementById("rwSum"), chips = document.getElementById("rwChips"), from = document.getElementById("rwFrom");
   var best = null;
-  if (R.length >= 4) {
-    best = R.filter(function (r) { return +r.rating >= 5 || !(+r.rating > 0); }).sort(function (a, b) { return String(b.text).length - String(a.text).length; })[0] || null;
-  }
-  if (spot && best) {
-    spot.innerHTML = "<blockquote><p>" + esc(best.text) + "</p></blockquote><aside>" + (flag(best.cc) ? '<span class="rw-bigflag" aria-hidden="true">' + flag(best.cc) + "</span>" : "") + (+best.rating > 0 ? stars(best.rating) : "") + avatar(best) +
-      "<b>" + esc(best.name) + "</b><small>" + esc([best.country, month(best.date)].filter(Boolean).join(" · ")) + "</small>" + trip(best) + "</aside>";
-    spot.hidden = false;
-  }
   if (sum && R.length) {
     var rated = R.filter(function (r) { return +r.rating > 0; });
     var avg = rated.length ? rated.reduce(function (a, r) { return a + (+r.rating || 0); }, 0) / rated.length : 0;
@@ -96,50 +90,61 @@
       draw();
     });
   }
-  var lastCols = 0, STEP = 12, limit = STEP;
-  var moreBtn = document.getElementById("rwMoreBtn"), moreCount = document.getElementById("rwMoreN");
-  if (moreBtn) {
-    moreBtn.addEventListener("click", function () {
-      var before = wall.querySelectorAll(".rw-card").length;
-      limit += STEP; draw();
-      var next = wall.querySelectorAll(".rw-card")[before];
-      if (next) { next.setAttribute("tabindex", "-1"); next.focus({ preventScroll: true }); }
+  var lastCols = 0, ROWS = 3;
+  var track = document.getElementById("rwTrack"), slide = document.getElementById("rwSlide"), bar = document.getElementById("rwBar");
+  var prev = document.getElementById("rwPrev"), next = document.getElementById("rwNext");
+  function colCount() { var w = wall.clientWidth || window.innerWidth; return w > 900 ? 3 : (w > 620 ? 2 : 1); }
+  var AC = ["#1aa094", "#e23a78", "#e08e0b"];
+  function paint(h, k) { return h.replace(/^<article class="(rx|rw-card)/, '<article style="--ac:' + AC[k % 3] + ";animation-delay:" + (-(k * 1.9) % 8).toFixed(1) + 's" class="$1'); }
+  function clipCheck(root) {
+    [].forEach.call(root.querySelectorAll(".rx"), function (c) {
+      c.classList.add("clip");
+      var q = c.querySelector(".rw-q"), b = c.querySelector(".rw-more");
+      if (q.scrollHeight > q.clientHeight + 4) { b.hidden = false; } else { c.classList.remove("clip"); b.hidden = true; }
     });
   }
-  function colCount(n) { var w = wall.clientWidth || window.innerWidth; var c = w > 900 ? 3 : (w > 620 ? 2 : 1); if (n === 2 || n === 4) { c = Math.min(c, 2); } return Math.max(1, Math.min(c, n)); }
   function draw() {
-    var shown = R.filter(function (r) { return r !== best && (!filter || r.trip === filter); });
-    var total = shown.length;
-    shown = shown.slice(0, limit);
+    var shown = R.filter(function (r) { return !filter || r.trip === filter; });
     var items = shown.map(card);
     if (!filter) { for (var i = 0; i < blanks; i++) { items.push(blank()); } }
-    var AC = ["#1aa094", "#e23a78", "#e08e0b"];
-    items = items.map(function (h, k) { return h.replace('<article class="rw-card', '<article style="--ac:' + AC[k % 3] + ";animation-delay:" + (-(k * 1.7) % 7).toFixed(1) + 's" class="rw-card'); });
-    var n = colCount(items.length), cols = [];
-    for (var c = 0; c < n; c++) { cols.push(""); }
-    items.forEach(function (h, k) { cols[k % n] += h; });
-    lastCols = n;
-    wall.className = "rw-wall cols-" + n;
-    wall.innerHTML = cols.map(function (h) { return '<div class="rw-colw">' + h + "</div>"; }).join("");
-    [].forEach.call(wall.querySelectorAll(".rw-card.clip"), function (c) {
-      var q = c.querySelector(".rw-q"), b = c.querySelector(".rw-more");
-      if (q.scrollHeight > q.clientHeight + 4) { b.hidden = false; } else { c.classList.remove("clip"); }
-    });
-    if (moreBtn) {
-      var left = total - shown.length;
-      moreBtn.hidden = left <= 0;
-      moreBtn.textContent = "Show " + Math.min(STEP, left) + " more review" + (Math.min(STEP, left) === 1 ? "" : "s");
-      moreCount.textContent = "Showing " + shown.length + " of " + total;
-      moreCount.hidden = left <= 0;
+    items = items.map(paint);
+    var n = colCount(); lastCols = n;
+    var first = items.slice(0, n * ROWS), rest = items.slice(n * ROWS);
+    wall.className = "rx-grid cols-" + n;
+    wall.innerHTML = first.join("");
+    clipCheck(wall);
+    if (track) {
+      track.innerHTML = rest.join("");
+      slide.hidden = !rest.length;
+      document.getElementById("rwSlideN").textContent = rest.length ? rest.length + " more stories" : "";
+      clipCheck(track);
+      track.scrollLeft = 0; sync();
     }
   }
+  function sync() {
+    if (!track) { return; }
+    var m = track.scrollWidth - track.clientWidth;
+    var p = m > 0 ? track.scrollLeft / m : 0;
+    if (bar) { bar.style.setProperty("--p", (track.clientWidth / Math.max(track.scrollWidth, 1)) * 100 + "%"); bar.style.setProperty("--x", p * (100 - (track.clientWidth / Math.max(track.scrollWidth, 1)) * 100) + "%"); }
+    if (prev) { prev.disabled = track.scrollLeft < 4; }
+    if (next) { next.disabled = track.scrollLeft > m - 4; }
+  }
+  function step(d) { var c = track.querySelector(".rx"); var w = c ? c.getBoundingClientRect().width + 24 : 360; track.scrollBy({ left: d * w * Math.max(1, Math.floor(track.clientWidth / w)), behavior: reduce ? "auto" : "smooth" }); }
+  if (track) {
+    track.addEventListener("scroll", sync, { passive: true });
+    prev.addEventListener("click", function () { step(-1); });
+    next.addEventListener("click", function () { step(1); });
+    track.addEventListener("keydown", function (e) { if (e.key === "ArrowRight") { e.preventDefault(); step(1); } if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); } });
+  }
   var rt;
-  window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { var n = colCount(wall.querySelectorAll(".rw-card").length); if (n !== lastCols) { draw(); } }, 150); });
-  wall.addEventListener("click", function (e) {
+  window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { if (colCount() !== lastCols) { draw(); } else { sync(); } }, 150); });
+  function moreToggle(e) {
     var b = e.target.closest(".rw-more"); if (!b) { return; }
-    var c = b.closest(".rw-card"), open = c.classList.toggle("clip");
+    var c = b.closest(".rx"), open = c.classList.toggle("clip");
     b.textContent = open ? "Read more" : "Show less";
-  });
+  }
+  wall.addEventListener("click", moreToggle);
+  if (track) { track.addEventListener("click", moreToggle); }
   draw();
   /* hero bubble: short lines from real reviews */
   var bub = document.getElementById("rwBub");

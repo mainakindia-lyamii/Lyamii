@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Guest Reviews: Travellers on Their India Trips | Lyamii</title>
+<title>Reviews | Lyamii</title>
 <meta name="description" content="Read what international travellers say about their India journeys with Lyamii, and share your own experience.">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playball&display=swap" rel="stylesheet">
 <style>
@@ -244,7 +244,7 @@ body,.top,.lmenu,.book,.blk,.pk,.ct{transition:background-color .25s,color .25s,
 <meta name="theme-color" content="#0e1210">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lyamii">
-<meta property="og:title" content="Guest Reviews: Travellers on Their India Trips | Lyamii">
+<meta property="og:title" content="Reviews | Lyamii">
 <meta property="og:description" content="Read what international travellers say about their India journeys with Lyamii, and share your own experience.">
 <meta property="og:url" content="https://lyamii.in/reviews.html">
 <meta property="og:image" content="https://lyamii.in/images/og-image.jpg">
@@ -259,7 +259,7 @@ body,.top,.lmenu,.book,.blk,.pk,.ct{transition:background-color .25s,color .25s,
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <script src="js/pwa.js?v=20261216q" defer></script>
 <link rel="stylesheet" href="css/footer.css?v=6">
-<link rel="stylesheet" href="css/reviews-page.css?v=7">
+<link rel="stylesheet" href="css/reviews-page.css?v=9">
 </head>
 <body>
 <div class="top"><div class="wrap">
@@ -276,14 +276,14 @@ body,.top,.lmenu,.book,.blk,.pk,.ct{transition:background-color .25s,color .25s,
  </div></div>
 <header class="rwh" id="rwh"><div class="wrap rwh-in">
  <div class="rwh-t"><nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / Reviews</nav>
-  <p class="rwh-k">Guest reviews</p>
+  <p class="rwh-k">Reviews</p>
   <h1>Every trip ends with a <span class="rw-say" id="rwSay" aria-live="off"><span class="rw-w">thank you.</span></span></h1>
   <p class="rw-lang" id="rwLang" aria-hidden="true">English</p>
   <p class="rwh-sub">Travellers from many countries have explored India with Lyamii. Read what they told us after the trip, in their own words, next to the moments they shared with us.</p>
   <div class="rwh-cta"><a class="btn green" href="#stories">Read their stories</a><a class="btn rw-ghost" href="#share">Share your trip</a></div>
   <ul class="rwh-pr">
    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Published with permission</li>
-   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Never edited, only spelling</li>
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Never edited, only translated and shortened to 2–3 sentences</li>
    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Read by our team</li>
   </ul>
  </div>
@@ -298,14 +298,18 @@ body,.top,.lmenu,.book,.blk,.pk,.ct{transition:background-color .25s,color .25s,
 <section id="stories" class="rw-sec" aria-labelledby="rw-h"><div class="wrap">
  <div class="rw-head"><div><h2 id="rw-h">Stories from our guests</h2><p>Every review here was sent to us by a guest after their trip and is published with their permission.</p></div><div class="rw-sum" id="rwSum" hidden></div></div>
  <div class="rw-chips" id="rwChips" role="group" aria-label="Filter by trip" hidden></div>
- <div class="rw-spot" id="rwSpot" hidden></div>
  <div class="rw-wall" id="rwWall"></div>
- <div class="rw-loadmore"><button type="button" class="btn rw-mbtn" id="rwMoreBtn" hidden>Show more reviews</button><p id="rwMoreN" hidden></p></div>
+ <section class="rx-slide" id="rwSlide" aria-labelledby="rwSlideH" hidden>
+  <div class="rx-sh"><div><h3 id="rwSlideH">More stories</h3><p id="rwSlideN"></p></div>
+   <div class="rx-nav"><button type="button" id="rwPrev" aria-label="Previous reviews"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="rwNext" aria-label="Next reviews"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+  <div class="rx-track" id="rwTrack" tabindex="0" role="region" aria-label="More guest reviews, scroll sideways"></div>
+  <div class="rx-bar" id="rwBar" aria-hidden="true"><span></span></div>
+ </section>
  <div class="rw-fromsec" id="rwFromSec" hidden><h3>Where our guests came from</h3><div class="rw-from" id="rwFrom"></div></div>
 </div></section>
 <section id="share" class="rv-share" aria-labelledby="rv-share-h">
  <div class="rv-share-intro"><h2 id="rv-share-h">Share your experience</h2><p>Tell other travellers what your trip with Lyamii was really like.</p>
- <ol class="rw-steps"><li>Write your review in the form.</li><li>We read it and check your trip with us.</li><li>We publish it with your first name, country and trip. We never change your words apart from spelling.</li></ol>
+ <ol class="rw-steps"><li>Write your review in the form.</li><li>We read it and check your trip with us.</li><li>We publish it with your first name, country and trip. We may translate your review and shorten it to 2–3 sentences, but we never change what you said.</li></ol>
  <p>Want your photo next to your review? Send it to us on <a href="https://wa.me/917319234506?text=Hello%20Lyamii!%20Here%20is%20my%20photo%20for%20my%20review." target="_blank" rel="noopener">WhatsApp</a> after submitting.</p></div>
  <form id="rf" class="rv-form">
   <div class="rv-row"><div><label for="rfn">Your name</label><input id="rfn" name="name" required autocomplete="name" placeholder="e.g. Anna Müller"></div>
@@ -335,7 +339,7 @@ body,.top,.lmenu,.book,.blk,.pk,.ct{transition:background-color .25s,color .25s,
   </div>
   <div><h5>Travel</h5><ul><li><a href="tours.html">Tours</a></li><li><a href="wildlife.html">Wildlife</a></li><li><a href="royal.html">Royal</a></li><li><a href="experiences.html">Experiences</a></li></ul></div>
   <div><h5>Plan</h5><ul><li><a href="plan-my-trip.html">Plan My Trip</a></li><li><a href="before-you-go.html">Essentials</a></li><li><a href="travel-guide.html">Travel Guide</a></li><li><a href="faqs.html">FAQs</a></li></ul></div>
-  <div><h5>Company</h5><ul><li><a href="about.html">About Us</a></li><li><a href="team.html">Our Team</a></li><li><a href="reviews.html">Guest Reviews</a></li><li><a href="community.html">Community</a></li></ul></div>
+  <div><h5>Company</h5><ul><li><a href="about.html">About Us</a></li><li><a href="team.html">Our Team</a></li><li><a href="reviews.html">Reviews</a></li><li><a href="community.html">Community</a></li></ul></div>
   <div><h5>More</h5><ul><li><a href="comics.html">Blogs &amp; Comics</a></li><li><a href="shop.html">Shop</a></li><li><a href="mailto:support@lyamii.in">Booking support</a></li><li><a href="dmc.html">Partner with us</a></li></ul></div>
  </div>
  <div class="ft-bot"><div class="copy">© 2026 Lyamii. All rights reserved.</div><div class="ft-legal"><a href="terms.html">Terms &amp; Conditions</a><a href="privacy.html">Privacy Policy</a><a href="booking-policy.html">Booking Policy</a></div></div>
@@ -389,7 +393,7 @@ document.querySelectorAll(".car").forEach(c=>{const t=c.querySelector(".track"),
 <script src="site-config.js?v=20261215t"></script>
 <script src="js/motion.js?v=20261215m"></script>
 <script src="data/reviews.js?v=20261217u"></script>
-<script src="js/reviews-page.js?v=7"></script>
+<script src="js/reviews-page.js?v=10"></script>
 <script src="js/site.js?v=20261217b"></script>
 <script src="js/translate.js?v=20261215b"></script>
 <script>(function(){var q=new URLSearchParams(location.search),t=document.getElementById("rft"),w=document.getElementById("rfd");if(t&&q.get("trip"))t.value=q.get("trip").slice(0,120);if(w&&q.get("when"))w.value=q.get("when").slice(0,40)})();</script>
