@@ -13,8 +13,8 @@
     return String.fromCodePoint(127397 + cc.charCodeAt(0), 127397 + cc.charCodeAt(1));
   }
   function stars(n) {
-    n = Math.max(0, Math.min(5, Math.round(n))); var s = "";
-    for (var i = 1; i <= 5; i++) { s += '<i class="' + (i <= n ? "on" : "") + '" aria-hidden="true">★</i>'; }
+    n = Math.max(0, Math.min(5, Math.round(n * 2) / 2)); var s = "";
+    for (var i = 1; i <= 5; i++) { s += '<i class="' + (i <= n ? "on" : (i - 0.5 === n ? "half" : "")) + '" aria-hidden="true">★</i>'; }
     return '<span class="rv-stars" role="img" aria-label="' + n + ' out of 5 stars">' + s + '</span>';
   }
   function initials(name) { return String(name).split(/\s+/).map(function (w) { return w.charAt(0); }).join("").slice(0, 2).toUpperCase(); }

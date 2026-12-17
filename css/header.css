@@ -108,6 +108,7 @@ footer .cur-pick select{background:#151a17;color:#eef1ee;border-color:#3a443e}
 .rv-sum>span:last-child{color:var(--muted);font-size:14px}
 .rv-stars{display:inline-flex;gap:2px;font-size:16px;line-height:1}
 .rv-stars i{font-style:normal;color:var(--line)}.rv-stars i.on{color:#f0a500}
+.rv-stars i.half{background:linear-gradient(90deg,#f0a500 50%,var(--line) 50%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .rv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
 .rv-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px}
 .rv-who{display:flex;gap:12px;align-items:center}
