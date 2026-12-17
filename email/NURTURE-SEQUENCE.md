@@ -133,6 +133,8 @@ Tokens: `{{first_name}}` (fall back to "there"), `{{unsubscribe_url}}`, `{{posta
                                                           clicked a tour link -> Email 4 one day early
 ```
 
+**Christmas 2026:** pause emails 3–5 from 21 to 30 Dec (see `CHRISTMAS-CAMPAIGN.md`).
+
 **Suppress** anyone who: unsubscribed, bounced, replied to a previous email (hand to a person), or is in an active booking conversation.
 
 ---
