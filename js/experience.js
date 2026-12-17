@@ -41,7 +41,7 @@ const INC={food:"Ingredients, cooking and a shared meal or tasting",nature:"A gu
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 root.insertAdjacentHTML("beforeend",
 '<div class="wrap exd"><div class="exd-main">'+
-'<section class="exd-sec rv"><h2>About this experience</h2><p class="exd-lead">'+esc(d.intro)+'</p><p>'+esc(d.story)+'</p></section>'+
+'<section class="exd-sec rv"><h2>About this experience</h2><p class="exd-lead">'+esc(d.intro)+'</p><p>'+esc(d.story)+'</p>'+(d.about||[]).map(t=>'<p>'+esc(t)+'</p>').join("")+'</section>'+
 '<section class="exd-sec rv"><h2>What you’ll do</h2><ol class="exd-steps">'+steps.map((s,n)=>'<li><i>'+(n+1)+'</i><div><h3>'+esc(s[0])+'</h3><p>'+esc(cap(s[1]))+'</p></div></li>').join("")+'</ol></section>'+
 '<section class="exd-sec rv"><h2>Did you know?</h2><div class="exd-facts">'+d.facts.map(f=>'<div><h3>'+esc(f[0])+'</h3><p>'+esc(f[1])+'</p></div>').join("")+'</div></section>'+
 '<section class="exd-sec rv"><h2>Good to know</h2><div class="exd-two"><div class="exd-panel"><h3>Local etiquette</h3><ul>'+li(C[5])+'</ul></div><div class="exd-panel exd-note"><h3>Before you go</h3><p>'+esc(d.note)+'</p><p class="exd-best"><b>Best time:</b> '+esc(d.best)+'</p></div></div></section>'+

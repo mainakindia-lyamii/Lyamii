@@ -41,7 +41,11 @@ window.LYAMII_DETAILS={
 "The finest lines are drawn with brushes tapered almost to a single hair."
 ]
 ],
-"note": "Fine work needs patience and good light; bring reading glasses if you use them."
+"note": "Fine work needs patience and good light; bring reading glasses if you use them.",
+"about": [
+"You work at a low desk in a painter’s studio, surrounded by finished pieces, jars of pigment and brushes so fine they look like single hairs. Your host shows you how a miniature is built up slowly: a light sketch, flat areas of colour, then layer after layer of tiny detail, from the pleats of a turban to the feathers on a peacock’s neck.",
+"Nobody expects a masterpiece in an afternoon. What you take away is a small painting of your own and a new way of looking at the miniatures in Udaipur’s City Palace, where you will suddenly notice every eyelash and leaf. It suits patient people, keen sketchers and anyone who enjoys a quiet, focused couple of hours."
+]
 },
 "Kumartuli Clay Idol Makers": {
 "cat": "clay",
@@ -84,7 +88,11 @@ window.LYAMII_DETAILS={
 "Artisans work for months ahead of the autumn festival."
 ]
 ],
-"note": "Lanes are narrow and can be muddy; ask before photographing artisans."
+"note": "Lanes are narrow and can be muddy; ask before photographing artisans.",
+"about": [
+"Kumartuli is a maze of narrow lanes off the Hooghly river, lined with open-fronted workshops where figures of goddesses stand in every stage of making. Some are bare straw frames, some are grey with wet clay, others are freshly painted and waiting for their saris and jewellery. Your guide knows the families here and explains each step as you walk.",
+"You also get to press river clay onto a small form yourself and feel how quickly it takes shape. The visit is busiest and most dramatic in the months before Durga Puja, when the lanes are crowded with half-finished idols. At the end of the festival, the finished goddesses are carried back to the river and immersed, and the cycle begins again."
+]
 },
 "Zardozi Embroidery": {
 "cat": "textile",
@@ -127,7 +135,11 @@ window.LYAMII_DETAILS={
 "A heavy bridal piece can take weeks of several people's work."
 ]
 ],
-"note": "You will sit low at the frame for part of the session."
+"note": "You will sit low at the frame for part of the session.",
+"about": [
+"The work happens on a large wooden frame, called an adda, with the fabric stretched tight like a drum. Around it sit craftsmen who may have done this all their lives, working with gold and silver-coloured wire coils, tiny beads and sequins. Your host shows you the basic stitches, then helps you start a small motif, such as a flower or a paisley.",
+"It is slow, careful work, and you soon understand why a bridal outfit can take weeks to finish. You leave with your own piece of stitching and a real appreciation for the heavy, glittering embroidery you will see in Agra’s markets and on wedding clothes all over India. It pairs well with a visit to the Taj Mahal and the city’s Mughal monuments."
+]
 },
 "Gaushala Visit & Cow Care": {
 "cat": "nature",
@@ -170,7 +182,11 @@ window.LYAMII_DETAILS={
 "Vrindavan is part of Braj, the region of Krishna legends."
 ]
 ],
-"note": "Wear closed shoes you can clean; follow the keeper around larger animals."
+"note": "Wear closed shoes you can clean; follow the keeper around larger animals.",
+"about": [
+"Your morning begins at a cow shelter on the edge of Vrindavan, where the caretakers look after cows that are old, injured or no longer giving milk. After a short introduction, you help prepare the feed and offer it by hand: green fodder, jaggery and rotis. The cows are calm and used to visitors, and the calves are often the highlight.",
+"Between tasks, the caretakers talk about why the cow is so important in this town, where Krishna is remembered as a young cowherd. Many visitors find it one of the most peaceful moments of their trip. Wear clothes and shoes you don’t mind getting dusty, and a small donation to the shelter is welcome, though never expected."
+]
 },
 "Blue Pottery": {
 "cat": "clay",
@@ -213,7 +229,11 @@ window.LYAMII_DETAILS={
 "Jaipur blue pottery holds a Geographical Indication tag."
 ]
 ],
-"note": "Painted pieces need drying and firing, so ask about collecting or shipping yours."
+"note": "Painted pieces need drying and firing, so ask about collecting or shipping yours.",
+"about": [
+"Jaipur’s blue pottery is unusual because it is not made from ordinary clay. The body is a mix of quartz powder, powdered glass and natural gums, which gives it a smooth, almost glassy finish. In the studio you see the dough being pressed into moulds, dried and smoothed before it is painted and fired.",
+"Then it is your turn with the brush. You paint a tile or a small plate with the classic designs of flowers, birds and vines, in cobalt blue and turquoise on a white background. Because the pieces need to be glazed and fired, your work may be ready the next day or sent on to your hotel. It is a relaxed, colourful session that suits families and first-time painters."
+]
 },
 "Hand Block Printing": {
 "cat": "textile",
@@ -256,7 +276,11 @@ window.LYAMII_DETAILS={
 "Tiny overlaps show the cloth was printed by hand."
 ]
 ],
-"note": "Dyes can stain, so wear clothes you don't mind marking."
+"note": "Dyes can stain, so wear clothes you don't mind marking.",
+"about": [
+"In a print workshop near Jaipur, long tables are covered with cotton and stacks of hand-carved wooden blocks, each one cut for a single colour or outline. Your host shows how the printers mix colours, dip each block, and line it up by eye before pressing down with a firm tap of the hand. The rhythm is steady, and the pattern grows across the cloth row after row.",
+"You choose your blocks and print your own scarf, tote bag or cushion cover. Small smudges and slight shifts are part of the charm and show that it was made by hand. Afterwards, the cloth is set out to dry in the sun. Many travellers say this is the experience that makes them look at Indian textiles in a new way."
+]
 },
 "Indian Cooking Masterclass": {
 "cat": "food",
@@ -299,7 +323,11 @@ window.LYAMII_DETAILS={
 "The clay oven gives naan its char."
 ]
 ],
-"note": "Tell us about allergies or diet needs before booking."
+"note": "Tell us about allergies or diet needs before booking.",
+"about": [
+"Your class begins with the spice box, the round steel tin found in every Indian kitchen. Your host explains what each spice does, how whole and ground spices are used at different moments, and why the order matters. Then you cook side by side: a dal, a vegetable dish, a curry and fresh rotis, adjusting the heat to suit your taste.",
+"Everything you make is served at the end, and you sit down to eat together. Recipes are shared so you can cook the meal again at home. Classes can be vegetarian, vegan or adapted for allergies if you tell us in advance. It is a great first day in India, as it helps you read menus and order with confidence for the rest of your trip."
+]
 },
 "Banarasi Silk Weaving": {
 "cat": "textile",
@@ -342,7 +370,11 @@ window.LYAMII_DETAILS={
 "Banarasi silk is treasured by brides across India."
 ]
 ],
-"note": "Workshops are in working homes; lanes are busy and narrow."
+"note": "Workshops are in working homes; lanes are busy and narrow.",
+"about": [
+"Banarasi saris are still woven in homes and small workshops across Varanasi’s weaving neighbourhoods, where the clack of handlooms carries into the street. Your host takes you into a workshop to watch a weaver at the loom, moving the shuttle back and forth while a punched-card system above the loom lifts the threads that form the pattern.",
+"You learn how a design is planned, how silk and metallic zari threads are combined, and why a single sari can take weeks to finish. You may have the chance to try a few passes of the shuttle. Buying directly from a weaving family is never required, but it is one of the best ways to support the craft and take home something truly special."
+]
 },
 "Brass Aarti Lamp Making": {
 "cat": "metal",
@@ -385,7 +417,11 @@ window.LYAMII_DETAILS={
 "Tiered aarti lamps hold many wicks at once."
 ]
 ],
-"note": "Hammering is loud and some steps use heat; watch from where your host shows you."
+"note": "Hammering is loud and some steps use heat; watch from where your host shows you.",
+"about": [
+"In the old metalworking lanes of Varanasi, craftsmen still beat, shape and polish brass for temples and homes. Your host shows how a sheet of metal is cut, hammered into shape and decorated by punching patterns from behind, a technique called repoussé. You can try the hammer and punch yourself on a small piece.",
+"The experience connects naturally to the evening Ganga Aarti, when priests on the ghats raise large, many-tiered brass lamps in slow circles while bells ring and songs fill the air. Seeing the lamps being made in the afternoon and then lit by the river at dusk makes the ceremony even more moving."
+]
 },
 "Bollywood Dance Class": {
 "cat": "dance",
@@ -428,7 +464,11 @@ window.LYAMII_DETAILS={
 "India makes more films each year than any other country."
 ]
 ],
-"note": "Wear comfortable clothes and bring water."
+"note": "Wear comfortable clothes and bring water.",
+"about": [
+"Your choreographer starts with a fun warm-up, then teaches the key moves of a famous Hindi film song, from sharp hand gestures to playful hip and shoulder movements. Bollywood dance mixes many styles, including classical Indian dance, folk dance and hip hop, so there is something for every kind of mover.",
+"By the end of the session you put it all together into a short routine, with plenty of laughter along the way. No dance experience is needed, and the class can be gentle for older travellers or energetic for groups of friends. Many groups film their final performance as a souvenir. Wear comfortable clothes and bring water."
+]
 },
 "Tie-Dye Bandhani": {
 "cat": "textile",
@@ -471,7 +511,11 @@ window.LYAMII_DETAILS={
 "Red bandhani is popular for weddings."
 ]
 ],
-"note": "Dyes can stain hands and clothes."
+"note": "Dyes can stain hands and clothes.",
+"about": [
+"Bandhani starts with the smallest of details: a tiny pinch of cloth, wrapped tightly with thread. In a family workshop in Jodhpur, women tie hundreds of these knots by hand, often from memory, to form dots, waves and flowers. Your host shows you how to mark a simple pattern and tie your own knots before the cloth goes into the dye.",
+"The best moment comes at the end, when the dried cloth is pulled open and the knots pop free, revealing bright dots of colour where the dye could not reach. You take home your own scarf or handkerchief. You will see bandhani everywhere in Rajasthan afterwards, in turbans, wedding clothes and the bright cloth sold in the markets."
+]
 },
 "Desert Folk Music Session": {
 "cat": "music",
@@ -514,7 +558,11 @@ window.LYAMII_DETAILS={
 "Songs are learned by ear within families."
 ]
 ],
-"note": "Desert evenings turn cold in winter; carry a warm layer."
+"note": "Desert evenings turn cold in winter; carry a warm layer.",
+"about": [
+"As the sun goes down near Jaisalmer, a group of Manganiyar or Langa musicians gathers in a courtyard or around a desert camp fire. They play instruments such as the kamaicha, a bowed instrument with a deep, rich sound, the dholak drum and the khartal, wooden clappers played at dazzling speed. The songs tell of love, longing, heroes and the desert itself.",
+"After a few songs, the musicians invite you to join in. You might keep the beat on a drum or try the khartal while they laugh at your first attempts. These musicians have learned from their fathers and grandfathers, and many have performed on stages around the world. Hearing them in their home landscape is unforgettable."
+]
 },
 "Natural Dyeing": {
 "cat": "textile",
@@ -557,7 +605,11 @@ window.LYAMII_DETAILS={
 "Plant colours vary with season and water."
 ]
 ],
-"note": "Wear old clothes; colour stays on skin for a day or two."
+"note": "Wear old clothes; colour stays on skin for a day or two.",
+"about": [
+"In a dye yard near Pushkar, your host lays out the ingredients: indigo, pomegranate rind, madder root, turmeric and marigold petals. You learn how each one gives a different colour, and how mordants such as alum help the colour hold onto the cloth. Some dyes are bubbling in pots, others are soaking in large vats.",
+"You then dye your own cotton scarf, folding or tying it to make patterns, and watch the colour change as it meets the air. Indigo is the most magical, turning from green to deep blue before your eyes. It is a hands-on, slightly messy experience that makes you think about how cloth was coloured before chemical dyes."
+]
 },
 "Marble Inlay Craft": {
 "cat": "art",
@@ -600,7 +652,11 @@ window.LYAMII_DETAILS={
 "Translucent marble lights up softly against a torch."
 ]
 ],
-"note": "Marble dust and fine tools: follow the artisan's instructions."
+"note": "Marble dust and fine tools: follow the artisan's instructions.",
+"about": [
+"Marble inlay, called parchin kari in India, is the art used to decorate the walls of the Taj Mahal with flowers made of coloured stone. In a family workshop in Agra, craftsmen cut tiny pieces of semi-precious stone, such as lapis lazuli, carnelian and malachite, and shape them by hand on a grinding wheel until they fit together perfectly.",
+"You watch the master carve a shallow bed into white marble and set the stones in place, then try a few steps yourself. Many families say their ancestors worked on the Taj, and their pride in the craft is clear. Seeing this before or after your visit to the Taj Mahal makes the monument’s detail far more meaningful."
+]
 },
 "Langar Kitchen Experience": {
 "cat": "food",
@@ -643,7 +699,11 @@ window.LYAMII_DETAILS={
 "Much of the work is done by people giving their time freely."
 ]
 ],
-"note": "Head covering is required; no tobacco or alcohol. It can be crowded."
+"note": "Head covering is required; no tobacco or alcohol. It can be crowded.",
+"about": [
+"The community kitchen at the Golden Temple feeds tens of thousands of people every day, free of charge, with the help of volunteers. You join them in the kitchen, rolling rotis, chopping vegetables or helping to wash the steel plates. The work is shared, fast and full of good spirit, and nobody minds if you are a beginner.",
+"Then you sit on the floor in long rows with people from every background and eat the simple meal of dal, roti and rice. Sharing this meal, as an equal among strangers, is one of the most moving experiences in India. Cover your head, remove your shoes and wash your feet before entering. There is no fee, though donations to the temple are welcome."
+]
 },
 "Yoga & Ayurveda": {
 "cat": "wellness",
@@ -686,7 +746,11 @@ window.LYAMII_DETAILS={
 "Vata, pitta and kapha are its basic body types."
 ]
 ],
-"note": "This is a wellness introduction, not medical treatment. Tell your teacher about any injury or condition."
+"note": "This is a wellness introduction, not medical treatment. Tell your teacher about any injury or condition.",
+"about": [
+"Your session begins beside the Ganges in Rishikesh, where the river runs fast and clear between green hills. A teacher leads you through gentle yoga postures and breathing exercises suited to your level, whether you are a complete beginner or practise every day. The pace is calm and the setting does much of the work.",
+"Afterwards, you learn the basics of Ayurveda, India’s traditional approach to wellbeing, including the three doshas and simple daily habits for diet and sleep. Many guests stay on to watch the evening Ganga Aarti on the riverbank. It is a lovely way to slow down in the middle of a busy trip."
+]
 },
 "Tibetan Cooking & Momos": {
 "cat": "food",
@@ -729,7 +793,11 @@ window.LYAMII_DETAILS={
 "Dumplings are part of Tibetan New Year gatherings."
 ]
 ],
-"note": "Mention dietary needs when you enquire."
+"note": "Mention dietary needs when you enquire.",
+"about": [
+"McLeod Ganj, above Dharamshala, has been home to many Tibetan families since the 1960s, and their food is part of daily life here. In a home-style kitchen, your host shows you how to make the dough, prepare a filling of vegetables or meat, and fold the momos into pleated half-moons and round purses.",
+"While the momos steam, you may also learn to make a bowl of thukpa noodle soup or taste salty butter tea. Your host shares stories of family, migration and Tibetan festivals. It is a warm, friendly experience and an easy way to understand the Tibetan community that makes this mountain town so special."
+]
 },
 "Himachali Food Trail": {
 "cat": "food",
@@ -772,7 +840,11 @@ window.LYAMII_DETAILS={
 "Many dishes use yoghurt gravies rather than onion and garlic."
 ]
 ],
-"note": "The town is hilly; expect slopes and steps."
+"note": "The town is hilly; expect slopes and steps.",
+"about": [
+"Himachali food is rarely found in restaurants outside the hills, which makes this trail special. Your guide takes you to small eateries and a home kitchen around Shimla to taste dishes such as siddu, a steamed bread with a nutty filling, slow-cooked lentils and yoghurt-based curries.",
+"You learn about dham, the festive meal served on plates made of leaves, and how mountain families cook for cold winters. You may help prepare a dish yourself before sitting down to eat. It is a relaxed walk with plenty of tasting, perfect for food lovers who want to discover a side of Indian food that few visitors see."
+]
 },
 "Kullu Shawl Weaving": {
 "cat": "textile",
@@ -815,7 +887,11 @@ window.LYAMII_DETAILS={
 "Slight irregularity is a sign of a handloom."
 ]
 ],
-"note": "Carry layers; mountain weather changes quickly."
+"note": "Carry layers; mountain weather changes quickly.",
+"about": [
+"In a handloom unit near Manali, weavers work on wooden looms to make the warm shawls the Kullu valley is known for. Your host shows you the wool, from local sheep and finer imports, and explains how the bright geometric borders are woven in bands of colour.",
+"You try a few rows on the loom and feel how much skill it takes to keep the pattern even. The shawls are still worn every day by people in the valley, and buying one here supports local weavers directly. It is a cosy, practical experience in the mountains and a good choice for a cooler afternoon."
+]
 },
 "Ladakhi Home Cooking": {
 "cat": "food",
@@ -858,7 +934,11 @@ window.LYAMII_DETAILS={
 "Much food is dried in summer to last the winter."
 ]
 ],
-"note": "Leh is at about 3,500 m: rest and acclimatise for a day or two first."
+"note": "Leh is at about 3,500 m: rest and acclimatise for a day or two first.",
+"about": [
+"You are welcomed into a family home in or near Leh, often with a cup of salty butter tea in the warm kitchen. Your host shows you the store room and garden, where barley, wheat and vegetables are grown during the short summer, and explains how Ladakhi families prepare food for long, cold winters.",
+"Together you cook simple, hearty dishes such as skyu, a stew made with small hand-shaped pasta, or thukpa, then share the meal around the kitchen stove. It is a gentle and very personal experience, and one of the best ways to understand life at high altitude. It also helps you rest on a day when you are still getting used to the thin air."
+]
 },
 "Papier-Mâché Art": {
 "cat": "art",
@@ -901,7 +981,11 @@ window.LYAMII_DETAILS={
 "Even large pieces weigh very little."
 ]
 ],
-"note": "Check current travel advice for Kashmir before planning."
+"note": "Check current travel advice for Kashmir before planning.",
+"about": [
+"Kashmiri papier-mâché begins with paper pulp, which is shaped over moulds, dried and smoothed. A different artist then paints the surface with patterns of flowers, chinar leaves and birds, using fine brushes and bright colours, often finished with gold. Your host shows you each stage in a workshop in Srinagar.",
+"You paint your own small box or ornament under the artist’s eye. The work is calm and detailed, and it is easy to lose track of time. You leave with your own piece and a real understanding of the boxes, vases and ornaments you will see in Srinagar’s old city and its houseboat shops."
+]
 },
 "Tea Picking & Tasting": {
 "cat": "nature",
@@ -944,7 +1028,11 @@ window.LYAMII_DETAILS={
 "Darjeeling's little railway is a UNESCO World Heritage site."
 ]
 ],
-"note": "Slopes can be slippery after rain; factory visits depend on the harvest."
+"note": "Slopes can be slippery after rain; factory visits depend on the harvest.",
+"about": [
+"Darjeeling’s tea gardens cling to steep slopes, often wrapped in mist with the Himalaya beyond. On an estate walk, a guide explains how the bushes are pruned and harvested, and shows you how pickers take two leaves and a bud. You try plucking a basket yourself and soon realise how much skill and speed the work demands.",
+"Then you see how the leaves are withered, rolled and dried in the factory, and finish with a guided tasting of different teas. You learn to recognise the light, flowery first flush and the fuller second flush with its famous muscatel taste. Tea lovers will never look at a cup in quite the same way again."
+]
 },
 "Thangka Painting": {
 "cat": "art",
@@ -987,7 +1075,11 @@ window.LYAMII_DETAILS={
 "A detailed thangka can take months."
 ]
 ],
-"note": "These are sacred images; keep your work off the floor."
+"note": "These are sacred images; keep your work off the floor.",
+"about": [
+"Thangkas are Buddhist scroll paintings, used for teaching and meditation. In an art studio in Gangtok, your host explains the meaning of the images, the colours and the strict grid that guides the proportions of every figure. Painters often train for many years before they are allowed to paint the faces of deities.",
+"You draw a simple motif, such as a lotus or a cloud, using the grid, then add colour with fine brushes. It is a quiet, focused activity, and many guests find it almost meditative. You leave with a better understanding of the paintings you will see in Sikkim’s monasteries, such as Rumtek near Gangtok."
+]
 },
 "Guided Meditation": {
 "cat": "wellness",
@@ -1030,7 +1122,11 @@ window.LYAMII_DETAILS={
 "Simple breath practice is open to anyone."
 ]
 ],
-"note": "Dress modestly and keep silence near the temple."
+"note": "Dress modestly and keep silence near the temple.",
+"about": [
+"In Bodh Gaya, monks and visitors from all over the world come to sit near the Bodhi tree. Your teacher begins with a short introduction to the place and to meditation, then guides you through posture, breathing and a period of quiet sitting, in a monastery garden or a calm meditation hall.",
+"No experience or belief is needed. The session is simple and gentle, with time afterwards for questions and reflection. Many guests then walk around the Mahabodhi Temple or visit the monasteries built by Buddhist communities from Thailand, Japan, Bhutan and other countries. It is a peaceful and meaningful pause in your journey."
+]
 },
 "Stone Carving": {
 "cat": "stone",
@@ -1073,7 +1169,11 @@ window.LYAMII_DETAILS={
 "Carvings show gods, musicians, dancers and daily scenes."
 ]
 ],
-"note": "Wear closed shoes and eye protection when carving."
+"note": "Wear closed shoes and eye protection when carving.",
+"about": [
+"The temples of Khajuraho are covered in sculpture: gods, dancers, musicians, animals and scenes of daily life, carved in warm sandstone more than a thousand years ago. A local carver starts by showing you some of these details and explaining how the stone was cut, carved and lifted into place.",
+"In the carver’s yard, you try the chisel and mallet on a small piece of sandstone, learning how to follow a line and how much force to use. You will be amazed at how hard it is to carve even a simple leaf. Afterwards, the temple sculptures look even more extraordinary. It is a great hands-on activity for families and curious minds."
+]
 },
 "Kite Making": {
 "cat": "art",
@@ -1116,7 +1216,11 @@ window.LYAMII_DETAILS={
 "Paper lanterns rise after dark in many places."
 ]
 ],
-"note": "Never use glass-coated or nylon string; it can injure people and birds. Book early for January."
+"note": "Never use glass-coated or nylon string; it can injure people and birds. Book early for January.",
+"about": [
+"Ahmedabad is India’s kite city, and in the weeks around Uttarayan its rooftops fill with families flying kites from dawn to dusk. In a kite maker’s workshop in the old city, you see how thin bamboo sticks and coloured paper are shaped and glued into a light, strong kite.",
+"You make your own kite with help from the maker, then head to a rooftop to learn how to launch it and keep it steady in the wind. We use plain cotton string, which is safer for birds than the glass-coated thread sometimes used in kite fights. It is a joyful experience for all ages, especially in January."
+]
 },
 "Himroo Weaving": {
 "cat": "textile",
@@ -1159,7 +1263,11 @@ window.LYAMII_DETAILS={
 "Few handloom weavers still make it."
 ]
 ],
-"note": "Availability depends on working weavers, so enquire early."
+"note": "Availability depends on working weavers, so enquire early.",
+"about": [
+"Himroo is a soft fabric that mixes cotton and silk, with patterns that shine gently in the light. It has been woven around Aurangabad for centuries and was once valued as a lighter alternative to heavy gold brocades. Today only a small number of weavers keep the craft alive.",
+"In a weaving unit, you watch the loom at work and see how the extra threads lift to create floral and geometric motifs, some inspired by the paintings of the nearby Ajanta caves. Your host explains how shawls and saris are made and shares the history of the craft. It combines perfectly with a visit to Ajanta, Ellora and the Bibi Ka Maqbara."
+]
 },
 "Bidri Metal Craft": {
 "cat": "metal",
@@ -1202,7 +1310,11 @@ window.LYAMII_DETAILS={
 "Bidriware holds a Geographical Indication tag."
 ]
 ],
-"note": "Some finishing steps may be shown rather than tried."
+"note": "Some finishing steps may be shown rather than tried.",
+"about": [
+"Bidri ware is made from a dark alloy of zinc and copper, decorated with fine lines of silver. In a craft workshop in Hyderabad, you watch a craftsman cast a piece, engrave a pattern into the surface, and hammer thin silver wire or sheet into the grooves.",
+"The most surprising step comes at the end, when the piece is coated with a special paste made with soil from Bidar fort. The metal turns jet black, while the silver stays bright. You can try engraving or inlaying a small piece yourself. Bidri boxes, vases and jewellery make beautiful and lasting souvenirs."
+]
 },
 "Goan Cooking Class": {
 "cat": "food",
@@ -1245,7 +1357,11 @@ window.LYAMII_DETAILS={
 "They arrived in India through Portuguese trade."
 ]
 ],
-"note": "Tell us about seafood allergy; vegetarian menus can be requested."
+"note": "Tell us about seafood allergy; vegetarian menus can be requested.",
+"about": [
+"Goan food is a story of coconut, spice and the sea, shaped by centuries of Portuguese rule. In a home kitchen near Panaji, your host introduces ingredients such as kokum, palm vinegar and Goan chillies, then shows you how to grind a fresh masala on a stone or in a mixer.",
+"Together you cook classic dishes, such as a fish curry with coconut, a xacuti or a vegetable dish, and finish with a sweet treat if time allows. Then you sit down to eat with your host. It is relaxed and friendly, and a lovely way to spend an afternoon away from the beach."
+]
 },
 "Stone Craft": {
 "cat": "stone",
@@ -1288,7 +1404,11 @@ window.LYAMII_DETAILS={
 "The giant rocks are natural granite."
 ]
 ],
-"note": "It gets hot; start early and carry water. Never touch protected monuments with tools."
+"note": "It gets hot; start early and carry water. Never touch protected monuments with tools.",
+"about": [
+"Hampi’s landscape of giant granite boulders was once the capital of the Vijayanagara Empire, and its temples are covered in carved gods, animals and dancers. A local carver shows you some of the finest details, including the stone chariot at the Vittala Temple, before heading to the yard.",
+"There you see how granite is split, shaped and carved using hand tools, and try the chisel yourself on a small piece. Granite is much harder than sandstone, so even a simple shape is an achievement. It is a great way to connect with the ruins and to meet the craftsmen who still work with stone here today."
+]
 },
 "South Indian Filter Coffee": {
 "cat": "food",
@@ -1331,7 +1451,11 @@ window.LYAMII_DETAILS={
 "Adds body and a gentle bitterness."
 ]
 ],
-"note": "Ask for decaf or milk alternatives in advance."
+"note": "Ask for decaf or milk alternatives in advance.",
+"about": [
+"In South India, coffee is often more important than tea. Your host explains how coffee came to the hills of Karnataka and how beans are grown, roasted and ground. You smell the roast, grind the beans and learn about the blend of coffee and chicory that many families prefer.",
+"Then you brew coffee the traditional way in a metal filter, mix it with hot milk and sugar, and pour it between a tumbler and a small bowl, called a dabara, to create a light froth. You learn how locals drink it, at what time of day, and where to find the best cups in Bengaluru. It is a short and delicious experience."
+]
 },
 "Incense Making": {
 "cat": "wellness",
@@ -1374,7 +1498,11 @@ window.LYAMII_DETAILS={
 "Incense is lit in homes and temples every day."
 ]
 ],
-"note": "Tell us if strong scents or dust bother you."
+"note": "Tell us if strong scents or dust bother you.",
+"about": [
+"Mysuru has long been known for sandalwood and incense, and small incense units across the city still roll sticks by hand. Your host shows you the ingredients: bamboo sticks, charcoal powder, natural binders and fragrant woods, flowers and oils.",
+"You learn to roll the paste evenly around the stick, which looks easy until you try it. Skilled rollers can make thousands of sticks a day. You then choose a fragrance and dip your own sticks to take home. It is a calm, fragrant activity and a lovely way to explore one of Mysuru’s traditional industries."
+]
 },
 "Kolam Floor Art": {
 "cat": "art",
@@ -1417,7 +1545,11 @@ window.LYAMII_DETAILS={
 "Researchers study kolam patterns for their geometry."
 ]
 ],
-"note": "You will squat or bend; tell us if a table version would suit you better."
+"note": "You will squat or bend; tell us if a table version would suit you better.",
+"about": [
+"Early each morning, women in Tamil Nadu sweep their doorsteps and draw a kolam with rice flour, a pattern of dots and looping lines that welcomes visitors and good fortune. Your host, often in her own courtyard, shows you how to lay out a grid of dots and draw continuous lines around them.",
+"Patterns start simple and grow more complex as your hand becomes steadier. During the festival month of Margazhi, in December and January, streets fill with large, colourful kolams. Because the rice flour also feeds ants and birds, kolam is seen as a small act of kindness each day. It is a gentle and creative experience for all ages."
+]
 },
 "Pottery Studio": {
 "cat": "clay",
@@ -1460,7 +1592,11 @@ window.LYAMII_DETAILS={
 "Everyone's first pot leans."
 ]
 ],
-"note": "Drying and firing take days; ask about shipping."
+"note": "Drying and firing take days; ask about shipping.",
+"about": [
+"Puducherry and nearby Auroville have one of India’s best-known studio pottery scenes. In a quiet studio, a potter takes you through each step, from wedging the clay to centring it on the wheel, which is the hardest part for beginners.",
+"With patient help, you raise your first pot or bowl, shape the rim and add simple decoration. Because the pieces need to dry and be fired, finished work can often be collected later or sent on. It is a relaxing and very absorbing experience, and most people are surprised by how calm they feel afterwards."
+]
 },
 "Flower Garland Making": {
 "cat": "nature",
@@ -1503,7 +1639,11 @@ window.LYAMII_DETAILS={
 "Garlands adorn both people and deities."
 ]
 ],
-"note": "Markets are crowded early and floors can be wet."
+"note": "Markets are crowded early and floors can be wet.",
+"about": [
+"Madurai runs on flowers. Your morning starts at the busy flower market, where traders sell mountains of jasmine, marigolds, roses and lotus to temples, homes and weddings. The scent is unforgettable, and the noise of the bargaining is part of the fun.",
+"Then you sit with a garland maker who strings jasmine buds onto thread with astonishing speed, using a simple loop-and-knot method. You learn to make your own garland, which you can wear in your hair or offer at a shrine. The jasmine buds open as the day goes on, filling the air with fragrance."
+]
 },
 "Kathakali Makeup": {
 "cat": "dance",
@@ -1546,7 +1686,11 @@ window.LYAMII_DETAILS={
 "Hand gestures form a full sign language."
 ]
 ],
-"note": "Sessions involve long periods of sitting."
+"note": "Sessions involve long periods of sitting.",
+"about": [
+"Kathakali is one of Kerala’s great performing arts, with dramatic costumes, painted faces and expressive gestures. In a traditional studio theatre in Kochi, you watch the performers prepare in the green room, applying their makeup with natural pigments in a ritual that can take hours.",
+"The colours tell you who each character is: green for noble heroes, red and black for darker characters. You also learn a few of the hand gestures, called mudras, and the eye movements used to tell the stories. The experience ends with a short performance, so you can see how all these details come to life on stage."
+]
 },
 "Spice Garden Walk": {
 "cat": "nature",
@@ -1589,7 +1733,11 @@ window.LYAMII_DETAILS={
 "Neelakurinji flowers cover nearby hills once in 12 years."
 ]
 ],
-"note": "Wear shoes with grip; leeches are possible in the rains."
+"note": "Wear shoes with grip; leeches are possible in the rains.",
+"about": [
+"Kerala’s spices drew traders from around the world for centuries, and many still grow in the hills around Munnar. On a walk through a spice plantation, your guide shows you pepper vines climbing trees, cardamom plants with their flowers at the base, and trees of cinnamon, nutmeg and clove.",
+"You smell, touch and taste as you go, learning how each spice is harvested, dried and used in Kerala’s kitchens. There is usually a chance to buy fresh spices directly from the grower at the end. It is a gentle, fragrant walk that pairs well with a visit to Munnar’s tea gardens."
+]
 },
 "Coir Making": {
 "cat": "textile",
@@ -1632,6 +1780,10 @@ window.LYAMII_DETAILS={
 "Coir resists salt water well."
 ]
 ],
-"note": "Fibre dust can tickle; bring a mask if you are sensitive."
+"note": "Fibre dust can tickle; bring a mask if you are sensitive.",
+"about": [
+"Coir is the strong fibre that comes from the husk of the coconut. In a village unit near Alleppey, your host shows you how husks are soaked in the backwaters to soften them, then beaten and combed to separate the fibre.",
+"You then try spinning the fibre into yarn, sometimes on a simple wheel and sometimes by hand, and watch how yarn is twisted into rope or woven into mats. It is a simple, hands-on experience that shows how nothing from the coconut tree goes to waste. It fits nicely into a day on the backwaters."
+]
 }
 };
