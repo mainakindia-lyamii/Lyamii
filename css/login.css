@@ -1,0 +1,93 @@
+/* Lyamii sign in / create account: departures-board banner and modern account card */
+.lg{display:grid;grid-template-columns:1.1fr .9fr;min-height:100vh;min-height:100dvh;background:var(--bg)}
+.lg-art{position:relative;overflow:hidden;color:#fff;padding:120px clamp(24px,5vw,72px) 0;display:flex;flex-direction:column;
+ background:radial-gradient(70% 50% at 78% 100%,rgba(255,170,90,.55),transparent 70%),linear-gradient(180deg,#0f1033 0%,#2a2160 38%,#7a3a78 70%,#e0706e 92%,#f6a85a 100%)}
+.lg-art::before{content:"";position:absolute;inset:0;background-image:radial-gradient(1px 1px at 12% 14%,#fff 50%,transparent),radial-gradient(1px 1px at 28% 8%,#fff 50%,transparent),radial-gradient(1.4px 1.4px at 46% 20%,#fff 50%,transparent),radial-gradient(1px 1px at 64% 10%,#fff 50%,transparent),radial-gradient(1.2px 1.2px at 82% 18%,#fff 50%,transparent),radial-gradient(1px 1px at 90% 6%,#fff 50%,transparent),radial-gradient(1px 1px at 6% 30%,#fff 50%,transparent);opacity:.7;animation:lgTw 5s ease-in-out infinite alternate}
+@keyframes lgTw{to{opacity:.35}}
+.lg-artin{position:relative;z-index:1;max-width:620px}
+.lg .crumb{display:block;padding:0;margin:0 0 22px;font-size:13px;color:rgba(255,255,255,.65)}.lg .crumb a{color:inherit;padding:0;margin:0}.lg .crumb a:hover{color:#fff}
+.lg-k{margin:0 0 8px;font-size:14px;font-weight:700;color:#ffc979}
+.lg h1{margin:0;font-size:clamp(40px,4.8vw,68px);line-height:1.02;letter-spacing:-.035em;font-weight:800}
+.lg h1 em{font-style:normal;background:linear-gradient(90deg,#ffd27a,#ff8a7a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lg h1 span{display:block;animation:lgIn .6s cubic-bezier(.22,1,.36,1)}.lg h1 span[hidden]{display:none}
+@keyframes lgIn{from{opacity:0;transform:translateY(12px)}}
+
+/* departures board */
+.lg-board{margin-top:30px;padding:14px 14px 10px;border-radius:16px;background:linear-gradient(180deg,#151515,#0b0b0b);box-shadow:0 30px 60px -20px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.06);border:1px solid #262626}
+.lg-bh{display:flex;justify-content:space-between;align-items:center;padding:0 4px 10px;font-size:12px;font-weight:700;color:#ffcc66;letter-spacing:.04em}
+.lg-bh span{display:inline-flex;align-items:center;gap:8px}.lg-bh svg{width:16px;height:16px;fill:#ffcc66}
+.lg-bh b{font-variant-numeric:tabular-nums;color:#fff;font-weight:700}
+.lg-cols,.lg-row{display:grid;grid-template-columns:10fr 5fr 8fr;gap:10px}
+.lg-cols{padding:0 4px 6px;font-size:10.5px;font-weight:600;color:#8a8a8a}
+.lg-row{padding:4px 0}
+.lg-cell{display:flex;gap:2px}
+.lg-ch2{position:relative;display:grid;place-items:center;flex:1 1 0;min-width:0;height:30px;max-width:22px;border-radius:3px;background:linear-gradient(180deg,#262626 0 49%,#1b1b1b 51% 100%);
+ font:700 17px/1 "Plus Jakarta Sans",ui-monospace,monospace;color:#f1f1f1;text-transform:uppercase;box-shadow:inset 0 -1px 0 rgba(0,0,0,.6)}
+.lg-ch2::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#050505}
+.lg-ch2.f{animation:lgFlip .09s linear}
+@keyframes lgFlip{50%{transform:scaleY(.15);filter:brightness(1.6)}}
+.lg-cell.t .lg-ch2{color:#ffcc66}
+.lg-cell.s .lg-ch2{color:var(--sc,#7fe08a)}
+.lg-boardcap{margin:12px 2px 0;font-size:13px;color:rgba(255,255,255,.7)}
+
+.lg-perks{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.lg-perks li{display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(8px)}
+.lg-perks span{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:rgba(255,201,121,.18)}
+.lg-perks svg{width:20px;height:20px;fill:none;stroke:#ffc979;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lg-perks b{display:block;font-size:14.5px}.lg-perks small{display:block;margin-top:3px;font-size:12.5px;line-height:1.45;color:rgba(255,255,255,.72)}
+
+.lg-sky{position:relative;display:block;width:calc(100% + 2*clamp(24px,5vw,72px));margin:auto calc(-1*clamp(24px,5vw,72px)) 0;height:auto;min-height:150px}
+.lg-sun{fill:#ffd38a;opacity:.55;filter:blur(1px)}
+.lg-arc{fill:none;stroke:rgba(255,255,255,.55);stroke-width:1.6;stroke-dasharray:3 7}
+.lg-plane path{fill:#fff}
+.lg-line path{stroke:#2b0f2e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:var(--len,600);stroke-dashoffset:var(--len,600);animation:lgDraw 3.2s cubic-bezier(.6,0,.2,1) .3s forwards}
+@keyframes lgDraw{to{stroke-dashoffset:0}}
+.lg-ground{stroke:#2b0f2e;stroke-width:3}
+
+/* card side */
+.lg-side{display:grid;place-items:start center;padding:124px clamp(20px,4vw,56px) 60px;
+ background:radial-gradient(60% 40% at 100% 0%,color-mix(in srgb,var(--green) 12%,transparent),transparent 70%),var(--bg)}
+.lg .authbox{width:100%;max-width:440px;margin:0;padding:30px;border-radius:24px;background:var(--surface);border:1px solid var(--line);box-shadow:0 30px 70px -30px rgba(10,20,15,.35)}
+.lg-ch{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.lg-ch img{width:44px;height:44px;border-radius:12px;background:var(--chip);padding:4px}
+.lg-ch h2{margin:0;font-size:24px;letter-spacing:-.02em}.lg-ch p{margin:2px 0 0;font-size:14px;color:var(--muted)}
+.lg .sbtn{border-radius:14px;padding:13px;transition:border-color .3s,transform .2s,box-shadow .3s;background:var(--surface)}
+.lg .sbtn:not([aria-disabled=true]):hover{border-color:var(--green);transform:translateY(-1px);box-shadow:0 8px 20px -12px rgba(0,0,0,.3)}
+.lg .dv{display:flex;align-items:center;gap:12px;margin:16px 0;font-size:12.5px;color:var(--muted)}
+.lg .dv::before,.lg .dv::after{content:"";flex:1;height:1px;background:var(--line)}
+.lg .tb2{position:relative;border-radius:14px;padding:5px;margin-bottom:18px}
+.lg .tb2 button{position:relative;z-index:1;border-radius:10px;transition:color .3s}
+.lg .tb2 button.on{background:transparent;color:#fff}
+.lg-pill{position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 8px);border-radius:10px;background:var(--green);box-shadow:0 6px 16px -6px color-mix(in srgb,var(--green) 70%,transparent);transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.lg .tb2.r .lg-pill{transform:translateX(calc(100% + 6px))}
+.lg form label{display:block;margin:12px 0 6px;font-size:13px;font-weight:600}
+.lg form input{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:15px;transition:border-color .25s,box-shadow .25s}
+.lg form input:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 4px color-mix(in srgb,var(--green) 18%,transparent)}
+.lg-pw{position:relative}.lg-pw input{padding-right:48px}
+.lg-eye{position:absolute;right:6px;top:50%;translate:0 -50%;width:38px;height:38px;border:0;border-radius:10px;background:transparent;color:var(--muted);cursor:pointer;display:grid;place-items:center}
+.lg-eye:hover{color:var(--ink);background:var(--chip)}
+.lg-eye svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.lg-slash{stroke-dasharray:23;stroke-dashoffset:0;transition:stroke-dashoffset .3s,opacity .3s}
+.lg-eye[aria-pressed=true] .lg-slash{stroke-dashoffset:23;opacity:0}
+.lg form .btn.green{width:100%;justify-content:center;margin-top:18px;padding:14px;border-radius:14px;font-size:16px;position:relative;overflow:hidden}
+.lg form .btn.green::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-100%);transition:transform .7s}
+.lg form .btn.green:hover::after{transform:translateX(100%)}
+.lg form:not([hidden]){animation:lgIn .45s cubic-bezier(.22,1,.36,1)}
+.lg #au-msg{margin-top:12px;font-size:14px;min-height:1.2em}
+.lg #au-in h2{font-size:26px;letter-spacing:-.02em}
+
+@media(max-width:1000px){
+ .lg{grid-template-columns:1fr;min-height:0}
+ .lg-art{padding-top:104px}
+ .lg-perks{display:none}
+ .lg-side{padding:40px 16px 70px}
+}
+@media(max-width:560px){
+ .lg h1{font-size:36px}
+ .lg-ch2{height:24px;font-size:13px}
+ .lg-cols,.lg-row{gap:6px}
+ .lg-board{padding:10px 8px 8px}
+ .lg .authbox{padding:22px 18px}
+}
+@media(prefers-reduced-motion:reduce){.lg-art::before,.lg-line path,.lg h1 span,.lg form:not([hidden]){animation:none}.lg-line path{stroke-dashoffset:0}.lg-ch2.f{animation:none}}
+:root[data-theme="dark"] .lg .tb2 button.on{color:#0b1a07}

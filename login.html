@@ -259,13 +259,14 @@ body,.top,.lmenu,.book,.blk,.pk,.ct{transition:background-color .25s,color .25s,
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <script src="js/pwa.js?v=20261216q" defer></script>
 <link rel="stylesheet" href="css/footer.css?v=6">
+<link rel="stylesheet" href="css/login.css?v=1">
 </head>
 <body>
 <div class="top"><div class="wrap">
   <nav>
    <a class="logo" href="index.html" aria-label="Lyamii home"><img src="images/logo.png" alt="Lyamii" width="173" height="52"></a>
    <button class="burger" id="bg" aria-label="Menu" aria-expanded="false">☰</button>
-   <div class="links" id="nl"><a href="tours.html">Tours</a><a href="wildlife.html">Wildlife</a><a href="royal.html">Royal</a><a href="experiences.html">Experiences</a><a href="india-map.html">Map</a><a href="before-you-go.html">Essentials</a><a href="about.html">About us</a><a href="dmc.html">DMC</a></div>
+   <div class="links" id="nl"><a href="tours.html">Tours</a><a href="wildlife.html">Wildlife</a><a href="royal.html">Royal</a><a href="experiences.html">Experiences</a><a href="india-map.html">Map</a><a href="before-you-go.html">Essentials</a><a href="dmc.html">DMC</a><a href="about.html">About us</a></div>
    <a class="btn line sm" href="#contact" data-enq>Enquire Now</a>
    <div class="lang"><button type="button" class="btn lang-b sm" id="lb" aria-haspopup="true" aria-expanded="false">🌐 <span id="ll">EN</span> ▾</button>
     <div class="lmenu" id="lm" hidden translate="no"><p>Language</p><button type="button" data-lang="en">English</button><button type="button" data-lang="it">Italiano</button><button type="button" data-lang="fr">Français</button><button type="button" data-lang="es">Español</button><button type="button" data-lang="ru">Русский</button><button type="button" data-lang="de">Deutsch</button><button type="button" data-lang="zh">中文</button><button type="button" data-lang="ja">日本語</button><button type="button" data-lang="pt">Português</button></div></div>
@@ -273,20 +274,48 @@ body,.top,.lmenu,.book,.blk,.pk,.ct{transition:background-color .25s,color .25s,
    <a class="btn green sm" href="login.html">Login</a>
   </nav>
  </div></div>
-<header class="phero s"><div class="wrap"><nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / Sign in</nav><h1>Sign in to Lyamii</h1><p class="route" style="margin-bottom:0">Keep your details handy for your next trip enquiry.</p></div></header>
-<main class="cs"><div class="authbox">
+<main class="lg" id="lgMain">
+<section class="lg-art" aria-labelledby="lgTitle"><div class="lg-artin">
+<nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / <span id="lgCrumb">Sign in</span></nav>
+<p class="lg-k">Your Lyamii account</p>
+<h1 id="lgTitle"><span data-t="1">Welcome back, <em>traveller.</em></span><span data-t="2" hidden>Your India story <em>starts here.</em></span></h1>
+<div class="lg-board" aria-hidden="true"><div class="lg-bh"><span><svg viewBox="0 0 24 24"><path d="M2 16l20-6-2-3-7 2L7 3 5 4l4 7-5 2-2-2-1 1 2 3Z"/></svg>Departures</span><span>India time <b id="lgClock">--:--</b></span></div>
+<div class="lg-cols"><span>Destination</span><span>Time</span><span>Status</span></div><div id="lgRows"></div></div>
+<p class="lg-boardcap" id="lgBoardCap">Mountains, backwaters, deserts and coasts. Where will you go next?</p>
+<ul class="lg-perks"><li><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17h18M5 17l2-9h10l2 9"/><path d="M9 8V5h6v3"/></svg></span><div><b>Your trips in one place</b><small>Upcoming and past journeys, ready when you sign in.</small></div></li><li><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div><b>How you like to travel</b><small>Pace, food, health notes and the things you love.</small></div></li><li><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg></span><div><b>Faster enquiries</b><small>Your details are ready, so planning takes a minute.</small></div></li></ul>
+</div><svg class="lg-sky" viewBox="0 0 800 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<circle class="lg-sun" cx="610" cy="190" r="70"/>
+<path class="lg-arc" d="M40 190C220 20 520 0 780 110" />
+<g class="lg-plane"><path d="M-14 0h22l8-3c3-1 4 3 0 4l-8 3H-6l-6 7h-4l3-7h-6l-3 3h-3l2-5-2-5h3l3 3h6l-3-7h4Z"/></g>
+<g class="lg-line" fill="none">
+<path d="M0 214l60-70 30 30 40-60 50 70 30-30 40 60"/>
+<path d="M58 154l10-10 8 8M128 114l12-16 10 14"/>
+<path d="M250 214v-56h20v56M230 214v-36h12v36M278 214v-36h12v36"/>
+<path d="M246 158c0-20 7-32 14-38 7 6 14 18 14 38"/><path d="M260 120v-10"/>
+<path d="M226 178c0-8 3-12 6-14 3 2 6 6 6 14M282 178c0-8 3-12 6-14 3 2 6 6 6 14"/>
+<path d="M214 214V150M306 214V150M210 150h8M302 150h8"/>
+<path d="M360 214l8-80h44l8 80"/><path d="M366 174h52M370 154h44M372 134l18-30 18 30"/><path d="M390 104v-10"/>
+<path d="M460 214v-70h70v70"/><path d="M460 168h70M460 190h70"/><path d="M470 144v-14h50v14M480 130v-10h30v10"/>
+<path d="M472 158v-6a4 4 0 0 1 8 0v6M490 158v-6a4 4 0 0 1 8 0v6M508 158v-6a4 4 0 0 1 8 0v6"/>
+<path d="M580 214c4-30 2-56-6-74M574 140c-14-2-26 4-32 12M574 140c4-12 14-20 28-20M574 140c-10-10-24-12-34-6M574 140c12-6 26-4 34 4"/>
+<path d="M640 214c4-24 2-44-4-58M636 156c-12-2-20 4-26 10M636 156c4-10 12-16 24-16M636 156c10-4 20-2 26 4"/>
+<path d="M670 206h110l-12 10h-86Z"/><path d="M690 206c4-14 16-20 30-20s26 6 30 20"/><path d="M700 196h40"/>
+</g><path class="lg-ground" d="M0 214h800"/></svg></section>
+<section class="lg-side"><div class="authbox">
+<div class="lg-ch"><img src="images/favicon.png" alt="" width="40" height="40"><div><h2 id="lgCardT">Sign in</h2><p>Pick up where you left off.</p></div></div>
 <div id="au-out">
 <a class="sbtn" id="au-g" href="api/google.php"><svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.6a4.8 4.8 0 0 1-2.1 3.1v2.6h3.4c2-1.8 3.1-4.5 3.1-7.5z"/><path fill="#34A853" d="M12 22c2.8 0 5.2-.9 6.9-2.5l-3.4-2.6c-.9.6-2.1 1-3.5 1a6 6 0 0 1-5.6-4.1H3v2.7A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.4 14c-.2-.6-.4-1.3-.4-2s.1-1.4.4-2V7.3H3a10 10 0 0 0 0 9.4z"/><path fill="#EA4335" d="M12 6c1.5 0 2.9.5 4 1.6l3-3A10 10 0 0 0 3 7.3L6.400 10c.8-2.400 3-4 5.600-4z"/></svg> Continue with Google</a>
 <a class="sbtn" id="au-i" href="api/instagram.php"><svg viewBox="0 0 24 24" fill="none" stroke="#c13584" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="#c13584"/></svg> Continue with Instagram</a>
-<div class="dv">or use your email</div>
-<div class="tb2"><button type="button" id="au-t1" class="on">Sign in</button><button type="button" id="au-t2">Create account</button></div>
-<form id="au-fi"><label for="au-e1">Email</label><input id="au-e1" type="email" autocomplete="email" required><label for="au-p1">Password</label><input id="au-p1" type="password" autocomplete="current-password" required><button class="btn green" type="submit">Sign in</button><p class="sm">Forgot your password? Email <a href="mailto:support@lyamii.in">support@lyamii.in</a> and we’ll help.</p></form>
-<form id="au-fr" hidden><label for="au-n2">Your name</label><input id="au-n2" type="text" autocomplete="name" required><label for="au-e2">Email</label><input id="au-e2" type="email" autocomplete="email" required><label for="au-p2">Password (at least 8 characters)</label><input id="au-p2" type="password" autocomplete="new-password" minlength="8" required><button class="btn green" type="submit">Create account</button></form>
+<div class="dv"><span>or use your email</span></div>
+<div class="tb2" role="tablist"><span class="lg-pill" aria-hidden="true"></span><button type="button" id="au-t1" class="on">Sign in</button><button type="button" id="au-t2">Create account</button></div>
+<form id="au-fi"><label for="au-e1">Email</label><input id="au-e1" type="email" autocomplete="email" required><label for="au-p1">Password</label><div class="lg-pw"><input id="au-p1" type="password" autocomplete="current-password" required><button type="button" class="lg-eye" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="lg-slash" d="M4 4l16 16"/></svg></button></div><button class="btn green" type="submit">Sign in</button><p class="sm">Forgot your password? Email <a href="mailto:support@lyamii.in">support@lyamii.in</a> and we’ll help.</p></form>
+<form id="au-fr" hidden><label for="au-n2">Your name</label><input id="au-n2" type="text" autocomplete="name" required><label for="au-e2">Email</label><input id="au-e2" type="email" autocomplete="email" required><label for="au-p2">Password (at least 8 characters)</label><div class="lg-pw"><input id="au-p2" type="password" autocomplete="new-password" minlength="8" required><button type="button" class="lg-eye" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="lg-slash" d="M4 4l16 16"/></svg></button></div><button class="btn green" type="submit">Create account</button></form>
 <p class="sm" style="text-align:center">By continuing you agree to our <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>.</p>
 </div>
 <div id="au-in" hidden><h2>Welcome, <span id="au-name"></span></h2><p class="sm" id="au-who"></p><div style="display:grid;gap:10px;margin-top:18px"><a class="btn green" href="profile.html" style="justify-content:center">Open my profile</a><a class="btn ghost" href="plan-my-trip.html" style="justify-content:center;color:var(--ink);border-color:var(--line)">Plan my trip</a><a class="btn ghost" href="tours.html" style="justify-content:center;color:var(--ink);border-color:var(--line)">Browse tours</a><button class="btn ghost" type="button" id="au-out-btn" style="justify-content:center;color:var(--ink);border-color:var(--line)">Log out</button></div></div>
 <div id="au-msg" role="status"></div>
-</div></main>
+</div></section>
+</main>
 <footer id="contact" class="ft"><div class="wrap">
  <div class="ft-grid">
   <div class="ft-brand"><a class="logo" href="index.html" aria-label="Lyamii home"><img src="images/logo.png" alt="Lyamii" width="173" height="52" loading="lazy"></a><p>Your trusted travel partner for exploring the beauty, culture and adventures across Asia and beyond.</p>
@@ -366,5 +395,6 @@ document.querySelectorAll(".car").forEach(c=>{const t=c.querySelector(".track"),
 <script src="js/site.js?v=20261217b"></script>
 <script src="js/translate.js?v=20261215b"></script>
 <script src="js/circuit-footer.js?v=4" defer></script>
+<script src="js/login.js?v=1" defer></script>
 </body>
 </html>
