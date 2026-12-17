@@ -288,7 +288,8 @@ body,.top,.lmenu,.book,.blk,.pk,.ct{transition:background-color .25s,color .25s,
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="css/header.css?v=20261217c">
 <link rel="stylesheet" href="css/motion.css?v=20261215m">
-<link rel="stylesheet" href="css/story.css?v=20261215b">
+<link rel="stylesheet" href="css/story.css?v=20261217d">
+<link rel="stylesheet" href="css/blog-page.css?v=1">
 <script src="analytics.js" defer></script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="mobile-web-app-capable" content="yes">
@@ -311,8 +312,18 @@ body,.top,.lmenu,.book,.blk,.pk,.ct{transition:background-color .25s,color .25s,
    <a class="btn green sm" href="login.html">Login</a>
   </nav>
  </div></div>
-<header class="jhero"><div class="wrap"><span class="mark"><svg class="jic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C10 5 7 4.500 3 5v13c4-.500 7 0 9 1.500 2-1.500 5-2 9-1.500V5c-4-.500-7 0-9 1.500zM12 6.500v13"/></svg></span><h1>Lyamii Blogs</h1><p>Stories and practical notes on travelling India: places, people, food and festivals.</p><label class="jsearch"><svg class="jic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="jq" type="search" placeholder="Search: Kerala, food, Holi, train…" aria-label="Search stories"></label></div></header>
-<main class="wrap jmain"><div class="jtabs"><a href="comics.html"><svg class="jic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM12 4v16M4 12h8"/></svg>Comics</a><a class="on" href="blogs.html" aria-current="page"><svg class="jic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C10 5 7 4.500 3 5v13c4-.500 7 0 9 1.500 2-1.500 5-2 9-1.500V5c-4-.500-7 0-9 1.500zM12 6.500v13"/></svg>Blogs</a></div><div class="jchips" id="jc"></div><div class="jtopgrid" id="jt"></div><div class="jhead"><h2 id="jh"></h2><span id="jn" role="status"></span></div><div class="jgrid" id="jg"></div><button type="button" class="jmore" id="jm">Show more stories</button><p class="jnote">Stories marked “Illustrative” are written in fictional traveller voices. They are not customer reviews. Check current rules, dates and prices before you travel.</p></main>
+<header class="bph"><div class="wrap bph-in">
+ <div class="bph-t">
+  <nav class="bph-crumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / Blogs</nav>
+  <p class="bph-k">Lyamii Blogs</p>
+  <h1>Stories from the road, notes for your next trip.</h1>
+  <p class="bph-sub">Travellers’ stories and practical guides to India: the places, the people, the food and the festivals. Read one before you go and you’ll arrive knowing what to look for.</p>
+  <label class="jsearch"><svg class="jic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="jq" type="search" placeholder="Search: Kerala, food, Holi, train…" aria-label="Search stories"></label>
+  <div class="bph-try" id="bpTry"><span>Try</span><button type="button">Kerala</button><button type="button">Food</button><button type="button">Holi</button><button type="button">Train</button><button type="button">Rajasthan</button></div>
+ </div>
+ <div class="bph-stack" id="bpStack" role="region" aria-roledescription="carousel" aria-label="Featured stories"><div class="bph-dots" id="bpDots"></div></div>
+</div></header>
+<main class="wrap jmain"><div class="jtabs"><a href="comics.html"><svg class="jic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM12 4v16M4 12h8"/></svg>Comics</a><a class="on" href="blogs.html" aria-current="page"><svg class="jic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C10 5 7 4.500 3 5v13c4-.500 7 0 9 1.500 2-1.500 5-2 9-1.500V5c-4-.500-7 0-9 1.500zM12 6.500v13"/></svg>Blogs</a></div><div class="jchips" id="jc"></div><section class="jtopgrid bstart" id="jt" aria-labelledby="bsH"></section><div class="jhead"><h2 id="jh"></h2><span id="jn" role="status"></span></div><div class="jgrid" id="jg"></div><button type="button" class="jmore" id="jm">Show more stories</button><p class="jnote">Stories marked “Illustrative” are written in fictional traveller voices. They are not customer reviews. Check current rules, dates and prices before you travel.</p></main>
 <footer id="contact" class="ft"><div class="wrap">
  <div class="ft-grid">
   <div class="ft-brand"><a class="logo" href="index.html" aria-label="Lyamii home"><img src="images/logo.png" alt="Lyamii" width="173" height="52" loading="lazy"></a><p>Your trusted travel partner for exploring the beauty, culture and adventures across Asia and beyond.</p>
@@ -337,7 +348,7 @@ body,.top,.lmenu,.book,.blk,.pk,.ct{transition:background-color .25s,color .25s,
 <dialog id="vid"><div class="dh"><h3 id="vt">Coming soon</h3><button type="button" class="x" data-close aria-label="Close">✕</button></div><div id="vbox"><p style="font-size:14px;color:var(--muted)">Our brand video is coming soon.</p></div></dialog>
 
 <script src="data/blogs.js?v=20261215p"></script>
-<script src="js/blog-ui.js?v=20261215b"></script>
+<script src="js/blog-ui.js?v=20261217d"></script>
 <script>
 const WA="917319234506",MAIL="namaste@lyamii.in",TOUR="",$=s=>document.querySelector(s),enq=$("#enq"),vid=$("#vid");
 document.addEventListener("click",e=>{
@@ -362,16 +373,17 @@ const CAL='<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx=
 function pager(el,pages,pg,fn){if(pages<2){el.innerHTML="";return}let h='<button type="button" data-p="'+(pg-1)+'"'+(pg<2?" disabled":"")+' aria-label="Previous">\u2039</button>';for(let i=1;i<=pages;i++)h+='<button type="button" data-p="'+i+'"'+(i===pg?' class="on"':"")+'>'+i+'</button>';h+='<button type="button" data-p="'+(pg+1)+'"'+(pg>=pages?" disabled":"")+' aria-label="Next">\u203a</button>';el.innerHTML=h;el.onclick=e=>{const b=e.target.closest("[data-p]");if(b&&!b.disabled)fn(+b.dataset.p)}}
 
 const P=window.LYAMII_BLOGS||[],$g=$("#jg");let cat="All stories",q="",shown=9;
-const F=P.find(p=>p.id==="my-first-48-hours-in-india")||P[0];
-$("#jt").innerHTML='<a class="jfeat c-'+JN.key(F.cat)+'" href="'+JN.url(F)+'">'+JN.icon(JN.key(F.cat))+'<span class="k">Featured story</span><b>'+JN.esc(F.title)+'</b><span class="x">'+JN.esc(F.excerpt)+'</span><span class="m">'+JN.esc(F.by||"Lyamii Journal")+' · '+F.read+' min read</span><span class="jgo">Read the story →</span></a><aside class="jstart"><h3>Planning your first trip?</h3>'+["india-travel-guide-first-time-visitors","rajasthan-more-than-i-imagined","an-indian-family-invited-me-for-dinner"].map((id,i)=>{const p=P.find(x=>x.id===id);return p?'<a href="'+JN.url(p)+'"><em>'+(i+1)+'</em><span><b>'+JN.esc(p.title)+'</b><small>'+p.read+' min read</small></span></a>':""}).join("")+'</aside>';
+const START=["india-travel-guide-first-time-visitors","my-first-48-hours-in-india","an-indian-family-invited-me-for-dinner"].map(id=>P.find(x=>x.id===id)).filter(Boolean);
+$("#jt").innerHTML=START.length?'<h2 id="bsH">New to India? Start here</h2><p>Three reads, in this order, for your first trip.</p><ol>'+START.map((p,i)=>'<li><a href="'+JN.url(p)+'">'+(p.img?'<img src="'+JN.esc(p.img)+'" alt="" loading="lazy" width="118" height="88">':'')+'<span><small>Read '+(i+1)+'</small><b>'+JN.esc(p.title)+'</b><span>'+p.read+' min read</span></span></a></li>').join("")+'</ol>':"";
 const count=c=>c==="All stories"?P.length:P.filter(p=>p.cat===c).length;
 $("#jc").innerHTML=JN.cats.filter(count).map(c=>'<button type="button" data-c="'+JN.esc(c)+'" aria-pressed="'+(c===cat)+'"'+(c===cat?' class="on"':"")+'>'+JN.icon(JN.key(c))+JN.esc(c)+' <small>'+count(c)+'</small></button>').join("");
 function draw(){const a=P.filter(p=>(cat==="All stories"||p.cat===cat)&&q.split(/\s+/).every(w=>(p.title+" "+p.excerpt+" "+p.cat+" "+(p.by||"")).toLowerCase().includes(w)));
- $("#jt").hidden=!!q||cat!=="All stories";
+ $("#jt").hidden=!!q||cat!=="All stories"||!START.length;
  $("#jh").textContent=q?"Search results":cat==="All stories"?"Latest stories":cat;
  $("#jn").textContent=a.length+(a.length===1?" story":" stories");
- $g.innerHTML=a.slice(0,shown).map(JN.card).join("")||'<div class="jempty">No stories match. Try another word or category.</div>';
- $("#jm").hidden=a.length<=shown}
+ const lead=!q&&cat==="All stories",lim=lead?shown-1:shown;$g.classList.toggle("lead",lead);
+ $g.innerHTML=a.slice(0,lim).map(JN.card).join("")||'<div class="jempty">No stories match. Try another word or category.</div>';
+ $("#jm").hidden=a.length<=lim}
 $("#jc").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(!b)return;cat=b.dataset.c;shown=9;[...$("#jc").children].forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-pressed",x===b)});draw()});
 $("#jq").addEventListener("input",e=>{q=e.target.value.trim().toLowerCase();shown=9;draw()});
 $("#jm").addEventListener("click",()=>{shown+=9;draw()});
@@ -398,6 +410,7 @@ document.querySelectorAll(".car").forEach(c=>{const t=c.querySelector(".track"),
 <script src="js/motion.js?v=20261215m"></script>
 <script src="js/site.js?v=20261217b"></script>
 <script src="js/translate.js?v=20261215b"></script>
+<script src="js/blog-hero.js?v=1" defer></script>
 <script src="js/circuit-footer.js?v=4" defer></script>
 </body>
 </html>

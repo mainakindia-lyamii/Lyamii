@@ -17,6 +17,6 @@ function icon(k){return '<svg class="jic" viewBox="0 0 24 24" aria-hidden="true"
 function key(c){return K[c]||"all"}
 function url(p){return p.url||"blog-post.html?id="+p.id}
 function who(p){return p.by?p.by.split(" · ")[0]:"Lyamii Journal"}
-function card(p){return '<a class="jcard c-'+key(p.cat)+'" href="'+url(p)+'"><span class="jtop">'+icon(key(p.cat))+'<span>'+esc(p.cat)+'</span></span><span class="jbody"><b>'+esc(p.title)+'</b><span class="jex">'+esc(p.excerpt||"")+'</span><span class="jfoot"><span>'+esc(who(p))+(p.by?' <i>Illustrative</i>':'')+'</span><span>'+p.read+' min</span></span></span></a>'}
-window.JN={icon:icon,key:key,url:url,who:who,card:card,esc:esc,cats:Object.keys(K)};
+function card(p){var t=icon(key(p.cat))+'<span>'+esc(p.cat)+'</span>';return '<a class="jcard c-'+key(p.cat)+(p.img?' jimg':'')+'" href="'+url(p)+'">'+(p.img?'<span class="jph"><img src="'+esc(p.img)+'" alt="" loading="lazy" width="760" height="500"><span class="jtag">'+t+'</span></span>':'<span class="jtop">'+t+'</span>')+'<span class="jbody"><b>'+esc(p.title)+'</b><span class="jex">'+esc(p.excerpt||"")+'</span><span class="jfoot"><span>'+esc(who(p))+(p.by?' <i>Illustrative</i>':'')+'</span><span>'+p.read+' min</span></span></span></a>'}
+window.JN={icon:icon,key:key,url:url,who:who,card:card,esc:esc,I:I,cats:Object.keys(K)};
 })();

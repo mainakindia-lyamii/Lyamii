@@ -93,3 +93,10 @@
 [hidden].jtopgrid,[hidden].jmore{display:none}
 @media(max-width:900px){.jgrid{grid-template-columns:repeat(2,1fr)}.jtopgrid{grid-template-columns:1fr}}
 @media(max-width:600px){.jgrid{grid-template-columns:1fr}.jchips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}.jfeat{min-height:300px;padding:22px}}
+
+/* photo cards */
+.jph{position:relative;display:block;aspect-ratio:38/25;overflow:hidden;background:linear-gradient(110deg,var(--a),var(--b))}
+.jph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.jcard:hover .jph img{transform:scale(1.04)}
+.jtag{position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:6px;background:rgba(15,20,18,.72);color:#fff;border-radius:999px;padding:5px 11px 5px 8px;font-size:12px;font-weight:700;backdrop-filter:blur(4px)}
+.jtag .jic{width:15px;height:15px}
