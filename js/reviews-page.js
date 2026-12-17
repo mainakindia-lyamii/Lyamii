@@ -1,0 +1,123 @@
+/* Lyamii reviews page: lantern hero and the review wall.
+   Reviews come from data/reviews.js. Entries with a name, text and rating are published;
+   entries still blank show as empty "coming soon" slots. Add ?preview=reviews to the URL to see the design with sample text. */
+(function () {
+  "use strict";
+  var NS = "http://www.w3.org/2000/svg";
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- hero: sky lanterns carrying thank-yous ---------- */
+  var lan = document.getElementById("rwLan");
+  if (lan) {
+    var words = ["Thank you", "Danke", "Merci", "Grazie", "Gracias", "Obrigado", "Dank je", "Tack", "Dziękuję", "Kiitos", "धन्यवाद", "ありがとう", "Takk", "Ευχαριστώ"];
+    var html = "";
+    words.forEach(function (w, i) {
+      var x = 50 + ((i * 197) % 500), d = 19 + (i % 5) * 2.2, dl = -(i * d / words.length) - (i % 3) * 1.3, s = 0.75 + (i % 4) * 0.12;
+      var y = reduce ? 120 + ((i * 83) % 260) : 520;
+      html += '<g class="rw-lan" style="--d:' + d.toFixed(1) + 's;--dl:' + dl.toFixed(1) + 's"><g style="--sw:' + (-(i % 4)) + 's">' +
+        '<g transform="translate(' + x + " " + y + ") scale(" + s.toFixed(2) + ')">' +
+        '<circle r="34" fill="url(#rwGlow)"/>' +
+        '<path d="M-10 -15 L10 -15 L13 11 Q0 16 -13 11 Z" fill="url(#rwLanG)"/>' +
+        '<path d="M-10 -15 L10 -15" stroke="#8a3b12" stroke-width="2"/>' +
+        '<ellipse cx="0" cy="8" rx="4" ry="5" fill="#fff4cc"/>' +
+        '<text y="-24" text-anchor="middle">' + w.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</text></g></g></g>";
+    });
+    lan.innerHTML = html;
+  }
+
+  /* ---------- wall ---------- */
+  var wall = document.getElementById("rwWall");
+  if (!wall) { return; }
+  var list = Array.isArray(window.LYAMII_REVIEWS) ? window.LYAMII_REVIEWS.filter(function (r) { return r && typeof r === "object"; }) : [];
+  var ok = function (r) { return r.name && r.text && +r.rating > 0; };
+  var preview = /[?&]preview=reviews\b/.test(location.search);
+  var R = list.filter(ok), blanks = list.length - R.length;
+  if (!list.length) { blanks = 6; }
+  if (preview) {
+    var S = [
+      ["Sample guest", "Germany", "DE", "The Desert Kingdoms", "royal.html", 5, "Sample headline", "This is sample text to preview the design. Your guest's own words will replace it once you add their review in data/reviews.js. A longer review wraps over several lines and gets a Read more button when it runs long, so every card stays neat on the wall."],
+      ["Sample guest", "France", "FR", "The Imperial Triangle", "royal.html", 5, "", "Sample text to check how a shorter review looks on the wall."],
+      ["Sample guest", "Italy", "IT", "Kingdoms of the South", "royal.html", 4, "Sample headline", "Sample text. A medium-length review sits here, so you can see how the cards of different lengths stack together in the wall."]
+    ];
+    R = R.concat(S.map(function (s, i) { return { name: s[0], country: s[1], cc: s[2], trip: s[3], tripUrl: s[4], rating: s[5], title: s[6], text: s[7], date: "2026-0" + (9 - i), sample: true }; }));
+    blanks = Math.max(0, blanks - 3);
+  }
+
+  function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
+  function flag(cc) { cc = String(cc || "").toUpperCase(); return /^[A-Z]{2}$/.test(cc) ? String.fromCodePoint(127397 + cc.charCodeAt(0), 127397 + cc.charCodeAt(1)) : ""; }
+  function stars(n) { n = Math.max(0, Math.min(5, Math.round(+n || 0))); var s = ""; for (var i = 1; i <= 5; i++) { s += '<i class="' + (i <= n ? "" : "off") + '" aria-hidden="true">★</i>'; } return '<span class="rw-stars" role="img" aria-label="' + n + ' out of 5 stars">' + s + "</span>"; }
+  function initials(n) { return String(n).split(/\s+/).map(function (w) { return w.charAt(0); }).join("").slice(0, 2).toUpperCase(); }
+  function month(d) { var m = /^(\d{4})-(\d{2})/.exec(d || ""); return m ? ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][+m[2] - 1] + " " + m[1] : ""; }
+  function safeUrl(u) { u = String(u || ""); return /^(https?:\/\/|[a-z0-9][\w\-\/.]*\.(html|jpe?g|png|webp)$)/i.test(u) ? u : ""; }
+  function trip(r) { if (!r.trip) { return ""; } var u = safeUrl(r.tripUrl); return u ? '<a class="rw-trip" href="' + esc(u) + '">' + esc(r.trip) + "</a>" : '<span class="rw-trip">' + esc(r.trip) + "</span>"; }
+  function avatar(r) { var p = safeUrl(r.photo); return '<span class="rw-av">' + (p ? '<img src="' + esc(p) + '" alt="" loading="lazy" width="46" height="46">' : esc(initials(r.name))) + "</span>"; }
+  function card(r) {
+    return '<article class="rw-card clip">' + (r.sample ? '<span class="rw-sample">Sample</span>' : "") +
+      '<div class="rw-top">' + stars(r.rating) + '<span class="rw-stamp" aria-hidden="true">' + (flag(r.cc) || "✦") + "</span></div>" +
+      (r.title ? "<h3>" + esc(r.title) + "</h3>" : "") + '<p class="rw-q">' + esc(r.text) + "</p>" +
+      '<button type="button" class="rw-more" hidden>Read more</button>' +
+      '<div class="rw-who">' + avatar(r) + "<div><b>" + esc(r.name) + "</b><small>" + esc([r.country, month(r.date)].filter(Boolean).join(" · ")) +
+      (r.source ? '<span class="rw-src">via ' + esc(r.source) + "</span>" : "") + "</small></div></div>" + trip(r) + "</article>";
+  }
+  function blank() {
+    return '<article class="rw-card blank" aria-label="Review slot, coming soon"><div class="rw-top">' + stars(0) + '<span class="rw-stamp" aria-hidden="true">Soon</span></div>' +
+      '<div class="rw-ln" style="width:92%"></div><div class="rw-ln" style="width:100%"></div><div class="rw-ln" style="width:78%"></div><div class="rw-ln" style="width:60%"></div>' +
+      '<p class="rw-blank-t">A guest’s story will appear here.</p><div class="rw-who"><span class="rw-av"></span><div><div class="rw-ln" style="width:110px;margin:4px 0"></div><div class="rw-ln" style="width:70px;margin:6px 0 0"></div></div></div></article>';
+  }
+
+  R.sort(function (a, b) { return String(b.date || "").localeCompare(String(a.date || "")); });
+  var spot = document.getElementById("rwSpot"), sum = document.getElementById("rwSum"), chips = document.getElementById("rwChips"), from = document.getElementById("rwFrom");
+  var best = null;
+  if (R.length >= 4) {
+    best = R.filter(function (r) { return +r.rating >= 5; }).sort(function (a, b) { return String(b.text).length - String(a.text).length; })[0] || null;
+  }
+  if (spot && best) {
+    spot.innerHTML = "<blockquote><p>" + esc(best.text) + "</p></blockquote><aside>" + stars(best.rating) + avatar(best) +
+      "<b>" + esc(best.name) + "</b><small>" + esc([best.country, month(best.date)].filter(Boolean).join(" · ")) + "</small>" + trip(best) + "</aside>";
+    spot.hidden = false;
+  }
+  if (sum && R.length) {
+    var avg = R.reduce(function (a, r) { return a + (+r.rating || 0); }, 0) / R.length;
+    var cs = {}; R.forEach(function (r) { if (r.country) { cs[r.country] = r.cc; } });
+    var n = Object.keys(cs).length;
+    sum.innerHTML = "<b>" + avg.toFixed(1) + "</b><div>" + stars(avg) + "<small>" + R.length + " review" + (R.length === 1 ? "" : "s") + (n ? " · travellers from " + n + " countr" + (n === 1 ? "y" : "ies") : "") + "</small></div>";
+    sum.hidden = false;
+    if (from && n) {
+      from.innerHTML = Object.keys(cs).sort().map(function (c) { return "<span><i aria-hidden=\"true\">" + flag(cs[c]) + "</i>" + esc(c) + "</span>"; }).join("");
+      document.getElementById("rwFromSec").hidden = false;
+    }
+  }
+  var filter = "";
+  var trips = []; R.forEach(function (r) { if (r.trip && trips.indexOf(r.trip) < 0) { trips.push(r.trip); } });
+  if (chips && trips.length > 1) {
+    chips.innerHTML = '<button type="button" data-t="" aria-pressed="true">All trips</button>' + trips.sort().map(function (t) { return '<button type="button" data-t="' + esc(t) + '" aria-pressed="false">' + esc(t) + "</button>"; }).join("");
+    chips.hidden = false;
+    chips.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) { return; }
+      filter = b.getAttribute("data-t");
+      [].forEach.call(chips.children, function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      draw();
+    });
+  }
+  function draw() {
+    var shown = R.filter(function (r) { return r !== best && (!filter || r.trip === filter); });
+    var h = shown.map(card).join("");
+    if (!filter) { for (var i = 0; i < blanks; i++) { h += blank(); } }
+    wall.innerHTML = h;
+    [].forEach.call(wall.querySelectorAll(".rw-card.clip"), function (c) {
+      var q = c.querySelector(".rw-q"), b = c.querySelector(".rw-more");
+      if (q.scrollHeight > q.clientHeight + 4) { b.hidden = false; } else { c.classList.remove("clip"); }
+    });
+  }
+  wall.addEventListener("click", function (e) {
+    var b = e.target.closest(".rw-more"); if (!b) { return; }
+    var c = b.closest(".rw-card"), open = c.classList.toggle("clip");
+    b.textContent = open ? "Read more" : "Show less";
+  });
+  draw();
+  if (preview) {
+    var note = document.createElement("div"); note.className = "rv-preview-note"; note.setAttribute("role", "status");
+    note.textContent = "Preview: cards marked Sample are placeholder text for checking the design. Visitors without ?preview=reviews never see them.";
+    document.body.appendChild(note);
+  }
+})();
