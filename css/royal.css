@@ -47,10 +47,28 @@ html:not(.rl-js) [data-rv]{opacity:1;translate:none}
 .rl-gboat{transform-box:view-box;animation:rlGBoat 34s linear infinite}
 @keyframes rlGBoat{from{transform:translate(-50px,410px)}to{transform:translate(450px,410px)}}
 .rl-gglint{animation:rlGl 4s ease-in-out infinite alternate}
-.rl-holi{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
-.rl-holi i{position:absolute;left:var(--x);top:var(--y);width:62%;aspect-ratio:1;margin:-31% 0 0 -31%;border-radius:50%;background:radial-gradient(circle,var(--c) 0,color-mix(in srgb,var(--c) 55%,transparent) 30%,transparent 62%);opacity:0;transform:scale(.15);filter:blur(3px)}
-.rl-gate.in .rl-holi i{animation:rlHoli 10s cubic-bezier(.15,.8,.3,1) calc(2.3s + var(--t)) infinite}
-@keyframes rlHoli{0%{opacity:0;transform:scale(.15)}6%{opacity:.9}26%{opacity:.45;transform:scale(1.25)}42%{opacity:0;transform:scale(1.55)}100%{opacity:0;transform:scale(1.55)}}
+.rl-gate.in .rl-rays{transform-box:view-box;transform-origin:0 0;animation:rlRays 24s linear infinite}
+@keyframes rlRays{to{transform:rotate(360deg)}}
+/* palace garden revealed behind the gate */
+.rl-fan,.rl-peck,.rl-bow,.rl-whl,.rl-car,.rl-jet path,.rl-steam path{transform-box:view-box}
+.rl-car{transform:translateX(-330px)}
+.rl-gate.in .rl-car{animation:rlCar 4.2s cubic-bezier(.25,.7,.3,1) 2s forwards}
+@keyframes rlCar{from{transform:translateX(-330px)}to{transform:none}}
+.rl-gate.in .rl-car .rl-whl{animation:rlWhl 4.2s cubic-bezier(.25,.7,.3,1) 2s both}
+@keyframes rlWhl{from{transform:rotate(-1080deg)}to{transform:none}}
+.rl-fan{transform-origin:0 0;transform:scale(.3,.18);opacity:.5}
+.rl-gate.in .rl-fan{animation:rlFan 9s ease-in-out 3s infinite}
+@keyframes rlFan{0%{transform:scale(.3,.18);opacity:.5}18%,72%{transform:scale(1);opacity:1}30%,60%{transform:scale(1.03,.98)}40%,50%{transform:scale(.99,1.02)}90%,100%{transform:scale(.3,.18);opacity:.5}}
+.rl-peck{transform-origin:6px -8px;animation:rlPeck 3.2s ease-in-out infinite}
+@keyframes rlPeck{0%,40%,100%{transform:none}55%,65%{transform:rotate(62deg)}60%{transform:rotate(55deg)}}
+.rl-bow{transform-origin:0 -10px;animation:rlBow 6s ease-in-out 2.5s infinite}
+@keyframes rlBow{0%,55%,100%{transform:none}68%,80%{transform:rotate(-14deg)}}
+.rl-jet path{stroke-dasharray:10 6;animation:rlJet .9s linear var(--t) infinite}
+@keyframes rlJet{to{stroke-dashoffset:-32}}
+.rl-jetc{animation:rlJetc 1.6s ease-in-out infinite alternate}
+@keyframes rlJetc{to{opacity:.55}}
+.rl-steam path{animation:rlSteam 2.4s ease-out infinite}
+@keyframes rlSteam{from{transform:translateY(0);opacity:.85}to{transform:translateY(-10px);opacity:0}}
 .rl-flash{position:absolute;top:0;bottom:0;left:50%;width:8px;margin-left:-4px;z-index:3;pointer-events:none;background:linear-gradient(90deg,transparent,#fff8de,transparent);opacity:0}
 .rl-gate.in .rl-flash{animation:rlFlash 2.4s ease-out .5s forwards}
 @keyframes rlFlash{0%{opacity:0;transform:scaleX(1)}25%{opacity:1;transform:scaleX(14)}100%{opacity:0;transform:scaleX(60)}}
@@ -105,7 +123,8 @@ html:not(.rl-js) [data-rv]{opacity:1;translate:none}
 .rl-lake svg{display:block;width:100%;height:auto;filter:drop-shadow(0 40px 60px rgba(14,19,38,.28))}
 .rl-stars circle{fill:#fff;animation:rlTw 3.2s ease-in-out var(--t) infinite alternate}
 @keyframes rlTw{from{opacity:.2}to{opacity:1}}
-.rl-lake .rl-win{fill:#ffc86a;animation:rlWin 4s ease-in-out var(--f) infinite alternate}
+.rl-lake .rl-pal{filter:brightness(calc(1 - var(--dk,0)*.14))}
+.rl-lake .rl-win{fill:#ffc86a;fill:color-mix(in srgb,#ffc86a calc(var(--n,1)*100%),#d8cbb2);animation:rlWin 4s ease-in-out var(--f) infinite alternate}
 @keyframes rlWin{0%{opacity:.55}50%{opacity:1}100%{opacity:.75}}
 .rl-boat{animation:rlBoat 46s linear infinite}
 @keyframes rlBoat{from{transform:translate(-60px,318px)}to{transform:translate(640px,318px)}}
@@ -179,5 +198,6 @@ a.rl-tr:hover{background:rgba(184,137,58,.07);padding-left:16px}
 @media(prefers-reduced-motion:reduce){
  [data-rv]{opacity:1;translate:none;transition:none}
  .rl-door,.rl-court,.rl-sun{transition:none}.rl-em *{stroke-dashoffset:0;transition:none}.rl-steps::after{transform:none}
- .rl-petals,.rl-holi,.rl-flash,.rl-kite,.rl-birds,.rl-birds path,.rl-garl,.rl-gboat,.rl-lot,.rl-gw,.rl-boat,.rl-big,.rl-diyas i::before,.rl-diyas i::after,.rl-stars circle,.rl-lake .rl-win{animation:none!important}
+ .rl-petals,.rl-flash,.rl-fan,.rl-peck,.rl-bow,.rl-car,.rl-car .rl-whl,.rl-jet path,.rl-jetc,.rl-steam path,.rl-kite,.rl-birds,.rl-birds path,.rl-garl,.rl-gboat,.rl-lot,.rl-gw,.rl-boat,.rl-big,.rl-diyas i::before,.rl-diyas i::after,.rl-stars circle,.rl-lake .rl-win,.rl-rays{animation:none!important}
+ .rl-car,.rl-fan{transform:none!important;opacity:1!important}
 }
