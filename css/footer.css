@@ -4,6 +4,17 @@ footer.ft>.wrap{position:relative;z-index:2}
 footer.ft canvas.cf-c{position:absolute;left:0;top:0;width:100%;z-index:0;display:block;pointer-events:none}
 footer.ft::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(7,11,9,.72) 0%,rgba(7,11,9,.62) 60%,rgba(7,11,9,.35) calc(100% - 150px),transparent calc(100% - 110px))}
 .ft-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;padding:56px 0 44px;border-bottom:1px solid rgba(255,255,255,.1)}
+.ft-hi{display:flex;align-items:center;gap:26px}
+.ft-nm{flex:none;width:118px;height:148px;overflow:visible}
+.ft-nm-base{fill:none;stroke:rgba(143,209,107,.6);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ft-nm-pulse{fill:none;stroke:#e2ffd2;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:10 150;filter:drop-shadow(0 0 4px #8fd16b);animation:ftNm 3.2s linear infinite}
+.ft-nm-pulse use+use{animation-delay:-1.6s}
+.ft-nm-pads{fill:#070b09;stroke:#8fd16b;stroke-width:1.6}
+.ft-nm-halo{animation:ftNmH 4s ease-in-out infinite alternate}
+@keyframes ftNm{to{stroke-dashoffset:-160}}
+@keyframes ftNmH{from{opacity:.55}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.ft-nm-pulse{display:none}.ft-nm-halo{animation:none}}
+@media(max-width:560px){.ft-hi{gap:16px}.ft-nm{width:76px;height:96px}}
 .ft-hi h3{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:clamp(30px,3.3vw,44px);line-height:1.1;color:#fff;margin:0 0 14px;letter-spacing:-.3px}
 .ft-hi p{margin:0;font-size:15px;line-height:1.65;color:rgba(216,221,217,.78);max-width:44ch}
 .ft-acts{display:grid;gap:10px}
