@@ -44,13 +44,16 @@
   function safeUrl(u) { u = String(u || ""); return /^(https?:\/\/|[a-z0-9][\w\-\/.]*\.(html|jpe?g|png|webp)$)/i.test(u) ? u : ""; }
   function trip(r) { if (!r.trip) { return ""; } var u = safeUrl(r.tripUrl); return u ? '<a class="rw-trip" href="' + esc(u) + '">' + esc(r.trip) + "</a>" : '<span class="rw-trip">' + esc(r.trip) + "</span>"; }
   function avatar(r) { var p = safeUrl(r.photo); return '<span class="rw-av">' + (p ? '<img src="' + esc(p) + '" alt="" loading="lazy" width="46" height="46">' : esc(initials(r.name))) + "</span>"; }
+  var QM = '<svg class="rw-qm" viewBox="0 0 48 36" aria-hidden="true"><path d="M0 36V22C0 9 7 1.5 19 0l2 5c-7 2-10 6-10.5 12H20v19zm27 0V22C27 9 34 1.5 46 0l2 5c-7 2-10 6-10.5 12H47v19z"/></svg>';
   function card(r) {
+    var f = flag(r.cc);
     return '<article class="rw-card clip">' + (r.sample ? '<span class="rw-sample">Sample</span>' : "") +
-      '<div class="rw-top">' + (+r.rating > 0 ? stars(r.rating) : '<span class="rw-kind">Guest review</span>') + '<span class="rw-stamp" aria-hidden="true">' + (flag(r.cc) || "✦") + "</span></div>" +
+      (f ? '<span class="rw-flagb" aria-hidden="true">' + f + "</span>" : "") +
+      '<div class="rw-top">' + QM + (+r.rating > 0 ? stars(r.rating) : "") + "</div>" +
       (r.title ? "<h3>" + esc(r.title) + "</h3>" : "") + '<p class="rw-q">' + esc(r.text) + "</p>" +
       '<button type="button" class="rw-more" hidden>Read more</button>' +
       '<div class="rw-who">' + avatar(r) + "<div><b>" + esc(r.name) + "</b><small>" + esc([r.country, month(r.date)].filter(Boolean).join(" · ")) +
-      (r.source ? '<span class="rw-src">via ' + esc(r.source) + "</span>" : "") + "</small></div></div>" + trip(r) + "</article>";
+      (r.source ? '<span class="rw-src">via ' + esc(r.source) + "</span>" : "") + "</small></div>" + trip(r) + "</div></article>";
   }
   function blank() {
     return '<article class="rw-card blank" aria-label="Review slot, coming soon"><div class="rw-top">' + stars(0) + '<span class="rw-stamp" aria-hidden="true">Soon</span></div>' +
