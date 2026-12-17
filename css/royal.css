@@ -28,12 +28,34 @@ html:not(.rl-js) [data-rv]{opacity:1;translate:none}
 .rl-gate{margin:0;justify-self:center;width:min(440px,100%)}
 .rl-gate-in{position:relative;aspect-ratio:4/5;border-radius:999px 999px 14px 14px/62% 62% 14px 14px;overflow:hidden;perspective:1200px;
  box-shadow:0 0 0 2px var(--gold),0 0 0 10px var(--iv),0 0 0 11px rgba(184,137,58,.45),0 40px 80px rgba(20,12,4,.25);background:#2a1a10}
-.rl-court{position:absolute;inset:0;width:100%;height:100%}
-.rl-jet{transform-box:fill-box;transform-origin:50% 100%;animation:rlJet 1.6s ease-in-out infinite alternate}
-@keyframes rlJet{from{transform:scaleY(.9);opacity:.8}to{transform:scaleY(1.05);opacity:1}}
-.rl-lamp circle{animation:rlFlick 2.6s ease-in-out infinite alternate}
+.rl-court{position:absolute;inset:0;width:100%;height:100%;transform:scale(1.14);transition:transform 5s cubic-bezier(.2,.7,.2,1) .6s}
+.rl-gate.in .rl-court{transform:none}
+.rl-kite,.rl-birds path,.rl-lot{transform-box:fill-box}
+.rl-sun{transform:translateY(60px);transition:transform 4.5s cubic-bezier(.2,.7,.2,1) 1s}
+.rl-gate.in .rl-sun{transform:none}
+.rl-kite{transform-origin:50% 0;animation:rlKite 3.6s ease-in-out var(--t) infinite alternate}
+@keyframes rlKite{0%{transform:rotate(-9deg) translate(0,0)}50%{transform:rotate(4deg) translate(4px,-5px)}100%{transform:rotate(10deg) translate(-3px,3px)}}
+.rl-birds{transform-box:view-box;animation:rlBirds 26s linear infinite}
+@keyframes rlBirds{from{transform:translate(-80px,150px)}to{transform:translate(460px,70px)}}
+.rl-birds path{transform-origin:50% 100%;animation:rlFlap .5s ease-in-out var(--t) infinite alternate}
+@keyframes rlFlap{to{transform:scaleY(.4)}}
+.rl-garl{transform-box:view-box;transform-origin:200px 0;animation:rlGarl 6s ease-in-out infinite alternate}
+@keyframes rlGarl{from{transform:rotate(-.8deg)}to{transform:rotate(.8deg)}}
+.rl-gw{fill:#ffe3a6;animation:rlWin 3.4s ease-in-out var(--f) infinite alternate}
+.rl-lot{animation:rlLot 3s ease-in-out var(--t) infinite alternate}
+@keyframes rlLot{to{transform:translateY(-3px) rotate(2deg)}}
+.rl-gboat{transform-box:view-box;animation:rlGBoat 34s linear infinite}
+@keyframes rlGBoat{from{transform:translate(-50px,410px)}to{transform:translate(450px,410px)}}
+.rl-gglint{animation:rlGl 4s ease-in-out infinite alternate}
+.rl-holi{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+.rl-holi i{position:absolute;left:var(--x);top:var(--y);width:62%;aspect-ratio:1;margin:-31% 0 0 -31%;border-radius:50%;background:radial-gradient(circle,var(--c) 0,color-mix(in srgb,var(--c) 55%,transparent) 30%,transparent 62%);opacity:0;transform:scale(.15);filter:blur(3px)}
+.rl-gate.in .rl-holi i{animation:rlHoli 10s cubic-bezier(.15,.8,.3,1) calc(2.3s + var(--t)) infinite}
+@keyframes rlHoli{0%{opacity:0;transform:scale(.15)}6%{opacity:.9}26%{opacity:.45;transform:scale(1.25)}42%{opacity:0;transform:scale(1.55)}100%{opacity:0;transform:scale(1.55)}}
+.rl-flash{position:absolute;top:0;bottom:0;left:50%;width:8px;margin-left:-4px;z-index:3;pointer-events:none;background:linear-gradient(90deg,transparent,#fff8de,transparent);opacity:0}
+.rl-gate.in .rl-flash{animation:rlFlash 2.4s ease-out .5s forwards}
+@keyframes rlFlash{0%{opacity:0;transform:scaleX(1)}25%{opacity:1;transform:scaleX(14)}100%{opacity:0;transform:scaleX(60)}}
 @keyframes rlFlick{0%{opacity:.25}40%{opacity:.42}70%{opacity:.3}100%{opacity:.45}}
-.rl-door{position:absolute;top:0;bottom:0;width:50%;z-index:2;transition:transform 2.8s cubic-bezier(.6,0,.2,1) .5s;backface-visibility:hidden;
+.rl-door{position:absolute;top:0;bottom:0;width:50%;z-index:4;transition:transform 2.8s cubic-bezier(.6,0,.2,1) .5s;backface-visibility:hidden;
  background:radial-gradient(circle at 50% 50%,#e8c47a 0 2.2px,transparent 2.6px) 0 0/26px 26px,linear-gradient(90deg,#5a1a18,#7a2620 50%,#5a1a18);
  box-shadow:inset 0 0 0 6px #3e0f0e,inset 0 0 0 8px #c9a24e,inset 0 0 60px rgba(0,0,0,.45)}
 .rl-door.l{left:0;transform-origin:0 50%;border-radius:999px 0 0 0/62% 0 0 0}
@@ -42,7 +64,7 @@ html:not(.rl-js) [data-rv]{opacity:1;translate:none}
 .rl-door.l::after{right:12px}.rl-door.r::after{left:12px}
 .rl-gate.in .rl-door.l{transform:rotateY(-108deg)}
 .rl-gate.in .rl-door.r{transform:rotateY(108deg)}
-.rl-petals{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;transition:opacity 1.5s ease 2.4s}
+.rl-petals{position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0;transition:opacity 1.5s ease 2.4s}
 .rl-gate.in .rl-petals{opacity:1}
 .rl-petals i{position:absolute;top:-6%;left:var(--x);width:12px;height:16px;border-radius:70% 0 70% 0;background:var(--c);scale:var(--s);animation:rlPetal 9s linear var(--t) infinite}
 @keyframes rlPetal{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(18px,28vh) rotate(120deg)}50%{transform:translate(-12px,56vh) rotate(220deg)}75%{transform:translate(14px,84vh) rotate(320deg)}100%{transform:translate(-6px,112%) rotate(400deg)}}
@@ -67,7 +89,10 @@ html:not(.rl-js) [data-rv]{opacity:1;translate:none}
 .rl-card h3{font:500 27px/1.05 var(--serif);margin:8px 0 8px;color:#fbf3e2}
 .rl-rt{margin:0;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#e8c47a;font-weight:600}
 .rl-ds{margin:12px 0 0;font-size:14px;line-height:1.6;color:rgba(244,234,214,.75);flex:1}
-.rl-meta{margin:14px 0 0;padding-top:12px;border-top:1px solid rgba(232,196,122,.2);font-size:12px;color:rgba(244,234,214,.55)}
+.rl-pr{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin:16px 0 0;padding-top:14px;border-top:1px solid rgba(232,196,122,.22)}
+.rl-pr span{font-size:12px;white-space:nowrap;line-height:1.3;color:rgba(244,234,214,.7)}
+.rl-pr b{font:500 24px/1 var(--serif);color:#f3d896;text-align:right;white-space:nowrap}
+.rl-pr small{display:block;font:500 10.5px/1.5 system-ui,sans-serif;letter-spacing:.06em;color:rgba(244,234,214,.55)}
 .rl-ask{margin-top:12px;font-size:14px;font-weight:600;color:#fbf3e2;text-decoration:none}
 .rl-ask::after{content:"";position:absolute;inset:0;border-radius:inherit}
 .rl-ask span{display:inline-block;transition:translate .3s}.rl-card:hover .rl-ask span{translate:4px 0}
@@ -153,6 +178,6 @@ a.rl-tr:hover{background:rgba(184,137,58,.07);padding-left:16px}
 }
 @media(prefers-reduced-motion:reduce){
  [data-rv]{opacity:1;translate:none;transition:none}
- .rl-door{transition:none}.rl-em *{stroke-dashoffset:0;transition:none}.rl-steps::after{transform:none}
- .rl-petals,.rl-boat,.rl-big,.rl-diyas i::before,.rl-diyas i::after,.rl-jet,.rl-stars circle,.rl-lake .rl-win{animation:none!important}
+ .rl-door,.rl-court,.rl-sun{transition:none}.rl-em *{stroke-dashoffset:0;transition:none}.rl-steps::after{transform:none}
+ .rl-petals,.rl-holi,.rl-flash,.rl-kite,.rl-birds,.rl-birds path,.rl-garl,.rl-gboat,.rl-lot,.rl-gw,.rl-boat,.rl-big,.rl-diyas i::before,.rl-diyas i::after,.rl-stars circle,.rl-lake .rl-win{animation:none!important}
 }
