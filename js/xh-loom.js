@@ -5,16 +5,16 @@ window.XH_LOOM = function (fig, cap) {
   var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   /* greetings woven into the cloth; the caption shows the native script */
   var M = [
-    { w: "Namaste", n: "\u0928\u092e\u0938\u094d\u0924\u0947", l: "Hindi" },
     { w: "Hola", n: "\u00a1Hola!", l: "Spanish" },
     { w: "Bonjour", n: "Bonjour", l: "French" },
-    { w: "Vanakkam", n: "\u0bb5\u0ba3\u0b95\u0bcd\u0b95\u0bae\u0bcd", l: "Tamil" },
     { w: "Ciao", n: "Ciao", l: "Italian" },
     { w: "Konnichiwa", n: "\u3053\u3093\u306b\u3061\u306f", l: "Japanese" },
     { w: "Hallo", n: "Hallo", l: "German" },
     { w: "Marhaba", n: "\u0645\u0631\u062d\u0628\u0627", l: "Arabic" },
     { w: "Ol\u00e1", n: "Ol\u00e1", l: "Portuguese" },
-    { w: "Ni hao", n: "\u4f60\u597d", l: "Mandarin" }
+    { w: "Ni hao", n: "\u4f60\u597d", l: "Mandarin" },
+    { w: "Annyeong", n: "\uc548\ub155\ud558\uc138\uc694", l: "Korean" },
+    { w: "Privet", n: "\u041f\u0440\u0438\u0432\u0435\u0442", l: "Russian" }
   ];
   /* colourways: ground, border A, border B, letters */
   var P = [
@@ -86,7 +86,7 @@ window.XH_LOOM = function (fig, cap) {
     var p = Promise.resolve();
     for (var pi = 0; pi < ROWS / 2; pi++) (function (r) { var cells = rows[2 * r].concat(rows[2 * r + 1]), PC = 2 * CS;
       p = p.then(until).then(function () {
-        var fell = YB - r * PC, y = fell - PC / 2, ltr = r % 2 === 0, x0 = ltr ? 80 : 540, x1 = ltr ? 540 : 80, dur = 400, t0 = performance.now();
+        var fell = YB - r * PC, y = fell - PC / 2, ltr = r % 2 === 0, x0 = ltr ? 80 : 540, x1 = ltr ? 540 : 80, dur = 160, t0 = performance.now();
         bob.setAttribute("fill", r % 2 ? pal[3] : pal[1]);
         place(reed, 0, y - PC - 10);
         th.setAttribute("stroke", pal[1]);
@@ -98,8 +98,8 @@ window.XH_LOOM = function (fig, cap) {
             cells.forEach(function (cel, i) { var c = i % COLS, cx = (ltr ? c : COLS - 1 - c) * CS + CS / 2; if (cx < lim) cel.classList.add("on"); });
             if (q < 1) requestAnimationFrame(step); else res();
           })(t0);
-        }).then(function () { th.setAttribute("d", ""); place(reed, 0, fell - PC - 2); return wait(100); })
-          .then(function () { place(reed, 0, fell - PC - 18); return wait(50); });
+        }).then(function () { th.setAttribute("d", ""); place(reed, 0, fell - PC - 2); return wait(35); })
+          .then(function () { place(reed, 0, fell - PC - 18); return wait(20); });
       });
     })(pi);
     return p.then(function () { return wait(2800); })
