@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Lyamii HQ</title>
+<meta name="theme-color" content="#0b4f56">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Ccircle r='48' fill='%230b4f56'/%3E%3Cg fill='%23f2a516'%3E%3Cpath d='M0 20C14 6 12-14 0-30C-12-14-14 6 0 20Z'/%3E%3Cpath d='M0 20C20 14 30-4 30-14C18-12 6-2 0 20Z' fill='%23e8366f'/%3E%3Cpath d='M0 20C-20 14-30-4-30-14C-18-12-6-2 0 20Z' fill='%23e8366f'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css?v=1">
+</head>
+<body>
+
+<!-- Sign in -->
+<section id="login" class="login" hidden>
+  <div class="lg-art" aria-hidden="true"><svg id="lgOrbit" viewBox="-300 -300 600 600"></svg></div>
+  <form id="lgForm" class="lg-card">
+    <svg class="mark" viewBox="-50 -50 100 100" aria-hidden="true"><circle r="48" fill="#0b4f56"/><path d="M0 20C14 6 12-14 0-30C-12-14-14 6 0 20Z" fill="#f2a516"/><path d="M0 20C20 14 30-4 30-14C18-12 6-2 0 20Z" fill="#e8366f"/><path d="M0 20C-20 14-30-4-30-14C-18-12-6-2 0 20Z" fill="#e8366f"/></svg>
+    <h1>Lyamii HQ</h1>
+    <p>Your team of ten is waiting at the table.</p>
+    <label for="lgPw">Password</label>
+    <div class="pw"><input id="lgPw" type="password" autocomplete="current-password" required><button type="button" id="lgEye" aria-label="Show password">Show</button></div>
+    <p class="err" id="lgErr" role="alert"></p>
+    <button class="p big" id="lgBtn" type="submit">Enter HQ</button>
+    <p class="fine" id="lgSetup" hidden>No password set yet. Add one to private/config.php on the server, then reload.</p>
+  </form>
+</section>
+
+<!-- App -->
+<div id="app" hidden>
+<header class="top">
+  <div class="brand">
+    <svg class="mark" viewBox="-50 -50 100 100" aria-hidden="true"><circle r="48" fill="#ffffff1a"/><path d="M0 20C14 6 12-14 0-30C-12-14-14 6 0 20Z" fill="#f2a516"/><path d="M0 20C20 14 30-4 30-14C18-12 6-2 0 20Z" fill="#e8366f"/><path d="M0 20C-20 14-30-4-30-14C-18-12-6-2 0 20Z" fill="#e8366f"/></svg>
+    <div><h1>Lyamii HQ</h1><p id="greet">Good day</p></div>
+  </div>
+  <div class="kpis" id="kpis"></div>
+  <div class="acts">
+    <button type="button" id="bCmd" class="ghost" title="Command menu (Ctrl+K)"><span class="kbd">Ctrl K</span> Commands</button>
+    <button type="button" id="bBrief" class="ghost">Company brief</button>
+    <button type="button" id="bHud" class="g">Morning huddle</button>
+    <button type="button" id="bOut" class="ghost" aria-label="Sign out">Sign out</button>
+  </div>
+</header>
+<p class="warn band" id="noKey" hidden>The AI key isn't set yet, so the team can't answer. Add <b>anthropic_api_key</b> to private/config.php on the server.</p>
+
+<main class="room">
+  <section class="tbl" aria-label="The team">
+    <svg id="table" viewBox="0 0 720 690" role="group" aria-label="The team around the table"></svg>
+    <p class="tip">Choose a seat<span class="kb">, or press 1 to 0 on your keyboard</span>.</p>
+  </section>
+
+  <aside class="desk" id="desk">
+    <div class="who" id="who"></div>
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tChat" aria-selected="true" type="button">Chat</button>
+      <button role="tab" id="tWork" aria-selected="false" type="button">Their tasks <span id="tWorkN"></span></button>
+    </div>
+    <div class="log" id="log" aria-live="polite"></div>
+    <div class="mine" id="mine" hidden></div>
+    <div class="cmp" id="cmp">
+      <form id="cf">
+        <textarea id="ci" rows="1" placeholder="Ask or brief your teammate…" aria-label="Message"></textarea>
+        <button class="p send" id="cs" type="submit" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 21 3l-8.5 18-2.2-7.3z" fill="currentColor"/></svg></button>
+      </form>
+      <div class="opt">
+        <label><input type="checkbox" id="wsx"> Search the web</label>
+        <button class="lnk" id="clr" type="button">Clear chat</button>
+        <span class="hint">Enter to send, Shift+Enter for a new line</span>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<section class="lower band">
+  <div class="board" id="board">
+    <div class="bh">
+      <div><h2>Task board</h2><p id="sum">Nothing on the board yet.</p></div>
+      <form id="addf">
+        <input id="nt" placeholder="New task, e.g. Write 5 Reel hooks" aria-label="Task title">
+        <select id="no" aria-label="Owner"></select>
+        <button class="p" type="submit">Add task</button>
+      </form>
+    </div>
+    <div class="fil" id="fil" role="group" aria-label="Filter by teammate"></div>
+    <div class="cols">
+      <div class="col" data-s="todo"><h3><i class="dot"></i>To do <span></span></h3><div class="list"></div></div>
+      <div class="col" data-s="work"><h3><i class="dot"></i>Working <span></span></h3><div class="list"></div></div>
+      <div class="col" data-s="done"><h3><i class="dot"></i>Done <span></span></h3><div class="list"></div></div>
+    </div>
+  </div>
+  <aside class="feed">
+    <h2>Activity</h2>
+    <ol id="feed"></ol>
+  </aside>
+</section>
+<footer class="band">Teammates answer when you ask: chat, press Run on a task, or hold a huddle. Answers come from Claude Sonnet; check facts, prices and promises before they reach a guest.</footer>
+</div>
+
+<dialog id="dBrief">
+  <div class="dh"><h2>Company brief</h2><p>Every teammate reads this before answering. Keep it current: offers, prices, goals, what's working.</p></div>
+  <div class="db"><textarea id="bt" aria-label="Company brief"></textarea></div>
+  <div class="df"><button type="button" id="bCancel">Cancel</button><button type="button" class="p" id="bSave">Save brief</button></div>
+</dialog>
+
+<dialog id="dHud">
+  <div class="dh"><h2>Morning huddle</h2><p>Each teammate proposes the single most useful thing they can do next.</p></div>
+  <div class="db" id="hb"></div>
+  <div class="df"><button type="button" id="hClose">Close</button><button type="button" class="p" id="hAdd" disabled>Add selected to board</button></div>
+</dialog>
+
+<dialog id="dCmd" class="cmd">
+  <input id="cq" placeholder="Type a teammate, or an action…" aria-label="Command" autocomplete="off">
+  <ul id="cl" role="listbox"></ul>
+</dialog>
+
+<div id="toast" role="status"><span id="tt"></span><button type="button" id="tu">Undo</button></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<script src="app.js?v=1"></script>
+</body>
+</html>

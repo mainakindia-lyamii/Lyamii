@@ -1,0 +1,10 @@
+Lyamii HQ (AI team dashboard) — setup on Hostinger
+
+1. hPanel > Domains > Subdomains: create e.g. team.lyamii.in. Note its folder.
+2. hPanel > Advanced > PHP Configuration for that subdomain: choose PHP 8.3 (or newer).
+3. Upload lyamii-team.zip into that folder and extract it.
+4. In private/, copy config.example.php to config.php and fill in:
+   - anthropic_api_key: from console.anthropic.com > API keys (add credit there first)
+   - password: 12+ characters, used to sign in
+5. Turn on SSL for the subdomain (hPanel > Security > SSL).
+6. Open https://team.lyamii.in and sign in.

@@ -6,3 +6,8 @@ private/rate/*.json
 *.zip
 previews/
 private/trips.json
+
+team-app/vendor/
+team-app/private/config.php
+team-app/private/*.sqlite*
+*.zip
