@@ -88,3 +88,40 @@
 .cmx-fam.cmh-fam li:nth-child(n){border-left:1px solid rgba(247,242,231,.12)}
 .cmx-fam.cmh-fam li:first-child{border-left:0}
 .cmh-fam a span{display:block}
+/* puppet motion */
+.kt-pup .j,.kt-pup .leg,.kt-pup .gal,.kt-pup .fly,.kt-pup .gallop,.kt-pup .whl,.kt-pup .flag,.kt-pup .pull,.kt-pup .arw{transform-box:view-box}
+.kt-pup .j{animation:ktJ var(--du,.6s) ease-in-out infinite alternate}
+.kt-pup .rv2{animation-direction:alternate-reverse}
+@keyframes ktJ{from{transform:rotate(var(--a1))}to{transform:rotate(var(--a2))}}
+.kt-pup .fly{animation:ktFly 2.4s ease-in-out infinite}
+@keyframes ktFly{0%,100%{transform:translate(0,0) rotate(-2deg)}50%{transform:translate(-10px,-16px) rotate(2deg)}}
+.kt-pup .cld{animation:ktCld 7s linear infinite;animation-delay:var(--dl)}
+@keyframes ktCld{from{transform:translateX(40px)}to{transform:translateX(-860px)}}
+.kt-pup .spd{stroke:#fff6e0;stroke-width:3px;stroke-linecap:round;opacity:0;animation:ktSpd 1.2s linear infinite;animation-delay:var(--dl)}
+@keyframes ktSpd{0%{opacity:0;transform:translateX(0)}30%{opacity:.9}100%{opacity:0;transform:translateX(90px)}}
+.kt-pup .whl{animation:ktSpin 1.6s linear infinite}
+@keyframes ktSpin{to{transform:rotate(-360deg)}}
+.kt-pup .flag{animation:ktFlag .5s ease-in-out infinite alternate}
+@keyframes ktFlag{from{transform:skewY(-6deg) scaleX(.94)}to{transform:skewY(5deg) scaleX(1.04)}}
+.kt-pup .gnd{animation:ktGnd .9s linear infinite}
+@keyframes ktGnd{to{transform:translateX(-60px)}}
+.kt-pup .pull{animation:ktPull 3.2s linear infinite}
+@keyframes ktPull{0%{transform:translateX(0)}50%,85%{transform:translateX(-16px)}100%{transform:translateX(0)}}
+.kt-pup .arw{animation:ktArw 3.2s linear infinite}
+@keyframes ktArw{0%{transform:translateX(0);opacity:1}50%{transform:translateX(-16px);opacity:1}53%{transform:translateX(-4px);opacity:1}64%{transform:translateX(300px);opacity:0}85%{transform:translateX(0);opacity:0}100%{transform:translateX(0);opacity:1}}
+.kt-pup .note{opacity:0;animation:ktNote 3s ease-out infinite;animation-delay:var(--dl)}
+@keyframes ktNote{0%{opacity:0;transform:translate(0,0) scale(.6)}15%{opacity:1}100%{opacity:0;transform:translate(70px,-120px) rotate(18deg) scale(1.1)}}
+.kt-pup .leg{animation:ktJ .9s ease-in-out infinite alternate;--a1:-18deg;--a2:16deg;animation-delay:var(--dl,0s)}
+.kt-pup .leg.rv2{animation-direction:alternate-reverse}
+.kt-pup .bob{animation:ktBob .45s ease-in-out infinite alternate;animation-delay:var(--dl)}
+@keyframes ktBob{to{transform:translateY(-4px)}}
+.kt-pup .wave{animation:ktWave 2.2s ease-in-out infinite alternate;animation-delay:var(--dl)}
+@keyframes ktWave{from{transform:translateX(-10px)}to{transform:translateX(10px)}}
+.kt-pup .gal{animation:ktJ .5s ease-in-out infinite alternate}
+.kt-pup .gal.rv2{animation-direction:alternate-reverse}
+.kt-pup .gallop{animation:ktGallop .5s ease-in-out infinite alternate}
+@keyframes ktGallop{from{transform:translateY(4px) rotate(2deg)}to{transform:translateY(-10px) rotate(-3deg)}}
+.kt-pup .dust{animation:ktDust 1s linear infinite;animation-delay:var(--dl);opacity:0}
+@keyframes ktDust{0%{opacity:.8;transform:translateX(0) scale(.6)}100%{opacity:0;transform:translateX(-180px) scale(1.4)}}
+.kt-pup .sc:not(.on) *{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.kt-pup .sc *{animation:none!important}}
