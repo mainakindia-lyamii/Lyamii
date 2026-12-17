@@ -259,7 +259,7 @@ body,.top,.lmenu,.book,.blk,.pk,.ct{transition:background-color .25s,color .25s,
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <script src="js/pwa.js?v=20261216q" defer></script>
 <link rel="stylesheet" href="css/footer.css?v=6">
-<link rel="stylesheet" href="css/reviews-page.css?v=1">
+<link rel="stylesheet" href="css/reviews-page.css?v=3">
 </head>
 <body>
 <div class="top"><div class="wrap">
@@ -277,8 +277,9 @@ body,.top,.lmenu,.book,.blk,.pk,.ct{transition:background-color .25s,color .25s,
 <header class="rwh" id="rwh"><div class="wrap rwh-in">
  <div class="rwh-t"><nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / Reviews</nav>
   <p class="rwh-k">Guest reviews</p>
-  <h1>Words they <em>carried home.</em></h1>
-  <p class="rwh-sub">Travellers from many countries have explored India with Lyamii. These are their own words about the palaces, the food, the people and the small moments that stayed with them.</p>
+  <h1>Every trip ends with a <span class="rw-say" id="rwSay" aria-live="off"><span class="rw-w">thank you.</span></span></h1>
+  <p class="rw-lang" id="rwLang" aria-hidden="true">English</p>
+  <p class="rwh-sub">Travellers from many countries have explored India with Lyamii. Read what they told us after the trip, in their own words, next to the moments they shared with us.</p>
   <div class="rwh-cta"><a class="btn green" href="#stories">Read their stories</a><a class="btn rw-ghost" href="#share">Share your trip</a></div>
   <ul class="rwh-pr">
    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Published with permission</li>
@@ -286,53 +287,11 @@ body,.top,.lmenu,.book,.blk,.pk,.ct{transition:background-color .25s,color .25s,
    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Read by our team</li>
   </ul>
  </div>
- <div class="rwh-art" aria-hidden="true">
-  <svg class="rw-sky" viewBox="0 0 600 520" role="presentation">
-   <defs>
-    <linearGradient id="rwNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#041017"/><stop offset=".55" stop-color="#0b2e36"/><stop offset="1" stop-color="#16444a"/></linearGradient>
-    <radialGradient id="rwMoon" cx=".5" cy=".5" r=".5"><stop offset=".55" stop-color="#fff6dc"/><stop offset=".62" stop-color="#ffe8a6" stop-opacity=".35"/><stop offset="1" stop-color="#ffe8a6" stop-opacity="0"/></radialGradient>
-    <radialGradient id="rwGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffb347" stop-opacity=".55"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>
-    <linearGradient id="rwLanG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcf6b"/><stop offset=".6" stop-color="#ff8a2a"/><stop offset="1" stop-color="#e2531f"/></linearGradient>
-    <linearGradient id="rwWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d343b"/><stop offset="1" stop-color="#041017"/></linearGradient>
-    <linearGradient id="rwRef" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#051419" stop-opacity=".9"/><stop offset="1" stop-color="#051419" stop-opacity="0"/></linearGradient>
-    <clipPath id="rwClip"><rect width="600" height="520" rx="28"/></clipPath>
-   </defs>
-   <g clip-path="url(#rwClip)">
-    <rect width="600" height="520" fill="url(#rwNight)"/>
-    <circle cx="470" cy="92" r="64" fill="url(#rwMoon)"/>
-    <g fill="#fff">
-     <circle class="rw-tw" cx="60" cy="50" r="1.4"/><circle class="rw-tw" cx="140" cy="110" r="1" style="animation-delay:-1s"/><circle class="rw-tw" cx="250" cy="40" r="1.3" style="animation-delay:-2s"/>
-     <circle class="rw-tw" cx="330" cy="130" r="1" style="animation-delay:-.6s"/><circle class="rw-tw" cx="560" cy="200" r="1.2" style="animation-delay:-1.7s"/><circle class="rw-tw" cx="40" cy="210" r="1" style="animation-delay:-2.4s"/>
-     <circle class="rw-tw" cx="380" cy="60" r="1.1" style="animation-delay:-1.2s"/><circle class="rw-tw" cx="545" cy="30" r="1" style="animation-delay:-.3s"/><circle class="rw-tw" cx="200" cy="190" r="1" style="animation-delay:-2.8s"/>
-    </g>
-    <g class="rw-con" fill="none"><path d="M120 150 L175 125 L230 142 L285 118 L340 140"/></g>
-    <g fill="#ffd98a">
-     <path class="rw-st" style="animation-delay:.6s" d="M120 141l2.6 5.4 6 .9-4.3 4.2 1 5.9-5.3-2.8-5.3 2.8 1-5.9-4.3-4.2 6-.9z"/>
-     <path class="rw-st" style="animation-delay:1.1s" d="M175 116l2.6 5.4 6 .9-4.3 4.2 1 5.9-5.3-2.8-5.3 2.8 1-5.9-4.3-4.2 6-.9z"/>
-     <path class="rw-st" style="animation-delay:1.6s" d="M230 133l2.6 5.4 6 .9-4.3 4.2 1 5.9-5.3-2.8-5.3 2.8 1-5.9-4.3-4.2 6-.9z"/>
-     <path class="rw-st" style="animation-delay:2.1s" d="M285 109l2.6 5.4 6 .9-4.3 4.2 1 5.9-5.3-2.8-5.3 2.8 1-5.9-4.3-4.2 6-.9z"/>
-     <path class="rw-st" style="animation-delay:2.6s" d="M340 131l2.6 5.4 6 .9-4.3 4.2 1 5.9-5.3-2.8-5.3 2.8 1-5.9-4.3-4.2 6-.9z"/>
-    </g>
-    <g id="rwLan"></g>
-    <!-- palace -->
-    <g fill="#041218">
-     <path d="M0 392 H600 V400 H0Z"/>
-     <path d="M210 392 V330 H230 V300 Q230 262 300 246 Q370 262 370 300 V330 H390 V392Z"/>
-     <path d="M300 246 Q282 236 300 214 Q318 236 300 246Z"/><rect x="299" y="200" width="2" height="16"/>
-     <path d="M232 330 Q232 312 250 306 Q268 312 268 330Z"/><path d="M332 330 Q332 312 350 306 Q368 312 368 330Z"/>
-     <rect x="150" y="260" width="12" height="132"/><path d="M146 262 Q156 240 166 262Z"/><rect x="155" y="234" width="2" height="10"/>
-     <rect x="438" y="260" width="12" height="132"/><path d="M434 262 Q444 240 454 262Z"/><rect x="443" y="234" width="2" height="10"/>
-     <rect x="170" y="352" width="260" height="40"/>
-     <path d="M0 392 V376 Q30 360 60 372 Q80 350 110 368 L130 392Z"/><path d="M600 392 V370 Q570 352 540 368 Q515 348 490 366 L470 392Z"/>
-    </g>
-    <g fill="#ffcf6b" opacity=".85"><path d="M292 392 V364 Q300 352 308 364 V392Z"/><rect x="246" y="366" width="8" height="12" rx="4"/><rect x="346" y="366" width="8" height="12" rx="4"/></g>
-    <rect y="400" width="600" height="120" fill="url(#rwWater)"/>
-    <g transform="translate(0 800) scale(1 -1)" opacity=".35"><path fill="#041218" d="M210 400 V330 H230 V300 Q230 262 300 246 Q370 262 370 300 V330 H390 V400Z"/></g>
-    <rect y="400" width="600" height="120" fill="url(#rwRef)"/>
-    <g class="rw-wave" stroke="#ffd98a" stroke-opacity=".3" stroke-width="1.5" stroke-linecap="round"><path d="M260 420h80M280 440h50M240 462h110M290 486h40"/><path d="M60 432h40M500 446h50M120 470h30"/></g>
-   </g>
-  </svg>
-  <p class="rw-cap">Lanterns carry “thank you” in our guests’ languages.</p>
+ <div class="rwh-art">
+  <div class="rw-reel" aria-hidden="true"><div class="rw-col rw-c1"><div class="rw-track"><figure><img src="images/rv/h01.jpg" alt="" width="360" height="440" decoding="async"><figcaption>Jodhpur</figcaption></figure><figure><img src="images/rv/h19.jpg" alt="" width="360" height="440" decoding="async"><figcaption>Agra</figcaption></figure><figure><img src="images/rv/h07.jpg" alt="" width="360" height="440" decoding="async"><figcaption>Jaipur</figcaption></figure><figure><img src="images/rv/h20.jpg" alt="" width="360" height="440" decoding="async"><figcaption>Varanasi</figcaption></figure><figure><img src="images/rv/h54.jpg" alt="" width="360" height="440" decoding="async"><figcaption>Jaisalmer</figcaption></figure><figure><img src="images/rv/h01.jpg" alt="" width="360" height="440" decoding="async"><figcaption>Jodhpur</figcaption></figure><figure><img src="images/rv/h19.jpg" alt="" width="360" height="440" decoding="async"><figcaption>Agra</figcaption></figure><figure><img src="images/rv/h07.jpg" alt="" width="360" height="440" decoding="async"><figcaption>Jaipur</figcaption></figure><figure><img src="images/rv/h20.jpg" alt="" width="360" height="440" decoding="async"><figcaption>Varanasi</figcaption></figure><figure><img src="images/rv/h54.jpg" alt="" width="360" height="440" decoding="async"><figcaption>Jaisalmer</figcaption></figure></div></div><div class="rw-col rw-c2"><div class="rw-track"><figure><img src="images/rv/h12.jpg" alt="" width="360" height="440" decoding="async"><figcaption>Amber Fort</figcaption></figure><figure><img src="images/rv/h51.jpg" alt="" width="360" height="440" decoding="async"><figcaption>Varanasi</figcaption></figure><figure><img src="images/rv/h29.jpg" alt="" width="360" height="440" decoding="async"><figcaption>Welcome</figcaption></figure><figure><img src="images/rv/h25.jpg" alt="" width="360" height="440" decoding="async"><figcaption>Taj Mahal</figcaption></figure><figure><img src="images/rv/h42.jpg" alt="" width="360" height="440" decoding="async"><figcaption>Rajasthan</figcaption></figure><figure><img src="images/rv/h12.jpg" alt="" width="360" height="440" decoding="async"><figcaption>Amber Fort</figcaption></figure><figure><img src="images/rv/h51.jpg" alt="" width="360" height="440" decoding="async"><figcaption>Varanasi</figcaption></figure><figure><img src="images/rv/h29.jpg" alt="" width="360" height="440" decoding="async"><figcaption>Welcome</figcaption></figure><figure><img src="images/rv/h25.jpg" alt="" width="360" height="440" decoding="async"><figcaption>Taj Mahal</figcaption></figure><figure><img src="images/rv/h42.jpg" alt="" width="360" height="440" decoding="async"><figcaption>Rajasthan</figcaption></figure></div></div><div class="rw-col rw-c3"><div class="rw-track"><figure><img src="images/rv/h33.jpg" alt="" width="360" height="440" decoding="async"><figcaption>Palace stay</figcaption></figure><figure><img src="images/rv/h08.jpg" alt="" width="360" height="440" decoding="async"><figcaption>Jaipur</figcaption></figure><figure><img src="images/rv/h44.jpg" alt="" width="360" height="440" decoding="async"><figcaption>Taj Mahal</figcaption></figure><figure><img src="images/rv/h40.jpg" alt="" width="360" height="440" decoding="async"><figcaption>Varanasi</figcaption></figure><figure><img src="images/rv/h05.jpg" alt="" width="360" height="440" decoding="async"><figcaption>Temple aarti</figcaption></figure><figure><img src="images/rv/h33.jpg" alt="" width="360" height="440" decoding="async"><figcaption>Palace stay</figcaption></figure><figure><img src="images/rv/h08.jpg" alt="" width="360" height="440" decoding="async"><figcaption>Jaipur</figcaption></figure><figure><img src="images/rv/h44.jpg" alt="" width="360" height="440" decoding="async"><figcaption>Taj Mahal</figcaption></figure><figure><img src="images/rv/h40.jpg" alt="" width="360" height="440" decoding="async"><figcaption>Varanasi</figcaption></figure><figure><img src="images/rv/h05.jpg" alt="" width="360" height="440" decoding="async"><figcaption>Temple aarti</figcaption></figure></div></div></div>
+  <svg class="rw-pm" viewBox="0 0 160 160" aria-hidden="true"><defs><path id="rwPmC" d="M80 80m-58 0a58 58 0 1 1 116 0a58 58 0 1 1-116 0"/></defs><circle cx="80" cy="80" r="72" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="80" cy="80" r="44" fill="none" stroke="currentColor" stroke-width="2"/><text><textPath href="#rwPmC">LYAMII · INDIA · SENT WITH LOVE · LYAMII · INDIA ·</textPath></text><path d="M58 80h44M58 72h44M58 88h44" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+  <figure class="rw-bub" id="rwBub" hidden><blockquote id="rwBubQ"></blockquote><figcaption id="rwBubW"></figcaption></figure>
+  <p class="rw-cap">Moments our guests shared with us after their trips.</p>
  </div>
 </div></header>
 <main class="cs rvpage rwp">
@@ -428,8 +387,8 @@ document.querySelectorAll(".car").forEach(c=>{const t=c.querySelector(".track"),
 </script>
 <script src="site-config.js?v=20261215t"></script>
 <script src="js/motion.js?v=20261215m"></script>
-<script src="data/reviews.js?v=20261217r"></script>
-<script src="js/reviews-page.js?v=1"></script>
+<script src="data/reviews.js?v=20261217s"></script>
+<script src="js/reviews-page.js?v=3"></script>
 <script src="js/site.js?v=20261217b"></script>
 <script src="js/translate.js?v=20261215b"></script>
 <script>(function(){var q=new URLSearchParams(location.search),t=document.getElementById("rft"),w=document.getElementById("rfd");if(t&&q.get("trip"))t.value=q.get("trip").slice(0,120);if(w&&q.get("when"))w.value=q.get("when").slice(0,40)})();</script>

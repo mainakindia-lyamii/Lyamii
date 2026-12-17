@@ -1,4 +1,4 @@
-/* Lyamii reviews page: lantern hero and the review wall.
+/* Lyamii reviews page: guest-photo hero and the review wall.
    Reviews come from data/reviews.js. Entries with a name, text and rating are published;
    entries still blank show as empty "coming soon" slots. Add ?preview=reviews to the URL to see the design with sample text. */
 (function () {
@@ -6,30 +6,23 @@
   var NS = "http://www.w3.org/2000/svg";
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ---------- hero: sky lanterns carrying thank-yous ---------- */
-  var lan = document.getElementById("rwLan");
-  if (lan) {
-    var words = ["Thank you", "Danke", "Merci", "Grazie", "Gracias", "Obrigado", "Dank je", "Tack", "Dziękuję", "Kiitos", "धन्यवाद", "ありがとう", "Takk", "Ευχαριστώ"];
-    var html = "";
-    words.forEach(function (w, i) {
-      var x = 50 + ((i * 197) % 500), d = 19 + (i % 5) * 2.2, dl = -(i * d / words.length) - (i % 3) * 1.3, s = 0.75 + (i % 4) * 0.12;
-      var y = reduce ? 120 + ((i * 83) % 260) : 520;
-      html += '<g class="rw-lan" style="--d:' + d.toFixed(1) + 's;--dl:' + dl.toFixed(1) + 's"><g style="--sw:' + (-(i % 4)) + 's">' +
-        '<g transform="translate(' + x + " " + y + ") scale(" + s.toFixed(2) + ')">' +
-        '<circle r="34" fill="url(#rwGlow)"/>' +
-        '<path d="M-10 -15 L10 -15 L13 11 Q0 16 -13 11 Z" fill="url(#rwLanG)"/>' +
-        '<path d="M-10 -15 L10 -15" stroke="#8a3b12" stroke-width="2"/>' +
-        '<ellipse cx="0" cy="8" rx="4" ry="5" fill="#fff4cc"/>' +
-        '<text y="-24" text-anchor="middle">' + w.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</text></g></g></g>";
-    });
-    lan.innerHTML = html;
+  /* ---------- hero: "thank you" in our guests' languages ---------- */
+  var say = document.getElementById("rwSay"), lang = document.getElementById("rwLang");
+  if (say && !reduce) {
+    var TY = [["thank you.", "English"], ["danke.", "German"], ["merci.", "French"], ["grazie.", "Italian"], ["gracias.", "Spanish"], ["obrigado.", "Portuguese"], ["dank je.", "Dutch"], ["tack.", "Swedish"], ["dziękuję.", "Polish"], ["धन्यवाद.", "Hindi"], ["ありがとう.", "Japanese"], ["ευχαριστώ.", "Greek"]];
+    var w = say.querySelector(".rw-w"), ti = 0;
+    setInterval(function () {
+      if (document.hidden) { return; }
+      w.classList.add("out");
+      setTimeout(function () { ti = (ti + 1) % TY.length; w.textContent = TY[ti][0]; if (lang) { lang.textContent = TY[ti][1]; } w.classList.remove("out"); }, 380);
+    }, 2600);
   }
 
   /* ---------- wall ---------- */
   var wall = document.getElementById("rwWall");
   if (!wall) { return; }
   var list = Array.isArray(window.LYAMII_REVIEWS) ? window.LYAMII_REVIEWS.filter(function (r) { return r && typeof r === "object"; }) : [];
-  var ok = function (r) { return r.name && r.text && +r.rating > 0; };
+  var ok = function (r) { return !!(r.name && r.text); };
   var preview = /[?&]preview=reviews\b/.test(location.search);
   var R = list.filter(ok), blanks = list.length - R.length;
   if (!list.length) { blanks = 6; }
@@ -53,7 +46,7 @@
   function avatar(r) { var p = safeUrl(r.photo); return '<span class="rw-av">' + (p ? '<img src="' + esc(p) + '" alt="" loading="lazy" width="46" height="46">' : esc(initials(r.name))) + "</span>"; }
   function card(r) {
     return '<article class="rw-card clip">' + (r.sample ? '<span class="rw-sample">Sample</span>' : "") +
-      '<div class="rw-top">' + stars(r.rating) + '<span class="rw-stamp" aria-hidden="true">' + (flag(r.cc) || "✦") + "</span></div>" +
+      '<div class="rw-top">' + (+r.rating > 0 ? stars(r.rating) : '<span class="rw-kind">Guest review</span>') + '<span class="rw-stamp" aria-hidden="true">' + (flag(r.cc) || "✦") + "</span></div>" +
       (r.title ? "<h3>" + esc(r.title) + "</h3>" : "") + '<p class="rw-q">' + esc(r.text) + "</p>" +
       '<button type="button" class="rw-more" hidden>Read more</button>' +
       '<div class="rw-who">' + avatar(r) + "<div><b>" + esc(r.name) + "</b><small>" + esc([r.country, month(r.date)].filter(Boolean).join(" · ")) +
@@ -69,18 +62,19 @@
   var spot = document.getElementById("rwSpot"), sum = document.getElementById("rwSum"), chips = document.getElementById("rwChips"), from = document.getElementById("rwFrom");
   var best = null;
   if (R.length >= 4) {
-    best = R.filter(function (r) { return +r.rating >= 5; }).sort(function (a, b) { return String(b.text).length - String(a.text).length; })[0] || null;
+    best = R.filter(function (r) { return +r.rating >= 5 || !(+r.rating > 0); }).sort(function (a, b) { return String(b.text).length - String(a.text).length; })[0] || null;
   }
   if (spot && best) {
-    spot.innerHTML = "<blockquote><p>" + esc(best.text) + "</p></blockquote><aside>" + stars(best.rating) + avatar(best) +
+    spot.innerHTML = "<blockquote><p>" + esc(best.text) + "</p></blockquote><aside>" + (flag(best.cc) ? '<span class="rw-bigflag" aria-hidden="true">' + flag(best.cc) + "</span>" : "") + (+best.rating > 0 ? stars(best.rating) : "") + avatar(best) +
       "<b>" + esc(best.name) + "</b><small>" + esc([best.country, month(best.date)].filter(Boolean).join(" · ")) + "</small>" + trip(best) + "</aside>";
     spot.hidden = false;
   }
   if (sum && R.length) {
-    var avg = R.reduce(function (a, r) { return a + (+r.rating || 0); }, 0) / R.length;
+    var rated = R.filter(function (r) { return +r.rating > 0; });
+    var avg = rated.length ? rated.reduce(function (a, r) { return a + (+r.rating || 0); }, 0) / rated.length : 0;
     var cs = {}; R.forEach(function (r) { if (r.country) { cs[r.country] = r.cc; } });
     var n = Object.keys(cs).length;
-    sum.innerHTML = "<b>" + avg.toFixed(1) + "</b><div>" + stars(avg) + "<small>" + R.length + " review" + (R.length === 1 ? "" : "s") + (n ? " · travellers from " + n + " countr" + (n === 1 ? "y" : "ies") : "") + "</small></div>";
+    sum.innerHTML = (rated.length ? "<b>" + avg.toFixed(1) + "</b>" : "<b>" + R.length + "</b>") + "<div>" + (rated.length ? stars(avg) : "<strong>guest reviews</strong>") + "<small>" + (rated.length ? R.length + " review" + (R.length === 1 ? "" : "s") + (n ? " · " : "") : "") + (n ? "travellers from " + n + " countr" + (n === 1 ? "y" : "ies") : "") + "</small></div>";
     sum.hidden = false;
     if (from && n) {
       from.innerHTML = Object.keys(cs).sort().map(function (c) { return "<span><i aria-hidden=\"true\">" + flag(cs[c]) + "</i>" + esc(c) + "</span>"; }).join("");
@@ -104,6 +98,8 @@
     var h = shown.map(card).join("");
     if (!filter) { for (var i = 0; i < blanks; i++) { h += blank(); } }
     wall.innerHTML = h;
+    var cnt = wall.children.length;
+    wall.classList.toggle("two", cnt === 2 || cnt === 4);
     [].forEach.call(wall.querySelectorAll(".rw-card.clip"), function (c) {
       var q = c.querySelector(".rw-q"), b = c.querySelector(".rw-more");
       if (q.scrollHeight > q.clientHeight + 4) { b.hidden = false; } else { c.classList.remove("clip"); }
@@ -115,6 +111,26 @@
     b.textContent = open ? "Read more" : "Show less";
   });
   draw();
+  /* hero bubble: short lines from real reviews */
+  var bub = document.getElementById("rwBub");
+  if (bub && R.length) {
+    var lines = R.map(function (r) {
+      var t = String(r.title || "").trim();
+      if (!t) { t = String(r.text).split(/(?<=[.!?])\s+/)[0]; }
+      if (t.length > 120) { t = t.slice(0, 117).replace(/\s+\S*$/, "") + "…"; }
+      return { t: t, w: r.name + (r.country ? ", " + r.country : "") + (r.sample ? " (sample)" : "") };
+    });
+    var bi = 0, bq = document.getElementById("rwBubQ"), bw = document.getElementById("rwBubW");
+    var show = function () { bq.textContent = lines[bi].t; bw.textContent = lines[bi].w; };
+    show(); bub.hidden = false;
+    if (lines.length > 1 && !reduce) {
+      setInterval(function () {
+        if (document.hidden) { return; }
+        bub.classList.add("out");
+        setTimeout(function () { bi = (bi + 1) % lines.length; show(); bub.classList.remove("out"); }, 500);
+      }, 5200);
+    }
+  }
   if (preview) {
     var note = document.createElement("div"); note.className = "rv-preview-note"; note.setAttribute("role", "status");
     note.textContent = "Preview: cards marked Sample are placeholder text for checking the design. Visitors without ?preview=reviews never see them.";

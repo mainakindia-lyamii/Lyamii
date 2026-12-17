@@ -3,10 +3,10 @@
    Reviews page: #rv-all lists every review with a summary and filter. */
 (function () {
   "use strict";
-  var real = (window.LYAMII_REVIEWS || []).filter(function (r) { return r && r.name && r.text && r.rating; });
+  var real = (window.LYAMII_REVIEWS || []).filter(function (r) { return r && r.name && r.text; });
   run(real, false);
   function run(R, SAMPLE) {
-  R = R.filter(function (r) { return r && r.name && r.text && r.rating; });
+  R = R.filter(function (r) { return r && r.name && r.text; });
   function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
   function flag(cc) {
     cc = String(cc || "").toUpperCase(); if (!/^[A-Z]{2}$/.test(cc)) { return ""; }
@@ -27,13 +27,14 @@
     var trip = r.trip ? (r.tripUrl ? '<a href="' + esc(r.tripUrl) + '">' + esc(r.trip) + '</a>' : esc(r.trip)) : "";
     return '<article class="rv-card">' + (SAMPLE ? '<span class="rv-sample">Sample</span>' : "") + '<header class="rv-who"><div class="rv-av">' + av + '</div><div><b>' + esc(r.name) + '</b>' +
       '<small>' + (flag(r.cc) ? '<span class="rv-flag" aria-hidden="true">' + flag(r.cc) + '</span> ' : "") + esc(r.country || "") + '</small></div></header>' +
-      stars(r.rating) + (r.title ? '<h3>' + esc(r.title) + '</h3>' : "") + '<p>' + esc(r.text) + '</p>' +
-      '<div class="rv-meta">' + trip + (trip && month(r.date) ? ' · ' : "") + esc(month(r.date)) + '</div></article>';
+      (+r.rating > 0 ? stars(r.rating) : "") + (r.title ? '<h3>' + esc(r.title) + '</h3>' : "") + '<p>' + esc(r.text) + '</p>' +
+      ((trip || month(r.date)) ? '<div class="rv-meta">' + trip + (trip && month(r.date) ? ' · ' : "") + esc(month(r.date)) + '</div>' : "") + '</article>';
   }
   function summary() {
-    var avg = R.reduce(function (a, r) { return a + (+r.rating || 0); }, 0) / R.length;
+    var rated = R.filter(function (r) { return +r.rating > 0; });
+    var avg = rated.length ? rated.reduce(function (a, r) { return a + (+r.rating || 0); }, 0) / rated.length : 0;
     var cs = {}; R.forEach(function (r) { if (r.country) { cs[r.country] = 1; } });
-    return '<div class="rv-sum"><b>' + avg.toFixed(1) + '</b>' + stars(avg) + '<span>' + R.length + ' review' + (R.length === 1 ? "" : "s") +
+    return '<div class="rv-sum">' + (rated.length ? '<b>' + avg.toFixed(1) + '</b>' + stars(avg) : "") + '<span>' + R.length + ' review' + (R.length === 1 ? "" : "s") +
       ' from travellers in ' + Object.keys(cs).length + ' countr' + (Object.keys(cs).length === 1 ? "y" : "ies") + '</span></div>';
   }
   R.sort(function (a, b) { return String(b.date || "").localeCompare(String(a.date || "")); });
@@ -42,7 +43,7 @@
   if (home && R.length) {
     var g = home.querySelector(".rv-grid"), s = home.querySelector(".rv-sumwrap");
     if (s) { s.innerHTML = summary(); }
-    if (g) { g.innerHTML = R.filter(function (r) { return r.rating >= 4; }).slice(0, 6).map(card).join(""); }
+    if (g) { g.innerHTML = R.filter(function (r) { return !(+r.rating > 0) || r.rating >= 4; }).slice(0, 6).map(card).join(""); }
     home.hidden = false;
   }
 
