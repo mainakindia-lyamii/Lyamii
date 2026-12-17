@@ -1,5 +1,5 @@
 /* Lyamii footer: a living circuit board.
-   A CPU, a GPU with spinning fans, memory sticks and small parts sit along the bottom.
+   A processor, a graphics card with spinning fans, memory sticks and small parts sit along the bottom.
    Traces grow out of their pins and the footer edges, then pulses of data flow into the
    chips, which glow when they arrive. Faint behind the text, bright along the bottom.
    Runs only while the footer is on screen; reduced motion shows the finished board. */
@@ -18,7 +18,6 @@
   var W, H, dpr, G = 16, cols, rows, occ, traces, parts, pulses, grown, t0, vis = false, raf = 0, last = 0, T = 0;
   var DIRS = [[1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1], [0, -1], [1, -1]];
   var GREEN = "143,209,107", CYAN = "95,214,196", GOLD = "214,170,84", AMBER = "255,154,60";
-  var MONO = "600 10px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace";
 
   function rnd(a, b) { return a + Math.random() * (b - a); }
   function fade(y) { var k = y / H; return 0.22 + 0.78 * Math.pow(k, 1.8); }
@@ -69,7 +68,7 @@
 
   function build() {
     var r = foot.getBoundingClientRect();
-    W = Math.max(320, Math.round(r.width)); H = Math.max(200, Math.round(foot.scrollHeight));
+    W = Math.max(320, Math.round(r.width)); H = Math.max(200, Math.round(r.height));
     dpr = Math.min(2, window.devicePixelRatio || 1);
     [cv, layer].forEach(function (c) { c.width = W * dpr; c.height = H * dpr; });
     cv.style.height = H + "px";
@@ -91,7 +90,7 @@
       var io = place("chip", at_(.8), base - 4, 5, 4, "I/O");
       var npu = place("chip", at_(.9), base - 6, 4, 4, "NPU", CYAN);
       pins(ram1, "tr", 2); pins(ram2, "r", 2); pins(cpu2, "tlr", 1); pins(gpu2, "tlr", 2); pins(io, "tlr", 1); pins(npu, "tl", 1);
-      for (var k = 0; k < 10; k++) place("cap", Math.floor(rnd(2, cols - 2)), Math.floor(rnd(rows - 12, rows - 2)), 1, 1);
+      [[.22, 3], [.235, 5], [.43, 2], [.445, 4], [.75, 3], [.765, 5]].forEach(function (q) { place("cap", at_(q[0]), base - q[1], 1, 1); });
     }
     /* traces from the side edges and a few from the bottom edge */
     for (var e = 2; e < rows - 2; e += Math.floor(rnd(2, 5))) { addTrace(1, e, Math.random() < .5 ? 0 : 1, 8, 40, null, 0); addTrace(cols - 1, e, Math.random() < .5 ? 4 : 3, 8, 40, null, 0); }
@@ -134,12 +133,6 @@
       for (var cx = x + 8; cx < x + w - 20; cx += 22) { rr(g, cx, y + 5, 16, h - 13, 2); g.fill(); }
     } else {
       g.strokeStyle = "rgba(" + p.hue + "," + (.25 * a) + ")"; g.strokeRect(x + 6, y + 6, w - 12, h - 12);
-    }
-    if (p.label) {
-      g.font = MONO; g.textBaseline = "alphabetic"; g.fillStyle = "rgba(" + p.hue + "," + (.75 * a) + ")";
-      var lx = p.kind === "ram" ? x + w - 34 : x + 9, ly = p.kind === "ram" ? y + 13 : y + h - 8;
-      if (p.kind === "gpu") { lx = x + 10; ly = y + 16; }
-      g.fillText(p.label, lx, ly);
     }
   }
   function fans(p) { var r = Math.min(p.ph / 2 - 9, 26), cy = p.y + p.ph / 2 + 3, out = [], n = p.pw > 200 ? 2 : 1; for (var i = 0; i < n; i++) out.push([p.x + 18 + r + i * (2 * r + 14), cy, r]); return out; }
@@ -246,5 +239,5 @@
   document.addEventListener("visibilitychange", function () { if (document.hidden) { cancelAnimationFrame(raf); raf = 0; } else if (vis && !still && !raf) { last = 0; raf = requestAnimationFrame(frame); } });
   if (still || document.readyState === "complete") start(); else window.addEventListener("load", start);
   /* the currency picker is added after load and changes the height */
-  setTimeout(function () { if (Math.abs(foot.scrollHeight - H) > 20) start(); }, 1200);
+  setTimeout(function () { if (Math.abs(foot.getBoundingClientRect().height - H) > 20) start(); }, 1200);
 })();
