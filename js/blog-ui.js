@@ -27,6 +27,7 @@ function icon(k){return '<svg class="jic" viewBox="0 0 24 24" aria-hidden="true"
 function key(c){return K[c]||"all"}
 function url(p){return p.url||"blog-post.html?id="+p.id}
 function who(p){return p.by?p.by.split(" · ")[0]:"Lyamii Journal"}
-function card(p){var k=key(p.cat);return '<a class="jcard c-'+k+'" href="'+url(p)+'"><span class="jart" aria-hidden="true"><svg class="jart-i" viewBox="0 0 120 80">'+D[k].replace('<path ','<path pathLength="1" ')+'</svg></span><span class="jbody"><span class="jcat">'+icon(k)+'<span>'+esc(p.cat)+'</span></span><b>'+esc(p.title)+'</b><span class="jex">'+esc(p.excerpt||"")+'</span><span class="jfoot"><span>'+esc(who(p))+(p.by?' <i>Illustrative</i>':'')+'</span><span>'+p.read+' min read</span></span></span></a>'}
-window.JN={icon:icon,key:key,url:url,who:who,card:card,esc:esc,I:I,D:D,cats:Object.keys(K)};
+function art(p){var S=window.LYAMII_SKETCHES||{};return S[p.sketch]||D[key(p.cat)].replace('<path ','<path pathLength="1" ')}
+function card(p){var k=key(p.cat);return '<a class="jcard c-'+k+'" href="'+url(p)+'"><span class="jart" aria-hidden="true"><svg class="jart-i" viewBox="0 0 120 80">'+art(p)+'</svg></span><span class="jbody"><span class="jcat">'+icon(k)+'<span>'+esc(p.cat)+'</span></span><b>'+esc(p.title)+'</b><span class="jex">'+esc(p.excerpt||"")+'</span><span class="jfoot"><span>'+esc(who(p))+(p.by?' <i>Illustrative</i>':'')+'</span><span>'+p.read+' min read</span></span></span></a>'}
+window.JN={icon:icon,key:key,url:url,who:who,card:card,esc:esc,I:I,D:D,art:art,cats:Object.keys(K)};
 })();

@@ -15,6 +15,7 @@
   $("bjX").textContent=p.excerpt||"";
   $("bjM").textContent=JN.who(p)+(p.by&&p.by.indexOf("Illustrative")>-1?" · Illustrative story":"")+" · "+p.read+" min read";
   $("bjN").textContent=(cur+1)+" / "+n;
+  [].forEach.call(document.querySelectorAll(".bj-svg .lm"),function(g){var on=g.getAttribute("data-lm")===p.sketch;if(g.classList.contains("on")!==on){g.classList.toggle("on",on)}});
   box.classList.remove("write","done");void box.offsetWidth;box.classList.add("write");clearInterval(typer);
   if(reduce){T.textContent=p.title;box.classList.add("done")}
   else{var k=0;T.textContent="";T.classList.add("typing");typer=setInterval(function(){T.textContent=p.title.slice(0,++k);if(k>=p.title.length){clearInterval(typer);T.classList.remove("typing");box.classList.add("done")}},42)}

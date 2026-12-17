@@ -60,7 +60,7 @@
 @keyframes bjTurn{from{transform:rotateY(0)}to{transform:rotateY(-180deg)}}
 .bj-tape{position:absolute;width:86px;height:24px;background:rgba(227,178,90,.55);z-index:5;box-shadow:0 1px 2px rgba(0,0,0,.1)}
 .bj-tape.t1{left:-20px;top:22px;transform:rotate(-32deg)}
-.bj-tape.t2{left:-18px;bottom:26px;transform:rotate(30deg);background:rgba(46,196,182,.45)}
+.bj-tape.t2{left:-40px;bottom:-8px;transform:rotate(38deg);background:rgba(46,196,182,.45)}
 .bj-pen{position:absolute;width:210px;right:-8px;bottom:-4px;transform:rotate(-16deg);filter:drop-shadow(0 8px 8px rgba(0,0,0,.4));z-index:6}
 .bj a:focus-visible,.bj button:focus-visible{outline:2px solid #c0503a;outline-offset:2px}
 
@@ -109,3 +109,16 @@
 }
 @media (max-width:960px){.bj{max-width:520px}}
 @media (prefers-reduced-motion:reduce){.ink{animation:none;stroke-dashoffset:0}.ink.dot,.bj-stamp{animation:none;opacity:.8}.bj-c.write *{animation:none!important}.bj-sheet.go{animation:none;visibility:hidden}}
+/* landmark sketchbook page */
+.bj-svg .lm path{fill:none;stroke:#2b3a33;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:bjDraw 1.8s ease forwards;animation-delay:var(--d)}
+.bj-svg .lm text{opacity:0;animation:bjFade .6s forwards;animation-delay:calc(var(--d) + .9s)}
+.lm-n{font-family:Caveat,cursive;font-size:16px;font-weight:700;fill:#1f3b2f}
+.lm-c{font-family:Caveat,cursive;font-size:13px;fill:#8a3b1f}
+.bj-svg .ring{fill:none;stroke:#c0503a;stroke-width:1.8;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transform-box:fill-box;transform-origin:center;transform:rotate(-6deg)}
+.bj-svg .lm.on .ring{animation:bjDraw .9s .2s ease forwards}
+@media (max-width:600px){
+ .bj-l{display:block;border-radius:4px 4px 0 0;background:#f7efdc;border-bottom:1px dashed rgba(43,58,51,.25);min-height:0}
+ .bj-r{border-radius:0 0 4px 4px}
+ .bj-svg{max-width:330px;margin:0 auto}
+}
+@media (prefers-reduced-motion:reduce){.bj-svg .lm path{animation:none;stroke-dashoffset:0}.bj-svg .lm text{animation:none;opacity:1}.bj-svg .lm.on .ring{animation:none;stroke-dashoffset:0}}
