@@ -132,7 +132,8 @@
     }
 
     var btn = e.submitter; if (btn) { btn.disabled = true; }
-    status(f, "Sending\u2026");
+    var anim = btn && btn.classList.contains("snd") ? sndStart(btn) : null, t0 = Date.now();
+    status(f, anim ? "" : "Sending\u2026");
     var hp = f.querySelector("input[name=website]");
     var payload = Object.assign({ type: TYPES[id], page: location.pathname }, o, { website: hp ? hp.value : "" });
 
@@ -140,20 +141,63 @@
       .then(function (r) { return r.json().then(function (j) { return { r: r, j: j }; }); })
       .then(function (x) {
         if (x.j && x.j.ok) {
-          status(f, id === "rf" ? "Thank you for your review! We\u2019ll publish it once we\u2019ve read it." : "Thank you! We have your message and will reply soon.", "ok");
           if (window.lyTrack) { window.lyTrack("generate_lead", { form: TYPES[id] }); }
-          f.reset();
-          if (id === "ef") { setTimeout(function () { var d = f.closest("dialog"); if (d && d.open) { d.close(); } }, 2200); }
+          var okMsg = id === "rf" ? "Thank you for your review! We\u2019ll publish it once we\u2019ve read it." : "Thank you! We have your message and will reply soon.";
+          if (anim) {
+            setTimeout(function () {
+              sndDone(btn);
+              setTimeout(function () { sndThanks(btn); status(f, okMsg, "ok"); f.reset(); }, 1300);
+              if (id === "ef") { setTimeout(function () { var d = f.closest("dialog"); if (d && d.open) { d.close(); } }, 3900); }
+              setTimeout(function () { sndReset(btn); }, id === "ef" ? 4300 : 6500);
+            }, Math.max(0, 900 - (Date.now() - t0)));
+          } else {
+            status(f, okMsg, "ok"); f.reset();
+            if (id === "ef") { setTimeout(function () { var d = f.closest("dialog"); if (d && d.open) { d.close(); } }, 2200); }
+          }
         } else if (x.r.status === 422 || x.r.status === 429) {
+          if (anim) { sndReset(btn); }
           status(f, (x.j && x.j.error) || "Please check your details and try again.", "err");
         } else { throw new Error("send failed"); }
       })
       .catch(function () {
+        if (anim) { sndReset(btn); }
         status(f, "We couldn\u2019t send that directly, so we\u2019re opening your email app instead.", "err");
         location.href = "mailto:" + MAIL + "?subject=" + encodeURIComponent(SUBJ[id]) + "&body=" + encodeURIComponent(message(id, o));
       })
-      .then(function () { if (btn) { btn.disabled = false; } });
+      .then(function () { if (btn && !anim) { btn.disabled = false; } });
   }, true);
+
+  /* Animated send button for the enquiry and trip-planning forms: shrinks to a circle, the plane flies off,
+     then a check and a burst of colour, and a short thank-you before it returns to normal. */
+  var SND_COLS = ["#2ec4b6", "#f4a523", "#ff4f8b"];
+  function sndSetup(b) {
+    if (b.classList.contains("snd")) { return; }
+    var label = b.textContent.trim(), burst = "";
+    for (var k = 0; k < 12; k++) { burst += '<i style="--a:' + (k * 30) + 'deg;--c:' + SND_COLS[k % 3] + '"></i>'; }
+    b.classList.add("snd"); b.dataset.label = label;
+    b.innerHTML = '<span class="snd-l">' + label + '</span>' +
+      '<svg class="snd-p" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 21 3l-6.5 18-3.2-7.3L3 11.5Z"/><path d="m11.3 13.7 3.4-3.4"/></svg>' +
+      '<svg class="snd-s" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg>' +
+      '<svg class="snd-k" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>' +
+      '<span class="snd-b" aria-hidden="true">' + burst + '</span>';
+  }
+  function sndStart(b) {
+    var w = b.offsetWidth, h = b.offsetHeight;
+    b.dataset.w = w; b.style.width = w + "px"; void b.offsetWidth;
+    b.classList.add("is-busy"); b.style.width = h + "px"; b.setAttribute("aria-label", "Sending");
+    return true;
+  }
+  function sndDone(b) { b.classList.remove("is-busy"); b.classList.add("is-done"); b.setAttribute("aria-label", "Sent"); }
+  function sndThanks(b) {
+    b.classList.remove("is-done"); b.classList.add("is-thanks");
+    b.querySelector(".snd-l").textContent = "Sent. Thank you!";
+    b.style.width = Math.max(+b.dataset.w || 0, 170) + "px";
+  }
+  function sndReset(b) {
+    b.classList.remove("is-busy", "is-done", "is-thanks"); b.removeAttribute("aria-label");
+    b.querySelector(".snd-l").textContent = b.dataset.label; b.style.width = ""; b.disabled = false;
+  }
+  document.querySelectorAll('#ef button[value="mail"], #pf button[value="mail"]').forEach(sndSetup);
 })();
 
 /* Tour cards: 4:3 photo slot. Put the photo in images/tours/<page-name>.jpg and it appears by itself. */

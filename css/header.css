@@ -149,3 +149,33 @@ footer .cur-pick select{background:#151a17;color:#eef1ee;border-color:#3a443e}
 .rv-card{position:relative}
 .rv-sample{position:absolute;top:10px;right:10px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:#fff3cd;color:#7a5300;border:1px solid #e8c766;border-radius:999px;padding:2px 8px}
 .rv-preview-note{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:9999;max-width:min(92vw,560px);background:#7a5300;color:#fff;font-size:13px;line-height:1.4;padding:9px 14px;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.25);text-align:center}
+
+/* Animated send button (enquiry and trip-planning forms) */
+.btn.snd{position:relative;display:inline-grid;place-items:center;gap:0;overflow:visible;white-space:nowrap;transition:width .5s cubic-bezier(.6,0,.2,1),background .4s,color .3s,border-color .4s,box-shadow .4s,transform .2s}
+.btn.snd>*{grid-area:1/1}
+.btn.snd:active{transform:scale(.97)}
+.snd-l{transition:opacity .25s;padding-right:26px}
+.snd-p{width:18px;height:18px;justify-self:end;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;transition:transform .3s}
+.btn.snd:hover .snd-p{transform:translate(3px,-3px) rotate(-6deg)}
+.snd-s,.snd-k{width:22px;height:22px;fill:none;stroke-linecap:round;opacity:0}
+.snd-s{stroke:currentColor;stroke-width:2.6;stroke-dasharray:40 60}
+.snd-k{stroke:#fff;stroke-width:3;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24}
+.snd-b{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none}
+.snd-b i{position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:var(--c);opacity:0}
+.btn.snd.is-busy,.btn.snd.is-done,.btn.snd.is-thanks{flex:0 0 auto}
+.btn.snd.is-busy,.btn.snd.is-done{padding:0;border-radius:999px;cursor:default}
+.btn.snd.is-busy .snd-l,.btn.snd.is-done .snd-l{opacity:0}
+.btn.snd.is-busy .snd-p{justify-self:center;animation:sndFly .9s cubic-bezier(.5,0,.75,0) forwards}
+@keyframes sndFly{30%{transform:translate(-4px,4px)}100%{transform:translate(110px,-80px) rotate(-12deg) scale(.6);opacity:0}}
+.btn.snd.is-busy .snd-s{animation:sndSpin .8s linear infinite,sndIn .3s ease .5s forwards}
+@keyframes sndSpin{to{transform:rotate(360deg)}}
+@keyframes sndIn{to{opacity:1}}
+.btn.snd.is-done,.btn.snd.is-thanks{background:#1aa36a!important;border-color:#1aa36a!important;color:#fff!important}
+.btn.snd.is-done{animation:sndRing 1s ease-out}
+@keyframes sndRing{from{box-shadow:0 0 0 0 rgba(26,163,106,.6)}to{box-shadow:0 0 0 20px rgba(26,163,106,0)}}
+.btn.snd.is-done .snd-p,.btn.snd.is-thanks .snd-p{opacity:0}
+.btn.snd.is-done .snd-k{opacity:1;stroke-dashoffset:0;transition:stroke-dashoffset .5s ease .15s}
+.btn.snd.is-done .snd-b i{animation:sndBurst .9s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes sndBurst{0%{opacity:1;transform:rotate(var(--a)) translateY(0) scale(1)}100%{opacity:0;transform:rotate(var(--a)) translateY(-60px) scale(.4)}}
+.btn.snd.is-thanks{cursor:default}.btn.snd.is-thanks .snd-l{padding-right:0}
+@media(prefers-reduced-motion:reduce){.btn.snd,.btn.snd *{animation:none!important;transition:none!important}.btn.snd.is-busy .snd-s{opacity:1}}
