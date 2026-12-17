@@ -259,7 +259,7 @@ body,.top,.lmenu,.book,.blk,.pk,.ct{transition:background-color .25s,color .25s,
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <script src="js/pwa.js?v=20261216q" defer></script>
 <link rel="stylesheet" href="css/footer.css?v=6">
-<link rel="stylesheet" href="css/reviews-page.css?v=6">
+<link rel="stylesheet" href="css/reviews-page.css?v=7">
 </head>
 <body>
 <div class="top"><div class="wrap">
@@ -300,6 +300,7 @@ body,.top,.lmenu,.book,.blk,.pk,.ct{transition:background-color .25s,color .25s,
  <div class="rw-chips" id="rwChips" role="group" aria-label="Filter by trip" hidden></div>
  <div class="rw-spot" id="rwSpot" hidden></div>
  <div class="rw-wall" id="rwWall"></div>
+ <div class="rw-loadmore"><button type="button" class="btn rw-mbtn" id="rwMoreBtn" hidden>Show more reviews</button><p id="rwMoreN" hidden></p></div>
  <div class="rw-fromsec" id="rwFromSec" hidden><h3>Where our guests came from</h3><div class="rw-from" id="rwFrom"></div></div>
 </div></section>
 <section id="share" class="rv-share" aria-labelledby="rv-share-h">
@@ -387,8 +388,8 @@ document.querySelectorAll(".car").forEach(c=>{const t=c.querySelector(".track"),
 </script>
 <script src="site-config.js?v=20261215t"></script>
 <script src="js/motion.js?v=20261215m"></script>
-<script src="data/reviews.js?v=20261217t"></script>
-<script src="js/reviews-page.js?v=6"></script>
+<script src="data/reviews.js?v=20261217u"></script>
+<script src="js/reviews-page.js?v=7"></script>
 <script src="js/site.js?v=20261217b"></script>
 <script src="js/translate.js?v=20261215b"></script>
 <script>(function(){var q=new URLSearchParams(location.search),t=document.getElementById("rft"),w=document.getElementById("rfd");if(t&&q.get("trip"))t.value=q.get("trip").slice(0,120);if(w&&q.get("when"))w.value=q.get("when").slice(0,40)})();</script>

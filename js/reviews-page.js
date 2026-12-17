@@ -96,10 +96,21 @@
       draw();
     });
   }
-  var lastCols = 0;
+  var lastCols = 0, STEP = 12, limit = STEP;
+  var moreBtn = document.getElementById("rwMoreBtn"), moreCount = document.getElementById("rwMoreN");
+  if (moreBtn) {
+    moreBtn.addEventListener("click", function () {
+      var before = wall.querySelectorAll(".rw-card").length;
+      limit += STEP; draw();
+      var next = wall.querySelectorAll(".rw-card")[before];
+      if (next) { next.setAttribute("tabindex", "-1"); next.focus({ preventScroll: true }); }
+    });
+  }
   function colCount(n) { var w = wall.clientWidth || window.innerWidth; var c = w > 900 ? 3 : (w > 620 ? 2 : 1); if (n === 2 || n === 4) { c = Math.min(c, 2); } return Math.max(1, Math.min(c, n)); }
   function draw() {
     var shown = R.filter(function (r) { return r !== best && (!filter || r.trip === filter); });
+    var total = shown.length;
+    shown = shown.slice(0, limit);
     var items = shown.map(card);
     if (!filter) { for (var i = 0; i < blanks; i++) { items.push(blank()); } }
     var AC = ["#1aa094", "#e23a78", "#e08e0b"];
@@ -114,6 +125,13 @@
       var q = c.querySelector(".rw-q"), b = c.querySelector(".rw-more");
       if (q.scrollHeight > q.clientHeight + 4) { b.hidden = false; } else { c.classList.remove("clip"); }
     });
+    if (moreBtn) {
+      var left = total - shown.length;
+      moreBtn.hidden = left <= 0;
+      moreBtn.textContent = "Show " + Math.min(STEP, left) + " more review" + (Math.min(STEP, left) === 1 ? "" : "s");
+      moreCount.textContent = "Showing " + shown.length + " of " + total;
+      moreCount.hidden = left <= 0;
+    }
   }
   var rt;
   window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { var n = colCount(wall.querySelectorAll(".rw-card").length); if (n !== lastCols) { draw(); } }, 150); });
