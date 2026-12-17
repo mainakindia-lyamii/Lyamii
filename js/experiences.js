@@ -30,55 +30,9 @@
     lotus: '<path d="M0-22C7-12 7 4 0 14C-7 4-7-12 0-22Z"/><path d="M-4 14C-18 10-21-4-17-12C-9-6-4 4-4 14Z"/><path d="M4 14C18 10 21-4 17-12C9-6 4 4 4 14Z"/><path d="M-20 18H20" class="hs"/>'
   };
 
-  /* ---------- hero: block printing table ---------- */
+  /* ---------- hero: handloom weaving greetings ---------- */
   function hero() {
-    var svg = $("#xbSvg"); if (!svg) return;
-    var mode = new URLSearchParams(location.search).get("hero"), alt = mode === "loom" ? window.XH_LOOM : mode === "kolam" ? window.XH_KOLAM : null;
-    if (alt) { var box = document.createElement("div"); box.className = "xb-art"; svg.replaceWith(box); alt(box, $("#xbCap")); return; }
-    var cap = $("#xbCap"), COLS = 4, ROWS = 4, X0 = 96, Y0 = 70, CW = 96, CH = 84;
-    var DYES = [["#a3322a", "Madder red"], ["#2f4a8a", "Indigo"], ["#c4861f", "Turmeric"], ["#3f6b3a", "Leaf green"]];
-    var NS = "http://www.w3.org/2000/svg";
-    var el = function (n, a, p) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
-    var prints = $("#xbPrints"), blk = $("#xbBlock"), face = $("#xbFace"), bowls = svg.querySelectorAll(".xb-bowl");
-    var cells = [];
-    for (var r = 0; r < ROWS; r++) for (var c = 0; c < COLS; c++) cells.push({ x: X0 + c * CW + CW / 2, y: Y0 + r * CH + CH / 2, r: r, f: FAM[(r * COLS + c) % FAM.length] });
-    var round = 0;
-    function stamp(cell, col, show) {
-      var g = el("g", { "class": "xb-pr" + (show ? " on" : ""), transform: "translate(" + cell.x + " " + cell.y + ") rotate(" + ((cell.r + cells.indexOf(cell)) % 3 - 1) * 3 + ")", fill: col }, prints);
-      g.innerHTML = '<g transform="scale(1.18)">' + MOT[cell.f.m] + '</g><circle r="31" fill="none" stroke="' + col + '" stroke-width="1.4" stroke-dasharray="1.5 5" stroke-linecap="round"/>';
-      return g;
-    }
-    function caption(f, dye) {
-      if (!cap) return;
-      var n = W.filter(function (w) { return w._f === f; }).length;
-      cap.innerHTML = '<i style="background:' + dye[0] + '"></i><span><b>' + esc(f.label) + "</b> · " + n + " workshops</span><small>" + esc(dye[1]) + "</small>";
-    }
-    if (still) { cells.forEach(function (cl) { stamp(cl, DYES[cl.r][0], true); }); blk.style.display = "none"; caption(FAM[0], DYES[0]); return; }
-    var pos = function (x, y, lift) { blk.style.transform = "translate(" + x + "px," + y + "px) scale(" + (lift ? 1.14 : 1) + ")"; blk.classList.toggle("up", !!lift); };
-    var vis = true, timer = 0;
-    new IntersectionObserver(function (e) { vis = e[0].isIntersecting; }).observe(svg);
-    var wait = function (ms) { return new Promise(function (res) { timer = setTimeout(res, ms); }); };
-    var until = function () { return vis && !document.hidden ? Promise.resolve() : wait(400).then(until); };
-    pos(566, 428, true);
-    function run() {
-      var i = 0, p = Promise.resolve();
-      cells.forEach(function (cl, k) {
-        var dye = DYES[(cl.r + round) % DYES.length];
-        p = p.then(until).then(function () {
-          if (k % COLS === 0) { /* dip into the dye bowl at the start of each row */
-            var b = bowls[(cl.r + round) % DYES.length], bx = +b.getAttribute("data-x"), by = +b.getAttribute("data-y");
-            pos(bx, by - 6, true); face.setAttribute("fill", dye[0]);
-            return wait(520).then(function () { pos(bx, by, false); return wait(260); }).then(function () { pos(bx, by - 6, true); return wait(240); });
-          }
-        }).then(function () { pos(cl.x, cl.y, true); caption(cl.f, dye); return wait(430); })
-          .then(function () { pos(cl.x, cl.y, false); return wait(170); })
-          .then(function () { var g = stamp(cl, dye[0]); requestAnimationFrame(function () { g.classList.add("on"); }); pos(cl.x, cl.y, true); return wait(160); });
-      });
-      p.then(function () { pos(566, 428, true); return wait(2600); })
-        .then(function () { prints.classList.add("wash"); return wait(900); })
-        .then(function () { prints.innerHTML = ""; prints.classList.remove("wash"); round++; i = 0; run(); });
-    }
-    wait(700).then(run);
+    var box = $("#xbArt"); if (box && window.XH_LOOM) window.XH_LOOM(box, $("#xbCap"));
   }
 
   /* ---------- filters, spotlight, cards ---------- */

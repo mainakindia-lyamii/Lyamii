@@ -1,19 +1,22 @@
-/* Experiences hero, option A: a handloom weaves a motif row by row. */
+/* Experiences hero: a handloom weaves a greeting, in a new language each time. */
 window.XH_LOOM = function (fig, cap) {
   "use strict";
-  var NS = "http://www.w3.org/2000/svg", COLS = 32, ROWS = 24, CS = 12, X0 = 118, YB = 430;
+  var NS = "http://www.w3.org/2000/svg", COLS = 64, ROWS = 48, CS = 6, X0 = 118, YB = 430;
   var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var circ = function (x, y, r) { return "M" + (x - r) + " " + y + "a" + r + " " + r + " 0 1 0 " + 2 * r + " 0a" + r + " " + r + " 0 1 0 " + -2 * r + " 0Z"; };
-  /* motifs: shapes in a 48-unit box centred on 0,0; f = main colour, h = cut-out */
+  /* greetings woven into the cloth; the caption shows the native script */
   var M = [
-    { n: "Kite", w: "Kite Making", c: "Ahmedabad", s: [["f", "M0-23L17-2L0 21L-17-2Z"], ["h", "M0-17V15M-11-2H11"]] },
-    { n: "Lotus", w: "Guided Meditation", c: "Bodh Gaya", s: [["f", "M0-22C7-12 7 4 0 14C-7 4-7-12 0-22Z"], ["f", "M-4 14C-18 10-21-4-17-12C-9-6-4 4-4 14Z"], ["f", "M4 14C18 10 21-4 17-12C9-6 4 4 4 14Z"], ["f", "M-21 17H21V21H-21Z"]] },
-    { n: "Brass lamp", w: "Brass Aarti Lamp Making", c: "Varanasi", s: [["f", "M-21 3C-16 18 16 18 21 3Z"], ["f", "M0-1C-7-8-3-18 0-24C3-18 7-8 0-1Z"], ["h", "M-15 6H15"]] },
-    { n: "Paisley", w: "Banarasi Silk Weaving", c: "Varanasi", s: [["f", "M3-22C19-19 23-4 16 7C9 18-7 22-14 13C-19 5-13-5-6-3C2-2 3-9-1-13C-3-17-1-21 3-22Z"], ["h", circ(-2, 7, 4.5)], ["f", circ(-2, 7, 2)]] },
-    { n: "Tea leaf", w: "Tea Picking & Tasting", c: "Darjeeling", s: [["f", "M0-23C15-12 17 8 0 23C-17 8-15-12 0-23Z"], ["h", "M0-16V18"]] },
-    { n: "Water pot", w: "Blue Pottery", c: "Jaipur", s: [["f", "M-9-21H9V-16C17-12 21-5 21 3C21 14 12 20 0 20C-12 20-21 14-21 3C-21-5-17-12-9-16Z"], ["h", "M-16-1H16M-14 7H14"]] }
+    { w: "Namaste", n: "\u0928\u092e\u0938\u094d\u0924\u0947", l: "Hindi" },
+    { w: "Hola", n: "\u00a1Hola!", l: "Spanish" },
+    { w: "Bonjour", n: "Bonjour", l: "French" },
+    { w: "Vanakkam", n: "\u0bb5\u0ba3\u0b95\u0bcd\u0b95\u0bae\u0bcd", l: "Tamil" },
+    { w: "Ciao", n: "Ciao", l: "Italian" },
+    { w: "Konnichiwa", n: "\u3053\u3093\u306b\u3061\u306f", l: "Japanese" },
+    { w: "Hallo", n: "Hallo", l: "German" },
+    { w: "Marhaba", n: "\u0645\u0631\u062d\u0628\u0627", l: "Arabic" },
+    { w: "Ol\u00e1", n: "Ol\u00e1", l: "Portuguese" },
+    { w: "Ni hao", n: "\u4f60\u597d", l: "Mandarin" }
   ];
-  /* colourways: ground, border A, border B, motif */
+  /* colourways: ground, border A, border B, letters */
   var P = [
     ["#a3322a", "#f0d9a8", "#2f4a8a", "#f6ecd6"],
     ["#22356e", "#e0a33a", "#a3322a", "#f2c568"],
@@ -22,36 +25,38 @@ window.XH_LOOM = function (fig, cap) {
     ["#c4861f", "#a3322a", "#22356e", "#fff3d6"],
     ["#1f4f5a", "#f0d9a8", "#a3322a", "#bfe3dc"]
   ];
-  /* rasterise a motif into a 24 x 18 grid of palette indices (0 ground, 1 border A, 2 border B, 3 motif) */
+  /* rasterise a word into the grid of palette indices (0 ground, 1 border A, 2 border B, 3 letters) */
   function grid(m) {
-    var cv = document.createElement("canvas"), K = 10; cv.width = COLS * K; cv.height = ROWS * K;
+    var K = 10, cv = document.createElement("canvas"); cv.width = COLS * K; cv.height = ROWS * K;
     var g = cv.getContext("2d"); g.fillStyle = "#000"; g.fillRect(0, 0, cv.width, cv.height);
-    g.save(); g.translate(cv.width / 2, cv.height / 2); var sc = (15 * K) / 46; g.scale(sc, sc);
-    m.s.forEach(function (p) { var path = new Path2D(p[1]);
-      if (p[0] === "f") { g.fillStyle = "#fff"; g.fill(path); }
-      else { g.strokeStyle = "#000"; g.lineWidth = 3.6; g.lineCap = "round"; g.stroke(path); g.fillStyle = "#000"; if (/a/.test(p[1])) g.fill(path); } });
+    var F = "800 100px 'Arial Black', 'Helvetica Neue', Arial, sans-serif"; g.font = F;
+    var mt = g.measureText(m.w), tw = mt.width, th = (mt.actualBoundingBoxAscent || 72) + (mt.actualBoundingBoxDescent || 0);
+    var sc = Math.min((COLS - 5) * K / tw, 18 * K / th);
+    g.save(); g.translate(cv.width / 2, cv.height / 2); g.scale(sc, sc);
+    g.fillStyle = "#fff"; g.textAlign = "center"; g.textBaseline = "alphabetic";
+    g.fillText(m.w, 0, ((mt.actualBoundingBoxAscent || 72) - (mt.actualBoundingBoxDescent || 0)) / 2);
     g.restore();
-    var d = g.getImageData(0, 0, cv.width, cv.height).data, out = [];
+    var d = g.getImageData(0, 0, cv.width, cv.height).data, out = [], mid = (ROWS - 1) / 2;
     for (var r = 0; r < ROWS; r++) { var row = [];
       for (var c = 0; c < COLS; c++) {
         var y = ROWS - 1 - r, on = 0;
         for (var sy = 2; sy < K; sy += 3) for (var sx = 2; sx < K; sx += 3) if (d[((y * K + sy) * cv.width + c * K + sx) * 4] > 128) on++;
-        var v = on >= 5 ? 3 : 0;
-        if (r < 3 || r > ROWS - 4) v = ((c + (r < 3 ? r : ROWS - 1 - r)) % 4 < 2) ? 1 : 2;      /* zigzag borders */
-        else if (r === 3 || r === ROWS - 4) v = 1;                                              /* plain stripe */
-        else if (v === 0) { var dc = Math.min(c, COLS - 1 - c), my = Math.abs(r - (ROWS - 1) / 2); /* side diamonds */
-          if (dc >= 1 && dc <= 7 && Math.abs(dc - 4) + my <= 3.5) v = (Math.abs(dc - 4) + my <= 1.5) ? 1 : 2; }
+        var v = on >= 4 ? 3 : 0, e = Math.min(r, ROWS - 1 - r);
+        if (e < 4) v = ((c + e) % 6 < 3) ? 1 : 2;                                   /* zigzag borders */
+        else if (e === 5) v = 1;                                                     /* plain stripe */
+        else if (e >= 7 && e <= 9) { var q = Math.abs((c % 8) - 3.5) + Math.abs(e - 8); /* diamond chain */
+          v = q <= 1.5 ? 2 : 0; }
         row.push(v);
       } out.push(row); }
     return out;
   }
   var el = function (n, a, p) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
   fig.innerHTML = "";
-  var svg = el("svg", { viewBox: "0 0 620 480", role: "img", "aria-label": "A handloom weaving a patterned shawl" }, fig);
+  var svg = el("svg", { viewBox: "0 0 620 480", role: "img", "aria-label": "A handloom weaving greetings from around the world into cloth" }, fig);
   svg.innerHTML =
     '<defs><linearGradient id="lmW" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a4b22"/><stop offset=".5" stop-color="#b07a43"/><stop offset="1" stop-color="#6a3f1a"/></linearGradient>' +
     '<linearGradient id="lmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c08a52"/><stop offset="1" stop-color="#6a3f1a"/></linearGradient>' +
-    '<pattern id="lmT" width="4" height="16" patternUnits="userSpaceOnUse"><rect width="4" height="16" fill="none"/><path d="M0 0V16" stroke="#000" stroke-opacity=".12"/><path d="M0 15.5H4" stroke="#000" stroke-opacity=".18"/><path d="M2 2V13" stroke="#fff" stroke-opacity=".08"/></pattern>' +
+    '<pattern id="lmT" width="3" height="6" patternUnits="userSpaceOnUse"><rect width="3" height="6" fill="none"/><path d="M0 0V6" stroke="#000" stroke-opacity=".12"/><path d="M0 5.6H3" stroke="#000" stroke-opacity=".14"/><path d="M1.5 1V5" stroke="#fff" stroke-opacity=".08"/></pattern>' +
     '<clipPath id="lmC"><rect x="' + X0 + '" y="60" width="' + COLS * CS + '" height="' + (YB - 60) + '"/></clipPath>' +
     '<filter id="lmS"><feGaussianBlur stdDeviation="5"/></filter></defs>' +
     '<rect x="66" y="470" width="490" height="8" rx="4" fill="#000" opacity=".35" filter="url(#lmS)"/>' +
@@ -66,7 +71,7 @@ window.XH_LOOM = function (fig, cap) {
   for (var i = 0; i <= COLS * 2; i++) el("line", { x1: X0 + i * CS / 2, y1: 56, x2: X0 + i * CS / 2, y2: YB, stroke: "#efe6d2", "stroke-opacity": i % 2 ? .35 : .6, "stroke-width": 1 }, warp);
   var teeth = ""; for (var t = 0; t <= 84; t++) teeth += "M" + (104 + t * 5) + " 7V13"; reed.querySelector("path").setAttribute("d", teeth); reed.querySelector("path").setAttribute("stroke-opacity", ".6");
   var place = function (e, x, y) { e.setAttribute("transform", "translate(" + x + " " + y + ")"); };
-  function captionSet(m, col) { if (cap) cap.innerHTML = '<i style="background:' + col + '"></i><span><b>' + m.n + "</b> · " + m.w + ", " + m.c + "</span>"; }
+  function captionSet(m, col) { if (cap) cap.innerHTML = '<i style="background:' + col + '"></i><span><b>' + m.w + '</b> · ' + (m.n !== m.w ? m.n + ", " : "") + m.l + "</span>"; }
   var k = 0, vis = true, T = 0;
   new IntersectionObserver(function (e) { vis = e[0].isIntersecting; }).observe(svg);
   var wait = function (ms) { return new Promise(function (r) { T = setTimeout(r, ms); }); };
@@ -79,25 +84,25 @@ window.XH_LOOM = function (fig, cap) {
       return row.map(function (v, c) { var e = el("rect", { x: X0 + c * CS, y: y, width: CS + .4, height: CS + .4, fill: pal[v], "class": "lm-c" + (full ? " on" : "") }, cloth); return e; }); });
     if (full) { place(reed, 0, YB - ROWS * CS - 16); place(boat, 80, YB - ROWS * CS - 16); th.setAttribute("d", ""); return Promise.resolve(); }
     var p = Promise.resolve();
-    rows.forEach(function (cells, r) {
+    for (var pi = 0; pi < ROWS / 2; pi++) (function (r) { var cells = rows[2 * r].concat(rows[2 * r + 1]), PC = 2 * CS;
       p = p.then(until).then(function () {
-        var fell = YB - r * CS, y = fell - CS / 2, ltr = r % 2 === 0, x0 = ltr ? 80 : 540, x1 = ltr ? 540 : 80, dur = 430, t0 = performance.now();
-        bob.setAttribute("fill", pal[G[r][ltr ? 0 : COLS - 1]] === pal[0] ? pal[3] : pal[1]);
-        place(reed, 0, y - CS - 10);
+        var fell = YB - r * PC, y = fell - PC / 2, ltr = r % 2 === 0, x0 = ltr ? 80 : 540, x1 = ltr ? 540 : 80, dur = 400, t0 = performance.now();
+        bob.setAttribute("fill", r % 2 ? pal[3] : pal[1]);
+        place(reed, 0, y - PC - 10);
         th.setAttribute("stroke", pal[1]);
         return new Promise(function (res) {
           (function step(now) {
             var q = Math.min(1, (now - t0) / dur), e = q < .5 ? 2 * q * q : 1 - Math.pow(-2 * q + 2, 2) / 2, x = x0 + (x1 - x0) * e;
             place(boat, x, y); th.setAttribute("d", "M" + (ltr ? X0 : X0 + COLS * CS) + " " + y + "L" + x + " " + y);
             var lim = ltr ? x - X0 : X0 + COLS * CS - x;
-            cells.forEach(function (cel, c) { var cx = (ltr ? c : COLS - 1 - c) * CS + CS / 2; if (cx < lim) cells[ltr ? c : COLS - 1 - c].classList.add("on"); });
+            cells.forEach(function (cel, i) { var c = i % COLS, cx = (ltr ? c : COLS - 1 - c) * CS + CS / 2; if (cx < lim) cel.classList.add("on"); });
             if (q < 1) requestAnimationFrame(step); else res();
           })(t0);
-        }).then(function () { th.setAttribute("d", ""); place(reed, 0, fell - CS - 2); return wait(110); })
-          .then(function () { place(reed, 0, fell - CS - 18); return wait(60); });
+        }).then(function () { th.setAttribute("d", ""); place(reed, 0, fell - PC - 2); return wait(100); })
+          .then(function () { place(reed, 0, fell - PC - 18); return wait(50); });
       });
-    });
-    return p.then(function () { return wait(2600); })
+    })(pi);
+    return p.then(function () { return wait(2800); })
       .then(function () { cloth.style.transition = "transform 1.1s ease-in, opacity 1.1s ease-in"; cloth.style.transform = "translateY(" + ROWS * CS + "px)"; cloth.style.opacity = .2; return wait(1150); });
   }
   if (still) { weave(true); return; }
