@@ -23,38 +23,55 @@
     nt.innerHTML='<b>'+MN[mon]+'</b> is a good time for '+list+'.';now.hidden=false;
   }
 
-  /* ---- hero art: option A (suitcase) or B (season compass); ?hero=b previews B ---- */
-  var v=/[?&]hero=b/.test(location.search)?'b':'a';
-  if(hero){
-    hero.querySelectorAll('.hv').forEach(function(h){h.hidden=h.getAttribute('data-v')!==v});
-    requestAnimationFrame(function(){hero.classList.add('tg-go')});
-  }
-  if(hero&&v==='a'){
-    var cap=document.getElementById('tgCapA'),its=hero.querySelectorAll('.sc-it'),cs=hero.querySelector('.sc-case'),done=0;
-    var landed=function(it){
-      cap.innerHTML='Packed: <b>'+it.getAttribute('data-name')+'</b> → '+it.getAttribute('data-topic');
-      if(cs&&!reduce){cs.classList.remove('bump');void cs.getBoundingClientRect();cs.classList.add('bump')}
-      if(++done===its.length){setTimeout(function(){hero.classList.add('tg-done');cap.innerHTML='All packed: <b>nine topics</b>. Tap any item to read it.'},500)}
+  /* ---- hero: season compass ---- */
+  if(hero)requestAnimationFrame(function(){hero.classList.add('tg-go')});
+  var svg=hero&&hero.querySelector('.cp');
+  if(svg){
+    var cap=document.getElementById('tgCap'),tip=document.getElementById('cpTip'),art=hero.querySelector('.tgh-art');
+    var ms=svg.querySelectorAll('.cp-m'),rs=svg.querySelectorAll('.cp-r'),sel=svg.querySelector('.cp-sel');
+    var touch=matchMedia('(hover: none)').matches,ang=0,shown=-1,picked=mon,sweeping=false,raf2;
+    var ease=function(p){return p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2};
+    var setAng=function(a){ang=a;sel.setAttribute('transform','rotate('+a.toFixed(2)+' 260 260)')};
+    var apply=function(m){
+      if(m===shown)return;shown=m;
+      ms.forEach(function(x){x.classList.toggle('on',+x.getAttribute('data-m')===m)});
+      var n=0;rs.forEach(function(r){var y=r.getAttribute('data-ms').split(',').indexOf(String(m))>-1;r.classList.toggle('on',y);if(y)n++});
+      cap.innerHTML='<b>'+MN[m]+'</b>: '+n+' of '+rs.length+' places at their best. '+(sweeping?'':(touch?'Tap a glowing dot to open its tour, or pick another month.':'Hover a glowing dot for details, or pick another month.'));
     };
-    if(reduce){done=its.length;hero.classList.add('tg-done');cap.innerHTML='Nine topics, one suitcase. Tap any item to read it.'}
-    else its.forEach(function(it){it.addEventListener('animationend',function(){landed(it)},{once:true})});
-    its.forEach(function(it){it.addEventListener('mouseenter',function(){if(done>=its.length)cap.innerHTML='<b>'+it.getAttribute('data-name')+'</b> → '+it.getAttribute('data-topic')})});
-  }
-  if(hero&&v==='b'){
-    if(now)now.hidden=true;
-    var svg=hero.querySelector('.cp'),capB=document.getElementById('tgCapB'),ms=svg.querySelectorAll('.cp-m'),rs=svg.querySelectorAll('.cp-r'),timer;
-    var show=function(m){
-      turn(m);ms.forEach(function(x){x.classList.toggle('on',+x.getAttribute('data-m')===m)});
-      var on=[];rs.forEach(function(r){var y=r.getAttribute('data-ms').split(',').indexOf(String(m))>-1;r.classList.toggle('on',y);if(y)on.push(r.querySelector('text').textContent)});
-      capB.innerHTML='<b>'+MN[m]+'</b>: '+(on.length?'at its best in '+on.join(', '):'best for travel elsewhere in Asia')+'.';
+    var turn=function(m,dur){
+      cancelAnimationFrame(raf2);sweeping=false;
+      var to=m*30,from=((ang%360)+360)%360;if(to-from>180)from+=360;if(from-to>180)from-=360;
+      var t0=performance.now();dur=reduce?1:(dur||650);apply(m);
+      (function st(t){var p=Math.min(1,(t-t0)/dur);setAng(from+(to-from)*ease(p));if(p<1)raf2=requestAnimationFrame(st)})(t0);
     };
-    var sel=svg.querySelector('.cp-sel'),ang=0,raf2;
-    var turn=function(m){var to=m*30,from=ang;if(to-from>180)from+=360;if(from-to>180)from-=360;var t0=performance.now();cancelAnimationFrame(raf2);
-      (function st(t){var p=Math.min(1,(t-t0)/(reduce?1:420)),e=1-Math.pow(1-p,3);ang=from+(to-from)*e;sel.setAttribute('transform','rotate('+ang.toFixed(2)+' 260 260)');if(p<1)raf2=requestAnimationFrame(st);else ang=to%360})(t0)};
-    var pick=function(m){clearInterval(timer);show(m)};
-    ms.forEach(function(x){var m=+x.getAttribute('data-m');x.addEventListener('click',function(){pick(m)});x.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(m)}})});
-    if(reduce)show(mon);
-    else{var k=0;show(0);timer=setTimeout(function(){timer=setInterval(function(){k++;if(k>11){clearInterval(timer);show(mon);return}show(k)},420)},1600)}
+    /* opening sweep: January round to this month, one continuous movement */
+    var sweep=function(){
+      sweeping=true;var end=mon*30;if(end<60)end+=360;var t0=performance.now(),T=Math.max(3200,end/30*520);
+      (function st(t){var p=Math.min(1,(t-t0)/T),a=end*ease(p);setAng(a);apply(Math.round(a/30)%12);
+        if(p<1)raf2=requestAnimationFrame(st);else{sweeping=false;shown=-1;apply(mon);cap.setAttribute('aria-live','polite')}})(t0);
+    };
+    if(reduce){setAng(mon*30);apply(mon);cap.setAttribute('aria-live','polite')}
+    else{sweeping=true;apply(0);setTimeout(sweep,1100)}
+    ms.forEach(function(x){
+      var m=+x.getAttribute('data-m');
+      x.addEventListener('click',function(){picked=m;turn(m)});
+      x.addEventListener('mouseenter',function(){if(!sweeping)turn(m,520)});
+      x.addEventListener('keydown',function(e){
+        if(e.key==='Enter'||e.key===' '){e.preventDefault();picked=m;turn(m)}
+        if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();var n=(m+(e.key==='ArrowRight'?1:11))%12;picked=n;turn(n);ms[n].focus()}
+      });
+    });
+    svg.addEventListener('mouseleave',function(){if(!sweeping&&shown!==picked)turn(picked,520)});
+    /* place tooltips */
+    var showTip=function(r){
+      var d=r.querySelector('.cp-d').getBoundingClientRect(),a=art.getBoundingClientRect();
+      tip.querySelector('b').textContent=r.querySelector('text').textContent;
+      tip.querySelector('span').textContent='Best: '+r.getAttribute('data-best');
+      tip.style.left=(d.left+d.width/2-a.left)+'px';tip.style.top=(d.top-a.top)+'px';
+      tip.hidden=false;requestAnimationFrame(function(){tip.classList.add('show')});
+    };
+    var hideTip=function(){tip.classList.remove('show')};
+    rs.forEach(function(r){r.addEventListener('mouseenter',function(){showTip(r)});r.addEventListener('focus',function(){showTip(r)});r.addEventListener('mouseleave',hideTip);r.addEventListener('blur',hideTip)});
   }
 
   /* ---- topic bar: highlight the section being read ---- */
