@@ -319,8 +319,8 @@ body,.top,.lmenu,.book,.blk,.pk,.ct{transition:background-color .25s,color .25s,
 <meta name="apple-mobile-web-app-title" content="Lyamii">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <script src="js/pwa.js?v=20261216q" defer></script>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Bangers&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/comics-hero.css?v=3">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/comics-hero.css?v=4">
 <style>
 /* Comics hero: a comic-book page of real covers */
 .cmx{--serif:'Cormorant Garamond',Georgia,serif;background:#F3EAD3;color:#16201a;padding:128px 0 0;overflow:hidden;text-align:center}
@@ -390,28 +390,27 @@ body,.top,.lmenu,.book,.blk,.pk,.ct{transition:background-color .25s,color .25s,
   </nav>
  </div></div>
 <header class="cmh">
-<div class="kh-rays" aria-hidden="true"></div>
-<div class="wrap">
-<nav class="cmh-crumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / Comics</nav>
-<div class="kpage">
- <div class="kp kt">
-  <p class="kcap">Meanwhile, somewhere in ancient India…</p>
-  <span class="kissue" aria-hidden="true"><b>12</b>issues</span>
-  <h1><span class="k1">India’s great stories,</span> <span class="k2">one panel at a time!</span></h1>
-  <p class="knar">12 illustrated comics on myths, history and festivals, 134 pages in all. Read them online or download the PDF before your trip, and the temples and ruins you visit will already have a story.</p>
-  <div class="krow"><a class="kbtn" href="#browse">Browse comics</a><a class="kbtn alt" href="blogs.html">Read our blogs</a></div>
+<div class="wrap cmh-in">
+ <div class="cmh-t">
+  <nav class="cmh-crumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / Comics</nav>
+  <p class="cmh-k">Lyamii Comics</p>
+  <h1>India’s great stories, <em>one panel at a time.</em></h1>
+  <p class="cmh-sub">Illustrated comics on India’s myths, history and festivals. Read them online or download the PDF before your trip, and the temples and ruins you visit will already have a story. New issues are added regularly.</p>
+  <div class="cmh-cta"><a class="btn cmh-go" href="#browse">Browse all comics</a><a class="btn cmh-ghost" href="blogs.html">Read our blogs</a></div>
+  <a class="cmh-new" id="cmhNew" href="#browse" hidden><img id="cmhNewI" src="" alt="" width="64" height="86"><span><small>Latest issue</small><b id="cmhNewT"></b><i>Read now</i></span></a>
  </div>
- <a class="kp k-han" href="comics/hanuman.pdf" target="_blank" rel="noopener"><img src="images/comic-hanuman.jpg" alt="" style="object-position:50% 22%" loading="eager"><span class="kb tl" aria-hidden="true">Read me before you visit Hampi!</span><span class="vh">Read Hanuman: The Eternal Devotee (PDF, opens in a new tab)</span></a>
- <a class="kp k-dur" href="comics/maa-durga.pdf" target="_blank" rel="noopener"><img src="images/comic-maa-durga.jpg" alt="" style="object-position:50% 22%" loading="eager"><span class="kb tr" aria-hidden="true">Nine nights. One victory.</span><span class="vh">Read Maa Durga: The Rise of the Divine Mother (PDF, opens in a new tab)</span></a>
- <a class="kp k-mah" href="comics/mahabharata.pdf" target="_blank" rel="noopener"><img src="images/comic-mahabharata.jpg" alt="" style="object-position:50% 42%" loading="eager"><span class="kb tr" aria-hidden="true">18 days. 18 books. One epic.</span><span class="vh">Read Mahabharata (PDF, opens in a new tab)</span></a>
- <span class="ksfx" aria-hidden="true">DHISHOOM!</span>
- <a class="kp k-bud" href="comics/life-of-buddha.pdf" target="_blank" rel="noopener"><img src="images/comic-life-of-buddha.jpg" alt="" style="object-position:50% 30%" loading="eager"><span class="kb tl" aria-hidden="true">Bodh Gaya will make sense after this.</span><span class="vh">Read The Life of Buddha (PDF, opens in a new tab)</span></a>
- <a class="kp k-mau" href="comics/mauryas.pdf" target="_blank" rel="noopener"><img src="images/comic-mauryas.jpg" alt="" style="object-position:50% 30%" loading="eager"><span class="kb tr" aria-hidden="true">From Chandragupta to Ashoka.</span><span class="vh">Read The Mauryas (PDF, opens in a new tab)</span></a>
- <a class="kp k-diw" href="comics/diwali.pdf" target="_blank" rel="noopener"><img src="images/comic-diwali.jpg" alt="" style="object-position:50% 28%" loading="eager"><span class="kb tl" aria-hidden="true">Lamps, sweets and Rama’s homecoming.</span><span class="vh">Read The Story of Diwali (PDF, opens in a new tab)</span></a>
- <div class="kp kst" aria-hidden="true"><span class="kpow">134</span><b>pages of legends</b><small>Read online or download as PDFs</small></div>
+ <div class="cmh-stage">
+  <div class="cmh-spot" aria-hidden="true"></div>
+  <div class="cmh-ring" id="cmhRing" role="region" aria-roledescription="carousel" aria-label="Comic covers. Drag or use the arrows to turn."><div class="cmh-rin" id="cmhRin"></div></div>
+  <div class="cmh-floor" aria-hidden="true"></div>
+  <div class="cmh-ctl">
+   <button type="button" id="cmhPrev" aria-label="Previous comic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+   <p id="cmhCap" aria-live="polite"><b></b><small></small></p>
+   <button type="button" id="cmhNext" aria-label="Next comic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+ </div>
 </div>
-</div>
-<ul class="cmx-fam cmh-fam"><li><a href="#browse" data-cat="Mythology"><b>Mythology</b>7 comics: Hanuman, Krishna, Ganesha, Durga, the Mahabharata</a></li><li><a href="#browse" data-cat="History"><b>History</b>2 comics: the Mauryas and the Gupta Empire</a></li><li><a href="#browse" data-cat="Culture &amp; Festivals"><b>Culture and festivals</b>2 comics: Diwali and the festivals of India</a></li><li><a href="#browse" data-cat="Spirituality"><b>Spirituality</b>1 comic: the life of the Buddha</a></li></ul>
+<ul class="cmx-fam cmh-fam" id="cmhFam"></ul>
 </header>
 <main class="wrap" id="browse" style="padding-top:28px;padding-bottom:10px"><div class="tabs2"><a class="on" href="comics.html">Comics</a><a href="blogs.html">Blogs</a></div>
 <div class="fbar2"><label>Category <select id="fcat"></select></label><label>Language <select id="flang"></select></label><label>Sort by <select id="fsort"><option value="new">Most Recent</option><option value="az">A to Z</option><option value="pg">Most Pages</option></select></label><label class="srch"><span>🔍</span><input id="fq" type="search" placeholder="Search comics..." aria-label="Search comics"></label></div>
@@ -503,6 +502,7 @@ document.querySelectorAll(".car").forEach(c=>{const t=c.querySelector(".track"),
 <script src="js/translate.js?v=20261215b"></script>
 <script>document.querySelectorAll('.cmx-fam a[data-cat]').forEach(a=>a.addEventListener('click',()=>{const s=document.getElementById('fcat');if(s){s.value=a.dataset.cat;s.dispatchEvent(new Event('input'))}}))</script>
 <script>(function(){var g=document.querySelector('.cmx-grid'),pg=document.querySelector('.cmx-page');if(!g||!pg||matchMedia('(prefers-reduced-motion:reduce)').matches||!matchMedia('(hover:hover)').matches)return;pg.addEventListener('pointermove',function(e){var b=pg.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;g.style.setProperty('--ry',(x*8).toFixed(2)+'deg');g.style.setProperty('--rx',(-y*6).toFixed(2)+'deg')});pg.addEventListener('pointerleave',function(){g.style.setProperty('--ry','0deg');g.style.setProperty('--rx','0deg')})})()</script>
+<script src="js/comics-hero.js?v=1" defer></script>
 <script src="js/circuit-footer.js?v=4" defer></script>
 </body>
 </html>
