@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Blogs: Stories & Travel Notes from India | Lyamii</title>
 <meta name="description" content="Travel stories, history, culture, festivals, food and wildlife from India and beyond.">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playball&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playball&family=Caveat:wght@500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f6f7f5;--surface:#fff;--ink:#14181a;--muted:#5d6670;--line:#e3e6e2;--green:#4f9d2d;--green-d:#3d8120;--dark:#0e1210;--darktext:#fff;--chip:#eef3ea;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -288,8 +288,8 @@ body,.top,.lmenu,.book,.blk,.pk,.ct{transition:background-color .25s,color .25s,
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="css/header.css?v=20261217c">
 <link rel="stylesheet" href="css/motion.css?v=20261215m">
-<link rel="stylesheet" href="css/story.css?v=20261217d">
-<link rel="stylesheet" href="css/blog-page.css?v=1">
+<link rel="stylesheet" href="css/story.css?v=20261217f">
+<link rel="stylesheet" href="css/blog-page.css?v=5">
 <script src="analytics.js" defer></script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="mobile-web-app-capable" content="yes">
@@ -321,7 +321,37 @@ body,.top,.lmenu,.book,.blk,.pk,.ct{transition:background-color .25s,color .25s,
   <label class="jsearch"><svg class="jic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="jq" type="search" placeholder="Search: Kerala, food, Holi, train…" aria-label="Search stories"></label>
   <div class="bph-try" id="bpTry"><span>Try</span><button type="button">Kerala</button><button type="button">Food</button><button type="button">Holi</button><button type="button">Train</button><button type="button">Rajasthan</button></div>
  </div>
- <div class="bph-stack" id="bpStack" role="region" aria-roledescription="carousel" aria-label="Featured stories"><div class="bph-dots" id="bpDots"></div></div>
+ <div class="bj" id="bj">
+  <div class="bj-book">
+   <div class="bj-pg bj-l" aria-hidden="true">
+    <svg viewBox="0 0 260 360" class="bj-svg">
+     <text x="22" y="30" class="bj-hand">Notes from India</text>
+     <path class="ink dot" pathLength="1" d="M82 156 C120 190 170 170 196 200 C170 240 90 200 62 226 M64 300 C80 320 100 312 112 306"/>
+     <g transform="translate(22,48)"><path class="ink" pathLength="1" d="M0 100H120M10 100V92H110V100M30 92V60H90V92M52 92V76Q60 66 68 76V92M40 60Q40 34 60 22Q80 34 80 60M60 22V12M32 60Q36 50 40 60M80 60Q84 50 88 60M8 92V40M4 40H12M6 40Q8 32 10 40M112 92V40M108 40H116M110 40Q112 32 114 40"/></g>
+     <g transform="translate(176,26)"><path class="ink" pathLength="1" d="M30 0L58 40L30 86L2 40ZM30 0V86M2 40H58M30 86q-8 12 0 22t0 22t0 22M24 104l12 6M24 112l12-6"/></g>
+     <g transform="translate(30,238)"><path class="ink" pathLength="1" d="M0 0H44L38 54H6ZM3 18H41M14-6q-6-8 0-16t0-16M28-6q-6-8 0-16t0-16M-6 58H50"/></g>
+     <g transform="translate(120,290)"><path class="ink" pathLength="1" d="M0 0H70V26H0ZM70-10H100V26H70M12 0V-12H22V0M8 6H22V16H8ZM30 6H44V16H30ZM78-2H92V10H78ZM-14 40H112"/><circle class="ink" pathLength="1" cx="14" cy="32" r="6"/><circle class="ink" pathLength="1" cx="46" cy="32" r="6"/><circle class="ink" pathLength="1" cx="86" cy="32" r="6"/><path class="ink" pathLength="1" d="M17-18a6 6 0 1 1 8-6a7 7 0 1 1 12-4"/></g>
+     <g class="bj-stamp" transform="translate(206,196) rotate(-12)"><circle r="31"/><circle r="24"/><text y="4" text-anchor="middle">INDIA</text><path d="M-60-10q6-6 12 0t12 0t12 0M-62 0q6-6 12 0t12 0t12 0M-60 10q6-6 12 0t12 0t12 0"/></g>
+     <g transform="translate(150,96) rotate(18)"><path class="ink leaf" pathLength="1" d="M0 40C-14 22-8 6 0 0C8 6 14 22 0 40ZM0 40V-2M0 30l-6-6M0 20l6-6M0 12l-5-5"/></g>
+    </svg>
+   </div>
+   <div class="bj-pg bj-r">
+    <span class="bj-rib" aria-hidden="true"></span>
+    <div class="bj-c" id="bjC">
+     <p class="bj-date" id="bjDate"></p>
+     <p class="bj-cat" id="bjCat"></p>
+     <a class="bj-t" id="bjT" href="#browse"></a>
+     <p class="bj-x" id="bjX"></p>
+     <p class="bj-m" id="bjM"></p>
+     <a class="bj-go" id="bjGo" href="#browse">Read this story</a>
+    </div>
+    <div class="bj-nav"><button type="button" id="bjPrev" aria-label="Previous story"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span id="bjN"></span><button type="button" id="bjNext" aria-label="Next story"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    <span class="bj-sheet" id="bjSheet" aria-hidden="true"></span>
+   </div>
+   <span class="bj-tape t1" aria-hidden="true"></span><span class="bj-tape t2" aria-hidden="true"></span>
+  </div>
+  <svg class="bj-pen" viewBox="0 0 200 30" aria-hidden="true"><path d="M8 15 L40 6 H170 a9 9 0 0 1 0 18 H40 Z" fill="#1f3b2f"/><path d="M40 6 H70 V24 H40Z" fill="#e3b25a"/><path d="M8 15 L40 6 V24Z" fill="#c9c2b0"/><path d="M8 15 L24 15" stroke="#1f3b2f" stroke-width="1.5"/><rect x="120" y="4" width="40" height="3" rx="1.5" fill="#e3b25a"/></svg>
+ </div>
 </div></header>
 <main class="wrap jmain"><div class="jtabs"><a href="comics.html"><svg class="jic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM12 4v16M4 12h8"/></svg>Comics</a><a class="on" href="blogs.html" aria-current="page"><svg class="jic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C10 5 7 4.500 3 5v13c4-.500 7 0 9 1.500 2-1.500 5-2 9-1.500V5c-4-.500-7 0-9 1.500zM12 6.500v13"/></svg>Blogs</a></div><div class="jchips" id="jc"></div><section class="jtopgrid bstart" id="jt" aria-labelledby="bsH"></section><div class="jhead"><h2 id="jh"></h2><span id="jn" role="status"></span></div><div class="jgrid" id="jg"></div><button type="button" class="jmore" id="jm">Show more stories</button><p class="jnote">Stories marked “Illustrative” are written in fictional traveller voices. They are not customer reviews. Check current rules, dates and prices before you travel.</p></main>
 <footer id="contact" class="ft"><div class="wrap">
@@ -348,7 +378,7 @@ body,.top,.lmenu,.book,.blk,.pk,.ct{transition:background-color .25s,color .25s,
 <dialog id="vid"><div class="dh"><h3 id="vt">Coming soon</h3><button type="button" class="x" data-close aria-label="Close">✕</button></div><div id="vbox"><p style="font-size:14px;color:var(--muted)">Our brand video is coming soon.</p></div></dialog>
 
 <script src="data/blogs.js?v=20261215p"></script>
-<script src="js/blog-ui.js?v=20261217d"></script>
+<script src="js/blog-ui.js?v=20261217f"></script>
 <script>
 const WA="917319234506",MAIL="namaste@lyamii.in",TOUR="",$=s=>document.querySelector(s),enq=$("#enq"),vid=$("#vid");
 document.addEventListener("click",e=>{
@@ -374,7 +404,7 @@ function pager(el,pages,pg,fn){if(pages<2){el.innerHTML="";return}let h='<button
 
 const P=window.LYAMII_BLOGS||[],$g=$("#jg");let cat="All stories",q="",shown=9;
 const START=["india-travel-guide-first-time-visitors","my-first-48-hours-in-india","an-indian-family-invited-me-for-dinner"].map(id=>P.find(x=>x.id===id)).filter(Boolean);
-$("#jt").innerHTML=START.length?'<h2 id="bsH">New to India? Start here</h2><p>Three reads, in this order, for your first trip.</p><ol>'+START.map((p,i)=>'<li><a href="'+JN.url(p)+'">'+(p.img?'<img src="'+JN.esc(p.img)+'" alt="" loading="lazy" width="118" height="88">':'')+'<span><small>Read '+(i+1)+'</small><b>'+JN.esc(p.title)+'</b><span>'+p.read+' min read</span></span></a></li>').join("")+'</ol>':"";
+$("#jt").innerHTML=START.length?'<h2 id="bsH">New to India? Start here</h2><p>Three reads, in this order, for your first trip.</p><ol>'+START.map((p,i)=>'<li><a href="'+JN.url(p)+'">'+'<i class="c-'+JN.key(p.cat)+'"><em>'+(i+1)+'</em><svg viewBox="0 0 120 80" aria-hidden="true">'+JN.D[JN.key(p.cat)]+'</svg></i><span><small>'+JN.esc(p.cat)+'</small><b>'+JN.esc(p.title)+'</b><span>'+p.read+' min read</span></span></a></li>').join("")+'</ol>':"";
 const count=c=>c==="All stories"?P.length:P.filter(p=>p.cat===c).length;
 $("#jc").innerHTML=JN.cats.filter(count).map(c=>'<button type="button" data-c="'+JN.esc(c)+'" aria-pressed="'+(c===cat)+'"'+(c===cat?' class="on"':"")+'>'+JN.icon(JN.key(c))+JN.esc(c)+' <small>'+count(c)+'</small></button>').join("");
 function draw(){const a=P.filter(p=>(cat==="All stories"||p.cat===cat)&&q.split(/\s+/).every(w=>(p.title+" "+p.excerpt+" "+p.cat+" "+(p.by||"")).toLowerCase().includes(w)));
@@ -410,7 +440,7 @@ document.querySelectorAll(".car").forEach(c=>{const t=c.querySelector(".track"),
 <script src="js/motion.js?v=20261215m"></script>
 <script src="js/site.js?v=20261217b"></script>
 <script src="js/translate.js?v=20261215b"></script>
-<script src="js/blog-hero.js?v=1" defer></script>
+<script src="js/blog-hero.js?v=3" defer></script>
 <script src="js/circuit-footer.js?v=4" defer></script>
 </body>
 </html>
