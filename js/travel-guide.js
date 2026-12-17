@@ -23,44 +23,38 @@
     nt.innerHTML='<b>'+MN[mon]+'</b> is a good time for '+list+'.';now.hidden=false;
   }
 
-  /* ---- passport stamps ---- */
-  var pp=hero&&hero.querySelector('.pp');
+  /* ---- hero art: option A (suitcase) or B (season compass); ?hero=b previews B ---- */
+  var v=/[?&]hero=b/.test(location.search)?'b':'a';
   if(hero){
+    hero.querySelectorAll('.hv').forEach(function(h){h.hidden=h.getAttribute('data-v')!==v});
     requestAnimationFrame(function(){hero.classList.add('tg-go')});
-    if(pp&&!reduce){hero.querySelectorAll('.st').forEach(function(s,i){setTimeout(function(){pp.classList.remove('thud');void pp.offsetWidth;pp.classList.add('thud')},900+i*420+230)})}
   }
-
-  /* ---- flight routes canvas ---- */
-  var cv=hero&&hero.querySelector('.tgh-c');
-  if(cv&&cv.getContext){
-    var ctx=cv.getContext('2d'),W,H,dpr,t0=performance.now(),run=true,raf;
-    var C={Delhi:[77.2,28.6],Jaipur:[75.8,26.9],Leh:[77.6,34.2],Goa:[74,15.4],Kochi:[76.3,10],Kathmandu:[85.3,27.7],Thimphu:[89.6,27.5],Colombo:[79.9,6.9],'Port Blair':[92.7,11.6],Bangkok:[100.5,13.8],Bali:[115.2,-8.4],Seoul:[127,37.6],Tokyo:[139.7,35.7]};
-    var R=[['Delhi','Leh'],['Delhi','Jaipur'],['Delhi','Kathmandu'],['Kathmandu','Thimphu'],['Delhi','Goa'],['Goa','Kochi'],['Kochi','Colombo'],['Delhi','Port Blair'],['Delhi','Bangkok'],['Bangkok','Bali'],['Bangkok','Seoul'],['Seoul','Tokyo']];
-    function P(k){var c=C[k];var mx=Math.min(W,1500),ox=(W-mx)/2;return [ox+(c[0]-66)/(145-66)*mx, H*.08+(42-c[1])/(42+12)*H*.86]}
-    function size(){dpr=Math.min(2,devicePixelRatio||1);var r=hero.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
-    function arc(a,b){var dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy);return [a,[(a[0]+b[0])/2-dy*.18,(a[1]+b[1])/2+dx*.18-d*.12],b]}
-    function q(c,t){var u=1-t;return [u*u*c[0][0]+2*u*t*c[1][0]+t*t*c[2][0],u*u*c[0][1]+2*u*t*c[1][1]+t*t*c[2][1]]}
-    function draw(now){
-      var t=(now-t0)/1000;ctx.clearRect(0,0,W,H);
-      // dotted lattice
-      ctx.fillStyle='rgba(243,234,214,.07)';for(var x=12;x<W;x+=22)for(var y=12;y<H;y+=22)ctx.fillRect(x,y,1.2,1.2);
-      R.forEach(function(r,i){
-        var c=arc(P(r[0]),P(r[1])),cyc=7,st=i*.55,p=reduce?1:Math.min(1,Math.max(0,(t-st)/1.8));
-        ctx.beginPath();ctx.setLineDash([3,5]);ctx.lineWidth=1.1;ctx.strokeStyle='rgba(255,210,138,.28)';
-        var n=40,m=Math.round(n*p);ctx.moveTo(c[0][0],c[0][1]);for(var k=1;k<=m;k++){var pt=q(c,k/n);ctx.lineTo(pt[0],pt[1])}ctx.stroke();ctx.setLineDash([]);
-        if(!reduce&&p>=1){var ph=((t-st-1.8)/cyc+i*.13)%1,pt2=q(c,ph),g=ctx.createRadialGradient(pt2[0],pt2[1],0,pt2[0],pt2[1],10);
-          g.addColorStop(0,'rgba(255,214,150,.95)');g.addColorStop(1,'rgba(255,214,150,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(pt2[0],pt2[1],10,0,7);ctx.fill()}
-      });
-      ctx.font='600 10px system-ui,sans-serif';
-      Object.keys(C).forEach(function(k,i){var p=P(k),pulse=reduce?0:(Math.sin(t*1.6+i)+1)/2;
-        ctx.fillStyle='rgba(255,210,138,'+(.12+.18*pulse)+')';ctx.beginPath();ctx.arc(p[0],p[1],5+3*pulse,0,7);ctx.fill();
-        ctx.fillStyle='rgba(255,226,180,.85)';ctx.beginPath();ctx.arc(p[0],p[1],2.2,0,7);ctx.fill();
-        ctx.fillStyle='rgba(243,234,214,.42)';ctx.fillText(k,p[0]+7,p[1]-6)});
-      if(run&&!reduce)raf=requestAnimationFrame(draw);
-    }
-    size();addEventListener('resize',function(){size();if(reduce)draw(performance.now())});
-    if('IntersectionObserver' in window)new IntersectionObserver(function(e){var v=e[0].isIntersecting;if(v&&!run){run=true;raf=requestAnimationFrame(draw)}if(!v)run=false}).observe(hero);
-    raf=requestAnimationFrame(draw);
+  if(hero&&v==='a'){
+    var cap=document.getElementById('tgCapA'),its=hero.querySelectorAll('.sc-it'),cs=hero.querySelector('.sc-case'),done=0;
+    var landed=function(it){
+      cap.innerHTML='Packed: <b>'+it.getAttribute('data-name')+'</b> → '+it.getAttribute('data-topic');
+      if(cs&&!reduce){cs.classList.remove('bump');void cs.getBoundingClientRect();cs.classList.add('bump')}
+      if(++done===its.length){setTimeout(function(){hero.classList.add('tg-done');cap.innerHTML='All packed: <b>nine topics</b>. Tap any item to read it.'},500)}
+    };
+    if(reduce){done=its.length;hero.classList.add('tg-done');cap.innerHTML='Nine topics, one suitcase. Tap any item to read it.'}
+    else its.forEach(function(it){it.addEventListener('animationend',function(){landed(it)},{once:true})});
+    its.forEach(function(it){it.addEventListener('mouseenter',function(){if(done>=its.length)cap.innerHTML='<b>'+it.getAttribute('data-name')+'</b> → '+it.getAttribute('data-topic')})});
+  }
+  if(hero&&v==='b'){
+    if(now)now.hidden=true;
+    var svg=hero.querySelector('.cp'),capB=document.getElementById('tgCapB'),ms=svg.querySelectorAll('.cp-m'),rs=svg.querySelectorAll('.cp-r'),timer;
+    var show=function(m){
+      turn(m);ms.forEach(function(x){x.classList.toggle('on',+x.getAttribute('data-m')===m)});
+      var on=[];rs.forEach(function(r){var y=r.getAttribute('data-ms').split(',').indexOf(String(m))>-1;r.classList.toggle('on',y);if(y)on.push(r.querySelector('text').textContent)});
+      capB.innerHTML='<b>'+MN[m]+'</b>: '+(on.length?'at its best in '+on.join(', '):'best for travel elsewhere in Asia')+'.';
+    };
+    var sel=svg.querySelector('.cp-sel'),ang=0,raf2;
+    var turn=function(m){var to=m*30,from=ang;if(to-from>180)from+=360;if(from-to>180)from-=360;var t0=performance.now();cancelAnimationFrame(raf2);
+      (function st(t){var p=Math.min(1,(t-t0)/(reduce?1:420)),e=1-Math.pow(1-p,3);ang=from+(to-from)*e;sel.setAttribute('transform','rotate('+ang.toFixed(2)+' 260 260)');if(p<1)raf2=requestAnimationFrame(st);else ang=to%360})(t0)};
+    var pick=function(m){clearInterval(timer);show(m)};
+    ms.forEach(function(x){var m=+x.getAttribute('data-m');x.addEventListener('click',function(){pick(m)});x.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(m)}})});
+    if(reduce)show(mon);
+    else{var k=0;show(0);timer=setTimeout(function(){timer=setInterval(function(){k++;if(k>11){clearInterval(timer);show(mon);return}show(k)},420)},1600)}
   }
 
   /* ---- topic bar: highlight the section being read ---- */
