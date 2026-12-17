@@ -79,16 +79,18 @@
       (d.facts && d.facts[0] ? '<p class="xs-fact"><b>Did you know? ' + esc(d.facts[0][0]) + ".</b> " + esc(d.facts[0][1]) + "</p>" : "") +
       '<div class="xs-btns"><a class="btn green" href="' + w._u + '">See the full experience</a><a class="btn o" href="#" data-tour="' + tp + '">Enquire</a></div></div>';
     var strip = $("#xsStrip");
-    strip.innerHTML = L.map(function (a, k) { return '<button type="button" data-s="' + k + '"' + (k === state.spot ? ' class="on" aria-current="true"' : "") + ' aria-label="' + esc(a.title + ", " + a.city) + '"><img src="' + esc(a.img || "") + '" alt="" loading="lazy"></button>'; }).join("");
+    strip.innerHTML = L.map(function (a, k) { return '<button type="button" data-s="' + k + '"' + (k === state.spot ? ' class="on" aria-current="true"' : "") + ' aria-label="' + esc(a.title + ", " + a.city) + '"><img src="' + esc(TH(a.img)) + '" data-o="' + esc(a.img || "") + '"' + THERR + ' alt="" loading="lazy" decoding="async"></button>'; }).join("");
     var on = strip.querySelector(".on"); if (on) strip.scrollTo({ left: on.offsetLeft - strip.clientWidth / 2 + on.clientWidth / 2, behavior: still ? "auto" : "smooth" });
   }
 
+  function TH(u){var m=/^images\/([^\/?]+)\.(jpe?g|png|webp)(\?.*)?$/i.exec(u||"");return m?"images/thumb/"+m[1]+".webp":(u||"")}
+  var THERR=' onerror="if(this.dataset.f)return;this.dataset.f=1;this.src=this.dataset.o"';
   function cards(L) {
     var pages = Math.max(1, Math.ceil(L.length / PER)); state.page = Math.min(state.page, pages);
     $("#xn").textContent = L.length + (L.length === 1 ? " workshop" : " workshops");
     $("#wg").innerHTML = L.slice((state.page - 1) * PER, state.page * PER).map(function (w) {
       var d = w._d;
-      return '<article class="xc" style="--fc:' + w._f.c + '"><a class="xc-ph" href="' + w._u + '" tabindex="-1" aria-hidden="true"><img src="' + esc(w.img || "") + '" alt="" loading="lazy"><span class="xc-fam">' + esc(w._f.label) + "</span></a>" + heart(w) +
+      return '<article class="xc" style="--fc:' + w._f.c + '"><a class="xc-ph" href="' + w._u + '" tabindex="-1" aria-hidden="true"><img src="' + esc(TH(w.img)) + '" data-o="' + esc(w.img || "") + '"' + THERR + ' alt="" loading="lazy" decoding="async"><span class="xc-fam">' + esc(w._f.label) + "</span></a>" + heart(w) +
         '<div class="xc-b"><p class="xc-loc">' + PIN + esc(place(w)) + '</p><h3><a href="' + w._u + '">' + esc(w.title) + "</a></h3><p class=\"xc-in\">" + esc(d.intro || "") + "</p>" +
         '<ul class="xc-m"><li>' + CLK + esc(d.dur || "") + "</li><li>" + LVL + esc(d.level || "") + "</li></ul>" +
         '<a class="xc-go" href="' + w._u + '">See the experience <span aria-hidden="true">→</span></a></div></article>';
