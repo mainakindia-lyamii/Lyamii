@@ -72,9 +72,14 @@
     if($('lgCardT'))$('lgCardT').textContent=n===2?'Create your account':'Sign in';
     var p=document.querySelector('.lg-ch p');if(p)p.textContent=n===2?'It takes less than a minute.':'Pick up where you left off.';
     if($('lgCrumb'))$('lgCrumb').textContent=n===2?'Create account':'Sign in';
+    if($('lgJump'))$('lgJump').textContent=n===2?'Create your account':'Sign in or create an account';
   }
   if(t1&&t2){t1.addEventListener('click',function(){mode(1)});t2.addEventListener('click',function(){mode(2)});
     if(/create|register|signup/.test(location.hash)){t2.click()}}
+
+  /* provider not switched on yet: show a small "Soon" tag instead of "(coming soon)" */
+  ['au-g','au-i'].forEach(function(id){var a=$(id);if(!a||!window.MutationObserver)return;
+    new MutationObserver(function(){var s=a.querySelector('small');if(s&&/coming soon/i.test(s.textContent))s.textContent='Soon'}).observe(a,{childList:true,subtree:true})});
 
   /* show / hide password */
   document.querySelectorAll('.lg-eye').forEach(function(b){

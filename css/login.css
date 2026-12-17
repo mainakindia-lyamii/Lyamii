@@ -91,3 +91,12 @@
 }
 @media(prefers-reduced-motion:reduce){.lg-art::before,.lg-line path,.lg h1 span,.lg form:not([hidden]){animation:none}.lg-line path{stroke-dashoffset:0}.lg-ch2.f{animation:none}}
 :root[data-theme="dark"] .lg .tb2 button.on{color:#0b1a07}
+
+.lg .sbtn small{flex:none;white-space:nowrap;font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px;background:var(--chip);color:var(--muted)}
+.lg-jump{display:none}
+@media(max-width:1000px){
+ .lg-jump{display:inline-flex;align-items:center;gap:10px;margin-top:20px;padding:12px 18px;border-radius:99px;background:#fff;color:#2a1640;font-weight:700;font-size:15px;box-shadow:0 12px 30px -12px rgba(0,0,0,.5)}
+ .lg-jump svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;animation:lgBob 1.4s ease-in-out infinite}
+ #lgCard{scroll-margin-top:84px}
+}
+@keyframes lgBob{50%{transform:translateY(3px)}}
