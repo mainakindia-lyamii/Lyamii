@@ -33,6 +33,8 @@
   /* ---------- hero: block printing table ---------- */
   function hero() {
     var svg = $("#xbSvg"); if (!svg) return;
+    var mode = new URLSearchParams(location.search).get("hero"), alt = mode === "loom" ? window.XH_LOOM : mode === "kolam" ? window.XH_KOLAM : null;
+    if (alt) { var box = document.createElement("div"); box.className = "xb-art"; svg.replaceWith(box); alt(box, $("#xbCap")); return; }
     var cap = $("#xbCap"), COLS = 4, ROWS = 4, X0 = 96, Y0 = 70, CW = 96, CH = 84;
     var DYES = [["#a3322a", "Madder red"], ["#2f4a8a", "Indigo"], ["#c4861f", "Turmeric"], ["#3f6b3a", "Leaf green"]];
     var NS = "http://www.w3.org/2000/svg";
