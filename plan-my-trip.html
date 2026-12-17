@@ -256,6 +256,7 @@ body,.top,.lmenu,.book,.blk,.pk,.ct{transition:background-color .25s,color .25s,
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <script src="js/pwa.js?v=20261216q" defer></script>
 <link rel="stylesheet" href="css/footer.css?v=6">
+<link rel="stylesheet" href="css/plan-page.css?v=2">
 </head>
 <body>
 <div class="top"><div class="wrap">
@@ -270,32 +271,86 @@ body,.top,.lmenu,.book,.blk,.pk,.ct{transition:background-color .25s,color .25s,
    <a class="btn green sm" href="login.html">Login</a>
   </nav>
  </div></div>
-<header class="phero s"><div class="wrap">
-<nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / Plan My Trip</nav>
-<h1>Plan My Trip</h1><p class="route" style="margin-bottom:0">Tell us your dream. We’ll design the journey.</p>
+<header class="pth"><div class="wrap pth-in">
+ <div class="pth-t"><nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / Plan My Trip</nav>
+  <p class="pth-k">Plan My Trip</p>
+  <h1>Tell us the dream. <em>We’ll draw the route.</em></h1>
+  <p class="pth-sub">Share where you’d like to go, how you like to travel and who’s coming. A Lyamii trip designer turns it into a day-by-day plan with a clear price, free and with no obligation.</p>
+  <div class="pth-cta"><a class="btn green" href="#pf">Start planning</a><a class="btn pth-ghost" href="https://wa.me/917319234506" target="_blank" rel="noopener">Chat on WhatsApp</a></div>
+  <ol class="pth-steps"><li><b>Tell us</b><span>2 minutes</span></li><li><b>Get your plan</b><span>Within a day</span></li><li><b>Fine-tune</b><span>Until it’s right</span></li></ol>
+ </div>
+ <div class="pth-art" aria-hidden="true">
+  <svg class="pth-map" viewBox="0 0 560 520">
+   <defs>
+    <linearGradient id="pmBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d3439"/><stop offset="1" stop-color="#08202a"/></linearGradient>
+    <linearGradient id="pmRt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4a523"/><stop offset=".55" stop-color="#ff4f8b"/><stop offset="1" stop-color="#2ec4b6"/></linearGradient>
+    <pattern id="pmDots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#ffffff" opacity=".08"/></pattern>
+    <clipPath id="pmClip"><rect width="560" height="520" rx="30"/></clipPath>
+   </defs>
+   <g clip-path="url(#pmClip)">
+    <rect width="560" height="520" fill="url(#pmBg)"/><rect width="560" height="520" fill="url(#pmDots)"/>
+    <g fill="none" stroke="#2ec4b6" stroke-opacity=".12" stroke-width="1.2">
+     <path d="M-20 120 C120 80 200 160 330 110 S520 60 600 110"/><path d="M-20 160 C110 120 210 200 340 150 S520 110 600 150"/>
+     <path d="M-20 330 C90 300 180 380 300 350 S480 300 600 340"/><path d="M-20 370 C100 340 190 420 310 390 S490 340 600 380"/>
+     <circle cx="430" cy="380" r="40"/><circle cx="430" cy="380" r="70"/><circle cx="430" cy="380" r="100"/>
+    </g>
+    <g transform="translate(478 78)"><g class="pm-rose"><circle r="30" fill="none" stroke="#f4a523" stroke-opacity=".5"/><path d="M0-26 L6 0 L0 26 L-6 0Z" fill="#f4a523" opacity=".85"/><path d="M-26 0 L0 -5 L26 0 L0 5Z" fill="#f4a523" opacity=".35"/><text y="-36" text-anchor="middle">N</text></g></g>
+    <path id="pmPath" class="pm-route" d="M250 92 C292 104 318 120 330 152 C300 176 244 160 212 186 C176 214 156 246 150 282 C160 326 186 350 196 392 C210 430 240 452 268 470" fill="none" stroke="url(#pmRt)" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="2 9"/>
+    <g class="pm-pins">
+     <g class="pm-pin" style="--d:.3s" transform="translate(250 92)"><circle r="16" class="pm-halo"/><circle r="7"/><text x="14" y="-12">Delhi</text></g>
+     <g class="pm-pin" style="--d:.7s" transform="translate(330 152)"><circle r="16" class="pm-halo"/><circle r="7"/><text x="14" y="5">Agra</text></g>
+     <g class="pm-pin" style="--d:1.1s" transform="translate(212 186)"><circle r="16" class="pm-halo"/><circle r="7"/><text x="-14" y="-10" text-anchor="end">Jaipur</text></g>
+     <g class="pm-pin" style="--d:1.5s" transform="translate(150 282)"><circle r="16" class="pm-halo"/><circle r="7"/><text x="-14" y="5" text-anchor="end">Udaipur</text></g>
+     <g class="pm-pin" style="--d:1.9s" transform="translate(196 392)"><circle r="16" class="pm-halo"/><circle r="7"/><text x="-14" y="5" text-anchor="end">Goa</text></g>
+     <g class="pm-pin" style="--d:2.3s" transform="translate(268 470)"><circle r="16" class="pm-halo"/><circle r="7"/><text x="16" y="5">Kerala</text></g>
+    </g>
+    <g class="pm-plane"><path d="M-14 -2 L12 -2 L18 0 L12 2 L-14 2 Z M-4 -2 L-10 -12 L-6 -12 L4 -2 Z M-4 2 L-10 12 L-6 12 L4 2 Z M-14 -2 L-18 -7 L-15 -7 L-10 -2Z M-14 2 L-18 7 L-15 7 L-10 2Z" fill="#fff"/>
+     <animateMotion dur="11s" repeatCount="indefinite" rotate="auto" keyPoints="0;1" keyTimes="0;1" calcMode="linear"><mpath href="#pmPath"/></animateMotion></g>
+    <g class="pm-note" transform="translate(338 236) rotate(4)"><rect width="168" height="74" rx="10" fill="#fff6dc"/><text x="16" y="30" class="pm-nt">Must-see:</text><text x="16" y="54" class="pm-nt2">Taj Mahal at sunrise</text></g>
+   </g>
+  </svg>
+  <div class="pth-pass"><div class="pp-l"><small>Boarding pass</small><b>LYAMII</b></div>
+   <div class="pp-r"><div><small>Passenger</small><b>You</b></div><div><small>To</small><b>India</b></div><div><small>Plan</small><b>Your way</b></div><div><small>Seat</small><b>Window</b></div></div>
+  </div>
+ </div>
 </div></header>
-<main class="wrap detail"><form class="pf" id="pf">
-<div class="blk"><h3>Where would you like to go?</h3><div class="pls"><label class="pl"><input type="checkbox" name="dest" value="India"><span>India</span></label><label class="pl"><input type="checkbox" name="dest" value="Nepal"><span>Nepal</span></label><label class="pl"><input type="checkbox" name="dest" value="Bhutan"><span>Bhutan</span></label><label class="pl"><input type="checkbox" name="dest" value="Sri Lanka"><span>Sri Lanka</span></label><label class="pl"><input type="checkbox" name="dest" value="Maldives"><span>Maldives</span></label><label class="pl"><input type="checkbox" name="dest" value="Indonesia"><span>Indonesia</span></label><label class="pl"><input type="checkbox" name="dest" value="Vietnam"><span>Vietnam</span></label><label class="pl"><input type="checkbox" name="dest" value="Thailand"><span>Thailand</span></label><label class="pl"><input type="checkbox" name="dest" value="Japan"><span>Japan</span></label><label class="pl"><input type="checkbox" name="dest" value="South Korea"><span>South Korea</span></label><label class="pl"><input type="checkbox" name="dest" value="Not sure yet"><span>Not sure yet</span></label></div></div>
-<div class="blk"><h3>What kind of trip?</h3><div class="pls"><label class="pl"><input type="checkbox" name="style" value="Cultural"><span>Cultural</span></label><label class="pl"><input type="checkbox" name="style" value="Adventure"><span>Adventure</span></label><label class="pl"><input type="checkbox" name="style" value="Honeymoon"><span>Honeymoon</span></label><label class="pl"><input type="checkbox" name="style" value="Family"><span>Family</span></label><label class="pl"><input type="checkbox" name="style" value="Spiritual"><span>Spiritual</span></label><label class="pl"><input type="checkbox" name="style" value="Wellness"><span>Wellness</span></label><label class="pl"><input type="checkbox" name="style" value="Wildlife"><span>Wildlife</span></label><label class="pl"><input type="checkbox" name="style" value="Relaxing"><span>Relaxing</span></label></div></div>
-<div class="blk"><h3>When and for how long?</h3><div class="g2"><div><label class="l" for="dt">Travel dates or month</label><input id="dt" name="dates" type="text" placeholder="e.g. 10–20 March 2027"></div>
+<main class="wrap detail pt-main"><form class="pf" id="pf">
+<div class="pbar" aria-hidden="true"><div><b id="pbN">0 of 6</b> steps done</div><span><i id="pbF"></i></span></div>
+<div class="blk" data-step="1"><div class="bh"><span class="sn" aria-hidden="true">1</span><div><h3>Where would you like to go?</h3><p class="bs">Pick one or more. Not sure is fine too.</p></div><span class="ck" aria-hidden="true"></span></div><div class="pls"><label class="pl"><input type="checkbox" name="dest" value="India"><span><i aria-hidden="true">🇮🇳</i>India</span></label><label class="pl"><input type="checkbox" name="dest" value="Nepal"><span><i aria-hidden="true">🇳🇵</i>Nepal</span></label><label class="pl"><input type="checkbox" name="dest" value="Bhutan"><span><i aria-hidden="true">🇧🇹</i>Bhutan</span></label><label class="pl"><input type="checkbox" name="dest" value="Sri Lanka"><span><i aria-hidden="true">🇱🇰</i>Sri Lanka</span></label><label class="pl"><input type="checkbox" name="dest" value="Maldives"><span><i aria-hidden="true">🇲🇻</i>Maldives</span></label><label class="pl"><input type="checkbox" name="dest" value="Indonesia"><span><i aria-hidden="true">🇮🇩</i>Indonesia</span></label><label class="pl"><input type="checkbox" name="dest" value="Vietnam"><span><i aria-hidden="true">🇻🇳</i>Vietnam</span></label><label class="pl"><input type="checkbox" name="dest" value="Thailand"><span><i aria-hidden="true">🇹🇭</i>Thailand</span></label><label class="pl"><input type="checkbox" name="dest" value="Japan"><span><i aria-hidden="true">🇯🇵</i>Japan</span></label><label class="pl"><input type="checkbox" name="dest" value="South Korea"><span><i aria-hidden="true">🇰🇷</i>South Korea</span></label><label class="pl"><input type="checkbox" name="dest" value="Not sure yet"><span><i aria-hidden="true">🧭</i>Not sure yet</span></label></div></div>
+<div class="blk" data-step="2"><div class="bh"><span class="sn" aria-hidden="true">2</span><div><h3>What kind of trip?</h3><p class="bs">Choose everything that sounds like you.</p></div><span class="ck" aria-hidden="true"></span></div><div class="pls"><label class="pl"><input type="checkbox" name="style" value="Cultural"><span><i aria-hidden="true">🛕</i>Cultural</span></label><label class="pl"><input type="checkbox" name="style" value="Adventure"><span><i aria-hidden="true">🏔️</i>Adventure</span></label><label class="pl"><input type="checkbox" name="style" value="Honeymoon"><span><i aria-hidden="true">💞</i>Honeymoon</span></label><label class="pl"><input type="checkbox" name="style" value="Family"><span><i aria-hidden="true">👨‍👩‍👧</i>Family</span></label><label class="pl"><input type="checkbox" name="style" value="Spiritual"><span><i aria-hidden="true">🪔</i>Spiritual</span></label><label class="pl"><input type="checkbox" name="style" value="Wellness"><span><i aria-hidden="true">🧘</i>Wellness</span></label><label class="pl"><input type="checkbox" name="style" value="Wildlife"><span><i aria-hidden="true">🐅</i>Wildlife</span></label><label class="pl"><input type="checkbox" name="style" value="Relaxing"><span><i aria-hidden="true">🏝️</i>Relaxing</span></label></div></div>
+<div class="blk" data-step="3"><div class="bh"><span class="sn" aria-hidden="true">3</span><div><h3>When and for how long?</h3><p class="bs">Rough dates are enough to start.</p></div><span class="ck" aria-hidden="true"></span></div><div class="g2"><div><label class="l" for="dt">Travel dates or month</label><input id="dt" name="dates" type="text" placeholder="e.g. 10–20 March 2027"></div>
 <div><label class="l" for="ln">Trip length</label><select id="ln" name="len"><option>Not sure yet</option><option>3–5 nights</option><option>6–8 nights</option><option>9–12 nights</option><option>13+ nights</option></select></div></div>
 <label class="cb"><input type="checkbox" name="flex" value="1"> My dates are flexible</label></div>
-<div class="blk"><h3>Who’s travelling?</h3><div class="g3"><div><label class="l" for="ad">Adults</label><input id="ad" name="adults" type="number" min="1" value="2"></div>
+<div class="blk" data-step="4"><div class="bh"><span class="sn" aria-hidden="true">4</span><div><h3>Who’s travelling?</h3><p class="bs">So we can plan rooms, pace and budget.</p></div><span class="ck" aria-hidden="true"></span></div><div class="g3"><div><label class="l" for="ad">Adults</label><input id="ad" name="adults" type="number" min="1" value="2"></div>
 <div><label class="l" for="kd">Children</label><input id="kd" name="kids" type="number" min="0" value="0"></div>
 <div><label class="l" for="bu">Budget per person</label><select id="bu" name="budget"><option>Not sure yet</option><option>Under €700</option><option>€700 – €1,000</option><option>€1,000 – €2,000</option><option>€2,000+</option></select></div></div>
 <div style="margin-top:12px"><label class="l" for="st">Where you’d like to stay</label><select id="st" name="stay"><option>Not sure yet</option><option>Comfortable (3–4★)</option><option>Premium (5★)</option><option>A mix of both</option></select></div></div>
-<div class="blk"><h3>Anything else we should know?</h3><textarea id="nt" name="note" aria-label="Anything else we should know" rows="4" placeholder="Must-see places, food or health needs, celebrations, things you’d rather skip…"></textarea></div>
-<div class="blk"><h3>How can we reach you?</h3><div class="g2"><div><label class="l" for="nm">Your name</label><input id="nm" name="name" type="text" required autocomplete="name"></div>
+<div class="blk" data-step="5"><div class="bh"><span class="sn" aria-hidden="true">5</span><div><h3>Anything else we should know?</h3><p class="bs">Must-sees, food needs, celebrations, things to skip.</p></div><span class="ck" aria-hidden="true"></span></div><textarea id="nt" name="note" aria-label="Anything else we should know" rows="4" placeholder="Must-see places, food or health needs, celebrations, things you’d rather skip…"></textarea></div>
+<div class="blk" data-step="6"><div class="bh"><span class="sn" aria-hidden="true">6</span><div><h3>How can we reach you?</h3><p class="bs">We reply within one working day.</p></div><span class="ck" aria-hidden="true"></span></div><div class="g2"><div><label class="l" for="nm">Your name</label><input id="nm" name="name" type="text" required autocomplete="name"></div>
 <div><label class="l" for="ct">Email or phone / WhatsApp</label><input id="ct" name="contact" type="text" required autocomplete="email"></div></div>
 <div style="margin-top:12px"><label class="l" for="pr">Preferred way to hear from us</label><select id="pr" name="pref"><option>WhatsApp</option><option>Email</option><option>Phone call</option></select></div>
 <div class="sub2"><button class="btn green" type="submit" value="wa">Send on WhatsApp</button><button class="btn alt" type="submit" value="mail">Send enquiry</button></div>
 <p class="note2">“Send enquiry” emails your details to our team. “Send on WhatsApp” opens WhatsApp with your message ready to send. We use your details only to plan your trip.</p><div id="ok" role="status"></div></div>
 </form>
-<aside class="book"><h3 style="margin:0">What happens next</h3>
-<ol class="nx"><li><b>1. We read your request</b><br>A trip designer looks at your dates, interests and budget.</li><li><b>2. You get your itinerary</b><br>We send a tailored plan with a clear price.</li><li><b>3. Fine-tune and confirm</b><br>We adjust it until it’s right, then confirm your booking.</li></ol>
-<a class="btn wa2" href="https://wa.me/917319234506" target="_blank" rel="noopener">✆ Chat on WhatsApp</a>
-<a class="btn alt" href="tel:+917319234506">☏ Call +91 73192 34506</a>
-<div class="em"><div><small>Trip enquiries</small><a href="mailto:namaste@lyamii.in">namaste@lyamii.in</a></div><div><small>Partnerships</small><a href="mailto:partnership@lyamii.in">partnership@lyamii.in</a></div><div><small>Support for existing bookings</small><a href="mailto:support@lyamii.in">support@lyamii.in</a></div></div></aside></main>
+<aside class="book pt-side">
+ <div class="tk" id="tk">
+  <div class="tk-h"><small>Your trip so far</small><b>LYAMII · TRIP DRAFT</b></div>
+  <dl class="tk-b">
+   <div><dt>Going to</dt><dd id="tkDest" data-e="Choose a place">Choose a place</dd></div>
+   <div><dt>Style</dt><dd id="tkStyle" data-e="Open">Open</dd></div>
+   <div class="h"><dt>When</dt><dd id="tkWhen" data-e="Not sure yet">Not sure yet</dd></div>
+   <div class="h"><dt>Length</dt><dd id="tkLen" data-e="Not sure yet">Not sure yet</dd></div>
+   <div class="h"><dt>Travellers</dt><dd id="tkWho">2 adults</dd></div>
+   <div class="h"><dt>Stay</dt><dd id="tkStay" data-e="Not sure yet">Not sure yet</dd></div>
+  </dl>
+  <div class="tk-f"><span class="tk-bc" aria-hidden="true"></span><small>Free, no obligation</small></div>
+ </div>
+ <h3 class="pt-nh">What happens next</h3>
+ <ol class="nx pt-nx"><li><b>We read your request</b>A trip designer looks at your dates, interests and budget.</li><li><b>You get your itinerary</b>We send a tailored plan with a clear price.</li><li><b>Fine-tune and confirm</b>We adjust it until it’s right, then confirm your booking.</li></ol>
+ <a class="btn wa2" href="https://wa.me/917319234506" target="_blank" rel="noopener">✆ Chat on WhatsApp</a>
+ <a class="btn alt" href="tel:+917319234506">☏ Call +91 73192 34506</a>
+ <div class="em"><div><small>Trip enquiries</small><a href="mailto:namaste@lyamii.in">namaste@lyamii.in</a></div><div><small>Partnerships</small><a href="mailto:partnership@lyamii.in">partnership@lyamii.in</a></div><div><small>Support for existing bookings</small><a href="mailto:support@lyamii.in">support@lyamii.in</a></div></div>
+</aside></main>
 
 <footer id="contact" class="ft"><div class="wrap">
  <div class="ft-grid">
@@ -366,6 +421,7 @@ document.querySelectorAll(".car").forEach(c=>{const t=c.querySelector(".track"),
 <script src="js/motion.js?v=20261215m"></script>
 <script src="js/site.js?v=20261217b"></script>
 <script src="js/translate.js?v=20261215b"></script>
+<script src="js/plan-page.js?v=1" defer></script>
 <script src="js/circuit-footer.js?v=4" defer></script>
 </body>
 </html>
