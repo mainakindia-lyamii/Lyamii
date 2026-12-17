@@ -17,7 +17,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     fail('Use POST', 405);
 }
 
-if ($a === 'me') out(['auth' => authed(), 'csrf' => $_SESSION['csrf'], 'ready' => cfg('anthropic_api_key', '') !== '', 'setup' => cfg('password_hash', '') === '' && cfg('password', '') === '']);
+if ($a === 'me') out(['auth' => authed(), 'csrf' => $_SESSION['csrf'], 'ready' => ai_ready(), 'ai' => ai_name(), 'setup' => cfg('password_hash', '') === '' && cfg('password', '') === '']);
 
 if ($a === 'login') {
     if (too_many_fails()) fail('Too many tries. Wait 15 minutes and try again.', 429);
@@ -56,7 +56,7 @@ function events_list(): array { return array_reverse(db()->query('SELECT ts, age
 
 if ($a === 'state') {
     $b = db()->query("SELECT v FROM kv WHERE k = 'brief'")->fetchColumn();
-    out(['tasks' => all_tasks(), 'threads' => threads(), 'brief' => brief(), 'briefSaved' => $b !== false, 'events' => events_list(), 'ready' => cfg('anthropic_api_key', '') !== '']);
+    out(['tasks' => all_tasks(), 'threads' => threads(), 'brief' => brief(), 'briefSaved' => $b !== false, 'events' => events_list(), 'ready' => ai_ready(), 'ai' => ai_name()]);
 }
 
 if ($a === 'brief') {
@@ -132,9 +132,8 @@ if ($a === 'chat') {
     }
     while ($hist && $hist[0]['role'] !== 'user') array_shift($hist);
     $t = $tools;
-    if (!empty($in['web'])) $t[] = ['type' => 'web_search_20260318', 'name' => 'web_search', 'maxUses' => 4];
     $added = 0;
-    $r = ask_claude(persona($me), open_tasks_note(), $hist, $t, function ($name, $input) use ($id, &$added) {
+    $r = ask_ai(persona($me), open_tasks_note(), $hist, $t, function ($name, $input) use ($id, &$added) {
         if ($name === 'add_task') {
             if ($added >= 5) return 'Board limit for this reply reached.';
             add_task((string) ($input['title'] ?? ''), (string) ($input['owner'] ?? $id), (string) ($input['why'] ?? ''), $id);
@@ -143,7 +142,7 @@ if ($a === 'chat') {
         }
         if ($name === 'list_tasks') return json_encode(array_map(fn($x) => ['title' => $x['title'], 'owner' => $x['o'], 'status' => $x['s']], array_slice(all_tasks(), 0, 40)));
         return 'Unknown tool';
-    }, 'low', 8000);
+    }, 'low', 8000, null, !empty($in['web']));
     db()->prepare('INSERT INTO msgs(agent, role, text, src, ts) VALUES(?,?,?,?,?)')->execute([$id, 'a', $r['text'], json_encode($r['src']), now_ms()]);
     db()->prepare('DELETE FROM msgs WHERE agent = ? AND id <= (SELECT MAX(id) - 200 FROM msgs WHERE agent = ?)')->execute([$id, $id]);
     out(['msg' => ['r' => 'a', 't' => $r['text'], 'src' => $r['src'], 'ts' => now_ms()], 'tasks' => all_tasks(), 'events' => events_list()]);
@@ -159,7 +158,7 @@ if ($a === 'run') {
     $ask = "Complete this task now: \"{$t['title']}\"" . ($t['why'] ? " (why: {$t['why']})" : '') . '.'
         . ($t['out'] ? "\n\nYour previous attempt is below. Improve on it.\n\n{$t['out']}" : '')
         . "\n\nDeliver the finished work itself, ready to use, in up to about 600 words. No preamble.";
-    $r = ask_claude(persona($me), open_tasks_note(), [['role' => 'user', 'content' => $ask]], [], null, 'medium', 16000);
+    $r = ask_ai(persona($me), open_tasks_note(), [['role' => 'user', 'content' => $ask]], [], null, 'medium', 16000);
     db()->prepare("UPDATE tasks SET status = 'done', out = ?, done_ts = ? WHERE id = ?")->execute([$r['text'], now_ms(), $t['id']]);
     event($me['id'], "{$me['n']} finished “{$t['title']}”");
     out(['tasks' => all_tasks(), 'events' => events_list()]);
@@ -172,7 +171,7 @@ if ($a === 'huddle') {
     $schema = ['type' => 'object', 'additionalProperties' => false, 'required' => ['tasks'], 'properties' => ['tasks' => ['type' => 'array', 'items' => [
         'type' => 'object', 'additionalProperties' => false, 'required' => ['owner', 'title', 'why', 'priority'], 'properties' => [
             'owner' => ['type' => 'string', 'enum' => array_keys($ag)], 'title' => ['type' => 'string'], 'why' => ['type' => 'string'], 'priority' => ['type' => 'boolean']]]]]];
-    $r = ask_claude($sys, open_tasks_note() . "\nDon't repeat open tasks.", [['role' => 'user', 'content' => 'Run today\'s huddle.']], [], null, 'medium', 8000, ['type' => 'json_schema', 'schema' => $schema]);
+    $r = ask_ai($sys, open_tasks_note() . "\nDon't repeat open tasks.", [['role' => 'user', 'content' => 'Run today\'s huddle.']], [], null, 'medium', 8000, ['type' => 'json_schema', 'schema' => $schema]);
     $j = json_decode($r['text'], true);
     $tasks = array_values(array_filter((array) ($j['tasks'] ?? []), fn($x) => is_array($x) && isset($ag[$x['owner'] ?? '']) && trim((string) ($x['title'] ?? '')) !== ''));
     if (!$tasks) fail('The huddle came back empty. Try again.', 502);

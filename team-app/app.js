@@ -232,7 +232,7 @@ function drawOrbit(){
 function showLogin(){$('app').hidden=true;$('login').hidden=false;drawOrbit();setTimeout(()=>$('lgPw').focus(),50)}
 async function enter(){
   const j=await api('state');S.tasks=j.tasks;S.threads=j.threads;S.brief=j.brief;S.events=j.events;S.ready=j.ready;
-  $('login').hidden=true;$('app').hidden=false;$('noKey').hidden=j.ready;
+  $('login').hidden=true;$('app').hidden=false;$('noKey').hidden=j.ready;$('aiName').textContent=j.ai||'AI';
   drawTable();$('no').innerHTML=A.map(a=>`<option value="${a.id}">${esc(a.n)} · ${esc(a.r)}</option>`).join('');
   try{const c=localStorage.getItem('lyteam-cur');if(BY[c])S.cur=c}catch(e){}
   pick(S.cur,1);refresh();clock();

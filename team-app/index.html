@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=1">
+<link rel="stylesheet" href="app.css?v=2">
 </head>
 <body>
 
@@ -44,7 +44,7 @@
     <button type="button" id="bOut" class="ghost" aria-label="Sign out">Sign out</button>
   </div>
 </header>
-<p class="warn band" id="noKey" hidden>The AI key isn't set yet, so the team can't answer. Add <b>anthropic_api_key</b> to private/config.php on the server.</p>
+<p class="warn band" id="noKey" hidden>The AI key isn't set yet, so the team can't answer. Add <b>gemini_api_key</b> (free) to private/config.php on the server.</p>
 
 <main class="room">
   <section class="tbl" aria-label="The team">
@@ -96,7 +96,7 @@
     <ol id="feed"></ol>
   </aside>
 </section>
-<footer class="band">Teammates answer when you ask: chat, press Run on a task, or hold a huddle. Answers come from Claude Sonnet; check facts, prices and promises before they reach a guest.</footer>
+<footer class="band">Teammates answer when you ask: chat, press Run on a task, or hold a huddle. Answers come from <span id="aiName">AI</span>; check facts, prices and promises before they reach a guest.</footer>
 </div>
 
 <dialog id="dBrief">
@@ -118,6 +118,6 @@
 
 <div id="toast" role="status"><span id="tt"></span><button type="button" id="tu">Undo</button></div>
 <canvas id="fx" aria-hidden="true"></canvas>
-<script src="app.js?v=1"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

@@ -136,6 +136,23 @@ function claude_client(): \Anthropic\Client
  * $exec(name, input) runs a custom tool and returns a string.
  * Returns ['text' => string, 'src' => [[url,title]...]].
  */
+function provider(): string
+{
+    $p = (string) cfg('provider', '');
+    if ($p === 'gemini' || $p === 'anthropic') return $p;
+    return cfg('gemini_api_key', '') !== '' ? 'gemini' : 'anthropic';
+}
+function ai_ready(): bool { return cfg(provider() === 'gemini' ? 'gemini_api_key' : 'anthropic_api_key', '') !== ''; }
+function ai_name(): string { return provider() === 'gemini' ? 'Google Gemini' : 'Claude Sonnet'; }
+
+/** One AI turn with an optional tool loop, on whichever provider is configured. */
+function ask_ai(string $system, string $extra, array $messages, array $tools = [], ?callable $exec = null, string $effort = 'low', int $max = 8000, ?array $format = null, bool $web = false): array
+{
+    if (provider() === 'gemini') return ask_gemini($system, $extra, $messages, $tools, $exec, $max, $format, $web);
+    if ($web) $tools[] = ['type' => 'web_search_20260318', 'name' => 'web_search', 'maxUses' => 4];
+    return ask_claude($system, $extra, $messages, $tools, $exec, $effort, $max, $format);
+}
+
 function ask_claude(string $system, string $extra, array $messages, array $tools = [], ?callable $exec = null, string $effort = 'low', int $max = 8000, ?array $format = null): array
 {
     $c = claude_client();
@@ -219,3 +236,108 @@ function add_task(string $title, string $owner, string $why, string $by, int $pr
     event($by === 'you' ? 'you' : $by, ($by === 'you' ? 'You' : ($ag[$by]['n'] ?? 'The huddle')) . " added “{$title}” for {$ag[$owner]['n']}");
     return ['id' => $id];
 }
+
+/* ---------- Google Gemini (free tier) ---------- */
+
+function gemini_post(string $model, array $body): array
+{
+    $key = (string) cfg('gemini_api_key', '');
+    if ($key === '') fail('The AI key is not set yet. Add gemini_api_key to private/config.php on the server.', 503);
+    $base = rtrim((string) (cfg('gemini_base_url') ?: 'https://generativelanguage.googleapis.com'), '/');
+    $ch = curl_init($base . '/v1beta/models/' . rawurlencode($model) . ':generateContent');
+    curl_setopt_array($ch, [
+        CURLOPT_POST => true, CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 170, CURLOPT_CONNECTTIMEOUT => 15,
+        CURLOPT_HTTPHEADER => ['Content-Type: application/json', 'x-goog-api-key: ' . $key],
+        CURLOPT_POSTFIELDS => json_encode($body, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
+    ]);
+    $raw = curl_exec($ch);
+    $code = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    curl_close($ch);
+    if ($raw === false) fail('Could not reach Gemini. Try again shortly.', 502);
+    $j = json_decode((string) $raw, true);
+    return [$code, is_array($j) ? $j : []];
+}
+
+/** Picks the configured model, or the newest Flash model this key can use. */
+function gemini_model(bool $refresh = false): string
+{
+    $m = (string) cfg('gemini_model', '');
+    if ($m !== '') return $m;
+    if (!$refresh) {
+        $c = db()->query("SELECT v FROM kv WHERE k = 'gemini_model'")->fetchColumn();
+        return $c !== false ? (string) $c : 'gemini-flash-latest';
+    }
+    $base = rtrim((string) (cfg('gemini_base_url') ?: 'https://generativelanguage.googleapis.com'), '/');
+    $ch = curl_init($base . '/v1beta/models?pageSize=200');
+    curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 20, CURLOPT_HTTPHEADER => ['x-goog-api-key: ' . cfg('gemini_api_key', '')]]);
+    $j = json_decode((string) curl_exec($ch), true);
+    curl_close($ch);
+    $best = '';
+    foreach ((array) ($j['models'] ?? []) as $x) {
+        $n = substr((string) ($x['name'] ?? ''), 7);
+        if (!in_array('generateContent', (array) ($x['supportedGenerationMethods'] ?? []), true)) continue;
+        if (!preg_match('/^gemini-(\d+(?:\.\d+)?)-flash$/', $n, $mm)) continue;
+        if ($best === '' || version_compare($mm[1], preg_replace('/^gemini-|-flash$/', '', $best), '>')) $best = $n;
+    }
+    $best = $best ?: 'gemini-flash-latest';
+    db()->prepare("INSERT INTO kv(k, v) VALUES('gemini_model', ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v")->execute([$best]);
+    return $best;
+}
+
+function ask_gemini(string $system, string $extra, array $messages, array $tools, ?callable $exec, int $max, ?array $format, bool $web): array
+{
+    $contents = [];
+    foreach ($messages as $m) $contents[] = ['role' => $m['role'] === 'assistant' ? 'model' : 'user', 'parts' => [['text' => (string) $m['content']]]];
+    $body = ['systemInstruction' => ['parts' => [['text' => $system . ($extra !== '' ? "\n\n" . $extra : '')]]], 'generationConfig' => ['maxOutputTokens' => $max]];
+    if ($format) {
+        $body['generationConfig']['responseMimeType'] = 'application/json';
+        $body['generationConfig']['responseJsonSchema'] = $format['schema'];
+    }
+    // Google Search and our own functions go in separately: search when asked, otherwise the board tools.
+    if ($web) $body['tools'] = [['googleSearch' => new stdClass()]];
+    elseif ($tools && $exec) $body['tools'] = [['functionDeclarations' => array_map(fn($t) => [
+        'name' => $t['name'], 'description' => $t['description'],
+        'parametersJsonSchema' => array_diff_key($t['inputSchema'], ['additionalProperties' => 1]) + ['type' => 'object'],
+    ], $tools)]];
+    $src = [];
+    $retried = false;
+    for ($turn = 0; $turn < 6; $turn++) {
+        $body['contents'] = $contents;
+        [$code, $j] = gemini_post(gemini_model(), $body);
+        if ($code === 404 && !$retried) { $retried = true; gemini_model(true); $turn--; continue; }
+        if ($code === 429) fail('Today\'s free Gemini allowance is used up, or the team is going too fast. Wait a minute, or try again tomorrow.', 429);
+        if ($code === 400 && str_contains(strtolower((string) ($j['error']['message'] ?? '')), 'api key')) fail('The Gemini key was refused. Check gemini_api_key in private/config.php.', 503);
+        if ($code === 403) fail('The Gemini key is not allowed to use this model. Check the key in Google AI Studio.', 503);
+        if ($code !== 200) fail('Gemini could not answer (' . ($j['error']['status'] ?? $code) . '). Try again shortly.', 502);
+        $cand = $j['candidates'][0] ?? null;
+        if (!$cand) return ['text' => 'I can\'t help with that one. Try asking it a different way.', 'src' => []];
+        foreach ((array) ($cand['groundingMetadata']['groundingChunks'] ?? []) as $g) {
+            $u = (string) ($g['web']['uri'] ?? '');
+            if (str_starts_with($u, 'http')) $src[$u] = ['url' => $u, 'title' => (string) ($g['web']['title'] ?? $u)];
+        }
+        $parts = (array) ($cand['content']['parts'] ?? []);
+        $calls = array_values(array_filter($parts, fn($p) => isset($p['functionCall'])));
+        if ($calls && $exec) {
+            $contents[] = ['role' => 'model', 'parts' => $parts]; // sent back unchanged, thought signatures included
+            $res = [];
+            foreach ($calls as $p) {
+                $fc = $p['functionCall'];
+                try { $out = (string) $exec((string) $fc['name'], (array) ($fc['args'] ?? [])); }
+                catch (\Throwable $e) { $out = 'Error: ' . $e->getMessage(); }
+                $r = ['name' => $fc['name'], 'response' => ['result' => $out]];
+                if (isset($fc['id'])) $r['id'] = $fc['id'];
+                $res[] = ['functionResponse' => $r];
+            }
+            $contents[] = ['role' => 'user', 'parts' => $res];
+            continue;
+        }
+        $text = '';
+        foreach ($parts as $p) if (isset($p['text']) && empty($p['thought'])) $text .= $p['text'];
+        $text = trim($text);
+        if ($text === '' && in_array($cand['finishReason'] ?? '', ['SAFETY', 'PROHIBITED_CONTENT', 'BLOCKLIST', 'SPII', 'RECITATION'], true)) $text = 'I can\'t help with that one. Try asking it a different way.';
+        if ($format) $text = preg_replace('/^```(?:json)?\s*|\s*```$/', '', $text);
+        return ['text' => $text !== '' ? $text : '(no answer)', 'src' => array_slice(array_values($src), 0, 6)];
+    }
+    return ['text' => 'I ran out of steps on that one. Ask me to continue.', 'src' => array_values($src)];
+}
+
