@@ -122,21 +122,36 @@
   /* ---------- prefill type from audience links ---------- */
   document.querySelectorAll('.dm-al[data-type]').forEach(function(a){a.addEventListener('click',function(){var s=document.getElementById('dmType');if(s)s.value=a.dataset.type})});
 
-  /* ---------- partner form ---------- */
+  /* ---------- partner form: one Send button, posts to the site's enquiry endpoint ---------- */
   var form=document.getElementById('dmForm');
   if(form){
-    var fs=document.getElementById('dmFs'),how='mail';
-    form.querySelectorAll('button[type=submit]').forEach(function(b){b.addEventListener('click',function(){how=b.value})});
+    var fs=document.getElementById('dmFs'),btn=document.getElementById('dmSend'),lab=btn.querySelector('.dm-sl'),busy=false;
+    function say(t,err){fs.className='dm-fs'+(err?' err':'');fs.textContent=t}
+    function reset(){btn.classList.remove('is-busy','is-done','is-thanks');lab.textContent='Send';btn.disabled=false;busy=false}
     form.addEventListener('submit',function(e){
-      e.preventDefault();
+      e.preventDefault();if(busy)return;
       var f=form.elements,bad=null;
-      [f.name,f.email].forEach(function(x){var ok=x.value.trim()&&(x.type!=='email'||/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x.value.trim()));x.setAttribute('aria-invalid',ok?'false':'true');if(!ok&&!bad)bad=x});
-      if(bad){fs.className='dm-fs err';fs.textContent=bad===f.name?'Please add your name.':'Please add a valid email so we can reply.';bad.focus();return}
-      var lines=['Partnership enquiry (Lyamii DMC)','Name: '+f.name.value.trim(),'Company or channel: '+(f.company.value.trim()||'-'),'I am a: '+f.type.value,'Country: '+(f.country.value.trim()||'-'),'Email: '+f.email.value.trim(),'',f.message.value.trim()];
-      var txt=lines.join('\n');
-      if(how==='wa'){window.open('https://wa.me/917319234506?text='+encodeURIComponent(txt),'_blank','noopener');fs.textContent='WhatsApp is opening with your message. Press send there.'}
-      else{location.href='mailto:partnership@lyamii.in?subject='+encodeURIComponent('Partnership: '+f.type.value+' - '+(f.company.value.trim()||f.name.value.trim()))+'&body='+encodeURIComponent(txt);fs.textContent='Your email app is opening with your message. Press send there.'}
-      fs.className='dm-fs';
+      [f.name,f.email].forEach(function(x){var v=x.value.trim(),ok=v&&(x.type!=='email'||/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v));x.setAttribute('aria-invalid',ok?'false':'true');if(!ok&&!bad)bad=x});
+      if(bad){say(bad===f.name?'Please add your name.':'Please add a valid email so we can reply.',true);bad.focus();return}
+      busy=true;btn.disabled=true;say('');btn.classList.add('is-busy');
+      var payload={type:'partner',page:location.pathname,name:f.name.value.trim(),company:f.company.value.trim(),partner_type:f.partner_type.value,
+        country:f.country.value.trim(),email:f.email.value.trim(),contact:f.email.value.trim(),message:f.message.value.trim(),website:f.website.value};
+      var t0=Date.now();
+      fetch('api/enquiry.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+        .then(function(r){return r.json().then(function(j){return{r:r,j:j}},function(){return{r:r,j:null}})})
+        .then(function(x){
+          var wait=Math.max(0,900-(Date.now()-t0));
+          setTimeout(function(){
+            if(x.j&&x.j.ok){
+              btn.classList.remove('is-busy');btn.classList.add('is-done');
+              if(window.lyTrack)window.lyTrack('generate_lead',{form:'partner'});
+              setTimeout(function(){btn.classList.remove('is-done');btn.classList.add('is-thanks');lab.textContent='Sent. Talk soon!';form.reset();
+                say('Thank you! Our partnerships team will reply within 24 hours.')},1400);
+              setTimeout(reset,7000);
+            }else{reset();say((x.j&&x.j.error)||'We couldn\u2019t send that just now. Please try again, or chat with us on WhatsApp.',true)}
+          },wait);
+        })
+        .catch(function(){reset();say('We couldn\u2019t send that just now. Please try again, or chat with us on WhatsApp.',true)});
     });
   }
 })();

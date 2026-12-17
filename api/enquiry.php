@@ -26,7 +26,8 @@ $labels = array(
     'notify'     => 'Notify me',
     'newsletter' => 'Newsletter signup',
     'review'     => 'Guest review (check before publishing)',
-    'contact'    => 'Contact'
+    'contact'    => 'Contact',
+    'partner'    => 'Partnership enquiry (DMC)'
 );
 $type = isset($in['type']) ? clean_line($in['type'], 30) : 'enquiry';
 if (!isset($labels[$type])) { $type = 'enquiry'; }
