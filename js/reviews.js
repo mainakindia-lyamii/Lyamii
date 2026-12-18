@@ -34,8 +34,7 @@
     var rated = R.filter(function (r) { return +r.rating > 0; });
     var avg = rated.length ? rated.reduce(function (a, r) { return a + (+r.rating || 0); }, 0) / rated.length : 0;
     var cs = {}; R.forEach(function (r) { if (r.country) { cs[r.country] = 1; } });
-    return '<div class="rv-sum">' + (rated.length ? '<b>' + avg.toFixed(1) + '</b>' + stars(avg) : "") + '<span>' + R.length + ' review' + (R.length === 1 ? "" : "s") +
-      ' from travellers in ' + Object.keys(cs).length + ' countr' + (Object.keys(cs).length === 1 ? "y" : "ies") + '</span></div>';
+    return rated.length ? '<div class="rv-sum"><b>' + avg.toFixed(1) + '</b>' + stars(avg) + '<span>Guest rating</span></div>' : "";
   }
 
   /* side-sliding strip: buttons, progress bar and a gentle auto-advance that stops when the visitor interacts */

@@ -71,7 +71,7 @@
     var avg = rated.length ? rated.reduce(function (a, r) { return a + (+r.rating || 0); }, 0) / rated.length : 0;
     var cs = {}; R.forEach(function (r) { if (r.country) { cs[r.country] = r.cc; } });
     var n = Object.keys(cs).length;
-    sum.innerHTML = (rated.length ? "<b>" + avg.toFixed(1) + "</b>" : "<b>" + R.length + "</b>") + "<div>" + (rated.length ? stars(avg) : "<strong>guest reviews</strong>") + "<small>" + (rated.length ? R.length + " review" + (R.length === 1 ? "" : "s") + (n ? " · " : "") : "") + (n ? "travellers from " + n + " countr" + (n === 1 ? "y" : "ies") : "") + "</small></div>";
+    sum.innerHTML = rated.length ? "<b>" + avg.toFixed(1) + "</b><div>" + stars(avg) + "<small>Guest rating</small></div>" : "";
     sum.hidden = false;
     if (from && n) {
       from.innerHTML = Object.keys(cs).sort().map(function (c) { return "<span><i aria-hidden=\"true\">" + flag(cs[c]) + "</i>" + esc(c) + "</span>"; }).join("");
@@ -116,7 +116,7 @@
     if (track) {
       track.innerHTML = rest.join("");
       slide.hidden = !rest.length;
-      document.getElementById("rwSlideN").textContent = rest.length ? rest.length + " more stories" : "";
+      document.getElementById("rwSlideN").textContent = rest.length ? "Keep sliding for more" : "";
       clipCheck(track);
       track.scrollLeft = 0; sync();
     }
