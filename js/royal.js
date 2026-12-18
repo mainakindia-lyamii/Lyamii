@@ -47,3 +47,19 @@
   if(!('IntersectionObserver' in window)){vis=true;raf=requestAnimationFrame(loop);return}
   new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis&&!raf){last=0;raf=requestAnimationFrame(loop)}}).observe(fig);
 })();
+
+/* Palace register: filter by region with a soft re-reveal */
+(function(){
+  var tabs=document.getElementById('rlTabs'),list=document.getElementById('rlLedger');if(!tabs||!list)return;
+  var items=[].slice.call(list.children),empty=document.getElementById('rlEmpty');
+  tabs.addEventListener('click',function(e){
+    var b=e.target.closest('button[data-r]');if(!b)return;
+    tabs.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});
+    var r=b.dataset.r,n=0;
+    items.forEach(function(li){
+      var show=r==='all'||li.dataset.r===r;li.hidden=!show;
+      if(show){li.classList.remove('in');li.style.setProperty('--d',(n%8*.045).toFixed(2)+'s');n++;void li.offsetWidth;li.classList.add('in')}
+    });
+    if(empty)empty.hidden=n>0;
+  });
+})();
