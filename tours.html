@@ -273,6 +273,7 @@ body,.top,.lmenu,.book,.blk,.pk,.ct{transition:background-color .25s,color .25s,
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="css/header.css?v=20261218c">
 <link rel="stylesheet" href="css/motion.css?v=20261215m">
+<link rel="stylesheet" href="css/tours-list.css?v=4">
 
 <script src="analytics.js" defer></script>
 <link rel="manifest" href="manifest.webmanifest">
@@ -382,17 +383,32 @@ body,.top,.lmenu,.book,.blk,.pk,.ct{transition:background-color .25s,color .25s,
 </div>
 <ul class="trh-c" id="trC"></ul>
 </header>
-<main class="wrap">
-<form class="fbar" id="fb" onsubmit="return false"><div class="frow">
-<div><label for="fq">Search</label><input id="fq" type="search" placeholder="Destination, city or tour name"></div>
-<div><label for="ft">Travel type</label><select id="ft"><option value="any">Any</option><option value="cultural">Cultural</option><option value="adventure">Adventure</option><option value="spiritual">Spiritual</option><option value="wildlife">Wildlife</option><option value="beach">Beach &amp; Islands</option><option value="honeymoon">Honeymoon</option><option value="family">Family</option></select></div>
-<div><label for="fd">Duration</label><select id="fd"><option value="any">Any duration</option><option value="s">Up to 7 days</option><option value="m">8 days</option><option value="l">9+ days</option></select></div>
-<div><label for="fb2">Budget (per person)</label><select id="fb2"><option value="any">Any budget</option><option value="u">Under €900</option><option value="m">€900 – €1,200</option><option value="h">€1,200+</option></select></div>
-<div><label for="fs">Sort by</label><select id="fs"><option value="rec">Recommended</option><option value="pl">Price: low to high</option><option value="ph">Price: high to low</option><option value="dur">Duration</option></select></div>
-</div><div class="chips" id="chips"></div></form>
-<div class="meta"><span id="cnt"></span><button type="button" id="clr">Clear filters</button></div>
+<main class="wrap tlx" id="tlx">
+<div class="fb-top" id="fbTop">
+ <label class="fb-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg><input id="fq" type="search" placeholder="Search a place, city or tour…" aria-label="Search tours" autocomplete="off"></label>
+ <div class="fb-seg" id="seg" role="group" aria-label="Region"><button type="button" data-r="All" class="on">All</button><button type="button" data-r="India">India <i id="nI"></i></button><button type="button" data-r="Asia">Asia <i id="nA"></i></button></div>
+ <button type="button" class="fb-view" id="viewT" aria-label="Switch between grid and list view" title="Grid / list"><svg class="vg" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><svg class="vl" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="4.5" rx="1.5"/><rect x="4" y="14.5" width="16" height="4.5" rx="1.5"/></svg></button>
+ <button type="button" class="fb-more" id="fbMore" aria-expanded="false" aria-controls="fb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>Filters</span><i id="nF" hidden></i></button>
+</div>
+<form class="fbar" id="fb" onsubmit="return false">
+ <div class="fb-row"><b>Travel style</b><div class="fb-styles" id="styles" role="group" aria-label="Travel style"></div></div>
+ <div class="frow">
+  <div hidden><label for="ft">Travel type</label><select id="ft"><option value="any">Any</option><option value="cultural">Cultural</option><option value="adventure">Adventure</option><option value="spiritual">Spiritual</option><option value="wildlife">Wildlife</option><option value="beach">Beach &amp; Islands</option><option value="honeymoon">Honeymoon</option><option value="family">Family</option></select></div>
+  <div><label for="fd">Duration</label><select id="fd"><option value="any">Any duration</option><option value="s">Up to 7 days</option><option value="m">8 days</option><option value="l">9+ days</option></select></div>
+  <div><label for="fb2">Budget (per person)</label><select id="fb2"><option value="any">Any budget</option><option value="u">Under €900</option><option value="m">€900 – €1,200</option><option value="h">€1,200+</option></select></div>
+  <div><label for="fs">Sort by</label><select id="fs"><option value="rec">Recommended</option><option value="pl">Price: low to high</option><option value="ph">Price: high to low</option><option value="dur">Duration</option></select></div>
+ </div>
+ <div class="fb-row"><b>Destination</b><div class="chips" id="chips"></div></div>
+</form>
+<div class="fb-active" id="active" aria-live="polite"></div>
+<div class="meta"><span id="cnt"></span><button type="button" id="clr">Clear all filters</button></div>
 <div class="tgrid" id="tg"></div>
-<p style="margin:22px 0 0;color:var(--muted);font-size:12px">All prices are indicative starting prices per person, based on two travellers sharing a double room. Prices include standard accommodation and planned land arrangements, subject to the final package inclusions. Flights, personal expenses and optional activities may be additional. All itineraries are customizable according to travel dates, accommodation preferences and traveller requirements.</p>
+<section class="tl-why" aria-labelledby="tlWhy"><h2 id="tlWhy">Why travel with Lyamii</h2><ul>
+<li><i><svg viewBox="0 0 24 24"><path d="M12 21s-7-5.2-7-11a7 7 0 0 1 14 0c0 5.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></i><b>Local experts</b><span>A team based in India who know every route personally.</span></li>
+<li><i><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11a2.1 2.1 0 0 0-3-3L5 16z"/><path d="M14 6l3 3"/></svg></i><b>Made for you</b><span>Every itinerary adjusts to your dates, pace and interests.</span></li>
+<li><i><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.4-3.1 7.7-8 9-4.9-1.3-8-4.6-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></i><b>Clear pricing</b><span>Tickets, hotels and transfers spelled out. No surprises.</span></li>
+<li><i><svg viewBox="0 0 24 24"><path d="M5 13a7 7 0 0 1 14 0"/><rect x="3.5" y="12.5" width="4" height="6" rx="1.5"/><rect x="16.5" y="12.5" width="4" height="6" rx="1.5"/><path d="M19 18.5c0 1.7-1.6 2.5-4 2.5"/></svg></i><b>24/7 support</b><span>Someone to call on the ground, any hour of the trip.</span></li></ul></section>
+<p class="tl-note">All prices are indicative starting prices per person, based on two travellers sharing a double room. Prices include standard accommodation and planned land arrangements, subject to the final package inclusions. Flights, personal expenses and optional activities may be additional. All itineraries are customizable according to travel dates, accommodation preferences and traveller requirements.</p>
 <div class="cta2"><div><h3>Can’t find your perfect trip?</h3><p>Tell us your dates, interests and budget and we’ll design it for you.</p></div><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn green" type="button" data-enq>Plan my trip</button><a class="btn wa2" href="https://wa.me/917319234506" target="_blank" rel="noopener">✆ Chat on WhatsApp</a></div></div>
 </main>
 
@@ -484,28 +500,80 @@ const T=[["Golden Triangle","India","Delhi → Agra → Jaipur","5 Nights / 6 Da
 ["Laos: Luang Prabang &amp; the Mekong","Laos","Luang Prabang → Kuang Si Falls → Vientiane","6 Nights / 7 Days",7,0,0,"spiritual","Slow &amp; Spiritual","#d9a24a","#6b3a2a","laos.html","",""],
 ["UAE: Dubai &amp; Abu Dhabi","UAE","Dubai → Desert → Abu Dhabi","5 Nights / 6 Days",6,0,0,"city","Modern Arabia","#e0a45a","#2a3f5a","uae.html","",""],
 ["Malaysia &amp; Singapore: Cities, Hills &amp; Coast","Malaysia &amp; Singapore","Kuala Lumpur → Cameron Highlands → Penang → Singapore","7 Nights / 8 Days",8,0,0,"cultural","Two-Country Trip","#3fb68c","#1f3d5a","malaysia-singapore.html","",""]];
-const cs=["All",...new Set(T.map(x=>x[1]))];let cc="All";
-const fq=$("#fq"),ft=$("#ft"),fd=$("#fd"),fb=$("#fb2"),fs=$("#fs"),tg=$("#tg"),ch=$("#chips");
+const cs=["All",...new Set(T.map(x=>x[1]))];
+let cc="All",sv=false;                       /* cc: All | India | Asia | one country */
+const fq=$("#fq"),ft=$("#ft"),fd=$("#fd"),fb=$("#fb2"),fs=$("#fs"),tg=$("#tg"),ch=$("#chips"),seg=$("#seg"),sty=$("#styles"),act=$("#active");
 const eur=n=>"€"+n.toLocaleString("en-US");
-function chips(){ch.innerHTML=cs.map(c=>'<button type="button" class="chip'+(c===cc?" on":"")+'" data-c="'+c+'">'+c+'</button>').join("")}
-const tcard=x=>'<a class="tc'+(x[13]?' ph '+x[13]:'')+'" href="'+(x[11]||"#")+'"'+(x[11]?"":' data-tour="'+x[0]+'"')+(x[13]?'':' style="background:linear-gradient(160deg,'+x[9]+','+x[10]+')"')+'>'+(x[8]?'<span class="tag">'+x[8]+'</span>':"")+'<h3>'+x[0]+'</h3><div class="rt">'+x[2]+'</div><small>'+x[3]+'</small><div class="pf">'+(x[5]?'<span>From <b>'+(x[12]||eur(x[5]))+'</b>':'<span><b>Price on request</b>')+(x[6]?'<s>'+eur(x[6])+'</s>':"")+'</span><span class="vb">'+(x[11]?"View tour →":"Enquire →")+'</span></div></a>';
+const FLAG={"India":"🇮🇳","Nepal":"🇳🇵","Bhutan":"🇧🇹","Sri Lanka":"🇱🇰","Japan":"🇯🇵","Thailand":"🇹🇭","South Korea":"🇰🇷","Indonesia":"🇮🇩","Vietnam":"🇻🇳","Philippines":"🇵🇭","Kazakhstan":"🇰🇿","Uzbekistan":"🇺🇿","Mongolia":"🇲🇳","Laos":"🇱🇦","UAE":"🇦🇪","Malaysia &amp; Singapore":"🇲🇾"};
+const STY={cultural:["🏛️","Cultural"],adventure:["🧗","Adventure"],spiritual:["🕉️","Spiritual"],wildlife:["🐅","Wildlife"],beach:["🏝️","Beach &amp; Islands"],honeymoon:["💞","Honeymoon"],family:["👨‍👩‍👧","Family"]};
+const DUR={s:"Up to 7 days",m:"8 days",l:"9+ days"},BUD={u:"Under €900",m:"€900 – €1,200",h:"€1,200+"};
+let fav=new Set();try{fav=new Set(JSON.parse(localStorage.getItem("lyamii-saved")||"[]"))}catch(e){}
+const saveFav=()=>{try{localStorage.setItem("lyamii-saved",JSON.stringify([...fav]))}catch(e){}};
+const nI=T.filter(x=>x[1]==="India").length,nA=T.length-nI;$("#nI").textContent=nI;$("#nA").textContent=nA;
+const tl=document.querySelector(".top");document.documentElement.style.setProperty("--tl-top",((tl?tl.offsetHeight:62)+6)+"px");
+let view="grid";try{view=localStorage.getItem("lyamii-tview")||"grid"}catch(e){}
+function setView(v){view=v;tg.classList.toggle("list",v==="list");$("#viewT").classList.toggle("list",v==="list");try{localStorage.setItem("lyamii-tview",v)}catch(e){}}
+$("#viewT").addEventListener("click",()=>setView(view==="list"?"grid":"list"));setView(view);
+function region(){return cc==="All"?"All":cc==="India"?"India":"Asia"}
+function chips(){
+ const list=cc==="India"?["India"]:cs.filter(c=>c!=="All"&&c!=="India");
+ ch.innerHTML='<button type="button" class="chip'+(cc==="All"||cc==="Asia"?" on":"")+'" data-c="'+(region()==="India"?"India":region()==="All"?"All":"Asia")+'">All'+(region()==="India"?" India":region()==="Asia"?" Asia":" destinations")+'</button>'+list.filter(c=>cc!=="India").map(c=>'<button type="button" class="chip'+(c===cc?" on":"")+'" data-c="'+c+'">'+(FLAG[c]||"")+" "+c+'</button>').join("");
+ seg.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.r===region()));
+}
+function styles(){
+ const cnt={};T.forEach(x=>{cnt[x[7]]=(cnt[x[7]]||0)+1});
+ sty.innerHTML='<button type="button" class="'+(ft.value==="any"?"on":"")+'" data-t="any">✨ All styles</button>'+Object.keys(STY).filter(k=>cnt[k]).map(k=>'<button type="button" class="'+(ft.value===k?"on":"")+'" data-t="'+k+'">'+STY[k][0]+" "+STY[k][1]+" <em>"+cnt[k]+"</em></button>").join("")+'<button type="button" class="hs'+(sv?" on":"")+'" data-t="saved">♥ Saved'+(fav.size?" <em>"+fav.size+"</em>":"")+"</button>";
+}
+const HEART='<svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg>';
+const tcard=x=>'<a class="tc'+(x[13]?' ph '+x[13]:'')+'" href="'+(x[11]||"#")+'"'+(x[11]?"":' data-tour="'+x[0]+'"')+(x[13]?'':' style="background:linear-gradient(160deg,'+x[9]+','+x[10]+')"')+'>'+(x[8]?'<span class="tag">'+x[8]+'</span>':"")+'<span class="hrt'+(fav.has(x[11])?" on":"")+'" role="button" tabindex="0" aria-pressed="'+fav.has(x[11])+'" aria-label="Save '+x[0].replace(/&amp;/g,"&")+'" data-f="'+x[11]+'">'+HEART+'</span><h3>'+x[0]+'</h3><div class="rt">'+x[2]+'</div><small>'+x[3]+'</small><div class="pf">'+(x[5]?'<span>From <b>'+(x[12]||eur(x[5]))+'</b>':'<span><b>Price on request</b>')+(x[6]?'<s>'+eur(x[6])+'</s>':"")+'</span><span class="vb">'+(x[11]?"View tour →":"Enquire →")+'</span></div></a>';
+function head(n,t,p,c){return '<div class="tg-h"><span class="n">'+n+'</span><div><h2>'+t+'</h2><p>'+p+'</p></div><em>'+c+(c===1?" tour":" tours")+'</em></div>'}
+function tags(){
+ const t=[];const q=fq.value.trim();
+ if(q)t.push(["q",'“'+q.replace(/</g,"&lt;")+'”']);
+ if(cc!=="All")t.push(["c",(FLAG[cc]||"")+" "+cc]);
+ if(ft.value!=="any")t.push(["ft",STY[ft.value][1]]);
+ if(fd.value!=="any")t.push(["fd",DUR[fd.value]]);
+ if(fb.value!=="any")t.push(["fb",BUD[fb.value]]);
+ if(sv)t.push(["sv","♥ Saved"]);
+ act.innerHTML=t.map(x=>'<button type="button" data-x="'+x[0]+'">'+x[1]+"</button>").join("");
+ const n=t.length-(cc!=="All"&&0?0:0);$("#clr").hidden=!t.length;
+ const f=$("#nF");f.hidden=![fd.value,fb.value,ft.value].some(v=>v!=="any");f.textContent=[fd.value,fb.value,ft.value].filter(v=>v!=="any").length;
+}
 function show(){
  const q=fq.value.trim().toLowerCase();
- let a=T.filter(x=>{const hay=(x[0]+" "+x[1]+" "+x[2]+" "+x[7]).toLowerCase();
+ let a=T.filter(x=>{const hay=(x[0]+" "+x[1]+" "+x[2]+" "+x[7]).toLowerCase().replace(/&amp;/g,"&");
   if(q&&!q.split(/\s+/).every(w=>hay.includes(w)))return false;
-  if(cc!=="All"&&x[1]!==cc)return false;
+  if(cc==="Asia"){if(x[1]==="India")return false}else if(cc!=="All"&&x[1]!==cc)return false;
+  if(sv&&!fav.has(x[11]))return false;
   if(ft.value!=="any"&&x[7]!==ft.value)return false;
   if(fd.value==="s"&&x[4]>7)return false;if(fd.value==="m"&&x[4]!==8)return false;if(fd.value==="l"&&x[4]<9)return false;
   if(fb.value!=="any"&&!x[5])return false;if(fb.value==="u"&&x[5]>=900)return false;if(fb.value==="m"&&(x[5]<900||x[5]>1200))return false;if(fb.value==="h"&&x[5]<1200)return false;
   return true});
  if(fs.value==="pl")a.sort((x,y)=>(x[5]||1e9)-(y[5]||1e9));if(fs.value==="ph")a.sort((x,y)=>y[5]-x[5]);if(fs.value==="dur")a.sort((x,y)=>x[4]-y[4]);
- $("#cnt").textContent=a.length+(a.length===1?" tour":" tours")+" found";
- tg.innerHTML=a.length?a.map(tcard).join(""):'<div class="none">No tours match your filters. <a href="#" data-enq>Tell us what you’re after</a> and we’ll build it, or clear the filters.</div>'}
-function reset(){fq.value="";ft.value=fd.value=fb.value="any";fs.value="rec";cc="All";chips();show()}
-ch.addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(b){cc=b.dataset.c;chips();show()}});
-[fq,ft,fd,fb,fs].forEach(el=>el.addEventListener("input",show));$("#clr").addEventListener("click",reset);
+ const c=$("#cnt");c.innerHTML='<b>'+a.length+'</b> '+(a.length===1?"tour":"tours")+' found';
+ const plain=cc==="All"&&!q&&!sv&&ft.value==="any"&&fd.value==="any"&&fb.value==="any"&&fs.value==="rec";
+ let out="";
+ if(!a.length){out=sv&&!fav.size?'<div class="none">You haven’t saved any tours yet. Tap the ♥ on a tour to keep it here.</div>':'<div class="none">No tours match your filters. <a href="#" data-enq>Tell us what you’re after</a> and we’ll build it, or clear the filters.</div>'}
+ else if(plain){const I=a.filter(x=>x[1]==="India"),A=a.filter(x=>x[1]!=="India");
+  out=head("01","Across India","Heritage, wildlife, mountains, coast and kitchens, from the Himalaya to the backwaters.",I.length)+I.map(tcard).join("")+(A.length?head("02","Beyond India, across Asia","Neighbouring kingdoms, Silk Road cities and island escapes, planned by the same team.",A.length)+A.map(tcard).join(""):"")}
+ else out=a.map(tcard).join("");
+ tg.innerHTML=out;
+ [...tg.querySelectorAll("a.tc")].forEach((el,i)=>el.style.setProperty("--i",Math.min(i,14)));
+ tg.classList.remove("tl-go");void tg.offsetWidth;tg.classList.add("tl-go");
+ tags();styles();chips();
+}
+function reset(){fq.value="";ft.value=fd.value=fb.value="any";fs.value="rec";cc="All";sv=false;show()}
+ch.addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(b){cc=b.dataset.c;show()}});
+seg.addEventListener("click",e=>{const b=e.target.closest("[data-r]");if(b){cc=b.dataset.r;show()}});
+sty.addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b)return;if(b.dataset.t==="saved"){sv=!sv}else{ft.value=b.dataset.t}show()});
+act.addEventListener("click",e=>{const b=e.target.closest("[data-x]");if(!b)return;({q(){fq.value=""},c(){cc="All"},ft(){ft.value="any"},fd(){fd.value="any"},fb(){fb.value="any"},sv(){sv=false}})[b.dataset.x]();show()});
+function heart(e){const h=e.target.closest(".hrt");if(!h)return false;e.preventDefault();e.stopPropagation();const k=h.dataset.f;if(fav.has(k))fav.delete(k);else fav.add(k);saveFav();h.classList.toggle("on",fav.has(k));h.setAttribute("aria-pressed",fav.has(k));h.classList.remove("pop");void h.offsetWidth;h.classList.add("pop");styles();if(sv)setTimeout(show,250);return true}
+tg.addEventListener("click",e=>{heart(e)},true);
+tg.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("hrt")){heart(e)}},true);
+$("#fbMore").addEventListener("click",()=>{const o=$("#fb").classList.toggle("open");$("#fbMore").setAttribute("aria-expanded",o)});
+[fq,fd,fb,fs].forEach(el=>el.addEventListener("input",show));$("#clr").addEventListener("click",reset);
 const hh=decodeURIComponent(location.hash.slice(1)).toLowerCase(),m=cs.find(c=>c.toLowerCase()===hh);if(m)cc=m;
-chips();show();if(cs.length<3)ch.style.display="none";
+show();if(cs.length<3)ch.style.display="none";
 
 (function(){const r=document.documentElement,K="lyamii-theme",tb=document.getElementById("tb"),tm=document.getElementById("tm"),tl=document.getElementById("tl");
 function mark(t){if(tl)tl.textContent=t.charAt(0).toUpperCase()+t.slice(1);tm.querySelectorAll("[data-theme]").forEach(b=>b.classList.toggle("on",b.dataset.theme===t))}
