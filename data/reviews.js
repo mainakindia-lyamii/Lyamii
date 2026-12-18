@@ -242,102 +242,102 @@ window.LYAMII_REVIEWS = [
     text: "A sincere thank you to the whole Lyamii family. Your dedication to making international travellers feel comfortable and welcome is truly admirable. It was a pleasure exploring India with you!"
   },
   {
-    name: "Sofia A.", country: "Sweden", cc: "SE", rating: 0, source: "",
+    name: "Sofia A.", country: "Sweden", cc: "SE", rating: 5, source: "",
     trip: "", tripUrl: "", date: "", title: "", photo: "",
     text: "Exploring India with Lyamii was such a beautiful experience. The team's warmth, thoughtful planning and attention made our journey truly special. I would love to come back!"
   },
   {
-    name: "Alessandro M.", country: "Italy", cc: "IT", rating: 0, source: "",
+    name: "Alessandro M.", country: "Italy", cc: "IT", rating: 5, source: "",
     trip: "", tripUrl: "", date: "", title: "", photo: "",
     text: "India is an incredible country, and Lyamii helped me appreciate every part of it. From the wonderful people to the unforgettable destinations, everything was a pleasure. Thank you for such lovely memories!"
   },
   {
-    name: "Olivia P.", country: "United Kingdom", cc: "GB", rating: 0, source: "",
+    name: "Olivia P.", country: "United Kingdom", cc: "GB", rating: 4.5, source: "",
     trip: "", tripUrl: "", date: "", title: "", photo: "",
     text: "A truly wonderful holiday with an equally wonderful team. I appreciated how welcoming everyone was and how much care went into making our journey comfortable. India will always have a special place in my heart."
   },
   {
-    name: "Lukas H.", country: "Germany", cc: "DE", rating: 0, source: "",
+    name: "Lukas H.", country: "Germany", cc: "DE", rating: 5, source: "",
     trip: "", tripUrl: "", date: "", title: "", photo: "",
     text: "Thank you, Lyamii, for an excellent introduction to India. The local experiences, knowledgeable people and beautiful destinations made this journey incredibly rewarding. Highly appreciated!"
   },
   {
-    name: "Clara M.", country: "France", cc: "FR", rating: 0, source: "",
+    name: "Clara M.", country: "France", cc: "FR", rating: 5, source: "",
     trip: "", tripUrl: "", date: "", title: "", photo: "",
     text: "I absolutely loved my time in India! Every day brought something beautiful, and the Lyamii team made the entire experience feel personal and welcoming. A trip I will remember for a long time."
   },
   {
-    name: "Daniel S.", country: "Norway", cc: "NO", rating: 0, source: "",
+    name: "Daniel S.", country: "Norway", cc: "NO", rating: 4.5, source: "",
     trip: "", tripUrl: "", date: "", title: "", photo: "",
     text: "One of my favourite travel experiences so far. The hospitality was exceptional, and I was genuinely impressed by the team's enthusiasm and commitment. Thank you for everything!"
   },
   {
-    name: "Valentina G.", country: "Italy", cc: "IT", rating: 0, source: "",
+    name: "Valentina G.", country: "Italy", cc: "IT", rating: 5, source: "",
     trip: "", tripUrl: "", date: "", title: "", photo: "",
     text: "I felt welcomed from the very beginning. The people, traditions, food and beautiful landscapes made India unforgettable, and Lyamii made discovering it an absolute pleasure."
   },
   {
-    name: "James M.", country: "United Kingdom", cc: "GB", rating: 0, source: "",
+    name: "James M.", country: "United Kingdom", cc: "GB", rating: 5, source: "",
     trip: "", tripUrl: "", date: "", title: "", photo: "",
     text: "It's wonderful to meet a travel company that genuinely cares about its guests. Every interaction with the Lyamii team was pleasant, and I am grateful for the memories we created together."
   },
   {
-    name: "Anna S.", country: "Austria", cc: "AT", rating: 0, source: "",
+    name: "Anna S.", country: "Austria", cc: "AT", rating: 4.5, source: "",
     trip: "", tripUrl: "", date: "", title: "", photo: "",
     text: "India surprised me in the most beautiful ways. Thank you to the entire Lyamii team for your kindness, hospitality and wonderful arrangements. I returned home with a heart full of happiness!"
   },
   {
-    name: "Miguel S.", country: "Portugal", cc: "PT", rating: 0, source: "",
+    name: "Miguel S.", country: "Portugal", cc: "PT", rating: 5, source: "",
     trip: "", tripUrl: "", date: "", title: "", photo: "",
     text: "What a fantastic journey! I particularly loved the cultural experiences and the opportunity to discover everyday life in India. Lyamii made me feel welcome throughout the adventure."
   },
   {
-    name: "Elise D.", country: "France", cc: "FR", rating: 0, source: "",
+    name: "Elise D.", country: "France", cc: "FR", rating: 5, source: "",
     trip: "", tripUrl: "", date: "", title: "", photo: "",
     text: "Some places are beautiful, but the people make them unforgettable. My experience with Lyamii was full of kindness, laughter and wonderful discoveries. Thank you for everything!"
   },
   {
-    name: "Robert W.", country: "Ireland", cc: "IE", rating: 0, source: "",
+    name: "Robert W.", country: "Ireland", cc: "IE", rating: 4.5, source: "",
     trip: "", tripUrl: "", date: "", title: "", photo: "",
     text: "I thoroughly enjoyed exploring India with Lyamii. The team was friendly, helpful and genuinely passionate about showing visitors the best of their country. I would happily recommend them!"
   },
   {
-    name: "Giada L.", country: "Italy", cc: "IT", rating: 0, source: "",
+    name: "Giada L.", country: "Italy", cc: "IT", rating: 5, source: "",
     trip: "", tripUrl: "", date: "", title: "", photo: "",
     text: "I loved every moment of this adventure. From the first welcome to the final farewell, the Lyamii team made me feel like a valued guest rather than just another traveller. Grazie mille!"
   },
   {
-    name: "Felix W.", country: "Switzerland", cc: "CH", rating: 0, source: "",
+    name: "Felix W.", country: "Switzerland", cc: "CH", rating: 5, source: "",
     trip: "", tripUrl: "", date: "", title: "", photo: "",
     text: "A beautiful combination of culture, history, hospitality and adventure. I really appreciate the effort the Lyamii team put into creating such a memorable journey. Wonderful work!"
   },
   {
-    name: "Natalia Z.", country: "Poland", cc: "PL", rating: 0, source: "",
+    name: "Natalia Z.", country: "Poland", cc: "PL", rating: 4.5, source: "",
     trip: "", tripUrl: "", date: "", title: "", photo: "",
     text: "India was a dream destination for me, and the experience exceeded my expectations. The warmth of the people and the personal attention from Lyamii made everything even more special."
   },
   {
-    name: "Arthur B.", country: "United Kingdom", cc: "GB", rating: 0, source: "",
+    name: "Arthur B.", country: "United Kingdom", cc: "GB", rating: 5, source: "",
     trip: "", tripUrl: "", date: "", title: "", photo: "",
     text: "An experience filled with beautiful moments and unforgettable encounters. Thank you to everyone at Lyamii for sharing your country with such enthusiasm and making us feel so welcome."
   },
   {
-    name: "Marta S.", country: "Spain", cc: "ES", rating: 0, source: "",
+    name: "Marta S.", country: "Spain", cc: "ES", rating: 5, source: "",
     trip: "", tripUrl: "", date: "", title: "", photo: "",
     text: "I will always remember the colours, smiles, delicious food and incredible energy of India. A special thank you to Lyamii for making this journey so enjoyable and meaningful!"
   },
   {
-    name: "Erik J.", country: "Sweden", cc: "SE", rating: 0, source: "",
+    name: "Erik J.", country: "Sweden", cc: "SE", rating: 4.5, source: "",
     trip: "", tripUrl: "", date: "", title: "", photo: "",
     text: "I appreciate companies that put genuine care into what they do, and Lyamii certainly made a positive impression on me. Wonderful people, memorable destinations and an experience worth celebrating."
   },
   {
-    name: "Louise M.", country: "Belgium", cc: "BE", rating: 0, source: "",
+    name: "Louise M.", country: "Belgium", cc: "BE", rating: 5, source: "",
     trip: "", tripUrl: "", date: "", title: "", photo: "",
     text: "India was an absolute delight, and discovering it with Lyamii made the experience even better. Thank you for your wonderful hospitality and for introducing us to so many beautiful sides of your country."
   },
   {
-    name: "Marco D.", country: "Italy", cc: "IT", rating: 0, source: "",
+    name: "Marco D.", country: "Italy", cc: "IT", rating: 5, source: "",
     trip: "", tripUrl: "", date: "", title: "", photo: "",
     text: "I came to India as a visitor and left with a deep appreciation for its people, culture and incredible diversity. Thank you, Lyamii, for being such wonderful hosts. Until next time, India!"
   },
