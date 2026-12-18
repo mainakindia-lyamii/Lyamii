@@ -10,7 +10,7 @@ window.LYAMII_COMICS=[
 {id:"ganesha",title:"Ganesha",cat:"Mythology",lang:"English",pages:10,date:"2026-12-08",cover:"images/comic-ganesha.jpg",pdf:"comics/ganesha.pdf"},
 {id:"vishnu",title:"Dashavatara: The Ten Incarnations of Vishnu",cat:"Mythology",lang:"English",pages:12,date:"2026-12-07",cover:"images/comic-vishnu.jpg",pdf:"comics/vishnu.pdf"},
 {id:"diwali",title:"The Story of Diwali",cat:"Culture & Festivals",lang:"English",pages:11,date:"2026-12-06",cover:"images/comic-diwali.jpg",pdf:"comics/diwali.pdf"},
-{id:"mahabharata",title:"Mahabharata",cat:"Mythology",lang:"English",pages:0,date:"2026-12-15",cover:"images/comic-mahabharata.jpg",pdf:"https://storage.googleapis.com/hostinger-agents-public-assets-prod/assets/cc0ec2d6-3fde-4faf-ba79-d92de0c67285.pdf"},
-{id:"festivals-of-india",title:"Festivals of India",cat:"Culture & Festivals",lang:"English",pages:0,date:"2026-12-15",cover:"images/comic-festivals-of-india.jpg",pdf:"https://storage.googleapis.com/hostinger-agents-public-assets-prod/assets/1522d5d7-a5c6-4f64-980a-1ba901b025e6.pdf"},
+{id:"mahabharata",title:"Mahabharata",cat:"Mythology",lang:"English",pages:21,date:"2026-12-15",cover:"images/comic-mahabharata.jpg",pdf:"comics/mahabharata.pdf"},
+{id:"festivals-of-india",title:"Festivals of India",cat:"Culture & Festivals",lang:"English",pages:13,date:"2026-12-15",cover:"images/comic-festivals-of-india.jpg",pdf:"comics/festivals-of-india.pdf"},
 {id:"kashi",title:"The Birth of Kashi",cat:"Mythology",lang:"English",pages:3,date:"2026-12-05",cover:"images/comic-kashi.jpg",pdf:"comics/kashi.pdf"}
 ];

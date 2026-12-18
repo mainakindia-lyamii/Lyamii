@@ -195,7 +195,7 @@
     W = Math.max(280, Math.round(r.width)); H = Math.max(300, Math.round(r.height));
     canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
     canvas.style.width = W + "px"; canvas.style.height = H + "px";
-    scaleBase = Math.min(W / 34, H / 31);
+    scaleBase = Math.min(W / (W < 620 ? 28 : 34), H / 31);
     dirty = true;
   }
 
@@ -352,7 +352,16 @@
   function showIntro() {
     panel.innerHTML = '<div class="im-intro"><span class="im-eyebrow">Interactive map</span><h3>Discover India, place by place</h3><p>Drag the map to turn it, scroll or pinch to zoom, and tap a glowing pin to see what makes each place special.</p>' +
       '<ul class="im-legend">' + Object.keys(CATS).map(function (k) { return '<li style="--pc:' + CATS[k].color + '"><i></i>' + CATS[k].name + '</li>'; }).join("") + '</ul>' +
-      '<div class="im-actions"><button type="button" class="btn green sm" data-act="tour">▶ Take the guided tour</button><button type="button" class="btn ghost sm im-ghost" data-act="random">Surprise me</button></div></div>';
+      '<div class="im-actions"><button type="button" class="btn green sm" data-act="tour">▶ Take the guided tour</button><button type="button" class="btn ghost sm im-ghost" data-act="random">Surprise me</button></div>' +
+      '<p class="im-picks-h">Start with an icon</p><div class="im-picks">' + LM.filter(function (l) { return l.img; }).slice(0, 6).map(function (l) {
+        return '<button type="button" class="im-pick" data-act="go" data-id="' + l.id + '" style="--pc:' + CATS[l.cat].color + '"><span class="im-pick-img" style="background-image:url(' + l.img + ')"></span><b>' + esc(l.name) + '</b></button>';
+      }).join("") + '</div></div>';
+  }
+  function buildStats() {
+    var el = document.getElementById("im-stats"); if (!el) { return; }
+    var st = {}, tr = {}; LM.forEach(function (l) { st[l.state] = 1; (l.tours || []).forEach(function (t) { tr[t] = 1; }); });
+    el.innerHTML = [[LM.length, "places to discover"], [Object.keys(st).length, "states and territories"], [Object.keys(CATS).length, "travel themes"], [Object.keys(tr).length, "Lyamii journeys"]]
+      .map(function (x) { return '<li><b>' + x[0] + '</b><span>' + x[1] + '</span></li>'; }).join("");
   }
   function showPanel(l) {
     var tours = (l.tours || []).map(function (t) { var x = TL[t]; return x ? '<a class="im-tour" href="' + x[1] + '">' + esc(x[0]) + ' →</a>' : ''; }).join("");
@@ -465,6 +474,7 @@
     var a = b.getAttribute("data-act");
     if (a === "next") { stopTour(); step(1); } else if (a === "prev") { stopTour(); step(-1); } else if (a === "close") { stopTour(); deselect(); }
     else if (a === "random") { stopTour(); var list = visibleList(); select(list[Math.floor(Math.random() * list.length)].id); }
+    else if (a === "go") { stopTour(); select(b.getAttribute("data-id")); }
     else if (a === "tour") { if (tourT) { stopTour(); } else { startTour(); b.textContent = "■ Stop the tour"; } }
   });
 
@@ -480,7 +490,7 @@
   var started = false;
   function start() {
     if (started) { return; } started = true;
-    buildTerrain(); buildPolys(); buildChips(); buildList(); showIntro(); resize();
+    buildTerrain(); buildPolys(); buildChips(); buildList(); buildStats(); showIntro(); resize();
     if (window.ResizeObserver) { new ResizeObserver(resize).observe(stage); } else { window.addEventListener("resize", resize); }
     stage.classList.add("ready"); requestAnimationFrame(frame);
   }

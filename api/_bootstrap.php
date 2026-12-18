@@ -2,7 +2,16 @@
 // Shared helpers for the Lyamii API. Not meant to be opened directly.
 if (!defined('LYAMII')) { http_response_code(403); exit; }
 
-$LYAMII_CONFIG = require __DIR__ . '/../private/config.php';
+// Settings live in private/config.php. If that file is missing, the site still works
+// with these safe defaults, so enquiries keep reaching namaste@lyamii.in.
+$LYAMII_DEFAULTS = array(
+    'site_url'  => 'https://lyamii.in',
+    'mail_to'   => 'namaste@lyamii.in',
+    'mail_from' => 'namaste@lyamii.in'
+);
+$LYAMII_CONFIG_FILE = __DIR__ . '/../private/config.php';
+$LYAMII_CONFIG = is_file($LYAMII_CONFIG_FILE) ? require $LYAMII_CONFIG_FILE : array();
+$LYAMII_CONFIG = array_merge($LYAMII_DEFAULTS, is_array($LYAMII_CONFIG) ? $LYAMII_CONFIG : array());
 
 function cfg($key, $default = null) {
     global $LYAMII_CONFIG;
