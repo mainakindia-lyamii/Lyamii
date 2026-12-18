@@ -23,7 +23,7 @@
     return ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+m[2] - 1] + " " + m[1];
   }
   function card(r) {
-    var av = r.photo ? '<img src="' + esc(r.photo) + '" alt="" decoding="async" width="56" height="56">' : '<span>' + esc(initials(r.name)) + '</span>';
+    var av = r.photo ? '<img src="' + esc(r.photo) + '" alt="" decoding="async" width="56" height="56">' : '<svg class="av-ph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8.6" r="4.3"/><path d="M3.4 21.2c.5-4.7 4.2-7.2 8.6-7.2s8.1 2.5 8.6 7.2z"/></svg>';
     var trip = r.trip ? (r.tripUrl ? '<a href="' + esc(r.tripUrl) + '">' + esc(r.trip) + '</a>' : esc(r.trip)) : "";
     return '<article class="rv-card">' + (SAMPLE ? '<span class="rv-sample">Sample</span>' : "") + '<header class="rv-who"><div class="rv-av">' + av + '</div><div><b>' + esc(r.name) + '</b>' +
       '<small>' + (flag(r.cc) ? '<span class="rv-flag" aria-hidden="true">' + flag(r.cc) + '</span> ' : "") + esc(r.country || "") + '</small></div></header>' +

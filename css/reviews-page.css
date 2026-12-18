@@ -229,3 +229,6 @@ a.rw-trip:hover{text-decoration:underline}
 @media (max-width:980px){.rx-track{grid-auto-columns:calc((100% - 24px)/2)}}
 @media (max-width:620px){.rx{padding:24px 22px 20px;border-radius:22px}.rx-track{grid-auto-columns:86%;gap:16px}.rx-nav button{width:44px;height:44px}}
 @media (prefers-reduced-motion:reduce){.rx{animation:none;transition:none}}
+
+/* default guest avatar (no photo) */
+.av-ph{width:62%;height:62%;fill:currentColor;opacity:.9;display:block}
