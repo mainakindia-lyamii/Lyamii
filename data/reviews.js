@@ -218,27 +218,27 @@ window.LYAMII_REVIEWS = [
   },
   {
     name: "Thomas W.", country: "United Kingdom", cc: "GB", rating: 4, source: "WhatsApp",
-    trip: "", tripUrl: "", date: "", title: "", photo: "",
+    trip: "", tripUrl: "", date: "", title: "", photo: "images/reviews/thomas-w.jpg",
     text: "A huge appreciation to the entire team for their dedication. It was lovely to experience such genuine Indian hospitality. I wish you all the very best for the future!"
   },
   {
     name: "Léa B.", country: "France", cc: "FR", rating: 5, source: "WhatsApp",
-    trip: "", tripUrl: "", date: "", title: "", photo: "",
+    trip: "", tripUrl: "", date: "", title: "", photo: "images/reviews/lea-b.jpg",
     text: "Thank you for allowing us to experience India in such a beautiful and welcoming way. Your kindness made a difference throughout our journey. I will remember this trip with great affection."
   },
   {
     name: "David F.", country: "Germany", cc: "DE", rating: 4.5, source: "WhatsApp",
-    trip: "", tripUrl: "", date: "", title: "", photo: "",
+    trip: "", tripUrl: "", date: "", title: "", photo: "images/reviews/david-f.jpg",
     text: "Really appreciate the hard work behind our journey. Everything came together beautifully, and the people we met along the way made the experience even more rewarding. Thank you, Lyamii!"
   },
   {
     name: "Isabel C.", country: "Portugal", cc: "PT", rating: 5, source: "WhatsApp",
-    trip: "", tripUrl: "", date: "", title: "", photo: "",
+    trip: "", tripUrl: "", date: "", title: "", photo: "images/reviews/isabel-c.jpg",
     text: "India will always have a special place in my heart. Thank you, Lyamii, for your beautiful hospitality, thoughtful arrangements and the wonderful memories you helped create."
   },
   {
     name: "Henrik A.", country: "Denmark", cc: "DK", rating: 4, source: "WhatsApp",
-    trip: "", tripUrl: "", date: "", title: "", photo: "",
+    trip: "", tripUrl: "", date: "", title: "", photo: "images/reviews/henrik-a.jpg",
     text: "A sincere thank you to the whole Lyamii family. Your dedication to making international travellers feel comfortable and welcome is truly admirable. It was a pleasure exploring India with you!"
   },
   {
