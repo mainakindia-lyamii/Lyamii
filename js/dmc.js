@@ -18,9 +18,9 @@
   if(svg){
     var C=280,COL=['#2ec4b6','#f4a523','#ff4f8b'],DOT=[3.8,3.4,3];
     var RINGS=[
-      {r:118,v:.05,label:'Travel agencies',names:['London','Paris','Milan','Berlin','New York','Dubai','Singapore','Sydney','Toronto','São Paulo','Tokyo','Johannesburg']},
-      {r:188,v:-.034,label:'Overseas agents',names:['Madrid','Amsterdam','Zurich','Rome','Vienna','Chicago','Los Angeles','Mexico City','Buenos Aires','Doha','Abu Dhabi','Istanbul','Moscow','Cairo','Nairobi','Hong Kong','Bangkok','Seoul','Melbourne','Auckland','Dublin','Brussels']},
-      {r:262,v:.022,label:'Travel creators',names:['Lisbon','Stockholm','Copenhagen','Oslo','Helsinki','Prague','Warsaw','Budapest','Athens','Barcelona','San Francisco','Miami','Vancouver','Houston','Boston','Lima','Bogotá','Santiago','Rio de Janeiro','Tel Aviv','Riyadh','Casablanca','Lagos','Cape Town','Shanghai','Beijing','Osaka','Taipei','Kuala Lumpur','Jakarta','Manila','Ho Chi Minh City']}];
+      {r:118,v:.15,label:'Travel agencies',names:['London','Paris','Milan','Berlin','New York','Dubai','Singapore','Sydney','Toronto','São Paulo','Tokyo','Johannesburg']},
+      {r:188,v:-.1,label:'Overseas agents',names:['Madrid','Amsterdam','Zurich','Rome','Vienna','Chicago','Los Angeles','Mexico City','Buenos Aires','Doha','Abu Dhabi','Istanbul','Moscow','Cairo','Nairobi','Hong Kong','Bangkok','Seoul','Melbourne','Auckland','Dublin','Brussels']},
+      {r:262,v:.06,label:'Travel creators',names:['Lisbon','Stockholm','Copenhagen','Oslo','Helsinki','Prague','Warsaw','Budapest','Athens','Barcelona','San Francisco','Miami','Vancouver','Houston','Boston','Lima','Bogotá','Santiago','Rio de Janeiro','Tel Aviv','Riyadh','Casablanca','Lagos','Cape Town','Shanghai','Beijing','Osaka','Taipei','Kuala Lumpur','Jakarta','Manila','Ho Chi Minh City']}];
     var gS=document.getElementById('dmSpokes'),gP=document.getElementById('dmPulses'),gN=document.getElementById('dmNodes');
     var core=svg.querySelector('.dm-core'),cap=document.getElementById('dmCap'),capDef=cap?cap.textContent:'';
     var nodes=[],k=0;

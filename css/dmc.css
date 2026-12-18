@@ -17,9 +17,10 @@
 .dmh-art{position:relative}
 .dm-net{display:block;width:100%;max-width:600px;margin:0 auto;overflow:visible}
 .dm-globe ellipse,.dm-globe circle{stroke:rgba(140,220,210,.08)}
-.dm-globe{transform-origin:280px 280px;animation:dmSpin 120s linear infinite}
+.dm-globe{transform-origin:280px 280px;animation:dmSpin 70s linear infinite}
 @keyframes dmSpin{to{transform:rotate(360deg)}}
-.dm-orbits circle{stroke:rgba(234,244,242,.12);stroke-dasharray:2 6;transition:stroke .4s}
+.dm-orbits circle{stroke:rgba(234,244,242,.16);stroke-dasharray:2 6;transition:stroke .4s;transform-origin:280px 280px}
+.dm-orbits [data-ring="0"]{animation:dmSpin 38s linear infinite}.dm-orbits [data-ring="1"]{animation:dmSpin 56s linear infinite reverse}.dm-orbits [data-ring="2"]{animation:dmSpin 84s linear infinite}
 .dm-net.f0 .dm-orbits [data-ring="0"],.dm-net.f1 .dm-orbits [data-ring="1"],.dm-net.f2 .dm-orbits [data-ring="2"]{stroke:rgba(255,255,255,.4)}
 .dm-sp{stroke-width:1;transition:opacity .4s}
 .dm-nd{cursor:default;transition:opacity .4s}
@@ -40,8 +41,10 @@
 .dm-net.f0 .dm-sp:not([data-ring="0"]),.dm-net.f1 .dm-sp:not([data-ring="1"]),.dm-net.f2 .dm-sp:not([data-ring="2"]){opacity:.12}
 .dm-core .dm-ring{fill:none;stroke:#f4a523;stroke-width:1.5;transform-origin:280px 280px;animation:dmRing 2.6s ease-out infinite}
 @keyframes dmRing{from{transform:scale(.7);opacity:.9}to{transform:scale(2.4);opacity:0}}
-.dm-core.hit>circle:nth-of-type(3){animation:dmHit .5s ease-out}
-@keyframes dmHit{50%{r:27}}
+.dm-flag{transform-box:fill-box;transform-origin:center;filter:drop-shadow(0 0 10px rgba(244,165,35,.55))}
+.dm-core.hit .dm-flag{animation:dmHit .5s ease-out}
+@keyframes dmHit{50%{transform:scale(1.09)}}
+.dm-chk{transform-box:fill-box;transform-origin:center;animation:dmSpin 24s linear infinite}
 .dm-cl{font:700 14px "Plus Jakarta Sans",system-ui,sans-serif;fill:#ffe7a8;paint-order:stroke;stroke:#071a20;stroke-width:4px}
 .dm-cap{margin:6px 0 0;text-align:center;font-size:13px;color:rgba(234,244,242,.6)}
 
@@ -221,7 +224,7 @@ html:not(.dm-js) [data-rv]{opacity:1;translate:none}
 }
 @media(prefers-reduced-motion:reduce){
  [data-rv]{opacity:1;translate:none;transition:none}
- .dm-globe,.dm-core .dm-ring,.dm-mq,.dm-lvs,.dm-tick-in{animation:none}
+ .dm-globe,.dm-core .dm-ring,.dm-mq,.dm-lvs,.dm-tick-in,.dm-orbits circle,.dm-chk{animation:none}
  .dm-d,.dm-br path,.dm-aer path{stroke-dashoffset:0!important;animation:none!important}.dm-js .dm-tg,.dm-js .dm-lf,.dm-js .dm-sl,.dm-js .dm-sun,.dm-js .dm-gr,.dm-js .dm-tuft path{transform:none!important;opacity:1!important;animation:none!important}.dm-replay{display:none}
 }
 
