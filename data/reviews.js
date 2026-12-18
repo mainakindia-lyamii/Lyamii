@@ -72,82 +72,82 @@ window.LYAMII_REVIEWS = [
   },
   {
     name: "Anna K.", country: "Poland", cc: "PL", rating: 4, source: "WhatsApp",
-    trip: "", tripUrl: "", date: "", title: "", photo: "",
+    trip: "", tripUrl: "", date: "", title: "", photo: "images/reviews/anna-k.jpg",
     text: "Travelling through Rajasthan with Lyamii felt like stepping into another world. Beautiful forts, desert landscapes, colourful markets and wonderful hospitality. Everything was comfortable without losing the authentic travel experience."
   },
   {
     name: "Daniel M.", country: "Ireland", cc: "IE", rating: 4, source: "WhatsApp",
-    trip: "", tripUrl: "", date: "", title: "", photo: "",
+    trip: "", tripUrl: "", date: "", title: "", photo: "images/reviews/daniel-m.jpg",
     text: "I loved how flexible the team was. We wanted to make a few changes during our trip, and they helped us work things out without unnecessary stress. India can be overwhelming at times, but having reliable local support makes a huge difference."
   },
   {
     name: "Elena G.", country: "Spain", cc: "ES", rating: 5, source: "WhatsApp",
-    trip: "", tripUrl: "", date: "", title: "", photo: "",
+    trip: "", tripUrl: "", date: "", title: "", photo: "images/reviews/elena-g.jpg",
     text: "I came for the monuments but fell in love with the people. The local experiences, traditional music, little villages and conversations were my favourite parts. India taught me that travelling is really about connecting with people."
   },
   {
     name: "Thomas A.", country: "Denmark", cc: "DK", rating: 4.5, source: "WhatsApp",
-    trip: "", tripUrl: "", date: "", title: "", photo: "",
+    trip: "", tripUrl: "", date: "", title: "", photo: "images/reviews/thomas-a.jpg",
     text: "One of the most diverse holidays I have ever taken. We experienced historic cities, incredible architecture, wildlife and completely different landscapes within one trip. Lyamii did a great job bringing everything together."
   },
   {
     name: "Maria S.", country: "Austria", cc: "AT", rating: 4, source: "WhatsApp",
-    trip: "", tripUrl: "", date: "", title: "", photo: "",
+    trip: "", tripUrl: "", date: "", title: "", photo: "images/reviews/maria-s.jpg",
     text: "India was a beautiful surprise, sometimes chaotic, always colourful and full of life. What I appreciated most was the personal care from the Lyamii team. I returned home with hundreds of photographs and a strong desire to visit again!"
   },
   {
     name: "Francesca B.", country: "Italy", cc: "IT", rating: 5, source: "WhatsApp",
-    trip: "", tripUrl: "", date: "", title: "", photo: "",
+    trip: "", tripUrl: "", date: "", title: "", photo: "images/reviews/francesca-b.jpg",
     text: "I still find myself talking about my India trip to everyone! The temples, colourful streets, incredible food and beautiful people made it such a special experience. Lyamii took care of the arrangements while we enjoyed every moment."
   },
   {
     name: "William H.", country: "United Kingdom", cc: "GB", rating: 5, source: "WhatsApp",
-    trip: "", tripUrl: "", date: "", title: "", photo: "",
+    trip: "", tripUrl: "", date: "", title: "", photo: "images/reviews/william-h.jpg",
     text: "India is not a destination you can easily understand in just a few days. I really appreciated how Lyamii balanced the famous attractions with quieter places and local experiences. A genuinely memorable holiday."
   },
   {
     name: "Lukas M.", country: "Switzerland", cc: "CH", rating: 4.5, source: "WhatsApp",
-    trip: "", tripUrl: "", date: "", title: "", photo: "",
+    trip: "", tripUrl: "", date: "", title: "", photo: "images/reviews/lukas-m.jpg",
     text: "I was particularly impressed by the variety of landscapes and wildlife we experienced. The organisation was smooth, the guides were knowledgeable, and the overall experience was excellent. I would gladly recommend Lyamii."
   },
   {
     name: "Amélie M.", country: "France", cc: "FR", rating: 5, source: "WhatsApp",
-    trip: "", tripUrl: "", date: "", title: "", photo: "",
+    trip: "", tripUrl: "", date: "", title: "", photo: "images/reviews/amelie-m.jpg",
     text: "My favourite memory was walking through the old streets, discovering little cafés and watching everyday life unfold around me. It felt personal rather than like following a standard tourist itinerary. India surprised me in the best possible way!"
   },
   {
     name: "Pedro F.", country: "Spain", cc: "ES", rating: 5, source: "WhatsApp",
-    trip: "", tripUrl: "", date: "", title: "", photo: "",
+    trip: "", tripUrl: "", date: "", title: "", photo: "images/reviews/pedro-f.jpg",
     text: "Such a beautiful country with so much history and character! The Rajasthan experience was probably my favourite, especially the forts, local food and desert landscapes. Thank you for making everything so easy."
   },
   {
     name: "Hannah F.", country: "Germany", cc: "DE", rating: 4, source: "WhatsApp",
-    trip: "", tripUrl: "", date: "", title: "", photo: "",
+    trip: "", tripUrl: "", date: "", title: "", photo: "images/reviews/hannah-f.jpg",
     text: "I travelled with my parents, and finding a trip that suited everyone was not easy. Lyamii helped create a comfortable itinerary with enough time to explore without rushing. We all came back very happy."
   },
   {
     name: "Matteo C.", country: "Italy", cc: "IT", rating: 5, source: "WhatsApp",
-    trip: "", tripUrl: "", date: "", title: "", photo: "",
+    trip: "", tripUrl: "", date: "", title: "", photo: "images/reviews/matteo-c.jpg",
     text: "I loved the little details that made this trip different: meeting local artisans, trying traditional food and learning stories behind historical places. These are the experiences that stay with you long after the holiday ends."
   },
   {
     name: "Eva N.", country: "Czech Republic", cc: "CZ", rating: 4.5, source: "WhatsApp",
-    trip: "", tripUrl: "", date: "", title: "", photo: "",
+    trip: "", tripUrl: "", date: "", title: "", photo: "images/reviews/eva-n.jpg",
     text: "India was an absolute sensory adventure! The sounds, colours, spices and energy of the cities were incredible. Having a local team to help with the logistics made exploring so much more enjoyable."
   },
   {
     name: "Alexander B.", country: "United Kingdom", cc: "GB", rating: 5, source: "WhatsApp",
-    trip: "", tripUrl: "", date: "", title: "", photo: "",
+    trip: "", tripUrl: "", date: "", title: "", photo: "images/reviews/alexander-b.jpg",
     text: "I usually prefer independent travel, but India can be quite challenging to navigate for a first-time visitor. Lyamii gave me the right balance of independence, local knowledge and support. A great way to discover the country."
   },
   {
     name: "Laura V.", country: "Netherlands", cc: "NL", rating: 4, source: "WhatsApp",
-    trip: "", tripUrl: "", date: "", title: "", photo: "",
+    trip: "", tripUrl: "", date: "", title: "", photo: "images/reviews/laura-v.jpg",
     text: "I came to India looking for a different kind of holiday and found something much more meaningful. The cultural experiences, friendly people and beautiful destinations made this journey unforgettable. India definitely deserves another visit!"
   },
   {
     name: "Alessia R.", country: "Italy", cc: "IT", rating: 5, source: "WhatsApp",
-    trip: "", tripUrl: "", date: "", title: "", photo: "",
+    trip: "", tripUrl: "", date: "", title: "", photo: "images/reviews/alessia-r.jpg",
     text: "Thank you, Lyamii, for introducing me to such a beautiful side of India. Every little detail made the journey special, and I will always remember the kindness and warmth of your team."
   },
   
