@@ -274,6 +274,7 @@ body,.top,.lmenu,.book,.blk,.pk,.ct{transition:background-color .25s,color .25s,
 <link rel="stylesheet" href="css/header.css?v=20261218c">
 <link rel="stylesheet" href="css/motion.css?v=20261215m">
 <link rel="stylesheet" href="css/tours-list.css?v=4">
+<link rel="stylesheet" href="css/tours-fun.css?v=2">
 
 <script src="analytics.js" defer></script>
 <link rel="manifest" href="manifest.webmanifest">
@@ -386,7 +387,7 @@ body,.top,.lmenu,.book,.blk,.pk,.ct{transition:background-color .25s,color .25s,
 <main class="wrap tlx" id="tlx">
 <div class="fb-top" id="fbTop">
  <label class="fb-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg><input id="fq" type="search" placeholder="Search a place, city or tour…" aria-label="Search tours" autocomplete="off"></label>
- <div class="fb-seg" id="seg" role="group" aria-label="Region"><button type="button" data-r="All" class="on">All</button><button type="button" data-r="India">India <i id="nI"></i></button><button type="button" data-r="Asia">Asia <i id="nA"></i></button></div>
+ <div class="fb-seg" id="seg" role="group" aria-label="Region"><i class="fb-ind" aria-hidden="true"></i><button type="button" data-r="All" class="on">All</button><button type="button" data-r="India">India <i id="nI"></i></button><button type="button" data-r="Asia">Asia <i id="nA"></i></button></div>
  <button type="button" class="fb-view" id="viewT" aria-label="Switch between grid and list view" title="Grid / list"><svg class="vg" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><svg class="vl" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="4.5" rx="1.5"/><rect x="4" y="14.5" width="16" height="4.5" rx="1.5"/></svg></button>
  <button type="button" class="fb-more" id="fbMore" aria-expanded="false" aria-controls="fb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>Filters</span><i id="nF" hidden></i></button>
 </div>
@@ -517,16 +518,16 @@ $("#viewT").addEventListener("click",()=>setView(view==="list"?"grid":"list"));s
 function region(){return cc==="All"?"All":cc==="India"?"India":"Asia"}
 function chips(){
  const list=cc==="India"?["India"]:cs.filter(c=>c!=="All"&&c!=="India");
- ch.innerHTML='<button type="button" class="chip'+(cc==="All"||cc==="Asia"?" on":"")+'" data-c="'+(region()==="India"?"India":region()==="All"?"All":"Asia")+'">All'+(region()==="India"?" India":region()==="Asia"?" Asia":" destinations")+'</button>'+list.filter(c=>cc!=="India").map(c=>'<button type="button" class="chip'+(c===cc?" on":"")+'" data-c="'+c+'">'+(FLAG[c]||"")+" "+c+'</button>').join("");
+ ch.innerHTML='<button type="button" class="chip'+(cc==="All"||cc==="Asia"?" on":"")+'" data-c="'+(region()==="India"?"India":region()==="All"?"All":"Asia")+'">All'+(region()==="India"?" India":region()==="Asia"?" Asia":" destinations")+'</button>'+list.filter(c=>cc!=="India").map(c=>'<button type="button" class="chip'+(c===cc?" on":"")+'" data-c="'+c+'">'+'<span class="e">'+(FLAG[c]||"")+"</span> "+c+'</button>').join("");
  seg.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.r===region()));
 }
 function styles(){
  const cnt={};T.forEach(x=>{cnt[x[7]]=(cnt[x[7]]||0)+1});
- sty.innerHTML='<button type="button" class="'+(ft.value==="any"?"on":"")+'" data-t="any">✨ All styles</button>'+Object.keys(STY).filter(k=>cnt[k]).map(k=>'<button type="button" class="'+(ft.value===k?"on":"")+'" data-t="'+k+'">'+STY[k][0]+" "+STY[k][1]+" <em>"+cnt[k]+"</em></button>").join("")+'<button type="button" class="hs'+(sv?" on":"")+'" data-t="saved">♥ Saved'+(fav.size?" <em>"+fav.size+"</em>":"")+"</button>";
+ sty.innerHTML='<button type="button" class="'+(ft.value==="any"?"on":"")+'" data-t="any"><span class="e">✨</span> All styles</button>'+Object.keys(STY).filter(k=>cnt[k]).map(k=>'<button type="button" class="'+(ft.value===k?"on":"")+'" data-t="'+k+'"><span class="e">'+STY[k][0]+"</span> "+STY[k][1]+" <em>"+cnt[k]+"</em></button>").join("")+'<button type="button" class="hs'+(sv?" on":"")+(fav.size?" has":"")+'" data-t="saved"><span class="e">♥</span> Saved'+(fav.size?" <em>"+fav.size+"</em>":"")+"</button>";
 }
 const HEART='<svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg>';
 const tcard=x=>'<a class="tc'+(x[13]?' ph '+x[13]:'')+'" href="'+(x[11]||"#")+'"'+(x[11]?"":' data-tour="'+x[0]+'"')+(x[13]?'':' style="background:linear-gradient(160deg,'+x[9]+','+x[10]+')"')+'>'+(x[8]?'<span class="tag">'+x[8]+'</span>':"")+'<span class="hrt'+(fav.has(x[11])?" on":"")+'" role="button" tabindex="0" aria-pressed="'+fav.has(x[11])+'" aria-label="Save '+x[0].replace(/&amp;/g,"&")+'" data-f="'+x[11]+'">'+HEART+'</span><h3>'+x[0]+'</h3><div class="rt">'+x[2]+'</div><small>'+x[3]+'</small><div class="pf">'+(x[5]?'<span>From <b>'+(x[12]||eur(x[5]))+'</b>':'<span><b>Price on request</b>')+(x[6]?'<s>'+eur(x[6])+'</s>':"")+'</span><span class="vb">'+(x[11]?"View tour →":"Enquire →")+'</span></div></a>';
-function head(n,t,p,c){return '<div class="tg-h"><span class="n">'+n+'</span><div><h2>'+t+'</h2><p>'+p+'</p></div><em>'+c+(c===1?" tour":" tours")+'</em></div>'}
+function head(n,t,p,c){return '<div class="tg-h"><span class="n">'+n+'</span><div><h2>'+t+'</h2><p>'+p+'</p></div><span class="fx-pet'+(n==="02"?" air":"")+'" aria-hidden="true">'+(n==="02"?"🎈":"🐘")+'</span><em>'+c+(c===1?" tour":" tours")+'</em></div>'}
 function tags(){
  const t=[];const q=fq.value.trim();
  if(q)t.push(["q",'“'+q.replace(/</g,"&lt;")+'”']);
@@ -550,10 +551,10 @@ function show(){
   if(fb.value!=="any"&&!x[5])return false;if(fb.value==="u"&&x[5]>=900)return false;if(fb.value==="m"&&(x[5]<900||x[5]>1200))return false;if(fb.value==="h"&&x[5]<1200)return false;
   return true});
  if(fs.value==="pl")a.sort((x,y)=>(x[5]||1e9)-(y[5]||1e9));if(fs.value==="ph")a.sort((x,y)=>y[5]-x[5]);if(fs.value==="dur")a.sort((x,y)=>x[4]-y[4]);
- const c=$("#cnt");c.innerHTML='<b>'+a.length+'</b> '+(a.length===1?"tour":"tours")+' found';
+ const c=$("#cnt");c.innerHTML='<b class="bump">'+a.length+'</b> '+(a.length===1?"tour":"tours")+' found';
  const plain=cc==="All"&&!q&&!sv&&ft.value==="any"&&fd.value==="any"&&fb.value==="any"&&fs.value==="rec";
  let out="";
- if(!a.length){out=sv&&!fav.size?'<div class="none">You haven’t saved any tours yet. Tap the ♥ on a tour to keep it here.</div>':'<div class="none">No tours match your filters. <a href="#" data-enq>Tell us what you’re after</a> and we’ll build it, or clear the filters.</div>'}
+ if(!a.length){out=sv&&!fav.size?'<div class="none"><span class="fx-sad">🧳</span>You haven’t saved any tours yet. Tap the ♥ on a tour to keep it here.</div>':'<div class="none"><span class="fx-sad">🧳</span>No tours match your filters. <a href="#" data-enq>Tell us what you’re after</a> and we’ll build it, or clear the filters.</div>'}
  else if(plain){const I=a.filter(x=>x[1]==="India"),A=a.filter(x=>x[1]!=="India");
   out=head("01","Across India","Heritage, wildlife, mountains, coast and kitchens, from the Himalaya to the backwaters.",I.length)+I.map(tcard).join("")+(A.length?head("02","Beyond India, across Asia","Neighbouring kingdoms, Silk Road cities and island escapes, planned by the same team.",A.length)+A.map(tcard).join(""):"")}
  else out=a.map(tcard).join("");
@@ -645,5 +646,6 @@ show(0);
 })();
 </script>
 <script src="js/circuit-footer.js?v=4" defer></script>
+<script src="js/tours-fun.js?v=2" defer></script>
 </body>
 </html>
