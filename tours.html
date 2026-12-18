@@ -251,13 +251,6 @@ body,.top,.lmenu,.book,.blk,.pk,.ct{transition:background-color .25s,color .25s,
 .p12{background-image:url(images/p12.jpg)}
 .p13{background-image:url(images/p13.jpg)}
 .p14{background-image:url(images/p14.jpg)}
-.k1{background-image:url(images/k1.jpg)}
-.k2{background-image:url(images/k2.jpg)}
-.k3{background-image:url(images/k3.jpg)}
-.k4{background-image:url(images/k4.jpg)}
-.k5{background-image:url(images/k5.jpg)}
-.k6{background-image:url(images/k6.jpg)}
-.k7{background-image:url(images/k7.jpg)}
 .ph{background-size:cover;background-position:center 30%}
 .dest.ph::before,.tc.ph::before{background:linear-gradient(180deg,transparent 25%,rgba(0,0,0,.6) 55%,rgba(0,0,0,.9) 100%)}
 .gal a{background-size:cover;background-position:center}
@@ -476,13 +469,13 @@ const T=[["Golden Triangle","India","Delhi → Agra → Jaipur","5 Nights / 6 Da
 ["Hampi Ruins &amp; Goa Beaches", "India", "Bengaluru → Hampi → Gokarna → Goa", "7 Nights / 8 Days", 8, 0, 0, "beach", "Ruins &amp; Sea", "#888", "#333", "hampi-goa.html", "", "nt13"],
 ["Hyderabad Food &amp; Heritage", "India", "Hyderabad → Warangal → Ramappa → Hyderabad", "4 Nights / 5 Days", 5, 0, 0, "cultural", "Food &amp; Forts", "#888", "#333", "hyderabad-telangana.html", "", "nt14"],
 ["Udaipur &amp; Jodhpur Romance", "India", "Udaipur → Kumbhalgarh → Jodhpur → Jaipur", "7 Nights / 8 Days", 8, 0, 0, "honeymoon", "Honeymoon", "#888", "#333", "rajasthan-honeymoon.html", "", "nt15"],
-["Nepal Himalayan Highlights","Nepal","Kathmandu → Pokhara → Chitwan","6 Nights / 7 Days",7,0,0,"adventure","Himalayan Views","#8fb7e0","#2a3f63","nepal.html","","k1"],
-["Bhutan: Land of the Thunder Dragon","Bhutan","Paro → Thimphu → Punakha → Paro","5 Nights / 6 Days",6,0,0,"spiritual","Spiritual Kingdom","#4b8a5e","#1f3d33","bhutan.html","","k2"],
-["Sri Lanka Cultural Circle","Sri Lanka","Colombo → Sigiriya → Kandy → Nuwara Eliya → Galle","7 Nights / 8 Days",8,0,0,"cultural","Island Journey","#3fb6c9","#e8b07a","sri-lanka.html","","k3"],
-["Japan Highlights","Japan","Tokyo → Hakone → Kyoto → Osaka","7 Nights / 8 Days",8,0,0,"cultural","Classic Japan","#7fb0e0","#d05a4a","japan.html","","k4"],
-["Thailand: Temples, Hills &amp; Beaches","Thailand","Bangkok → Chiang Mai → Phuket","7 Nights / 8 Days",8,0,0,"beach","Beach &amp; Culture","#d9b24a","#6b4a2a","thailand.html","","k5"],
-["South Korea: Seoul to Busan","South Korea","Seoul → Gyeongju → Busan","7 Nights / 8 Days",8,0,0,"cultural","City &amp; Heritage","#6a7fb0","#1f2a44","south-korea.html","","k6"],
-["Bali Escape, Indonesia","Indonesia","Ubud → Seminyak → Nusa Penida","6 Nights / 7 Days",7,0,0,"beach","Island Escape","#f08a3c","#3a2a3a","indonesia.html","","k7"],
+["Nepal Himalayan Highlights","Nepal","Kathmandu → Pokhara → Chitwan","6 Nights / 7 Days",7,0,0,"adventure","Himalayan Views","#8fb7e0","#2a3f63","nepal.html","",""],
+["Bhutan: Land of the Thunder Dragon","Bhutan","Paro → Thimphu → Punakha → Paro","5 Nights / 6 Days",6,0,0,"spiritual","Spiritual Kingdom","#4b8a5e","#1f3d33","bhutan.html","",""],
+["Sri Lanka Cultural Circle","Sri Lanka","Colombo → Sigiriya → Kandy → Nuwara Eliya → Galle","7 Nights / 8 Days",8,0,0,"cultural","Island Journey","#3fb6c9","#e8b07a","sri-lanka.html","",""],
+["Japan Highlights","Japan","Tokyo → Hakone → Kyoto → Osaka","7 Nights / 8 Days",8,0,0,"cultural","Classic Japan","#7fb0e0","#d05a4a","japan.html","",""],
+["Thailand: Temples, Hills &amp; Beaches","Thailand","Bangkok → Chiang Mai → Phuket","7 Nights / 8 Days",8,0,0,"beach","Beach &amp; Culture","#d9b24a","#6b4a2a","thailand.html","",""],
+["South Korea: Seoul to Busan","South Korea","Seoul → Gyeongju → Busan","7 Nights / 8 Days",8,0,0,"cultural","City &amp; Heritage","#6a7fb0","#1f2a44","south-korea.html","",""],
+["Bali Escape, Indonesia","Indonesia","Ubud → Seminyak → Nusa Penida","6 Nights / 7 Days",7,0,0,"beach","Island Escape","#f08a3c","#3a2a3a","indonesia.html","",""],
 ["Vietnam: Hanoi, Ha Long Bay &amp; Hoi An","Vietnam","Hanoi → Ha Long Bay → Hoi An → Ho Chi Minh City","7 Nights / 8 Days",8,0,0,"cultural","Coast &amp; Culture","#4fa3a5","#23455a","vietnam.html","",""],
 ["Philippines: Island Hopping in Palawan &amp; Cebu","Philippines","Manila → El Nido → Coron → Cebu","7 Nights / 8 Days",8,0,0,"beach","Island Escape","#2fb4c8","#0e5a63","philippines.html","",""],
 ["Kazakhstan: Almaty Lakes &amp; Astana","Kazakhstan","Almaty → Charyn Canyon → Kolsai Lakes → Astana","7 Nights / 8 Days",8,0,0,"adventure","Steppe &amp; Mountains","#6aa4d8","#2a4a6b","kazakhstan.html","",""],
@@ -533,7 +526,7 @@ document.querySelectorAll(".car").forEach(c=>{const t=c.querySelector(".track"),
 </script>
 <script src="site-config.js?v=20261215t"></script>
 <script src="js/motion.js?v=20261215m"></script>
-<script src="js/site.js?v=20261217b"></script>
+<script src="js/site.js?v=20261218a"></script>
 <script src="js/translate.js?v=20261215b"></script>
 <script>
 (function(){

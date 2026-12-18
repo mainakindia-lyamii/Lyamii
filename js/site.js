@@ -208,11 +208,11 @@ function fill(){document.querySelectorAll("a.tc,a.dest").forEach(function(a){
  var b=document.createElement("span"),m=new Image(),i=-1;b.className="cph";b.textContent="Photo";
  m.alt=(a.querySelector("h3,b")||a).textContent+" tour";m.loading="lazy";m.decoding="async";m.onload=function(){m.className="ok"};
  /* Small, fast card photo first (images/tours/card/<page>.webp); the full-size photo is the fallback. */
- m.onerror=function(){if(++i<X.length)m.src="images/tours/"+s+"."+X[i];else m.remove()};
+ m.onerror=function(){if(++i<X.length)m.src="images/tours/"+s+"."+X[i]+"?v=20261218";else m.remove()};
  b.appendChild(m);
  a.classList.remove("ph");a.removeAttribute("style");a.classList.add("has-cph");a.insertBefore(b,a.firstChild);
  /* Set the address only once the photo is on the page, so the browser can wait until it is near the screen. */
- m.src="images/tours/card/"+s+".webp"})}
+ m.src="images/tours/card/"+s+".webp?v=20261218"})}
 fill();new MutationObserver(fill).observe(document.body,{childList:true,subtree:true})})();
 
 /* Content below the screen eases in once as you reach it. Nothing already visible is touched. */

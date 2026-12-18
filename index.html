@@ -220,13 +220,6 @@ body,.top,.lmenu,.book,.blk,.pk,.ct{transition:background-color .25s,color .25s,
 .p12{background-image:url(images/p12.jpg)}
 .p13{background-image:url(images/p13.jpg)}
 .p14{background-image:url(images/p14.jpg)}
-.k1{background-image:url(images/k1.jpg)}
-.k2{background-image:url(images/k2.jpg)}
-.k3{background-image:url(images/k3.jpg)}
-.k4{background-image:url(images/k4.jpg)}
-.k5{background-image:url(images/k5.jpg)}
-.k6{background-image:url(images/k6.jpg)}
-.k7{background-image:url(images/k7.jpg)}
 .ph{background-size:cover;background-position:center 30%}
 .dest.ph::before,.tc.ph::before{background:linear-gradient(180deg,transparent 25%,rgba(0,0,0,.6) 55%,rgba(0,0,0,.9) 100%)}
 .gal a{background-size:cover;background-position:center}
@@ -521,7 +514,7 @@ const TOURURL={"Golden Triangle": "golden-triangle.html", "Royal Rajasthan Explo
 const g=(a,b)=>`linear-gradient(160deg,${a},${b})`;
 const dest=[["Golden Triangle","Delhi → Agra → Jaipur<br>5 Nights / 6 Days","€599",g("#d9a56a","#4a3b2c"),"Bestseller","p1"],["Royal Rajasthan Explorer","Jaipur → Pushkar → Jodhpur → Jaisalmer → Udaipur<br>10 Nights / 11 Days","€1,199",g("#e09a5f","#6b3f2c"),"Rajasthan Heritage","p2"],["Kerala Country Tour","Kochi → Munnar → Thekkady → Marari → Alleppey<br>7 Nights / 8 Days","€799",g("#3f9a5a","#16402c"),"Nature Escape","p3"],["Himalayan Escape","Delhi → Rishikesh → Mussoorie → Shimla<br>8 Nights / 9 Days","€799",g("#8fb7e0","#2a3f63"),"Mountain Escape","p4"],["Incredible Northeast India","Guwahati → Shillong → Cherrapunji → Dawki → Kaziranga<br>8 Nights / 9 Days","€999",g("#4b8a5e","#1f3d33"),"Offbeat Adventure","p5"],["Varanasi &amp; the Spiritual Ganges","Delhi → Varanasi → Sarnath → Varanasi<br>5 Nights / 6 Days","€649",g("#f08a3c","#5a2a24"),"Spiritual India","p6"],["Kashmir – Paradise on Earth","Srinagar → Gulmarg → Pahalgam → Sonamarg → Srinagar<br>6 Nights / 7 Days","€899",g("#6fa3d6","#2a3f63"),"Scenic Escape","p7"],["Goa – Tropical India","Panjim → Old Goa → North Goa → South Goa → Palolem<br>5 Nights / 6 Days","€549",g("#3fb6c9","#e8b07a"),"Beach Favourite","p8"],["Andaman Islands – Tropical Paradise","Port Blair → Havelock Island → Neil Island → Port Blair<br>6 Nights / 7 Days","€999",g("#2fa4b8","#14504a"),"Island Adventure","p9"],["Ladakh – The Land of High Passes","Leh → Nubra Valley → Pangong Lake → Leh<br>7 Nights / 8 Days","€1,099",g("#b9a08a","#3a4a63"),"Adventure Bestseller","p10"],["South India Temple &amp; Heritage Trail","Chennai → Mahabalipuram → Pondicherry → Thanjavur → Madurai → Rameswaram<br>9 Nights / 10 Days","€1,099",g("#d08a3a","#5a2f2a"),"Ancient Heritage","p11"],["Buddhist India – In the Footsteps of Buddha","Varanasi → Sarnath → Bodh Gaya → Rajgir → Nalanda → Kushinagar<br>8 Nights / 9 Days","€999",g("#d9b24a","#6b4a2a"),"Cultural &amp; Spiritual","p12"],["Central India Wildlife Safari","Jabalpur → Kanha National Park → Bandhavgarh National Park → Khajuraho<br>8 Nights / 9 Days","€1,299",g("#6b8f3a","#2b3a1f"),"Wildlife Experience","p15"],["Darjeeling &amp; Sikkim Himalayan Journey","Bagdogra → Darjeeling → Pelling → Gangtok → Tsomgo Lake<br>8 Nights / 9 Days","€999",g("#7fa88a","#2f4a5a"),"Himalayan Discovery","p13"],["Karnataka – Lost Kingdoms &amp; Coffee Hills","Bengaluru → Mysuru → Coorg → Hampi → Badami<br>9 Nights / 10 Days","€1,099",g("#7aa05a","#5a3a2a"),"Heritage &amp; Nature","p14"]];
 document.getElementById("rail").innerHTML=dest.map(d=>`<a class="dest" href="#" style="background:${d[3]}">${d[4]?`<span class="tag">${d[4]}</span>`:""}<b>${d[0]}</b><small>${d[1]}</small><div class="from"><span>From <b>${d[2]}</b></span><span class="go">→</span></div></a>`).join("");
-const ctry=[["Nepal","k1"],["Bhutan","k2"],["Sri Lanka","k3"],["Japan","k4"],["Thailand","k5"],["South Korea","k6"],["Indonesia","k7"],["Vietnam","","images/tours/card/vietnam.webp"],["Philippines","","images/tours/card/philippines.webp"],["Kazakhstan","","images/tours/card/kazakhstan.webp"],["Uzbekistan","","images/tours/card/uzbekistan.webp"],["Mongolia","","images/tours/card/mongolia.webp"],["Laos","","images/tours/card/laos.webp"],["UAE","","images/tours/card/uae.webp"],["Malaysia & Singapore","","images/tours/card/malaysia-singapore.webp"]];
+const ctry=[["Nepal","","images/tours/card/nepal.webp?v=20261218"],["Bhutan","","images/tours/card/bhutan.webp?v=20261218"],["Sri Lanka","","images/tours/card/sri-lanka.webp?v=20261218"],["Japan","","images/tours/card/japan.webp?v=20261218"],["Thailand","","images/tours/card/thailand.webp?v=20261218"],["South Korea","","images/tours/card/south-korea.webp?v=20261218"],["Indonesia","","images/tours/card/indonesia.webp?v=20261218"],["Vietnam","","images/tours/card/vietnam.webp?v=20261218"],["Philippines","","images/tours/card/philippines.webp?v=20261218"],["Kazakhstan","","images/tours/card/kazakhstan.webp?v=20261218"],["Uzbekistan","","images/tours/card/uzbekistan.webp?v=20261218"],["Mongolia","","images/tours/card/mongolia.webp?v=20261218"],["Laos","","images/tours/card/laos.webp?v=20261218"],["UAE","","images/tours/card/uae.webp?v=20261218"],["Malaysia & Singapore","","images/tours/card/malaysia-singapore.webp?v=20261218"]];
 document.getElementById("countries").innerHTML=ctry.map(c=>`<a class="c" href="${ASIAURL[c[0]]||'plan-my-trip.html'}"><i class="${c[1]}"${c[2]?` style="background-image:url(${c[2]})"`:""}></i>${c[0]}</a>`).join("")+`<a class="c others" href="plan-my-trip.html"><i>▦</i>Others</a>`;
 const WA="917319234506",MAIL="namaste@lyamii.in",VIDEO="",$=s=>document.querySelector(s),enq=$("#enq"),vid=$("#vid"),rail=$("#rail");
 function openEnq(t){$("#etopic").value=t||"";enq.showModal()}
@@ -588,7 +581,7 @@ document.querySelectorAll(".car").forEach(c=>{const t=c.querySelector(".track"),
 <script src="js/motion.js?v=20261215m"></script>
 <script src="data/reviews.js?v=20261218a"></script>
 <script src="js/reviews.js?v=20261218a"></script>
-<script src="js/site.js?v=20261217b"></script>
+<script src="js/site.js?v=20261218a"></script>
 <script src="js/world-clocks.js?v=1" defer></script>
 <script src="js/home-hero.js?v=5" defer></script>
 <script src="js/translate.js?v=20261215b"></script>
