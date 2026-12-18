@@ -55,7 +55,7 @@
       (+r.rating > 0 ? stars(r.rating) : "") +
       (r.title ? "<h3>" + esc(r.title) + "</h3>" : "") + '<p class="rw-q">' + esc(r.text) + "</p>" +
       '<button type="button" class="rw-more" hidden>Read more</button>' +
-      '<div class="rx-f">' + src + trip(r) + "</div></article>";
+      (trip(r) ? '<div class="rx-f">' + trip(r) + "</div>" : "") + "</article>";
   }
   function blank() {
     return '<article class="rw-card blank" aria-label="Review slot, coming soon"><div class="rw-top">' + stars(0) + '<span class="rw-stamp" aria-hidden="true">Soon</span></div>' +

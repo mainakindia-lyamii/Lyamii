@@ -37,13 +37,45 @@
     return '<div class="rv-sum">' + (rated.length ? '<b>' + avg.toFixed(1) + '</b>' + stars(avg) : "") + '<span>' + R.length + ' review' + (R.length === 1 ? "" : "s") +
       ' from travellers in ' + Object.keys(cs).length + ' countr' + (Object.keys(cs).length === 1 ? "y" : "ies") + '</span></div>';
   }
+
+  /* side-sliding strip: buttons, progress bar and a gentle auto-advance that stops when the visitor interacts */
+  function initSlide(root, track) {
+    var prev = root.querySelector(".rv-prev"), next = root.querySelector(".rv-next"), bar = root.querySelector(".rv-prog span");
+    var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches, paused = false, visible = false, timer = 0, resume = 0;
+    function step() { var c = track.querySelector(".rv-card"); return c ? c.getBoundingClientRect().width + 14 : 320; }
+    function max() { return track.scrollWidth - track.clientWidth; }
+    function sync() {
+      var m = max(), x = track.scrollLeft, w = m > 0 ? track.clientWidth / track.scrollWidth : 1;
+      if (bar) { bar.style.width = Math.max(w * 100, 12) + "%"; bar.style.transform = "translateX(" + (m > 0 ? (x / m) * (100 / Math.max(w, .12) - 100) : 0) + "%)"; }
+      if (prev) { prev.disabled = x < 4; } if (next) { next.disabled = x > m - 4; }
+    }
+    function go(dir) { var m = max(); if (dir > 0 && track.scrollLeft > m - 6) { track.scrollTo({ left: 0 }); } else { track.scrollBy({ left: dir * step() * (track.clientWidth > 700 ? 2 : 1) }); } }
+    function hold() { paused = true; clearTimeout(resume); resume = setTimeout(function () { paused = false; }, 6000); }
+    if (prev) { prev.addEventListener("click", function () { hold(); go(-1); }); }
+    if (next) { next.addEventListener("click", function () { hold(); go(1); }); }
+    track.addEventListener("scroll", function () { requestAnimationFrame(sync); }, { passive: true });
+    ["pointerdown", "wheel", "touchstart", "focusin", "mouseenter"].forEach(function (e) { track.addEventListener(e, hold, { passive: true }); });
+    track.addEventListener("keydown", function (e) { if (e.key === "ArrowRight") { hold(); go(1); } else if (e.key === "ArrowLeft") { hold(); go(-1); } });
+    window.addEventListener("resize", sync);
+    if (!reduce) {
+      if ("IntersectionObserver" in window) { new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }, { threshold: .35 }).observe(root); } else { visible = true; }
+      timer = setInterval(function () { if (!paused && visible && !document.hidden) { go(1); } }, 3800);
+    }
+    sync();
+  }
   R.sort(function (a, b) { return String(b.date || "").localeCompare(String(a.date || "")); });
 
   var home = document.getElementById("reviews");
   if (home && R.length) {
-    var g = home.querySelector(".rv-grid"), s = home.querySelector(".rv-sumwrap");
+    var g = home.querySelector(".rv-slide"), s = home.querySelector(".rv-sumwrap");
     if (s) { s.innerHTML = summary(); }
-    if (g) { g.innerHTML = R.filter(function (r) { return !(+r.rating > 0) || r.rating >= 4; }).slice(0, 6).map(card).join(""); }
+    if (g) {
+      var pick = R.filter(function (r) { return !(+r.rating > 0) || r.rating >= 4; });
+      /* photos first so the strip looks lively, then the rest; the strip is short, "All reviews" has the rest */
+      pick = pick.filter(function (r) { return r.photo; }).slice(0, 14).concat(pick.filter(function (r) { return !r.photo; }).slice(0, 6));
+      g.innerHTML = pick.map(card).join("") + '<div class="rv-card rv-end"><b>' + R.length + ' travellers</b><span>have shared their journey with us.</span><a href="reviews.html">Read all reviews <span aria-hidden="true">→</span></a></div>';
+      initSlide(home, g);
+    }
     home.hidden = false;
   }
 
