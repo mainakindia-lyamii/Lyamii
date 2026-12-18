@@ -316,3 +316,22 @@ fill();new MutationObserver(fill).observe(document.body,{childList:true,subtree:
   var a = document.createElement("a"); a.className = "skip"; a.href = "#" + m.id; a.textContent = "Skip to content";
   document.body.insertBefore(a, document.body.firstChild);
 })();
+
+/* 3D tour cards: tilt toward the pointer (mouse only), glare and photo parallax follow it. Phones keep the plain card. */
+(function(){
+ if(!window.matchMedia||!matchMedia("(hover:hover) and (pointer:fine)").matches||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ var cur=null,raf=0,ev=null,SEL="a.tc.has-cph,a.dest.has-cph",P=["--rx","--ry","--gx","--gy","--px","--py"];
+ function paint(){raf=0;if(!cur||!ev)return;var r=cur.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width,y=(ev.clientY-r.top)/r.height,s=cur.style;
+  s.setProperty("--ry",((x-.5)*9).toFixed(2)+"deg");s.setProperty("--rx",((.5-y)*7).toFixed(2)+"deg");
+  s.setProperty("--gx",(x*100).toFixed(1)+"%");s.setProperty("--gy",(y*100).toFixed(1)+"%");
+  s.setProperty("--px",((x-.5)*2).toFixed(2));s.setProperty("--py",((y-.5)*2).toFixed(2))}
+ function release(a){if(!a)return;a.classList.remove("tilt");P.forEach(function(p){a.style.removeProperty(p)})}
+ document.addEventListener("pointermove",function(e){
+  if(e.pointerType!=="mouse")return;
+  var a=e.target.closest?e.target.closest(SEL):null;
+  if(a!==cur){release(cur);cur=a;if(a)a.classList.add("tilt")}
+  if(cur){ev=e;if(!raf)raf=requestAnimationFrame(paint)}
+ },{passive:true});
+ document.addEventListener("pointerleave",function(){release(cur);cur=null},true);
+ window.addEventListener("scroll",function(){release(cur);cur=null},{passive:true});
+})();

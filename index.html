@@ -72,7 +72,7 @@ section{padding:34px 0 0}
 .dest .from b{font-size:13px}
 .go{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:12px}
 .tag{position:absolute!important;top:10px;left:10px;background:rgba(14,18,16,.8);border-radius:6px;font-size:11px;padding:3px 8px;font-weight:600}
-.countries{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:12px}
+.countries{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:14px}
 .c{text-align:center;font-size:13px;font-weight:500}
 .c i{display:block;height:58px;border-radius:9px;margin-bottom:7px}
 .c.others i{background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:20px;color:var(--muted)}
@@ -223,8 +223,8 @@ body,.top,.lmenu,.book,.blk,.pk,.ct{transition:background-color .25s,color .25s,
 .ph{background-size:cover;background-position:center 30%}
 .dest.ph::before,.tc.ph::before{background:linear-gradient(180deg,transparent 25%,rgba(0,0,0,.6) 55%,rgba(0,0,0,.9) 100%)}
 .gal a{background-size:cover;background-position:center}
-.c i{height:92px;background-size:cover;background-position:center}
-.c.others i{font-style:normal}
+.c i{height:auto;aspect-ratio:4/3;background-size:cover;background-position:center;transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s}.c:hover i{transform:translateY(-4px) scale(1.03);box-shadow:0 14px 24px -12px rgba(10,40,20,.5)}
+.c.others i{font-style:normal}@media(max-width:600px){.countries{grid-template-columns:repeat(3,1fr);gap:10px}.c{font-size:12px}}
 .b1{background-image:url(images/b1.jpg)}
 .b2{background-image:url(images/b2.jpg)}
 .b3{background-image:url(images/b3.jpg)}
@@ -312,7 +312,7 @@ body,.top,.lmenu,.book,.blk,.pk,.ct{transition:background-color .25s,color .25s,
 <meta property="og:url" content="https://lyamii.in/">
 <meta property="og:image" content="https://lyamii.in/images/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="css/header.css?v=20261217c">
+<link rel="stylesheet" href="css/header.css?v=20261218a">
 <link rel="stylesheet" href="css/motion.css?v=20261215m">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TravelAgency","name":"Lyamii","url":"https://lyamii.in/","logo":"https://lyamii.in/images/logo.png","image":"https://lyamii.in/images/og-image.jpg","description":"Private, tailor-made India tours for international travellers, with local guides and 24/7 support.","telephone":"+91-73192-34506","email":"namaste@lyamii.in","areaServed":["India","Nepal","Bhutan","Sri Lanka"],"sameAs":["https://www.instagram.com/lyamii.india","https://www.facebook.com/share/1DMuNzoWrj/"],"contactPoint":{"@type":"ContactPoint","telephone":"+91-73192-34506","contactType":"customer service","availableLanguage":["English"],"hoursAvailable":"Mo-Su 00:00-23:59"}}</script>
 <script src="analytics.js" defer></script>
@@ -581,7 +581,7 @@ document.querySelectorAll(".car").forEach(c=>{const t=c.querySelector(".track"),
 <script src="js/motion.js?v=20261215m"></script>
 <script src="data/reviews.js?v=20261218a"></script>
 <script src="js/reviews.js?v=20261218a"></script>
-<script src="js/site.js?v=20261218a"></script>
+<script src="js/site.js?v=20261218b"></script>
 <script src="js/world-clocks.js?v=1" defer></script>
 <script src="js/home-hero.js?v=5" defer></script>
 <script src="js/translate.js?v=20261215b"></script>
