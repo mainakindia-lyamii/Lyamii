@@ -28,8 +28,7 @@ const festCss = src.match(/<style id="festivals-css">\n([\s\S]*?)<\/style>/)[1];
 const between = (a, b) => { const i = src.indexOf(a), j = src.indexOf(b, i); if (i < 0 || j < 0) throw new Error("chrome " + a); return src.slice(i, j); };
 const rel = (html) => html
   .replace(/(href|src)="(?!https?:|mailto:|tel:|#|data:|\.\.\/)([^"]+)"/g, '$1="../$2"');
-const header = rel(between('<div class="top">', '<section class="fhero"'))
-  .replace('<a href="../india-map.html">India Map</a>', '<a href="../india-map.html">India Map</a><a href="../festivals.html" aria-current="page">Festivals</a>');
+const header = rel(between('<div class="top">', '<section class="fhero"'));
 const footer = rel(between('<footer id="contact">', '<script>\nconst WA='));
 const siteScript = src.match(/<script>\nconst WA=[\s\S]*?<\/script>/)[0];
 const themeBoot = src.match(/<script>try\{document\.documentElement\.dataset\.theme[^<]*<\/script>/)[0];
