@@ -335,3 +335,16 @@ fill();new MutationObserver(fill).observe(document.body,{childList:true,subtree:
  document.addEventListener("pointerleave",function(){release(cur);cur=null},true);
  window.addEventListener("scroll",function(){release(cur);cur=null},{passive:true});
 })();
+
+
+/* Footer link to the Festivals of India guide. Added here, in the shared script, so no page has to be edited. */
+(function(){
+  function add(){
+    var foot=document.querySelector("footer");if(!foot||foot.querySelector('a[href$="festivals.html"]'))return;
+    var up=/\/festivals\//.test(location.pathname)?"../":"";
+    var hs=[].slice.call(foot.querySelectorAll("h5")),h=hs.filter(function(x){return /^(travel|explore)$/i.test(x.textContent.trim())})[0];
+    var ul=h&&h.nextElementSibling;if(!ul||ul.tagName!=="UL")return;
+    var li=document.createElement("li"),a=document.createElement("a");a.href=up+"festivals.html";a.textContent="Festivals";li.appendChild(a);ul.appendChild(li);
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",add);else add();
+})();
