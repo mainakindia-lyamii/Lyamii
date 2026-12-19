@@ -70,8 +70,8 @@
     if (s) { s.innerHTML = summary(); }
     if (g) {
       var pick = R.filter(function (r) { return !(+r.rating > 0) || r.rating >= 4; });
-      /* photos first so the strip looks lively, then the rest; the strip is short, "All reviews" has the rest */
-      pick = pick.filter(function (r) { return r.photo; }).slice(0, 14).concat(pick.filter(function (r) { return !r.photo; }).slice(0, 6));
+      /* every guest photo is shown, photos first, then the guests who have no photo yet */
+      pick = pick.filter(function (r) { return r.photo; }).concat(pick.filter(function (r) { return !r.photo; }));
       g.innerHTML = pick.map(card).join("") + '<div class="rv-card rv-end"><b>' + R.length + ' travellers</b><span>have shared their journey with us.</span><a href="reviews.html">Read all reviews <span aria-hidden="true">→</span></a></div>';
       initSlide(home, g);
     }

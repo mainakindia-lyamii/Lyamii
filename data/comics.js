@@ -1,6 +1,10 @@
 /* Lyamii Comics. Add or edit comics here.
    pdf: put the PDF in the "comics" folder and set e.g. pdf:"comics/ramayana.pdf". */
 window.LYAMII_COMICS=[
+{id:"aryabhata",title:"Aryabhata: The Mathematician Who Mapped the Universe",cat:"History",lang:"English",pages:10,date:"2026-12-19",cover:"images/comic-aryabhata.jpg",pdf:"comics/aryabhata.pdf"},
+{id:"chanakya",title:"Chanakya: The Mastermind of the Mauryan Empire",cat:"History",lang:"English",pages:10,date:"2026-12-18",cover:"images/comic-chanakya.jpg",pdf:"comics/chanakya.pdf"},
+{id:"charaka",title:"Charaka: The Father of Ayurveda",cat:"History",lang:"English",pages:10,date:"2026-12-17",cover:"images/comic-charaka.jpg",pdf:"comics/charaka.pdf"},
+{id:"sushruta",title:"Sushruta: The Pioneer of Surgery",cat:"History",lang:"English",pages:10,date:"2026-12-16",cover:"images/comic-sushruta.jpg",pdf:"comics/sushruta.pdf"},
 {id:"hanuman",title:"Hanuman: The Eternal Devotee",cat:"Mythology",lang:"English",pages:11,date:"2026-12-14",cover:"images/comic-hanuman.jpg",pdf:"comics/hanuman.pdf"},
 {id:"maa-durga",title:"Maa Durga: The Rise of the Divine Mother",cat:"Mythology",lang:"English",pages:13,date:"2026-12-13",cover:"images/comic-maa-durga.jpg",pdf:"comics/maa-durga.pdf"},
 {id:"life-of-buddha",title:"The Life of Buddha",cat:"Spirituality",lang:"English",pages:11,date:"2026-12-12",cover:"images/comic-life-of-buddha.jpg",pdf:"comics/life-of-buddha.pdf"},
