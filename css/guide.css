@@ -1,0 +1,117 @@
+/* Gaju, the Lyamii guide: a floating baby-elephant chatbot. */
+#lg{--lg-x:18px;--lg-y:18px;position:fixed;left:var(--lg-x);bottom:calc(var(--lg-y) + env(safe-area-inset-bottom,0px));z-index:60;width:84px;height:84px;font-family:"Plus Jakarta Sans",system-ui,sans-serif;transition:left 2.6s cubic-bezier(.45,.05,.35,1),bottom .6s ease}
+#lg.dragging,#lg.nomove{transition:none}
+#lg .lg-me{all:unset;cursor:pointer;display:block;width:84px;height:84px;touch-action:none;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 8px 10px rgba(0,0,0,.22))}
+#lg .lg-me:focus-visible{outline:3px solid #8fd16b;outline-offset:4px;border-radius:50%}
+#lg svg{width:100%;height:100%;overflow:visible;display:block}
+#lg .lg-body{transform-box:view-box;transform-origin:60px 112px}
+#lg .lg-flip{transform-box:view-box;transform-origin:60px 60px;transition:transform .35s ease}
+#lg.left .lg-flip{transform:scaleX(-1)}
+#lg .lg-earL{transform-box:fill-box;transform-origin:100% 45%}
+#lg .lg-earR{transform-box:fill-box;transform-origin:0 45%}
+#lg .lg-trunk{transform-box:fill-box;transform-origin:30% 0}
+#lg .lg-lid{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0)}
+#lg .lg-pupils{transition:transform .18s ease-out}
+#lg .lg-mouthO,#lg .lg-happy{opacity:0}
+#lg .lg-shadow{transform-box:fill-box;transform-origin:center}
+
+@media(prefers-reduced-motion:no-preference){
+ #lg .lg-body{animation:lgBob 3.2s ease-in-out infinite}
+ #lg .lg-shadow{animation:lgShadow 3.2s ease-in-out infinite}
+ #lg .lg-earL{animation:lgEarL 4.4s ease-in-out infinite}
+ #lg .lg-earR{animation:lgEarR 4.4s ease-in-out infinite}
+ #lg .lg-trunk{animation:lgTrunk 3.6s ease-in-out infinite}
+ #lg .lg-lid{animation:lgBlink 5.5s infinite}
+ #lg.walking .lg-body{animation:lgWaddle .42s ease-in-out infinite}
+ #lg.walking .lg-shadow{animation:none}
+ #lg.hop .lg-body{animation:lgHop .7s cubic-bezier(.3,1.6,.5,1)}
+ #lg.wave .lg-trunk{animation:lgWave .5s ease-in-out 3}
+ #lg.talking .lg-mouth{animation:lgTalk .22s ease-in-out infinite alternate}
+ #lg.hint .lg-me{animation:lgPulse 1.4s ease-out 2}
+}
+@keyframes lgBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes lgShadow{0%,100%{transform:scaleX(1);opacity:.25}50%{transform:scaleX(.82);opacity:.16}}
+@keyframes lgEarL{0%,70%,100%{transform:rotate(0)}78%{transform:rotate(14deg)}86%{transform:rotate(-4deg)}92%{transform:rotate(10deg)}}
+@keyframes lgEarR{0%,70%,100%{transform:rotate(0)}78%{transform:rotate(-14deg)}86%{transform:rotate(4deg)}92%{transform:rotate(-10deg)}}
+@keyframes lgTrunk{0%,100%{transform:rotate(0)}50%{transform:rotate(-9deg)}}
+@keyframes lgWave{0%,100%{transform:rotate(0)}50%{transform:rotate(-38deg)}}
+@keyframes lgBlink{0%,93%,100%{transform:scaleY(0)}96%{transform:scaleY(1)}}
+@keyframes lgWaddle{0%,100%{transform:rotate(-5deg) translateY(0)}50%{transform:rotate(5deg) translateY(-4px)}}
+@keyframes lgHop{0%{transform:translateY(0) scale(1)}30%{transform:translateY(0) scale(1.08,.9)}60%{transform:translateY(-22px) scale(.95,1.06)}100%{transform:translateY(0) scale(1)}}
+@keyframes lgTalk{from{transform:scaleY(1)}to{transform:scaleY(1.9)}}
+@keyframes lgPulse{0%{filter:drop-shadow(0 0 0 rgba(143,209,107,.9))}100%{filter:drop-shadow(0 0 16px rgba(143,209,107,0))}}
+#lg .lg-mouth{transform-box:fill-box;transform-origin:50% 0}
+
+/* expressions */
+#lg.surprised .lg-mouth{opacity:0}
+#lg.surprised .lg-mouthO{opacity:1}
+#lg.surprised .lg-eyes{transform:scale(1.15);transform-box:fill-box;transform-origin:center}
+#lg.happy .lg-eyes{opacity:0}
+#lg.happy .lg-happy{opacity:1}
+
+/* name tag */
+#lg .lg-tag{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);background:var(--green,#4f9d2d);color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.02em;padding:2px 8px;border-radius:999px;pointer-events:none;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+
+/* speech bubble */
+.lg-bubble{position:fixed;z-index:61;max-width:min(280px,calc(100vw - 32px));background:var(--surface,#fff);color:var(--ink,#14181a);border:1px solid var(--line,#e3e6e2);border-radius:18px 18px 18px 6px;padding:12px 34px 12px 14px;font:500 14px/1.45 "Plus Jakarta Sans",system-ui,sans-serif;box-shadow:0 14px 34px rgba(0,0,0,.18);opacity:0;transform:translateY(8px) scale(.96);transform-origin:0 100%;visibility:hidden;transition:opacity .25s ease,transform .3s cubic-bezier(.3,1.4,.5,1),visibility 0s linear .3s;pointer-events:none}
+.lg-bubble.on{opacity:1;transform:none;pointer-events:auto;visibility:visible;transition-delay:0s}
+.lg-bubble .lg-bx{position:absolute;top:6px;right:6px;width:24px;height:24px;border:0;background:none;color:var(--muted,#5d6670);font-size:14px;cursor:pointer;border-radius:50%}
+.lg-bubble .lg-bx:hover{background:var(--chip,#eef3ea)}
+.lg-bubble .lg-bacts{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+
+/* chat panel */
+.lg-panel{position:fixed;z-index:62;width:min(370px,calc(100vw - 24px));height:min(560px,calc(100vh - 150px));display:flex;flex-direction:column;background:var(--surface,#fff);color:var(--ink,#14181a);border:1px solid var(--line,#e3e6e2);border-radius:22px;box-shadow:0 24px 60px rgba(0,0,0,.28);overflow:hidden;font:400 14px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;opacity:0;transform:translateY(14px) scale(.97);transform-origin:20% 100%;transition:opacity .22s ease,transform .3s cubic-bezier(.3,1.3,.5,1);pointer-events:none;visibility:hidden}
+.lg-panel.on{opacity:1;transform:none;pointer-events:auto;visibility:visible}
+.lg-head{display:flex;align-items:center;gap:10px;padding:12px 12px 12px 14px;background:linear-gradient(135deg,#2f6b17,#4f9d2d);color:#fff}
+.lg-head .lg-av{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;flex:none}
+.lg-head .lg-av svg{width:34px;height:34px}
+.lg-head b{display:block;font-size:15px}
+.lg-head small{display:block;font-size:12px;opacity:.85}
+.lg-head small::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#a8e286;margin-right:6px;vertical-align:1px}
+.lg-head .lg-hb{margin-left:auto;display:flex;gap:4px}
+.lg-head button{width:32px;height:32px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:15px;cursor:pointer;display:grid;place-items:center}
+.lg-head button:hover{background:rgba(255,255,255,.26)}
+.lg-log{flex:1;overflow-y:auto;padding:14px 12px 8px;display:flex;flex-direction:column;gap:8px;scrollbar-width:thin;background:var(--bg,#f6f7f5)}
+.lg-msg{max-width:86%;padding:9px 12px;border-radius:16px;white-space:pre-line;word-wrap:break-word;animation:lgIn .28s ease both}
+@keyframes lgIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.lg-msg.bot{align-self:flex-start;background:var(--surface,#fff);border:1px solid var(--line,#e3e6e2);border-bottom-left-radius:5px}
+.lg-msg.me{align-self:flex-end;background:var(--green,#4f9d2d);color:#fff;border-bottom-right-radius:5px}
+.lg-msg a{color:var(--green-d,#3d8120);font-weight:600}
+.lg-msg.me a{color:#fff}
+.lg-typing{align-self:flex-start;display:flex;gap:4px;padding:12px 14px;background:var(--surface,#fff);border:1px solid var(--line,#e3e6e2);border-radius:16px;border-bottom-left-radius:5px}
+.lg-typing i{width:7px;height:7px;border-radius:50%;background:var(--muted,#5d6670);opacity:.5;animation:lgDot 1s infinite}
+.lg-typing i:nth-child(2){animation-delay:.15s}.lg-typing i:nth-child(3){animation-delay:.3s}
+@keyframes lgDot{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-4px);opacity:1}}
+.lg-cards{align-self:stretch;display:flex;flex-direction:column;gap:7px;animation:lgIn .3s ease both}
+.lg-card{display:flex;align-items:center;gap:10px;padding:9px 10px;background:var(--surface,#fff);border:1px solid var(--line,#e3e6e2);border-radius:14px;text-decoration:none;color:inherit;transition:border-color .15s,transform .15s}
+.lg-card:hover{border-color:var(--green,#4f9d2d);transform:translateX(2px)}
+.lg-card .lg-ci{width:40px;height:40px;border-radius:11px;background:var(--chip,#eef3ea);display:grid;place-items:center;font-size:20px;flex:none}
+.lg-card b{display:block;font-size:13.5px;line-height:1.3}
+.lg-card small{display:block;color:var(--muted,#5d6670);font-size:12px;line-height:1.35}
+.lg-card .lg-go{margin-left:auto;color:var(--green,#4f9d2d);font-weight:700;flex:none}
+.lg-chips{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px 4px;background:var(--bg,#f6f7f5)}
+.lg-chip{border:1px solid var(--green,#4f9d2d);background:var(--surface,#fff);color:var(--green-d,#3d8120);border-radius:999px;padding:6px 11px;font:600 12.5px/1.2 "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer;transition:background .15s,color .15s}
+.lg-chip:hover,.lg-chip:focus-visible{background:var(--green,#4f9d2d);color:#fff;outline:none}
+.lg-chip.solid{background:var(--green,#4f9d2d);color:#fff}
+:root[data-theme="dark"] .lg-chip{color:#a8e286;border-color:#5aa63a}
+:root[data-theme="dark"] .lg-msg a,:root[data-theme="dark"] .lg-card .lg-go{color:#a8e286}
+.lg-form{display:flex;gap:8px;padding:10px 12px 12px;border-top:1px solid var(--line,#e3e6e2);background:var(--surface,#fff)}
+.lg-form input{flex:1;min-width:0;border:1px solid var(--line,#e3e6e2);background:var(--bg,#f6f7f5);color:inherit;border-radius:999px;padding:10px 14px;font:inherit;font-size:16px}
+@media(min-width:600px){.lg-form input{font-size:14px}}
+.lg-form input:focus{outline:2px solid var(--green,#4f9d2d);outline-offset:0;border-color:transparent}
+.lg-form button{width:42px;height:42px;flex:none;border:0;border-radius:50%;background:var(--green,#4f9d2d);color:#fff;font-size:17px;cursor:pointer}
+.lg-form button:hover{background:var(--green-d,#3d8120)}
+.lg-foot{font-size:11px;color:var(--muted,#5d6670);text-align:center;padding:0 12px 8px;background:var(--surface,#fff)}
+
+/* hidden state: a small tab at the edge */
+#lg.away{width:auto;height:auto;left:0!important;bottom:calc(110px + env(safe-area-inset-bottom,0px))}
+#lg.away .lg-me,#lg.away .lg-tag{display:none}
+#lg .lg-back{display:none}
+#lg.away .lg-back{display:flex;align-items:center;gap:6px;border:0;cursor:pointer;background:var(--green,#4f9d2d);color:#fff;font:700 12px "Plus Jakarta Sans",system-ui,sans-serif;padding:8px 12px 8px 10px;border-radius:0 999px 999px 0;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+
+@media(max-width:600px){
+ #lg{width:68px;height:68px}
+ #lg .lg-me{width:68px;height:68px}
+ .lg-panel{left:12px!important;right:12px;width:auto;bottom:calc(92px + env(safe-area-inset-bottom,0px))!important;height:min(520px,calc(100vh - 170px))}
+}
+@media print{#lg,.lg-bubble,.lg-panel{display:none!important}}
