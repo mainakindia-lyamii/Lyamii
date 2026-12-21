@@ -57,10 +57,10 @@ LYAMII WEBSITE: UPLOAD AND SETUP GUIDE
    - Workshops: data/workshops.js
    - Blog stories: data/blogs.js
    - Comics: data/comics.js (put PDF files in the comics folder and set the pdf path)
-   - Momo, the red panda chatbot (bottom-left on every page): js/guide.js. Its tours, best-time table,
+   - Mayu, the peacock chatbot (bottom-left on every page): js/guide.js. Its tours, best-time table,
      page list and FAQ answers are the lists at the top of that file. Update them when tours or prices change.
-     Its animations are in css/guide.css; the chat avatar and welcome picture are images/momo-avatar.webp
-     and images/momo.webp. It runs entirely in the browser and needs no setup or API key.
+     Its animations are in css/guide.css; the chat avatar and welcome picture are images/mayu-avatar.webp
+     and images/mayu.webp. It runs entirely in the browser and needs no setup or API key.
 
 7. AFTER LAUNCH
    - Add the site to Google Search Console and submit https://lyamii.in/sitemap.xml

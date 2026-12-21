@@ -1,116 +1,109 @@
-/* Momo, the Lyamii guide: a floating red-panda chatbot. */
-#lg{--lg-x:18px;--lg-y:14px;position:fixed;left:var(--lg-x);bottom:calc(var(--lg-y) + env(safe-area-inset-bottom,0px));z-index:60;width:100px;height:86px;font-family:"Plus Jakarta Sans",system-ui,sans-serif;transition:left 2s linear,bottom .6s ease}
+/* Mayu, the Lyamii guide: a floating baby-peacock chatbot. */
+#lg{--lg-x:18px;--lg-y:14px;--fan:1;position:fixed;left:var(--lg-x);bottom:calc(var(--lg-y) + env(safe-area-inset-bottom,0px));z-index:60;width:128px;height:104px;font-family:"Plus Jakarta Sans",system-ui,sans-serif;transition:left 2s linear,bottom .6s ease}
 #lg.dragging,#lg.nomove{transition:none}
-#lg .lg-me{all:unset;cursor:pointer;display:block;width:100px;height:86px;touch-action:none;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 6px 8px rgba(0,0,0,.2))}
+#lg .lg-me{all:unset;cursor:pointer;display:block;width:128px;height:104px;touch-action:none;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 6px 8px rgba(0,0,0,.18))}
 #lg.dragging .lg-me{cursor:grabbing}
 #lg .lg-me:focus-visible{outline:3px solid #8fd16b;outline-offset:4px;border-radius:18px}
-#lg svg{width:100%;height:100%;overflow:visible;display:block;transform-origin:50% 96%}
-#lg .lg-flip{transform-box:view-box;transform-origin:70px 60px;transition:transform .3s ease}
-#lg.left .lg-flip{transform:scaleX(-1)}
-/* pose switch: sitting by default, four-legged walk while moving */
-#lg .lp-sit,#lg .lp-walk{transition:opacity .12s ease}
-#lg .lp-walk{opacity:0}
-#lg.walking .lp-walk{opacity:1}
-#lg.walking .lp-sit{opacity:0}
+#lg svg{width:100%;height:100%;overflow:visible;display:block;transform-origin:50% 96%;transition:transform .3s ease}
+
+/* the tail: every feather turns by its own angle times --fan (1 = fully open) */
+#lg .lfr{transform:rotate(calc(var(--a) * var(--fan))) scale(calc(.68 + .32 * var(--fan)));transition:transform .75s cubic-bezier(.3,1.35,.45,1)}
+#lg .lm-fanbase{transform-box:view-box;transform-origin:80px 102px;transform:scale(calc(var(--fan) * var(--fan)));transition:transform .75s cubic-bezier(.3,1.2,.45,1)}
+#lg.walking,#lg.dragging{--fan:.42}
+#lg.sleeping{--fan:.3}
+#lg.act-display{--fan:1.12}
 /* pivots */
-#lg .lp-breathe,#lg .lp-bounce{transform-box:view-box;transform-origin:70px 112px}
-#lg .lp-head{transform-box:view-box;transform-origin:70px 74px}
-#lg .lp-stail{transform-box:view-box;transform-origin:54px 104px}
-#lg .lp-wave{transform-box:view-box;transform-origin:89px 80px}
-#lg .lp-earL{transform-box:fill-box;transform-origin:80% 90%}
-#lg .lp-earR{transform-box:fill-box;transform-origin:20% 90%}
-#lg .lp-wear{transform-box:fill-box;transform-origin:30% 95%}
-#lg .lp-leg{transform-box:fill-box;transform-origin:50% 8%}
-#lg .lp-wtail{transform-box:view-box;transform-origin:44px 78px}
-#lg .lp-whead{transform-box:view-box;transform-origin:92px 68px}
-#lg .lp-nose{transform-box:fill-box;transform-origin:center}
-#lg .lg-mouth{transform-box:fill-box;transform-origin:50% 0}
+#lg .lm-tail{transform-box:view-box;transform-origin:80px 102px}
+#lg .lm-all{transform-box:view-box;transform-origin:80px 132px}
+#lg .lm-bob{transform-box:view-box;transform-origin:80px 124px}
+#lg .lm-head{transform-box:view-box;transform-origin:80px 96px}
+#lg .lm-crest{transform-box:view-box;transform-origin:80px 40px}
+#lg .lm-wingL{transform-box:view-box;transform-origin:63px 97px}
+#lg .lm-wingR{transform-box:view-box;transform-origin:97px 97px}
+#lg .lm-legL{transform-box:view-box;transform-origin:73px 118px}
+#lg .lm-legR{transform-box:view-box;transform-origin:87px 118px}
+#lg .lf .gl{transform-box:fill-box;transform-origin:center;opacity:.55}
+#lg .lg-mouth{transform-box:fill-box;transform-origin:50% 20%}
 #lg .lg-lid{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0)}
-#lg .lg-pupils{transition:transform .18s ease-out}
+#lg .lg-pupils{transition:transform .2s ease-out}
 #lg .lg-mouthO,#lg .lg-happy,#lg .lp-zz,#lg .lp-closed{opacity:0}
 #lg .lp-shadow{transform-box:fill-box;transform-origin:center}
 
 @media(prefers-reduced-motion:no-preference){
- /* idle: breathing, a gentle head tilt, tail swishes, blinking, a slow wave */
- #lg .lp-breathe{animation:lpBreathe 3s ease-in-out infinite}
- #lg .lp-head{animation:lpTilt 6s ease-in-out infinite}
- #lg .lp-stail{animation:lpSwish 3.4s ease-in-out infinite}
- #lg .lp-wave{animation:lpSway 2.6s ease-in-out infinite}
- #lg .lp-earL{animation:lpEarL 7s ease-in-out infinite}
- #lg .lp-earR{animation:lpEarR 7s ease-in-out 1.3s infinite}
- #lg .lg-lid{animation:lpBlink 4.8s infinite}
- /* walking: diagonal leg pairs, a bouncy body, swaying tail, bobbing head */
- #lg.walking .lp-lnf,#lg.walking .lp-lfb{animation:lpLegA .46s ease-in-out infinite alternate}
- #lg.walking .lp-lff,#lg.walking .lp-lnb{animation:lpLegB .46s ease-in-out infinite alternate}
- #lg.walking .lp-bounce{animation:lpBounce .23s ease-in-out infinite alternate}
- #lg.walking .lp-wtail{animation:lpWTail .46s ease-in-out infinite alternate}
- #lg.walking .lp-whead{animation:lpWHead .46s ease-in-out infinite alternate}
- #lg.walking .lp-wear{animation:lpWEar .46s ease-in-out infinite alternate}
- #lg.walking .lp-shadow{animation:lpShadowW .23s ease-in-out infinite alternate}
- #lg.dragging .lp-lnf,#lg.dragging .lp-lfb{animation-duration:.16s}
- #lg.dragging .lp-lff,#lg.dragging .lp-lnb{animation-duration:.16s}
- /* one-off antics */
- #lg.act-wave .lp-wave{animation:lpWave .42s ease-in-out 4}
- #lg.act-swish .lp-stail{animation:lpBigSwish .8s ease-in-out 2}
- #lg.act-photo .lp-flash{animation:lpFlash .5s ease-out .35s}
- #lg.act-photo .lp-head{animation:lpPose 1.2s ease-in-out}
- #lg.act-look .lg-pupils{animation:lpLook 2.1s ease-in-out}
- #lg.act-look .lp-head{animation:lpLookHead 2.1s ease-in-out}
- #lg.act-sniff .lp-nose{animation:lpSniff .2s ease-in-out 6 alternate}
- #lg.act-ears .lp-earL,#lg.act-ears .lp-earR{animation:lpFlick .25s ease-in-out 4 alternate}
- #lg.act-stretch .lp-breathe{animation:lpStretch 1.5s ease-in-out}
- #lg.hop svg{animation:lpHop .7s cubic-bezier(.3,1.6,.5,1)}
- #lg.settle svg{animation:lpSettle .45s ease-out}
- #lg.talking .lg-mouth{animation:lpTalk .2s ease-in-out infinite alternate}
- #lg.hint .lg-me{animation:lpPulse 1.4s ease-out 2}
+ /* idle: breathing, a swaying tail and crest, blinking, and a wave of sparkle across the eye spots */
+ #lg .lm-bob{animation:lmBreathe 3s ease-in-out infinite}
+ #lg .lm-tail{animation:lmSway 5s ease-in-out infinite}
+ #lg .lm-head{animation:lmTilt 6s ease-in-out infinite}
+ #lg .lm-crest{animation:lmCrest 2.6s ease-in-out infinite}
+ #lg .lg-lid{animation:lmBlink 4.6s infinite}
+ #lg .lf .gl{animation:lmGlint 3.4s ease-in-out infinite;animation-delay:calc(var(--i) * .16s)}
+ /* walking: tail folds in, little legs step, the body waddles and leans into the stride */
+ #lg.walking .lm-legL{animation:lmStepL .34s ease-in-out infinite alternate}
+ #lg.walking .lm-legR{animation:lmStepR .34s ease-in-out infinite alternate}
+ #lg.walking .lm-all{animation:lmWaddle .34s ease-in-out infinite alternate}
+ #lg.walking .lm-crest{animation:lmCrestFast .34s ease-in-out infinite alternate}
+ #lg.walking svg{transform:rotate(4deg)}
+ #lg.walking.left svg{transform:rotate(-4deg)}
+ #lg.dragging .lm-legL,#lg.dragging .lm-legR,#lg.dragging .lm-all{animation-duration:.14s}
+ #lg.walking .lp-shadow{animation:lmShadow .34s ease-in-out infinite alternate}
+ /* antics */
+ #lg.act-display .lm-tail{animation:lmQuiver .07s linear 1s 20 alternate}
+ #lg.act-display .lf .gl{animation:lmGlintBig .5s ease-in-out .2s 4 alternate}
+ #lg.act-display .lm-crest{animation:lmCrestFast .2s ease-in-out 8 alternate}
+ #lg.act-dance .lm-all{animation:lmDance 1.2s ease-in-out}
+ #lg.act-flap .lm-wingL{animation:lmFlapL .18s ease-in-out 6 alternate}
+ #lg.act-flap .lm-wingR{animation:lmFlapR .18s ease-in-out 6 alternate}
+ #lg.act-wink .lm-lidR{animation:lmWink .6s ease-in-out}
+ #lg.act-look .lg-pupils{animation:lmLook 2.1s ease-in-out}
+ #lg.act-look .lm-head{animation:lmLookHead 2.1s ease-in-out}
+ #lg.act-preen .lm-head{animation:lmPreen 1.4s ease-in-out}
+ #lg.act-crest .lm-crest{animation:lmBoing .3s ease-in-out 4 alternate}
+ #lg.hop svg{animation:lmHop .7s cubic-bezier(.3,1.6,.5,1)}
+ #lg.settle svg{animation:lmSettle .45s ease-out}
+ #lg.talking .lg-mouth{animation:lmTalk .18s ease-in-out infinite alternate}
+ #lg.hint .lg-me{animation:lmPulse 1.4s ease-out 2}
  /* napping */
- #lg.sleeping .lp-breathe{animation:lpSnore 3.6s ease-in-out infinite}
- #lg.sleeping .lp-head{animation:lpDroop 3.6s ease-in-out infinite}
- #lg.sleeping .lp-wave{animation:lpRest .6s ease-out forwards}
- #lg.sleeping .lg-mouth{opacity:0}
- #lg.sleeping .lp-zz{animation:lpZz 3s ease-in-out infinite}
- #lg.sleeping .lp-stail{animation:none}
+ #lg.sleeping .lm-bob{animation:lmSnore 3.6s ease-in-out infinite}
+ #lg.sleeping .lm-head{animation:lmDroop 3.6s ease-in-out infinite}
+ #lg.sleeping .lf .gl{animation:none;opacity:.25}
+ #lg.sleeping .lp-zz{animation:lmZz 3s ease-in-out infinite}
 }
-@keyframes lpBreathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.02,1.035)}}
-@keyframes lpTilt{0%,100%{transform:rotate(0)}30%{transform:rotate(-4deg)}65%{transform:rotate(3deg)}}
-@keyframes lpSwish{0%,100%{transform:rotate(0)}50%{transform:rotate(-7deg)}}
-@keyframes lpSway{0%,100%{transform:rotate(0)}50%{transform:rotate(-9deg)}}
-@keyframes lpWave{0%,100%{transform:rotate(0)}50%{transform:rotate(-30deg)}}
-@keyframes lpEarL{0%,86%,100%{transform:rotate(0)}90%{transform:rotate(-14deg)}94%{transform:rotate(4deg)}}
-@keyframes lpEarR{0%,86%,100%{transform:rotate(0)}90%{transform:rotate(14deg)}94%{transform:rotate(-4deg)}}
-@keyframes lpFlick{from{transform:rotate(0)}to{transform:rotate(-16deg)}}
-@keyframes lpBlink{0%,94%,100%{transform:scaleY(0)}97%{transform:scaleY(1)}}
-@keyframes lpLegA{from{transform:rotate(-24deg)}to{transform:rotate(22deg)}}
-@keyframes lpLegB{from{transform:rotate(22deg)}to{transform:rotate(-24deg)}}
-@keyframes lpBounce{from{transform:translateY(0)}to{transform:translateY(-3px)}}
-@keyframes lpWTail{from{transform:rotate(-8deg)}to{transform:rotate(7deg)}}
-@keyframes lpWHead{from{transform:rotate(-3deg) translateY(0)}to{transform:rotate(3deg) translateY(1.5px)}}
-@keyframes lpWEar{from{transform:rotate(-6deg)}to{transform:rotate(8deg)}}
-@keyframes lpShadowW{from{transform:scaleX(1)}to{transform:scaleX(.92)}}
-@keyframes lpBigSwish{0%,100%{transform:rotate(0)}40%{transform:rotate(-20deg)}70%{transform:rotate(8deg)}}
-@keyframes lpFlash{0%{opacity:0}20%{opacity:1}100%{opacity:0}}
-@keyframes lpPose{0%,100%{transform:rotate(0)}30%,70%{transform:rotate(8deg) translateY(2px)}}
-@keyframes lpLook{0%,100%{transform:translate(0,0)}20%,40%{transform:translate(-2.6px,-.5px)}60%,80%{transform:translate(2.6px,-.5px)}}
-@keyframes lpLookHead{0%,100%{transform:rotate(0)}20%,40%{transform:rotate(-7deg)}60%,80%{transform:rotate(7deg)}}
-@keyframes lpSniff{from{transform:scale(1)}to{transform:scale(1.2,.85) translateY(-.6px)}}
-@keyframes lpStretch{0%,100%{transform:scale(1,1)}40%{transform:scale(.96,1.1)}70%{transform:scale(1.04,.96)}}
-@keyframes lpHop{0%{transform:translateY(0) scale(1)}25%{transform:scale(1.08,.9)}55%{transform:translateY(-24px) scale(.95,1.06)}80%{transform:translateY(0) scale(1.05,.95)}100%{transform:none}}
-@keyframes lpSettle{0%{transform:scale(1.04,.94)}100%{transform:none}}
-@keyframes lpTalk{from{transform:scaleY(1)}to{transform:scaleY(1.6)}}
-@keyframes lpPulse{0%{filter:drop-shadow(0 0 0 rgba(240,138,60,.9))}100%{filter:drop-shadow(0 0 18px rgba(240,138,60,0))}}
-@keyframes lpSnore{0%,100%{transform:scale(1,1)}50%{transform:scale(1.04,1.06)}}
-@keyframes lpDroop{0%,100%{transform:rotate(8deg) translateY(3px)}50%{transform:rotate(10deg) translateY(4px)}}
-@keyframes lpRest{to{transform:rotate(-95deg) translate(4px,6px)}}
-@keyframes lpZz{0%{opacity:0;transform:translate(0,6px)}30%,70%{opacity:1}100%{opacity:0;transform:translate(6px,-6px)}}
+@keyframes lmBreathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.02,1.03)}}
+@keyframes lmSway{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
+@keyframes lmTilt{0%,100%{transform:rotate(0)}30%{transform:rotate(-4deg)}65%{transform:rotate(3.5deg)}}
+@keyframes lmCrest{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(6deg)}}
+@keyframes lmCrestFast{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+@keyframes lmBoing{from{transform:scale(1,1)}to{transform:scale(1.08,.82)}}
+@keyframes lmBlink{0%,93%,100%{transform:scaleY(0)}96.5%{transform:scaleY(1)}}
+@keyframes lmWink{0%,100%{transform:scaleY(0)}35%,65%{transform:scaleY(1)}}
+@keyframes lmGlint{0%,100%{opacity:.35;transform:scale(.8)}45%{opacity:1;transform:scale(1.15)}}
+@keyframes lmGlintBig{from{opacity:.4;transform:scale(.8)}to{opacity:1;transform:scale(1.5)}}
+@keyframes lmQuiver{from{transform:translateX(-.9px) rotate(-.6deg)}to{transform:translateX(.9px) rotate(.6deg)}}
+@keyframes lmStepL{from{transform:translateY(0) rotate(0)}to{transform:translateY(-5px) rotate(-12deg)}}
+@keyframes lmStepR{from{transform:translateY(-5px) rotate(12deg)}to{transform:translateY(0) rotate(0)}}
+@keyframes lmWaddle{from{transform:rotate(-5deg) translateY(0)}to{transform:rotate(5deg) translateY(-2.5px)}}
+@keyframes lmShadow{from{transform:scaleX(1)}to{transform:scaleX(.9)}}
+@keyframes lmDance{0%,100%{transform:none}20%{transform:rotate(-9deg) translateY(-4px)}40%{transform:rotate(9deg)}60%{transform:rotate(-9deg) translateY(-4px)}80%{transform:rotate(6deg)}}
+@keyframes lmFlapL{from{transform:rotate(0)}to{transform:rotate(32deg)}}
+@keyframes lmFlapR{from{transform:rotate(0)}to{transform:rotate(-32deg)}}
+@keyframes lmLook{0%,100%{transform:translate(0,0)}20%,40%{transform:translate(-2.6px,-.5px)}60%,80%{transform:translate(2.6px,-.5px)}}
+@keyframes lmLookHead{0%,100%{transform:rotate(0)}20%,40%{transform:rotate(-8deg)}60%,80%{transform:rotate(8deg)}}
+@keyframes lmPreen{0%,100%{transform:rotate(0)}30%,70%{transform:rotate(-16deg) translate(-3px,3px)}50%{transform:rotate(-13deg) translate(-3px,3px)}}
+@keyframes lmHop{0%{transform:translateY(0) scale(1)}25%{transform:scale(1.07,.9)}55%{transform:translateY(-22px) scale(.95,1.06)}80%{transform:translateY(0) scale(1.05,.95)}100%{transform:none}}
+@keyframes lmSettle{0%{transform:scale(1.04,.94)}100%{transform:none}}
+@keyframes lmTalk{from{transform:scale(1)}to{transform:scale(1.08,1.22)}}
+@keyframes lmPulse{0%{filter:drop-shadow(0 0 0 rgba(31,193,176,.9))}100%{filter:drop-shadow(0 0 18px rgba(31,193,176,0))}}
+@keyframes lmSnore{0%,100%{transform:scale(1,1)}50%{transform:scale(1.04,1.05)}}
+@keyframes lmDroop{0%,100%{transform:rotate(7deg) translateY(4px)}50%{transform:rotate(9deg) translateY(5px)}}
+@keyframes lmZz{0%{opacity:0;transform:translate(0,6px)}30%,70%{opacity:1}100%{opacity:0;transform:translate(6px,-6px)}}
 
 /* expressions */
 #lg.surprised .lg-mouth{opacity:0}
 #lg.surprised .lg-mouthO{opacity:1}
-#lg.surprised .lg-eyes{transform:scale(1.12);transform-box:fill-box;transform-origin:center}
+#lg.surprised .lg-eyes{transform:scale(1.08);transform-box:fill-box;transform-origin:center}
 #lg.happy .lg-eyes{opacity:0}
 #lg.happy .lg-happy{opacity:1}
-#lg.sleeping .lg-happy,#lg.sleeping .lg-mouthO{opacity:0}
-#lg.sleeping .lg-eyes{opacity:0}
+#lg.sleeping .lg-eyes,#lg.sleeping .lg-happy,#lg.sleeping .lg-mouthO{opacity:0}
 #lg.sleeping .lp-closed{opacity:1}
 
 /* name tag (tucked away while walking so the legs show) */
@@ -131,7 +124,7 @@
 .lg-head .lg-av{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;flex:none}
 .lg-head .lg-av{background:#f6e7d3;overflow:hidden;box-shadow:0 0 0 2px rgba(255,255,255,.6)}
 .lg-head .lg-av img{width:100%;height:100%;object-fit:cover;display:block}
-.lg-pic{align-self:center;width:150px;height:auto;margin:2px 0 -4px;animation:lgIn .4s ease both;filter:drop-shadow(0 8px 10px rgba(0,0,0,.15))}
+.lg-pic{align-self:center;width:170px;height:170px;object-fit:cover;border-radius:22px;margin:2px 0 2px;animation:lgIn .4s ease both;box-shadow:0 10px 24px rgba(0,0,0,.18)}
 .lg-head b{display:block;font-size:15px}
 .lg-head small{display:block;font-size:12px;opacity:.85}
 .lg-head small::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#a8e286;margin-right:6px;vertical-align:1px}
@@ -177,8 +170,8 @@
 #lg.away .lg-back{display:flex;align-items:center;gap:6px;border:0;cursor:pointer;background:var(--green,#4f9d2d);color:#fff;font:700 12px "Plus Jakarta Sans",system-ui,sans-serif;padding:8px 12px 8px 10px;border-radius:0 999px 999px 0;box-shadow:0 6px 16px rgba(0,0,0,.25)}
 
 @media(max-width:600px){
- #lg{width:80px;height:69px}
- #lg .lg-me{width:80px;height:69px}
+ #lg{width:100px;height:82px}
+ #lg .lg-me{width:100px;height:82px}
  .lg-panel{left:12px!important;right:12px;width:auto;bottom:calc(92px + env(safe-area-inset-bottom,0px))!important;height:min(520px,calc(100vh - 170px))}
 }
 @media print{#lg,.lg-bubble,.lg-panel{display:none!important}}
