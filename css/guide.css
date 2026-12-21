@@ -25,7 +25,15 @@
 #lg .lf .gl{transform-box:fill-box;transform-origin:center;opacity:.55}
 #lg .lg-mouth{transform-box:fill-box;transform-origin:50% 20%}
 #lg .lg-lid{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0)}
-#lg .lg-pupils{transition:transform .2s ease-out}
+#lg .lg-pupils{transform:translate(calc(var(--px,0) * 1px),calc(var(--py,0) * 1px));transition:transform .22s cubic-bezier(.25,.8,.3,1)}
+#lg .lm-shine{transform:translate(calc(var(--sx,0) * 1px),calc(var(--sy,0) * 1px));transition:transform .22s cubic-bezier(.25,.8,.3,1)}
+/* head turns towards the pointer */
+#lg .lm-gaze{transform-box:view-box;transform-origin:80px 92px;transform:translate(calc(var(--gx,0) * 1px),calc(var(--gy,0) * 1px)) rotate(calc(var(--gr,0) * 1deg));transition:transform .45s cubic-bezier(.25,.8,.3,1)}
+/* camera and namaste wings */
+#lg .lm-cam{transform-box:view-box;transform-origin:80px 90px}
+#lg .lm-flash{opacity:0;transform-box:fill-box;transform-origin:center}
+#lg .lm-pray{opacity:0;transform-box:view-box;transform-origin:80px 111px;transform:scale(.5,.3)}
+#lg .lm-sparks .sp{transform-box:fill-box;transform-origin:center;transform:scale(0)}
 #lg .lg-mouthO,#lg .lg-happy,#lg .lp-zz,#lg .lp-closed{opacity:0}
 #lg .lp-shadow{transform-box:fill-box;transform-origin:center}
 
@@ -46,6 +54,20 @@
  #lg.walking.left svg{transform:rotate(-4deg)}
  #lg.dragging .lm-legL,#lg.dragging .lm-legR,#lg.dragging .lm-all{animation-duration:.14s}
  #lg.walking .lp-shadow{animation:lmShadow .34s ease-in-out infinite alternate}
+ #lg.walking .lm-cam{animation:lmSwing .34s ease-in-out infinite alternate}
+ /* twinkling sparkles round an open tail */
+ #lg .lm-sparks .sp{animation:lmTwinkle 3.2s ease-in-out infinite;animation-delay:var(--d)}
+ #lg.walking .lm-sparks,#lg.sleeping .lm-sparks,#lg.dragging .lm-sparks{opacity:0}
+ #lg .lm-sparks{transition:opacity .4s}
+ /* namaste: wings meet at the chest, then a gentle bow */
+ #lg.act-namaste .lm-wingL,#lg.act-namaste .lm-wingR{animation:lmTuck 2.6s ease-in-out}
+ #lg.act-namaste .lm-pray{animation:lmPray 2.6s cubic-bezier(.3,1.2,.4,1)}
+ #lg.act-namaste .lm-head{animation:lmBowHead 2.6s ease-in-out}
+ #lg.act-namaste .lm-bob{animation:lmBowBody 2.6s ease-in-out}
+ #lg.act-namaste .lm-crest{animation:lmBowCrest 2.6s ease-in-out}
+ /* photo: lift the camera, flash */
+ #lg.act-photo .lm-cam{animation:lmLift 1.4s ease-in-out}
+ #lg.act-photo .lm-flash{animation:lmFlash .55s ease-out .55s}
  /* antics */
  #lg.act-display .lm-tail{animation:lmQuiver .07s linear 1s 20 alternate}
  #lg.act-display .lf .gl{animation:lmGlintBig .5s ease-in-out .2s 4 alternate}
@@ -68,6 +90,15 @@
  #lg.sleeping .lf .gl{animation:none;opacity:.25}
  #lg.sleeping .lp-zz{animation:lmZz 3s ease-in-out infinite}
 }
+@keyframes lmSwing{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+@keyframes lmTwinkle{0%,55%,100%{transform:scale(0) rotate(0)}70%{transform:scale(1.1) rotate(45deg)}85%{transform:scale(.4) rotate(90deg)}}
+@keyframes lmTuck{0%,100%{opacity:1;transform:none}14%,86%{opacity:0;transform:rotate(0) scale(.7)}}
+@keyframes lmPray{0%,6%{opacity:0;transform:scale(.5,.3)}20%{opacity:1;transform:scale(1)}32%,62%{opacity:1;transform:translateY(2.5px) scale(1)}80%{opacity:1;transform:scale(1)}92%,100%{opacity:0;transform:scale(.5,.3)}}
+@keyframes lmBowHead{0%,22%{transform:none}38%,62%{transform:translateY(6px) scale(.97,.95)}78%,100%{transform:none}}
+@keyframes lmBowBody{0%,22%{transform:none}38%,62%{transform:scale(1.03,.95)}78%,100%{transform:none}}
+@keyframes lmBowCrest{0%,22%{transform:none}38%,62%{transform:scale(1,.82) rotate(0)}70%{transform:rotate(-6deg)}78%,100%{transform:none}}
+@keyframes lmLift{0%,100%{transform:none}25%,70%{transform:translateY(-3px) scale(1.06)}}
+@keyframes lmFlash{0%{opacity:0;transform:scale(.3)}25%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.6)}}
 @keyframes lmBreathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.02,1.03)}}
 @keyframes lmSway{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
 @keyframes lmTilt{0%,100%{transform:rotate(0)}30%{transform:rotate(-4deg)}65%{transform:rotate(3.5deg)}}

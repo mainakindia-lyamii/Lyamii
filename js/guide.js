@@ -222,6 +222,10 @@
      '<linearGradient id="lmWing" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2fb39a"/><stop offset="1" stop-color="#1d6f5a"/></linearGradient>' +
      '<radialGradient id="lmFanBase" cx="50%" cy="100%" r="100%"><stop offset=".25" stop-color="#1c8f7a"/><stop offset=".7" stop-color="#3fb36a" stop-opacity=".85"/><stop offset="1" stop-color="#9fd35a" stop-opacity="0"/></radialGradient>' +
      '<pattern id="lmDots" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r=".75" fill="#e9fbff" opacity=".85"/><circle cx="4" cy="3.8" r=".5" fill="#e9fbff" opacity=".6"/></pattern>' +
+     '<radialGradient id="lmSclera" cx="45%" cy="40%" r="60%"><stop offset=".55" stop-color="#ffffff"/><stop offset="1" stop-color="#e3e0f4"/></radialGradient>' +
+     '<radialGradient id="lmLensC" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#9fe0ff"/><stop offset=".5" stop-color="#2f6fd0"/><stop offset="1" stop-color="#0c1f4a"/></radialGradient>' +
+     '<radialGradient id="lmFlash"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#fffbe0" stop-opacity=".9"/><stop offset="1" stop-color="#fff6c4" stop-opacity="0"/></radialGradient>' +
+     '<clipPath id="lmEyeClip"><circle cx="64" cy="70" r="11.6"/><circle cx="96" cy="70" r="11.6"/></clipPath>' +
      '<pattern id="lmScale" width="5" height="4" patternUnits="userSpaceOnUse"><path d="M0 4 q2.5 -4 5 0" stroke="#bfefe2" stroke-width=".55" fill="none" opacity=".7"/></pattern>' +
     '</defs>' +
     '<ellipse class="lp-shadow" cx="80" cy="135" rx="30" ry="3.6" fill="#000" opacity=".2"/>' +
@@ -232,41 +236,73 @@
      '<g class="lm-legR"><path d="M87 118 L88 131" stroke="#e8955a" stroke-width="3" stroke-linecap="round"/><path d="M88 131 l-5 2.4 M88 131 l0 3 M88 131 l5 2.6" stroke="#e8955a" stroke-width="2.3" stroke-linecap="round"/></g>' +
      '<g class="lm-bob">' +
       /* body */
-      '<ellipse cx="80" cy="106" rx="21" ry="19" fill="url(#lmCream)"/>' +
+      '<ellipse cx="80" cy="106" rx="21" ry="19" fill="url(#lmCream)" stroke="#b89a72" stroke-opacity=".25" stroke-width=".8"/>' +
       '<ellipse cx="80" cy="108" rx="15" ry="14" fill="url(#lmScale)"/>' +
-      '<g class="lm-wingL"><path d="M62 96 C52 104 54 120 66 123 C70 114 70 102 62 96z" fill="url(#lmWing)"/><path d="M62 96 C52 104 54 120 66 123 C70 114 70 102 62 96z" fill="url(#lmScale)"/></g>' +
-      '<g class="lm-wingR"><path d="M98 96 C108 104 106 120 94 123 C90 114 90 102 98 96z" fill="url(#lmWing)"/><path d="M98 96 C108 104 106 120 94 123 C90 114 90 102 98 96z" fill="url(#lmScale)"/></g>' +
+      '<ellipse cx="75" cy="101" rx="7" ry="4.5" fill="#fff" opacity=".45"/>' +
+      '<g class="lm-wingL"><path d="M62 96 C52 104 54 120 66 123 C70 114 70 102 62 96z" fill="url(#lmWing)"/><path d="M62 96 C52 104 54 120 66 123 C70 114 70 102 62 96z" fill="url(#lmScale)"/><path d="M60 100 C56 106 57 114 62 119" stroke="#d9fff4" stroke-width=".8" fill="none" opacity=".5"/></g>' +
+      '<g class="lm-wingR"><path d="M98 96 C108 104 106 120 94 123 C90 114 90 102 98 96z" fill="url(#lmWing)"/><path d="M98 96 C108 104 106 120 94 123 C90 114 90 102 98 96z" fill="url(#lmScale)"/><path d="M100 100 C104 106 103 114 98 119" stroke="#d9fff4" stroke-width=".8" fill="none" opacity=".5"/></g>' +
+      /* camera on a strap round her neck */
+      '<g class="lm-cam">' +
+       '<path d="M70 88 L74.5 110.5 M90 88 L85.5 110.5" stroke="#7a4e2d" stroke-width="1.9" stroke-linecap="round"/>' +
+       '<rect x="76.4" y="107.6" width="7.2" height="3.2" rx="1" fill="#2d3240"/>' +
+       '<rect x="71.6" y="109.6" width="16.8" height="11.4" rx="3" fill="#2d3240"/>' +
+       '<rect x="71.6" y="109.6" width="16.8" height="3.4" rx="1.6" fill="#d4a84e"/>' +
+       '<rect x="84.6" y="110.4" width="2.6" height="1.6" rx=".5" fill="#fff6d8"/>' +
+       '<circle cx="80" cy="116" r="4.4" fill="#141a26" stroke="#b8c0c9" stroke-width="1.2"/>' +
+       '<circle cx="80" cy="116" r="2.5" fill="url(#lmLensC)"/><circle cx="78.9" cy="114.9" r=".9" fill="#fff"/>' +
+       '<circle class="lm-flash" cx="80" cy="116" r="15" fill="url(#lmFlash)"/>' +
+      '</g>' +
       /* head */
-      '<g class="lm-head">' +
+      '<g class="lm-head"><g class="lm-gaze">' +
        '<g class="lm-crest">' +
-        '<path d="M80 40 C79 30 74 22 70 15 M80 40 C80 28 80 20 80 11 M80 40 C81 30 86 22 90 15" stroke="#e7dcc0" stroke-width="1.2" fill="none" stroke-linecap="round"/>' +
-        '<g><ellipse cx="70" cy="14" rx="3.4" ry="4.2" fill="url(#lmEye)" transform="rotate(-25 70 14)"/><ellipse cx="80" cy="10" rx="3.4" ry="4.2" fill="url(#lmEye)"/><ellipse cx="90" cy="14" rx="3.4" ry="4.2" fill="url(#lmEye)" transform="rotate(25 90 14)"/></g>' +
+        '<path d="M80 40 C79 30 74 22 70 15 M80 40 C80 28 80 20 80 11 M80 40 C81 30 86 22 90 15" stroke="#e7dcc0" stroke-width="1.3" fill="none" stroke-linecap="round"/>' +
+        '<path d="M74 24 l-2 -1 M77.5 22 l-1.8 -1.2 M80 24 l-1.6 -1 M80 20 l1.6 -1 M83 24 l1.8 -1.2 M86.5 23.5 l2 -1" stroke="#e7dcc0" stroke-width=".7" stroke-linecap="round"/>' +
+        '<g><ellipse cx="70" cy="14" rx="3.6" ry="4.4" fill="url(#lmEye)" transform="rotate(-25 70 14)"/><ellipse cx="80" cy="10" rx="3.6" ry="4.4" fill="url(#lmEye)"/><ellipse cx="90" cy="14" rx="3.6" ry="4.4" fill="url(#lmEye)" transform="rotate(25 90 14)"/>' +
+        '<circle cx="69.4" cy="12.8" r=".9" fill="#fff"/><circle cx="79.3" cy="8.8" r=".9" fill="#fff"/><circle cx="89.3" cy="12.8" r=".9" fill="#fff"/></g>' +
        '</g>' +
-       '<circle cx="80" cy="66" r="30" fill="url(#lmCream)"/>' +
+       '<circle cx="80" cy="66" r="30" fill="url(#lmCream)" stroke="#b89a72" stroke-opacity=".25" stroke-width=".8"/>' +
        '<path d="M52 53 C55 31 105 31 108 53 C100 47 91 50 86.5 64 L80 78 L73.5 64 C69 50 60 47 52 53z" fill="url(#lmCrown)"/>' +
        '<path d="M52 53 C55 31 105 31 108 53 C100 47 91 50 86.5 64 L80 78 L73.5 64 C69 50 60 47 52 53z" fill="url(#lmDots)"/>' +
        '<path d="M58 42 q10 -6 20 -6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" opacity=".45"/>' +
-       '<ellipse cx="57" cy="83" rx="5.5" ry="3.4" fill="#f5a3a3" opacity=".55"/><ellipse cx="103" cy="83" rx="5.5" ry="3.4" fill="#f5a3a3" opacity=".55"/>' +
-       /* eyes */
+       '<ellipse cx="56" cy="84" rx="6" ry="3.6" fill="#f59c9c" opacity=".5"/><ellipse cx="104" cy="84" rx="6" ry="3.6" fill="#f59c9c" opacity=".5"/>' +
+       /* eyes: irises move inside the whites to follow the pointer */
        '<g class="lg-eyes">' +
-        '<ellipse cx="64" cy="70" rx="14" ry="13.5" fill="#6f61b8" opacity=".28"/><ellipse cx="96" cy="70" rx="14" ry="13.5" fill="#6f61b8" opacity=".28"/>' +
-        '<circle cx="64" cy="70" r="11.6" fill="#fbfbff"/><circle cx="96" cy="70" r="11.6" fill="#fbfbff"/>' +
-        '<g class="lg-pupils">' +
-         '<circle cx="64.6" cy="71" r="9.6" fill="url(#lmIris)"/><circle cx="95.4" cy="71" r="9.6" fill="url(#lmIris)"/>' +
-         '<circle cx="64.6" cy="71.4" r="6" fill="#0a0c22"/><circle cx="95.4" cy="71.4" r="6" fill="#0a0c22"/>' +
-         '<circle cx="68" cy="67" r="3.4" fill="#fff"/><circle cx="98.8" cy="67" r="3.4" fill="#fff"/>' +
-         '<circle cx="61.6" cy="74.6" r="1.5" fill="#fff" opacity=".9"/><circle cx="92.4" cy="74.6" r="1.5" fill="#fff" opacity=".9"/>' +
+        '<ellipse cx="64" cy="70" rx="14.2" ry="13.8" fill="#6f61b8" opacity=".26"/><ellipse cx="96" cy="70" rx="14.2" ry="13.8" fill="#6f61b8" opacity=".26"/>' +
+        '<circle cx="64" cy="70" r="11.6" fill="url(#lmSclera)"/><circle cx="96" cy="70" r="11.6" fill="url(#lmSclera)"/>' +
+        '<g clip-path="url(#lmEyeClip)">' +
+         '<g class="lg-pupils">' +
+          '<circle cx="64" cy="70.6" r="9.4" fill="url(#lmIris)" stroke="#1b1f5c" stroke-width=".9"/><circle cx="96" cy="70.6" r="9.4" fill="url(#lmIris)" stroke="#1b1f5c" stroke-width=".9"/>' +
+          '<circle cx="64" cy="71" r="5.8" fill="#0a0c22"/><circle cx="96" cy="71" r="5.8" fill="#0a0c22"/>' +
+          '<path d="M57.5 74 a7 7 0 0 0 13 0" stroke="#9fb6ff" stroke-width="1" fill="none" opacity=".7"/><path d="M89.5 74 a7 7 0 0 0 13 0" stroke="#9fb6ff" stroke-width="1" fill="none" opacity=".7"/>' +
+         '</g>' +
+         '<g class="lm-shine"><circle cx="67.6" cy="66.4" r="3.4" fill="#fff"/><circle cx="99.6" cy="66.4" r="3.4" fill="#fff"/>' +
+         '<circle cx="61" cy="74.2" r="1.5" fill="#fff" opacity=".9"/><circle cx="93" cy="74.2" r="1.5" fill="#fff" opacity=".9"/></g>' +
         '</g>' +
-        '<g stroke="#1a1633" stroke-width="1.6" fill="none" stroke-linecap="round"><path d="M53 64 q-4 -2 -5.5 -6"/><path d="M55.5 60.5 q-2.5 -3 -2.8 -7"/><path d="M107 64 q4 -2 5.5 -6"/><path d="M104.5 60.5 q2.5 -3 2.8 -7"/></g>' +
+        '<path d="M55 79 q9 4 18 0 M87 79 q9 4 18 0" stroke="#c9a987" stroke-width=".8" fill="none" opacity=".6"/>' +
+        '<g stroke="#1a1633" stroke-width="1.7" fill="none" stroke-linecap="round"><path d="M53 64 q-4 -2 -5.6 -6.2"/><path d="M55.6 60.4 q-2.6 -3 -2.9 -7.2"/><path d="M59 58.4 q-1 -3.4 0 -6.6"/><path d="M107 64 q4 -2 5.6 -6.2"/><path d="M104.4 60.4 q2.6 -3 2.9 -7.2"/><path d="M101 58.4 q1 -3.4 0 -6.6"/></g>' +
         '<ellipse class="lg-lid" cx="64" cy="70" rx="12.4" ry="12.4" fill="#f3e6cf"/><ellipse class="lg-lid lm-lidR" cx="96" cy="70" rx="12.4" ry="12.4" fill="#f3e6cf"/>' +
        '</g>' +
-       '<g class="lg-happy" stroke="#1a1633" stroke-width="2.8" fill="none" stroke-linecap="round"><path d="M55 72 q9 -10 18 0"/><path d="M87 72 q9 -10 18 0"/></g>' +
+       '<g class="lg-happy" stroke="#1a1633" stroke-width="2.8" fill="none" stroke-linecap="round"><path d="M55 72 q9 -10 18 0"/><path d="M87 72 q9 -10 18 0"/><path d="M54 70 l-3 -2 M106 70 l3 -2"/></g>' +
        '<g class="lp-closed" stroke="#1a1633" stroke-width="2.6" fill="none" stroke-linecap="round"><path d="M55 70 q9 7 18 0"/><path d="M87 70 q9 7 18 0"/><path d="M55 70 l-3 -2.5 M105 70 l3 -2.5"/></g>' +
        /* beak and mouth */
        '<g class="lg-mouth"><path d="M74.5 80 Q80 76.5 85.5 80 Q82.5 86 80 88 Q77.5 86 74.5 80z" fill="#f3ae85"/><path d="M76 80.5 Q80 79 84 80.5" stroke="#fff" stroke-width=".9" fill="none" opacity=".6"/><path d="M76.5 85 q3.5 3 7 0" stroke="#c46a5a" stroke-width="1.2" fill="none" stroke-linecap="round"/></g>' +
        '<g class="lg-mouthO"><path d="M74.5 80 Q80 76.5 85.5 80 Q82.5 86 80 88 Q77.5 86 74.5 80z" fill="#f3ae85"/><ellipse cx="80" cy="87" rx="2.6" ry="2.4" fill="#8a3b3b"/></g>' +
+      '</g></g>' +
+      /* wings folded together for namaste */
+      '<g class="lm-pray">' +
+       '<path d="M79.6 111 C70.4 110 68.4 98.5 74.6 89 C77 86.4 79.6 87.4 79.6 90.4z" fill="url(#lmWing)"/><path d="M79.6 111 C70.4 110 68.4 98.5 74.6 89 C77 86.4 79.6 87.4 79.6 90.4z" fill="url(#lmScale)"/>' +
+       '<path d="M80.4 111 C89.6 110 91.6 98.5 85.4 89 C83 86.4 80.4 87.4 80.4 90.4z" fill="url(#lmWing)"/><path d="M80.4 111 C89.6 110 91.6 98.5 85.4 89 C83 86.4 80.4 87.4 80.4 90.4z" fill="url(#lmScale)"/>' +
+       '<path d="M76 93 C73 98 73.5 104 76.5 108 M84 93 C87 98 86.5 104 83.5 108" stroke="#d9fff4" stroke-width=".8" fill="none" opacity=".6"/>' +
       '</g>' +
      '</g>' +
+    '</g>' +
+    /* sparkles that twinkle round the tail */
+    '<g class="lm-sparks" fill="#fff6c4">' +
+     '<path class="sp" style="--d:0s" d="M14 52 l1.2 3.3 l3.3 1.2 l-3.3 1.2 l-1.2 3.3 l-1.2 -3.3 l-3.3 -1.2 l3.3 -1.2z"/>' +
+     '<path class="sp" style="--d:.9s" d="M146 46 l1 2.8 l2.8 1 l-2.8 1 l-1 2.8 l-1 -2.8 l-2.8 -1 l2.8 -1z"/>' +
+     '<path class="sp" style="--d:1.7s" d="M40 6 l.9 2.4 l2.4 .9 l-2.4 .9 l-.9 2.4 l-.9 -2.4 l-2.4 -.9 l2.4 -.9z"/>' +
+     '<path class="sp" style="--d:2.4s" d="M122 4 l1.1 3 l3 1.1 l-3 1.1 l-1.1 3 l-1.1 -3 l-3 -1.1 l3 -1.1z"/>' +
+     '<path class="sp" style="--d:1.2s" d="M4 92 l.9 2.4 l2.4 .9 l-2.4 .9 l-.9 2.4 l-.9 -2.4 l-2.4 -.9 l2.4 -.9z"/>' +
     '</g>' +
     '<g class="lp-zz" fill="#5d6670" font-weight="700" font-family="system-ui,sans-serif"><text x="108" y="38" font-size="11">z</text><text x="116" y="27" font-size="14">z</text><text x="126" y="14" font-size="17">Z</text></g>' +
     '</svg>';
@@ -352,11 +388,12 @@
     root.classList.toggle("left", nx < pos.x);
     root.style.transitionDuration = secs + "s";
     root.classList.add("walking");
-    var pu = me.querySelector(".lg-pupils"); if (pu) { pu.style.transform = "translate(" + (nx < pos.x ? -2.6 : 2.6) + "px,0)"; }
+    lookAhead(nx < pos.x ? -1 : 1);
     place(nx);
     walkT = setTimeout(function () {
       root.classList.remove("walking"); root.style.transitionDuration = "";
       flash("settle", 500); layout();
+      if (gazePt && Date.now() - lastMove < 6000) { lookAt(gazePt[0], gazePt[1]); } else { setGaze(0, 0, 0); }
       if (done) { done(); }
     }, secs * 1000);
   }
@@ -378,12 +415,18 @@
     }, 5000 + Math.random() * 6000);
   }
   /* Little things a peacock does while waiting. "display" is the full tail show. */
-  var ANTICS = ["display", "display", "dance", "flap", "wink", "look", "preen", "crest", "hop"];
-  var ANTIC_MS = { display: 2600, dance: 1300, flap: 1100, wink: 700, look: 2200, preen: 1500, crest: 1200 };
+  var ANTICS = ["display", "display", "namaste", "namaste", "photo", "dance", "flap", "wink", "look", "preen", "crest", "hop"];
+  var ANTIC_MS = { display: 2600, namaste: 2700, photo: 1500, dance: 1300, flap: 1100, wink: 700, look: 2200, preen: 1500, crest: 1200 };
+  var busyAntic = false;
   function antic(name) {
     name = name || ANTICS[Math.floor(Math.random() * ANTICS.length)];
     if (name === "hop") { hop(); return; }
+    if (busyAntic) { return; }
+    busyAntic = true; setTimeout(function () { busyAntic = false; }, ANTIC_MS[name] || 1500);
     if (name === "display") { setTimeout(function () { mood("happy", 1400); }, 500); }
+    /* namaste: wings meet, a gentle bow with closed smiling eyes, then back up */
+    if (name === "namaste") { setTimeout(function () { mood("happy", 1350); }, 700); }
+    if (name === "photo") { setTimeout(function () { mood("happy", 800); }, 650); }
     flash("act-" + name, ANTIC_MS[name] || 1500);
   }
   wander();
@@ -417,19 +460,34 @@
   function flash(c, ms) { root.classList.remove(c); void root.offsetWidth; root.classList.add(c); setTimeout(function () { root.classList.remove(c); }, ms); }
   function hop() { flash("hop", 750); }
   function wave() { antic(Math.random() < 0.6 ? "display" : "flap"); }
+  function namaste() { busyAntic = false; antic("namaste"); }
 
-  /* Eyes follow the pointer. */
-  var pupils = me.querySelector(".lg-pupils"), eyeRaf = 0;
-  document.addEventListener("pointermove", function (e) {
-    if (eyeRaf) { return; }
-    eyeRaf = requestAnimationFrame(function () {
-      eyeRaf = 0;
-      var r = me.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height * 0.4;
-      var dx = e.clientX - cx, dy = e.clientY - cy, d = Math.sqrt(dx * dx + dy * dy) || 1;
-      var k = Math.min(1, d / 220);
-      if (!root.classList.contains("walking")) { pupils.style.transform = "translate(" + (dx / d * 2.4 * k) + "px," + (dy / d * 2.4 * k) + "px)"; }
-    });
-  }, { passive: true });
+  /* Mayu watches the pointer: her irises move inside her eyes and her head turns to follow. */
+  var lastMove = 0, gazeRaf = 0, gazePt = null, gazeHome = null;
+  function setGaze(ux, uy, k) {
+    var st = root.style;
+    st.setProperty("--px", (ux * 3.2 * k).toFixed(2)); st.setProperty("--py", (uy * 3 * k).toFixed(2));
+    st.setProperty("--sx", (ux * 1.1 * k).toFixed(2)); st.setProperty("--sy", (uy * 1 * k).toFixed(2));
+    st.setProperty("--gx", (ux * 2.8 * k).toFixed(2)); st.setProperty("--gy", (uy * 2 * k).toFixed(2));
+    st.setProperty("--gr", (ux * 7 * k).toFixed(2));
+  }
+  function lookAt(x, y) {
+    var r = me.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height * 0.48;
+    var dx = x - cx, dy = y - cy, d = Math.sqrt(dx * dx + dy * dy) || 1;
+    setGaze(dx / d, dy / d, Math.min(1, d / 150));
+  }
+  function track(e) {
+    lastMove = Date.now(); gazePt = [e.clientX, e.clientY];
+    clearTimeout(gazeHome);
+    gazeHome = setTimeout(function () { setGaze(0, 0, 0); }, 6000);
+    if (gazeRaf) { return; }
+    gazeRaf = requestAnimationFrame(function () { gazeRaf = 0; if (gazePt) { lookAt(gazePt[0], gazePt[1]); } });
+  }
+  document.addEventListener("pointermove", track, { passive: true });
+  document.addEventListener("pointerdown", track, { passive: true });
+  document.addEventListener("mouseout", function (e) { if (!e.relatedTarget) { clearTimeout(gazeHome); gazeHome = setTimeout(function () { setGaze(0, 0, 0); }, 800); } });
+  /* While walking she watches the pointer if it moved lately, otherwise the path ahead. */
+  function lookAhead(dir) { if (Date.now() - lastMove > 2500) { setGaze(dir, 0.15, 1); } else if (gazePt) { lookAt(gazePt[0], gazePt[1]); } }
 
   /* React to scrolling: look surprised on a fast fling, and say hi at the bottom. */
   var lastY = window.scrollY, lastT = Date.now(), saidBottom = false;
@@ -465,7 +523,7 @@
   });
   resetIdle();
   /* A happy wiggle when the pointer comes to say hello. */
-  me.addEventListener("pointerenter", function () { if (!drag && !root.classList.contains("walking")) { mood("happy", 1100); antic(Math.random() < 0.6 ? "display" : "wink"); } });
+  me.addEventListener("pointerenter", function () { if (!drag && !root.classList.contains("walking")) { mood("happy", 1100); antic(["display", "namaste", "wink"][Math.floor(Math.random() * 3)]); } });
 
   /* ---------- Speech bubble ---------- */
   var bubbleT;
@@ -481,7 +539,7 @@
     bActs.style.display = acts && acts.length ? "" : "none";
     bubble.classList.add("on"); layout();
     root.classList.add("talking"); setTimeout(function () { root.classList.remove("talking"); }, Math.min(2400, text.length * 35));
-    wave();
+    if (/namaste/i.test(text)) { namaste(); } else { wave(); }
     clearTimeout(bubbleT);
     bubbleT = setTimeout(hideBubble, ms || 11000);
   }
@@ -499,7 +557,7 @@
     if (isOpen) { return; }
     isOpen = true; hideBubble(); root.classList.remove("hint"); wake();
     if (root.classList.contains("walking")) { clearTimeout(walkT); root.classList.remove("walking"); root.style.transitionDuration = ""; place(parseFloat(getComputedStyle(root).left), true); }
-    setTimeout(wave, 300);
+    setTimeout(namaste, 300);
     panel.classList.add("on"); me.setAttribute("aria-expanded", "true");
     layout(); hop();
     if (!log.childNodes.length) {
@@ -763,10 +821,10 @@
 
     /* small talk */
     if (/^ (hi|hello|hey|hiya|namaste|namaskar|hola|ciao|bonjour|yo|good (morning|afternoon|evening))\b/.test(q) && q.length < 30) {
-      flash("hop", 750); bot("Namaste! 🙏 Lovely to meet you. Where would you like to travel?"); defaultChips(); return;
+      namaste(); bot("Namaste! 🙏 Lovely to meet you. Where would you like to travel?"); defaultChips(); return;
     }
     if (/\b(thank|thanks|thx|cheers|great|awesome|perfect|cool)\b/.test(q) && q.length < 40) {
-      mood("happy", 1800); bot("Happy to help! 🦚💚 Anything else?"); defaultChips(); return;
+      namaste(); bot("Happy to help! 🦚💚 Anything else?"); defaultChips(); return;
     }
     if (/\b(bye|goodbye|see you|later)\b/.test(q) && q.length < 25) { mood("happy", 1500); bot("Bye for now! Click me anytime. Have a wonderful day ✨"); return; }
     if (/\b(who are you|your name|are you (a )?(bot|human|real|ai)|what are you)\b/.test(q)) {
