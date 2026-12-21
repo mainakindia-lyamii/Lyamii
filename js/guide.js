@@ -586,7 +586,7 @@
     if (!scored.length) {
       bot("Hmm, nothing fits that perfectly, so let our team design one just for you!", [["Plan my trip", "plan-my-trip.html"]]);
     } else {
-      bot("Here are my top picks for you" +  + ". The ✓ ones are in season right now:", null, scored.map(function (x) { return tourCard(x[1], m); }));
+      bot("Here are my top picks for you. The ✓ ones are in season right now:", null, scored.map(function (x) { return tourCard(x[1], m); }));
       bot("Every trip can be customised. Want help with one of these?");
     }
     setChips([["✉️ Enquire now", function () { enquire(""); }], ["🔁 Try again", startQuiz], ["🏠 Main menu", function () { bot("What else can I do for you?"); defaultChips(); }]]);
