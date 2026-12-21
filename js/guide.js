@@ -1,17 +1,17 @@
-/* Gaju, the Lyamii guide.
-   A floating baby elephant that shows visitors around the site, recommends
+/* Momo, the Lyamii guide.
+   A floating red panda explorer that shows visitors around the site, recommends
    tours and answers common questions. Everything runs in the browser; no
-   data leaves the page. Edit the data blocks below to change what Gaju knows. */
+   data leaves the page. Edit the data blocks below to change what Momo knows. */
 (function () {
   "use strict";
   if (window.__lyamiiGuide) { return; }
   window.__lyamiiGuide = true;
 
-  var NAME = "Gaju";
+  var NAME = "Momo";
   var WA = "917319234506", MAIL = "namaste@lyamii.in", SUPPORT = "support@lyamii.in", PARTNER = "partnership@lyamii.in";
   var PHONE = "+91 73192 34506";
 
-  /* ---------- What Gaju knows ---------- */
+  /* ---------- What Momo knows ---------- */
 
   /* Tours: [name, page, days, price in EUR (0 = on request), style, route, extra search words] */
   var TOURS = [
@@ -150,8 +150,8 @@
     "india-map.html": "Give the map a spin! Tap a pin, then ask me for tours nearby.",
     "plus.html": "Dreaming of a palace stay? I can connect you with our team.",
     "blogs.html": "Looking for a good read? Festivals, food and trains are favourites.",
-    "comics.html": "I love these comics! The Ganesha one has an elephant hero. Just saying.",
-    "travel-guide.html": "Ask me the best month for any place. I know them all by trunk.",
+    "comics.html": "I love these comics! Grab a cosy spot and a cup of Darjeeling tea.",
+    "travel-guide.html": "Ask me the best month for any place. I've sniffed out them all.",
     "plan-my-trip.html": "Fill in the form, or let me ask you a few quick questions first.",
     "faqs.html": "Can't find your answer? Ask me, or I can get a human on WhatsApp.",
     "about.html": "Nice to meet you! We're a small team who love sharing India and Asia.",
@@ -192,41 +192,117 @@
   var currentTour = tourByFile(here);
   var isBlog = !currentTour && !pageInfo(here) && document.querySelector("article, .story, .post") !== null;
 
-  /* ---------- The elephant ---------- */
+  /* ---------- The red panda ---------- */
+  /* Two poses in one drawing: sitting (front) and walking on four legs (side). */
   var SVG =
-    '<svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">' +
-    '<ellipse class="lg-shadow" cx="60" cy="114" rx="28" ry="4.5" fill="#000" opacity=".25"/>' +
-    '<g class="lg-body"><g class="lg-flip">' +
-    /* back legs + body */
-    '<rect x="40" y="92" width="13" height="18" rx="6" fill="#8d9caf"/><rect x="67" y="92" width="13" height="18" rx="6" fill="#8d9caf"/>' +
-    '<ellipse cx="60" cy="90" rx="27" ry="19" fill="#a4b3c4"/>' +
-    '<path d="M86 86 q9 2 8 10" stroke="#8d9caf" stroke-width="3" fill="none" stroke-linecap="round"/>' +
-    /* scarf in Lyamii green */
-    '<path d="M36 76 q24 12 48 0 l-1 8 q-23 10 -46 0z" fill="#4f9d2d"/><path d="M70 80 l8 16 l-9 -2 z" fill="#3d8120"/>' +
-    /* ears */
-    '<g class="lg-earL"><ellipse cx="25" cy="50" rx="20" ry="23" fill="#a4b3c4"/><ellipse cx="27" cy="51" rx="13" ry="16" fill="#f3b8c3"/></g>' +
-    '<g class="lg-earR"><ellipse cx="95" cy="50" rx="20" ry="23" fill="#a4b3c4"/><ellipse cx="93" cy="51" rx="13" ry="16" fill="#f3b8c3"/></g>' +
-    /* head */
-    '<circle cx="60" cy="52" r="30" fill="#b4c2d1"/>' +
-    '<ellipse cx="60" cy="40" rx="18" ry="9" fill="#c3cfdc" opacity=".8"/>' +
-    /* little travel cap */
-    '<path d="M42 30 q18 -16 36 0 q-18 -5 -36 0z" fill="#f08a3c"/><path d="M74 29 q10 0 13 4 q-7 1 -13 -1z" fill="#d9712a"/><circle cx="60" cy="20" r="3" fill="#f6b26b"/>' +
-    /* tusks */
-    '<path d="M48 66 q-3 6 1 9" stroke="#fffaf0" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M79 66 q3 6 -1 9" stroke="#fffaf0" stroke-width="3.2" fill="none" stroke-linecap="round"/>' +
-    /* trunk */
-    '<g class="lg-trunk"><path d="M53 57 q-2 20 5 29 q7 8 15 2 q3 -4 -1 -6 q-6 3 -9 -3 q-3 -6 -2 -22z" fill="#a9b8c9" stroke="#8d9caf" stroke-width="1.2" stroke-linejoin="round"/>' +
-    '<path d="M56 70 h6 M57 77 h6" stroke="#8d9caf" stroke-width="1.4" stroke-linecap="round"/></g>' +
-    /* cheeks */
-    '<ellipse cx="40" cy="60" rx="5" ry="3.2" fill="#f3a5b4" opacity=".7"/><ellipse cx="80" cy="60" rx="5" ry="3.2" fill="#f3a5b4" opacity=".7"/>' +
+'<svg viewBox="0 0 140 120" aria-hidden="true" focusable="false">' +
+'<defs>' +
+ '<radialGradient id="lpFur" cx="45%" cy="35%" r="70%"><stop offset="0" stop-color="#f58a45"/><stop offset=".6" stop-color="#e0602a"/><stop offset="1" stop-color="#b8441b"/></radialGradient>' +
+ '<linearGradient id="lpLens" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bfe8ff"/><stop offset=".45" stop-color="#4a9be0"/><stop offset="1" stop-color="#1d5a9e"/></linearGradient>' +
+ '<linearGradient id="lpTeal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22a3a3"/><stop offset="1" stop-color="#0f6f73"/></linearGradient>' +
+'</defs>' +
+'<ellipse class="lp-shadow" cx="70" cy="115" rx="38" ry="4.5" fill="#000" opacity=".22"/>' +
+'<g class="lg-flip">' +
+
+/* ===== SITTING (front) ===== */
+'<g class="lp-sit"><g class="lp-breathe">' +
+ /* tail curling round the left side */
+ '<g class="lp-stail">' +
+  '<path d="M54 104 C32 110 12 100 14 80 C16 64 30 58 40 66" stroke="#d9561f" stroke-width="18" fill="none" stroke-linecap="round"/>' +
+  '<path d="M54 104 C32 110 12 100 14 80 C16 64 30 58 40 66" stroke="#6b2810" stroke-width="18" fill="none" stroke-dasharray="6 9" stroke-dashoffset="-4"/>' +
+  '<path d="M54 104 C32 110 12 100 14 80" stroke="#f58a45" stroke-width="5" fill="none" opacity=".35" stroke-linecap="round"/>' +
+ '</g>' +
+ /* backpack peeking behind left shoulder */
+ '<rect x="36" y="70" width="18" height="24" rx="6" fill="#2d6468"/><rect x="33" y="63" width="24" height="10" rx="5" fill="url(#lpTeal)"/><circle cx="36" cy="68" r="3.4" fill="none" stroke="#0d5558" stroke-width="1.4"/>' +
+ /* body */
+ '<ellipse cx="70" cy="90" rx="25" ry="22" fill="url(#lpFur)"/>' +
+ '<ellipse cx="70" cy="93" rx="13" ry="15" fill="#f6e7d3"/>' +
+ /* feet */
+ '<g fill="#3a1b10"><ellipse cx="54" cy="107" rx="10" ry="8.5"/><ellipse cx="86" cy="107" rx="10" ry="8.5"/></g>' +
+ '<g fill="#f19468"><ellipse cx="54" cy="109" rx="5.2" ry="4"/><ellipse cx="86" cy="109" rx="5.2" ry="4"/>' +
+  '<circle cx="48.5" cy="103" r="1.9"/><circle cx="53" cy="101.3" r="1.9"/><circle cx="57.8" cy="101.6" r="1.9"/><circle cx="61" cy="104.4" r="1.7"/>' +
+  '<circle cx="79" cy="104.4" r="1.7"/><circle cx="82.2" cy="101.6" r="1.9"/><circle cx="87" cy="101.3" r="1.9"/><circle cx="91.5" cy="103" r="1.9"/></g>' +
+ /* resting left arm */
+ '<path d="M51 78 q-7 14 1 24" stroke="#3a1b10" stroke-width="10" fill="none" stroke-linecap="round"/>' +
+ /* camera on its strap */
+ '<path d="M58 72 L84 92" stroke="#6b4428" stroke-width="2.4"/>' +
+ '<g class="lp-cam"><rect x="77" y="88" width="17" height="12" rx="2.5" fill="#2b2522"/><rect x="77" y="88" width="17" height="3.4" rx="1.5" fill="#c9a053"/>' +
+ '<circle cx="85.5" cy="94.5" r="4.3" fill="#18232f" stroke="#9aa3ab" stroke-width="1.2"/><circle cx="84.3" cy="93.3" r="1.2" fill="#8fd0ff"/>' +
+ '<circle class="lp-flash" cx="85.5" cy="94.5" r="12" fill="#fffbe6" opacity="0"/></g>' +
+ /* waving right arm */
+ '<g class="lp-wave"><path d="M89 80 q11 -8 14 -22" stroke="#3a1b10" stroke-width="10.5" fill="none" stroke-linecap="round"/>' +
+ '<circle cx="103.5" cy="56" r="6.6" fill="#3a1b10"/><ellipse cx="103.5" cy="57.5" rx="3.4" ry="2.8" fill="#f19468"/>' +
+ '<g fill="#f19468"><circle cx="99.6" cy="53" r="1.3"/><circle cx="102.4" cy="51.4" r="1.3"/><circle cx="105.6" cy="51.4" r="1.3"/><circle cx="108" cy="53.4" r="1.2"/></g></g>' +
+ /* bandana with compass */
+ '<path d="M46 71 q24 11 48 0 l-3 7 q-21 9 -42 0z" fill="url(#lpTeal)"/>' +
+ '<path d="M60 76 l12 17 l12 -17z" fill="#17898c"/>' +
+ '<path d="M72 79 l1.3 3.6 l3.6 1.3 l-3.6 1.3 l-1.3 3.6 l-1.3 -3.6 l-3.6 -1.3 l3.6 -1.3z" fill="#f0c25a"/>' +
+'</g>' +
+ /* head */
+ '<g class="lp-head">' +
+  '<g class="lp-earL"><ellipse cx="44" cy="30" rx="12" ry="13" fill="#f6e7d3"/><ellipse cx="45" cy="32" rx="7.5" ry="8.5" fill="#a63c16"/></g>' +
+  '<g class="lp-earR"><ellipse cx="96" cy="30" rx="12" ry="13" fill="#f6e7d3"/><ellipse cx="95" cy="32" rx="7.5" ry="8.5" fill="#a63c16"/></g>' +
+  '<ellipse cx="70" cy="50" rx="31" ry="27" fill="url(#lpFur)"/>' +
+  '<ellipse cx="46" cy="61" rx="7.5" ry="6.5" fill="#f6e7d3"/><ellipse cx="94" cy="61" rx="7.5" ry="6.5" fill="#f6e7d3"/>' +
+  '<ellipse cx="56" cy="37.5" rx="6" ry="3.6" fill="#f6e7d3"/><ellipse cx="84" cy="37.5" rx="6" ry="3.6" fill="#f6e7d3"/>' +
+  '<ellipse cx="70" cy="63" rx="14.5" ry="10.5" fill="#f6e7d3"/>' +
     /* eyes */
-    '<g class="lg-eyes"><ellipse cx="48" cy="49" rx="6" ry="7.2" fill="#1d2430"/><ellipse cx="72" cy="49" rx="6" ry="7.2" fill="#1d2430"/>' +
-    '<g class="lg-pupils"><circle cx="50" cy="46.5" r="2.4" fill="#fff"/><circle cx="74" cy="46.5" r="2.4" fill="#fff"/></g>' +
-    '<rect class="lg-lid" x="41.5" y="41.5" width="13" height="15" rx="6" fill="#b4c2d1"/><rect class="lg-lid" x="65.5" y="41.5" width="13" height="15" rx="6" fill="#b4c2d1"/></g>' +
-    '<g class="lg-happy" stroke="#1d2430" stroke-width="2.6" fill="none" stroke-linecap="round"><path d="M42 50 q6 -7 12 0"/><path d="M66 50 q6 -7 12 0"/></g>' +
-    /* mouth (small smile beside the trunk) */
-    '<path class="lg-mouth" d="M67 66 q4 3 8 0" stroke="#5b4250" stroke-width="2" fill="none" stroke-linecap="round"/>' +
-    '<ellipse class="lg-mouthO" cx="71" cy="67" rx="2.6" ry="3" fill="#5b4250"/>' +
-    '</g></g></svg>';
+  '<g class="lg-eyes">' +
+   '<circle cx="57" cy="48" r="7.6" fill="#fff"/><circle cx="83" cy="48" r="7.6" fill="#fff"/>' +
+   '<g class="lg-pupils"><circle cx="57.6" cy="48.6" r="6.2" fill="#9a4a1c"/><circle cx="82.4" cy="48.6" r="6.2" fill="#9a4a1c"/>' +
+   '<circle cx="57.6" cy="48.6" r="3.9" fill="#1b0d06"/><circle cx="82.4" cy="48.6" r="3.9" fill="#1b0d06"/>' +
+   '<circle cx="59.4" cy="46.4" r="1.9" fill="#fff"/><circle cx="84.2" cy="46.4" r="1.9" fill="#fff"/></g>' +
+   '<rect class="lg-lid" x="49" y="40" width="16" height="16.5" rx="8" fill="#e0602a"/><rect class="lg-lid" x="75" y="40" width="16" height="16.5" rx="8" fill="#e0602a"/>' +
+  '</g>' +
+  '<g class="lg-happy" stroke="#1b0d06" stroke-width="2.8" fill="none" stroke-linecap="round"><path d="M50.5 50 q6.5 -7 13 0"/><path d="M76.5 50 q6.5 -7 13 0"/></g>' +
+  '<g class="lp-closed" stroke="#1b0d06" stroke-width="2.6" fill="none" stroke-linecap="round"><path d="M50.5 48 q6.5 6 13 0"/><path d="M76.5 48 q6.5 6 13 0"/></g>' +
+  /* nose + mouth */
+  '<path class="lp-nose" d="M64.5 57.5 q5.5 -3 11 0 q-1 5.2 -5.5 6.4 q-4.5 -1.2 -5.5 -6.4z" fill="#4a2a1f"/><ellipse cx="68" cy="57.6" rx="1.8" ry="1" fill="#fff" opacity=".5"/>' +
+  '<g class="lg-mouth"><path d="M62.5 66 q7.5 10 15 0 q-7.5 3 -15 0z" fill="#7a2622"/><ellipse cx="70" cy="70.4" rx="3.6" ry="2.2" fill="#f2878a"/></g>' +
+  '<ellipse class="lg-mouthO" cx="70" cy="68.5" rx="3.2" ry="3.8" fill="#7a2622"/>' +
+  /* goggles on the forehead */
+  '<path d="M40 33 q30 -16 60 0" stroke="#6b4428" stroke-width="5" fill="none" stroke-linecap="round"/>' +
+  '<g stroke="#c48a2c" stroke-width="2.8"><circle cx="59" cy="27" r="8.6" fill="url(#lpLens)"/><circle cx="81" cy="27" r="8.6" fill="url(#lpLens)"/></g>' +
+  '<path d="M67.5 27 h5" stroke="#c48a2c" stroke-width="2.6"/>' +
+  '<path d="M53 31 l4 -5 l2 2 l3 -4 l4 7z M75 31 l4 -5 l2 2 l3 -4 l4 7z" fill="#fff" opacity=".75"/>' +
+  '<path d="M54 24 q3 -3 6 -3 M76 24 q3 -3 6 -3" stroke="#fff" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".9"/>' +
+ '</g>' +
+'</g>' +
+
+/* ===== WALKING (side view, facing right) ===== */
+'<g class="lp-walk"><g class="lp-bounce">' +
+ '<g class="lp-wtail">' +
+  '<path d="M44 78 C28 77 15 80 10 67 C7 57 13 48 20 52" stroke="#d9561f" stroke-width="19" fill="none" stroke-linecap="round"/>' +
+  '<path d="M44 78 C28 77 15 80 10 67 C7 57 13 48 20 52" stroke="#6b2810" stroke-width="19" fill="none" stroke-dasharray="6 8.5" stroke-dashoffset="-3"/>' +
+ '</g>' +
+ '<g class="lp-leg lp-lfb"><rect x="44" y="83" width="11" height="25" rx="5.5" fill="#26110a"/><ellipse cx="51.5" cy="107.5" rx="7" ry="3.8" fill="#26110a"/></g>' +
+ '<g class="lp-leg lp-lff"><rect x="85" y="83" width="11" height="25" rx="5.5" fill="#26110a"/><ellipse cx="92.5" cy="107.5" rx="7" ry="3.8" fill="#26110a"/></g>' +
+ '<ellipse cx="66" cy="80" rx="33" ry="19" fill="url(#lpFur)"/>' +
+ '<path d="M38 86 q28 15 57 0 q-4 8 -11 10 q-17 5 -35 0 q-8 -3 -11 -10z" fill="#3a1b10" opacity=".85"/>' +
+ '<path d="M58 64 L60 97 M75 63 L73 97" stroke="#6b4428" stroke-width="2.6"/>' +
+ '<rect x="50" y="59" width="30" height="16" rx="6.5" fill="#2d6468"/><rect x="48" y="52" width="33" height="10" rx="5" fill="url(#lpTeal)"/>' +
+ '<circle cx="52" cy="57" r="3.3" fill="none" stroke="#0d5558" stroke-width="1.3"/><rect x="61" y="64" width="9" height="6.5" rx="1.6" fill="#c9a053"/>' +
+ '<g class="lp-leg lp-lnb"><rect x="50" y="85" width="12" height="25" rx="6" fill="#3a1b10"/><ellipse cx="58" cy="110" rx="7.5" ry="4" fill="#3a1b10"/><ellipse cx="59" cy="111.6" rx="4" ry="1.6" fill="#f19468" opacity=".8"/></g>' +
+ '<g class="lp-leg lp-lnf"><rect x="89" y="85" width="12" height="25" rx="6" fill="#3a1b10"/><ellipse cx="97" cy="110" rx="7.5" ry="4" fill="#3a1b10"/><ellipse cx="98" cy="111.6" rx="4" ry="1.6" fill="#f19468" opacity=".8"/></g>' +
+ '<path d="M88 67 q7 11 17 13 l-4 11 q-11 -6 -17 -18z" fill="url(#lpTeal)"/><path d="M98 80 l1 2.6 l2.6 1 l-2.6 1 l-1 2.6 l-1 -2.6 l-2.6 -1 l2.6 -1z" fill="#f0c25a"/>' +
+ '<g class="lp-whead">' +
+  '<ellipse cx="97" cy="39" rx="9" ry="10" fill="#f6e7d3"/><ellipse cx="97.5" cy="41" rx="5.2" ry="6.2" fill="#a63c16"/>' +
+  '<ellipse cx="108" cy="58" rx="23" ry="20" fill="url(#lpFur)"/>' +
+  '<g class="lp-wear"><ellipse cx="114" cy="37" rx="9.5" ry="10.5" fill="#f6e7d3"/><ellipse cx="114" cy="39.5" rx="5.6" ry="6.6" fill="#a63c16"/></g>' +
+  '<ellipse cx="124" cy="65.5" rx="11" ry="8" fill="#f6e7d3"/>' +
+  '<ellipse cx="108" cy="68" rx="7.5" ry="6" fill="#f6e7d3"/>' +
+  '<ellipse cx="118" cy="46.5" rx="4.8" ry="3" fill="#f6e7d3"/>' +
+  '<circle cx="118" cy="55" r="5.8" fill="#fff"/><g class="lp-weye"><circle cx="119.4" cy="55.4" r="4.4" fill="#9a4a1c"/><circle cx="119.6" cy="55.5" r="2.8" fill="#1b0d06"/><circle cx="120.8" cy="53.8" r="1.4" fill="#fff"/></g>' +
+  '<rect class="lg-lid" x="112" y="49" width="12" height="12.4" rx="6" fill="#e0602a"/>' +
+  '<circle cx="133.5" cy="62" r="4" fill="#4a2a1f"/><circle cx="132.4" cy="60.8" r="1.1" fill="#fff" opacity=".5"/>' +
+  '<path class="lp-wmouth" d="M124.5 70.5 q4.2 3.8 9 -0.8" stroke="#7a2622" stroke-width="1.9" fill="none" stroke-linecap="round"/>' +
+  '<path d="M86 50 q14 -13 32 -9" stroke="#6b4428" stroke-width="4.2" fill="none" stroke-linecap="round"/>' +
+  '<circle cx="110" cy="42" r="7.2" fill="url(#lpLens)" stroke="#c48a2c" stroke-width="2.5"/><path d="M106.2 44.8 l2.7 -3.5 l1.5 1.4 l2.2 -2.8 l2.6 4.9z" fill="#fff" opacity=".75"/>' +
+ '</g>' +
+'</g></g>' +
+'</g>' +
+'<g class="lp-zz" fill="#5d6670" font-weight="700" font-family="system-ui,sans-serif"><text x="96" y="30" font-size="11">z</text><text x="104" y="20" font-size="14">z</text><text x="114" y="8" font-size="17">Z</text></g>' +
+'</svg>';
 
   /* ---------- Build the UI ---------- */
   var root = el("div"); root.id = "lg";
@@ -235,7 +311,7 @@
   me.setAttribute("aria-expanded", "false");
   me.innerHTML = SVG;
   var tag = el("span", "lg-tag", NAME);
-  var back = el("button", "lg-back"); back.type = "button"; back.textContent = "🐘 " + NAME;
+  var back = el("button", "lg-back"); back.type = "button"; back.textContent = "🐾 " + NAME;
   back.setAttribute("aria-label", "Bring back " + NAME);
   root.appendChild(me); root.appendChild(tag); root.appendChild(back);
 
@@ -247,7 +323,7 @@
   var panel = el("div", "lg-panel");
   panel.setAttribute("role", "dialog"); panel.setAttribute("aria-label", NAME + ", Lyamii guide chat");
   var head = el("div", "lg-head");
-  var av = el("div", "lg-av"); av.innerHTML = SVG;
+  var av = el("div", "lg-av"); var avImg = el("img"); avImg.src = "images/momo-avatar.webp"; avImg.alt = ""; av.appendChild(avImg);
   var ht = el("div"); ht.appendChild(el("b", null, NAME)); ht.appendChild(el("small", null, "Your Lyamii guide "));
   var hb = el("div", "lg-hb");
   var bReset = el("button", null, "↺"); bReset.type = "button"; bReset.title = "Start over"; bReset.setAttribute("aria-label", "Start over");
@@ -267,7 +343,8 @@
   document.body.appendChild(root); document.body.appendChild(bubble); document.body.appendChild(panel);
 
   /* ---------- Position, wandering and dragging ---------- */
-  var size = function () { return root.offsetWidth || 84; };
+  var size = function () { return root.offsetWidth || 100; };
+  var tall = function () { return root.offsetHeight || 86; };
   var home = parseFloat(store.get(LS, "lg-x"));
   var pos = { x: isNaN(home) ? 18 : home, y: 18 };
   function clampX(x) { return Math.max(8, Math.min(window.innerWidth - size() - 8, x)); }
@@ -278,39 +355,65 @@
     if (instant) { void root.offsetWidth; root.classList.remove("nomove"); }
     layout();
   }
-  function rect() { return { x: pos.x, top: window.innerHeight - pos.y - size(), w: size() }; }
+  function rect() { return { x: pos.x, w: size(), h: tall() }; }
   function layout() {
     var r = rect(), vw = window.innerWidth;
     var bw = bubble.offsetWidth || 260;
     var bl = Math.max(12, Math.min(vw - bw - 12, r.x + r.w * 0.55));
     bubble.style.left = bl + "px";
-    bubble.style.bottom = (pos.y + r.w + 4) + "px";
+    bubble.style.bottom = (pos.y + r.h + 6) + "px";
     bubble.style.borderRadius = bl > r.x + r.w * 0.3 ? "18px 18px 18px 6px" : "18px";
     if (vw > 600) {
       var pw = panel.offsetWidth || 370;
       panel.style.left = Math.max(12, Math.min(vw - pw - 12, r.x)) + "px";
-      panel.style.bottom = (pos.y + r.w + 12) + "px";
+      panel.style.bottom = (pos.y + r.h + 12) + "px";
     }
   }
   place(pos.x, true);
   window.addEventListener("resize", function () { place(pos.x, true); });
 
-  var anchor = pos.x, wanderT = null, busy = false;
+  var anchor = pos.x, wanderT = null, busy = false, walkT = null;
+  function canAct() { return !reduced && !isOpen && !busy && !drag && !root.classList.contains("away") && !root.classList.contains("sleeping") && !document.hidden; }
+  /* Walk on four legs to x at a steady pace, then sit back down. */
+  function walkTo(x, done) {
+    var nx = clampX(x), dist = Math.abs(nx - pos.x);
+    if (dist < 16) { if (done) { done(); } return; }
+    var secs = Math.max(0.9, dist / 85);
+    clearTimeout(walkT);
+    root.classList.toggle("left", nx < pos.x);
+    root.style.transitionDuration = secs + "s";
+    root.classList.add("walking");
+    place(nx);
+    walkT = setTimeout(function () {
+      root.classList.remove("walking"); root.style.transitionDuration = "";
+      flash("settle", 500); layout();
+      if (done) { done(); }
+    }, secs * 1000);
+  }
   function wander() {
     clearTimeout(wanderT);
     wanderT = setTimeout(function () {
-      if (!reduced && !isOpen && !busy && !root.classList.contains("away") && !document.hidden && !bubble.classList.contains("on")) {
-        var span = Math.min(170, window.innerWidth * 0.22);
-        var nx = clampX(anchor + (Math.random() * 2 - 1) * span);
-        if (Math.abs(nx - pos.x) > 20) {
-          root.classList.toggle("left", nx < pos.x);
-          root.classList.add("walking");
-          place(nx);
-          setTimeout(function () { root.classList.remove("walking"); }, 2600);
+      if (canAct() && !bubble.classList.contains("on")) {
+        if (Math.random() < 0.55) {
+          var span = Math.min(260, window.innerWidth * 0.3);
+          var nx = anchor + (Math.random() * 2 - 1) * span;
+          /* stay clear of the WhatsApp button on the right */
+          nx = Math.min(nx, window.innerWidth - size() - 96);
+          walkTo(nx);
+        } else {
+          antic();
         }
       }
       wander();
-    }, 9000 + Math.random() * 9000);
+    }, 5000 + Math.random() * 6000);
+  }
+  /* Little things a red panda does while waiting. */
+  var ANTICS = ["wave", "swish", "photo", "look", "sniff", "ears", "hop", "stretch"];
+  function antic(name) {
+    name = name || ANTICS[Math.floor(Math.random() * ANTICS.length)];
+    if (name === "hop") { hop(); return; }
+    if (name === "photo") { flash("act-photo", 1400); setTimeout(function () { mood("happy", 900); }, 500); return; }
+    flash("act-" + name, name === "look" ? 2200 : 1600);
   }
   wander();
 
@@ -323,13 +426,13 @@
   me.addEventListener("pointermove", function (e) {
     if (!drag) { return; }
     var dx = e.clientX - drag.sx;
-    if (!moved && Math.abs(dx) > 6) { moved = true; root.classList.add("dragging"); mood("surprised", 600); }
+    if (!moved && Math.abs(dx) > 6) { moved = true; wake(); clearTimeout(walkT); root.style.transitionDuration = ""; root.classList.add("dragging", "walking"); mood("surprised", 600); }
     if (moved) { root.classList.toggle("left", dx < 0); pos.x = clampX(drag.x0 + dx); root.style.setProperty("--lg-x", pos.x + "px"); layout(); }
   });
   function endDrag() {
     if (!drag) { return; }
     drag = null;
-    if (moved) { root.classList.remove("dragging"); anchor = pos.x; store.set(LS, "lg-x", String(Math.round(pos.x))); hop(); }
+    if (moved) { root.classList.remove("dragging", "walking"); anchor = pos.x; store.set(LS, "lg-x", String(Math.round(pos.x))); hop(); }
   }
   me.addEventListener("pointerup", endDrag);
   me.addEventListener("pointercancel", endDrag);
@@ -342,7 +445,7 @@
   }
   function flash(c, ms) { root.classList.remove(c); void root.offsetWidth; root.classList.add(c); setTimeout(function () { root.classList.remove(c); }, ms); }
   function hop() { flash("hop", 750); }
-  function wave() { flash("wave", 1600); }
+  function wave() { flash("act-wave", 1600); }
 
   /* Eyes follow the pointer. */
   var pupils = me.querySelector(".lg-pupils"), eyeRaf = 0;
@@ -372,11 +475,26 @@
     }
   }, { passive: true });
 
-  /* A little wave when the visitor has been idle for a while. */
+  /* After a long quiet spell Momo curls up for a nap, and wakes with a start. */
   var idleT;
-  function resetIdle() { clearTimeout(idleT); idleT = setTimeout(function () { if (!isOpen && !document.hidden) { wave(); } resetIdle(); }, 45000); }
-  ["pointerdown", "keydown", "scroll"].forEach(function (ev) { window.addEventListener(ev, resetIdle, { passive: true }); });
+  function wake() {
+    if (!root.classList.contains("sleeping")) { return; }
+    root.classList.remove("sleeping"); mood("surprised", 700);
+    setTimeout(hop, 250);
+  }
+  function resetIdle() {
+    wake(); clearTimeout(idleT);
+    idleT = setTimeout(function () {
+      if (!isOpen && !document.hidden && !root.classList.contains("walking") && !reduced) { hideBubble(); root.classList.add("sleeping"); }
+    }, 60000);
+  }
+  ["pointerdown", "keydown", "scroll", "pointermove"].forEach(function (ev) {
+    var t = 0;
+    window.addEventListener(ev, function () { var n = Date.now(); if (n - t > 400) { t = n; resetIdle(); } }, { passive: true });
+  });
   resetIdle();
+  /* A happy wiggle when the pointer comes to say hello. */
+  me.addEventListener("pointerenter", function () { if (!drag && !root.classList.contains("walking")) { mood("happy", 1100); antic(Math.random() < 0.5 ? "wave" : "swish"); } });
 
   /* ---------- Speech bubble ---------- */
   var bubbleT;
@@ -408,7 +526,9 @@
 
   function openChat(quiet) {
     if (isOpen) { return; }
-    isOpen = true; hideBubble(); root.classList.remove("hint");
+    isOpen = true; hideBubble(); root.classList.remove("hint"); wake();
+    if (root.classList.contains("walking")) { clearTimeout(walkT); root.classList.remove("walking"); root.style.transitionDuration = ""; place(parseFloat(getComputedStyle(root).left), true); }
+    setTimeout(wave, 300);
     panel.classList.add("on"); me.setAttribute("aria-expanded", "true");
     layout(); hop();
     if (!log.childNodes.length) {
@@ -433,7 +553,7 @@
   });
   back.addEventListener("click", function () {
     root.classList.remove("away"); store.del(LS, "lg-away"); place(pos.x, true); hop();
-    say("I'm back! 🐘 Click me whenever you need a hand.");
+    say("I'm back! 🐾 Click me whenever you need a hand.");
   });
   bReset.addEventListener("click", function () {
     history = []; save(); log.textContent = ""; store.del(SS, "lg-tour"); welcome(); defaultChips();
@@ -446,6 +566,9 @@
   function scroll() { log.scrollTop = log.scrollHeight; }
   /* m = {w: "bot"|"me", t: text, l: [[label, href]], c: [[icon, title, sub, href]]} */
   function render(m) {
+    if (m.i) {
+      var pic = el("img", "lg-pic"); pic.src = m.i; pic.alt = NAME + ", the Lyamii red panda, waving"; log.appendChild(pic);
+    }
     if (m.t) {
       var b = el("div", "lg-msg " + m.w);
       b.appendChild(document.createTextNode(m.t));
@@ -477,7 +600,7 @@
 
   var queue = Promise.resolve();
   /* Bot replies arrive one after another with a short "typing" pause. */
-  function bot(text, links, cards) {
+  function bot(text, links, cards, img) {
     queue = queue.then(function () {
       return new Promise(function (res) {
         var ty = el("div", "lg-typing"); ty.innerHTML = "<i></i><i></i><i></i>"; log.appendChild(ty); scroll();
@@ -485,7 +608,7 @@
         var wait = reduced ? 150 : Math.min(1100, 350 + (text || "").length * 6);
         setTimeout(function () {
           ty.remove(); root.classList.remove("talking");
-          push({ w: "bot", t: text, l: links, c: cards });
+          push({ w: "bot", t: text, l: links, c: cards, i: img });
           res();
         }, wait);
       });
@@ -510,19 +633,19 @@
   }
 
   function welcome() {
-    var t = "Namaste! 🙏 I'm " + NAME + ", Lyamii's little travel elephant. I can show you around, suggest a trip, or answer quick questions.";
+    var t = "Namaste! 🙏 I'm " + NAME + ", Lyamii's red panda explorer. I can show you around, suggest a trip, or answer quick questions.";
     if (currentTour) {
       var s = seasonFor(currentTour[1]);
       t = "Namaste! 🙏 I'm " + NAME + ". You're looking at " + decode(currentTour[0]) + " (" + currentTour[2] + " days, " + price(currentTour) + ")." + (s ? " Best time to go: " + s[1] + "." : "") + " Ask me anything about it!";
     }
-    bot(t);
+    bot(t, null, null, "images/momo.webp");
   }
 
   /* ---------- Flows ---------- */
   function startSiteTour() {
     store.set(SS, "lg-tour", "0");
     var i = idxOf(here);
-    bot("Hop on my back! 🐘 Here's everything on Lyamii. Tap any stop, or follow me one page at a time.", null,
+    bot("Follow my paw prints! 🐾 Here's everything on Lyamii. Tap any stop, or follow me one page at a time.", null,
       STOPS.map(function (s) { return [s[2], s[1], s[3], s[0]]; }));
     var next = i > -1 ? i + 1 : 0;
     if (next < STOPS.length) {
@@ -672,15 +795,16 @@
       flash("hop", 750); bot("Namaste! 🙏 Lovely to meet you. Where would you like to travel?"); defaultChips(); return;
     }
     if (/\b(thank|thanks|thx|cheers|great|awesome|perfect|cool)\b/.test(q) && q.length < 40) {
-      mood("happy", 1800); bot("Happy to help! 🐘💚 Anything else?"); defaultChips(); return;
+      mood("happy", 1800); bot("Happy to help! 🐾🧡 Anything else?"); defaultChips(); return;
     }
     if (/\b(bye|goodbye|see you|later)\b/.test(q) && q.length < 25) { mood("happy", 1500); bot("Bye for now! Click me anytime. Have a wonderful day ✨"); return; }
     if (/\b(who are you|your name|are you (a )?(bot|human|real|ai)|what are you)\b/.test(q)) {
-      mood("happy", 1500); bot("I'm " + NAME + ", Lyamii's baby elephant guide! 🐘 I'm a friendly helper bot, not a person, but I can connect you with our team anytime."); return;
+      mood("happy", 1500); bot("I'm " + NAME + ", Lyamii's red panda explorer! 🐾 I'm a friendly helper bot, not a person, but I can connect you with our team anytime."); return;
     }
-    if (/\b(elephant|trunk|cute|joke|funny)\b/.test(q)) {
+    if (/\b(panda|red panda|momo|cute|joke|funny|fact)\b/.test(q) && q.length < 50) {
       flash("hop", 750); mood("happy", 1500);
-      bot(["Why do elephants never forget? Because nobody ever tells them anything worth forgetting… except Lyamii itineraries! 🐘", "Fun fact: I flap my ears to keep cool, just like elephants in Kerala on a sunny afternoon.", "Did you know? Ganesha, the elephant-headed god, is the remover of obstacles. I try to do the same for your trip planning!"][Math.floor(Math.random() * 3)]);
+      bot(["Fun fact: red pandas like me live in the eastern Himalaya, including Sikkim and Darjeeling. Our Darjeeling & Sikkim tour passes right through my neighbourhood! 🏔️", "Did you know? The red panda is the state animal of Sikkim. Yes, I'm basically royalty. 👑", "Why do I wear goggles? Because every trip with Lyamii is a little adventure! 🥽", "I use my fluffy tail as a blanket on cold mountain nights. Very handy in Ladakh. 🌙"][Math.floor(Math.random() * 4)]);
+      if (/panda|momo|fact/.test(q)) { setChips([["🏔️ Darjeeling & Sikkim tour", function () { location.href = "darjeeling-sikkim.html"; }], ["🏠 Main menu", function () { bot("What else can I help with?"); defaultChips(); }]]); }
       return;
     }
 
@@ -780,7 +904,7 @@
 
     /* fallback */
     mood("surprised", 1200);
-    bot("Hmm, my big ears didn't quite catch that. 🐘 I'm best at tours, best times to visit, workshops and booking questions. Or I can pass you to our team.", [["Ask on WhatsApp", waLink("Hello Lyamii! " + text)]]);
+    bot("Hmm, my fluffy ears didn't quite catch that. 🐾 I'm best at tours, best times to visit, workshops and booking questions. Or I can pass you to our team.", [["Ask on WhatsApp", waLink("Hello Lyamii! " + text)]]);
     defaultChips();
   }
 
