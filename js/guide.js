@@ -144,7 +144,7 @@
   ];
 
   var GREETINGS = {
-    "index.html": "Namaste! I'm " + NAME + ", your Lyamii guide. Want a quick tour of the site or a trip idea?",
+    "index.html": "Hello again! 🦚 I'm right here whenever you'd like a quick tour or a trip idea.",
     "tours.html": "So many journeys! Tell me what you love and I'll pick a few for you.",
     "experiences.html": "Fancy getting your hands dirty? Ask me for a workshop in any city.",
     "india-map.html": "Give the map a spin! Tap a pin, then ask me for tours nearby.",
@@ -190,6 +190,33 @@
   }
   function waLink(text) { return "https://wa.me/" + WA + "?text=" + encodeURIComponent(text || "Hello Lyamii! I have a question."); }
   var currentTour = tourByFile(here);
+
+  /* ---------- Getting to know the visitor (kept only in their own browser) ---------- */
+  function cookieName() {
+    var m = document.cookie.match(/(?:^|; )lyamii_name=([^;]*)/);
+    try { return m ? decodeURIComponent(m[1].replace(/\+/g, " ")) : ""; } catch (e) { return ""; }
+  }
+  var visitor = store.get(LS, "lg-name") || cookieName();
+  function withName(sep) { return visitor ? (sep || ", ") + visitor.split(" ")[0] : ""; }
+  function partOfDay() { var h = new Date().getHours(); return h < 5 ? "Hello" : h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening"; }
+  var lastTour = tourByFile(store.get(LS, "lg-last-tour") || "");
+  if (currentTour) { store.set(LS, "lg-last-tour", currentTour[1]); }
+  var newSession = !store.get(SS, "lg-session");
+  if (newSession) { store.set(SS, "lg-session", "1"); store.set(LS, "lg-visits", String((parseInt(store.get(LS, "lg-visits"), 10) || 0) + 1)); }
+  var returning = (parseInt(store.get(LS, "lg-visits"), 10) || 1) > 1;
+  var awaitingName = false;
+  var NOT_NAMES = /\b(hi|hey|hello|namaste|yes|no|ok|okay|sure|thanks|thank|tour|tours|trip|help|india|price|book|visa|best|time|show|around|recommend|what|where|when|how|why|who|can|please|skip|later|nothing|workshop|beach|safari|interested|looking|fine|good|great|well|new|here|from|planning|going|travel|travelling|traveling|a|an|the|just|not|back|happy|excited|curious|confused|lost|bored|ready|done|cool|nice|wow|bye|food|yoga|temple|temples|mountains?|honeymoon|family|kids|solo)\b/i;
+  function cleanName(raw) {
+    var n = String(raw || "").trim().replace(/[.!]+$/, "");
+    if (!/^[\p{L}][\p{L}'’ -]{0,24}$/u.test(n) || n.split(/\s+/).length > 2 || NOT_NAMES.test(n)) { return ""; }
+    return n.split(/\s+/).map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1); }).join(" ");
+  }
+  function rememberName(n) {
+    visitor = n; store.set(LS, "lg-name", n); awaitingName = false;
+    mood("happy", 1600); namaste();
+    bot("Lovely to meet you, " + n.split(" ")[0] + "! 🙏 Welcome to the Lyamii family. Where shall we begin?");
+    defaultChips();
+  }
   var isBlog = !currentTour && !pageInfo(here) && document.querySelector("article, .story, .post") !== null;
 
   /* ---------- The peacock ---------- */
@@ -662,12 +689,29 @@
   }
 
   function welcome() {
-    var t = "Namaste! 🙏 I'm " + NAME + ", Lyamii's little peacock. I can show you around, suggest a trip, or answer quick questions.";
     if (currentTour) {
       var s = seasonFor(currentTour[1]);
-      t = "Namaste! 🙏 I'm " + NAME + ". You're looking at " + decode(currentTour[0]) + " (" + currentTour[2] + " days, " + price(currentTour) + ")." + (s ? " Best time to go: " + s[1] + "." : "") + " Ask me anything about it!";
+      bot((returning ? partOfDay() + withName() + ", welcome back! 🙏 " : "Namaste, and welcome to Lyamii! 🙏 I'm " + NAME + ", your little guide. ") +
+        "You're looking at " + decode(currentTour[0]) + ": " + currentTour[2] + " days, " + price(currentTour) + "." + (s ? " The best time to go is " + s[1] + "." : ""), null, null, returning ? null : "images/mayu.webp");
+      bot("Ask me anything about it, or I can send your enquiry straight to our team. 😊");
+      return;
     }
-    bot(t, null, null, "images/mayu.webp");
+    if (returning) {
+      bot(partOfDay() + withName() + ", welcome back to Lyamii! 🦚 It's so lovely to see you again.", null, null, "images/mayu.webp");
+      if (lastTour) {
+        bot("Last time you were looking at " + decode(lastTour[0]) + ". Shall we carry on from there, or explore something new?", null, [tourCard(lastTour, new Date().getMonth() + 1)]);
+      } else {
+        bot("What would you like to explore today? Tap an option below or just type.");
+      }
+      return;
+    }
+    bot("Namaste" + withName() + ", and welcome to Lyamii! 🙏\nI'm " + NAME + ", your little guide. I'm here to help you explore our platform, discover journeys across India and Asia, and plan a trip that feels truly yours.", null, null, "images/mayu.webp");
+    if (visitor) {
+      bot("What brings you here today? Tap an option below or just type. 😊");
+    } else {
+      bot("What brings you here today? Tap an option below or just type. 😊\nAnd if you like, tell me your name so I can greet you properly.");
+      awaitingName = 3; /* listen for a name over the next few messages */
+    }
   }
 
   /* ---------- Flows ---------- */
@@ -817,16 +861,23 @@
     var text = String(raw || "").trim().slice(0, 300);
     if (!text) { return; }
     var q = norm(text);
+
+    /* names: "my name is Priya", "I'm Priya", "call me Priya", or just "Priya" when asked */
+    var nameM = text.match(/^(?:my name is|my name's|i am|i'm|im|call me|this is|it's|its)\s+(.+)$/i);
+    var nm = nameM ? cleanName(nameM[1]) : (awaitingName && text.split(/\s+/).length <= 2 ? cleanName(text) : "");
+    if (nm && !nameM && (scoreTours(q).length || findWorkshops(q).length || MONTHS.some(function (m) { return q.indexOf(" " + m.slice(0, 3)) > -1; }) || SEASONS.some(function (x) { return (" " + x[3] + " ").indexOf(q) > -1; }))) { nm = ""; }
+    if (nm) { rememberName(nm); return; }
+    if (awaitingName) { awaitingName--; }
     mood(null);
 
     /* small talk */
     if (/^ (hi|hello|hey|hiya|namaste|namaskar|hola|ciao|bonjour|yo|good (morning|afternoon|evening))\b/.test(q) && q.length < 30) {
-      namaste(); bot("Namaste! 🙏 Lovely to meet you. Where would you like to travel?"); defaultChips(); return;
+      namaste(); bot("Namaste" + withName() + "! 🙏 So lovely to have you here. Where would you like to travel?"); defaultChips(); return;
     }
     if (/\b(thank|thanks|thx|cheers|great|awesome|perfect|cool)\b/.test(q) && q.length < 40) {
-      namaste(); bot("Happy to help! 🦚💚 Anything else?"); defaultChips(); return;
+      namaste(); bot("It's my pleasure" + withName() + "! 🦚💚 Anything else I can help with?"); defaultChips(); return;
     }
-    if (/\b(bye|goodbye|see you|later)\b/.test(q) && q.length < 25) { mood("happy", 1500); bot("Bye for now! Click me anytime. Have a wonderful day ✨"); return; }
+    if (/\b(bye|goodbye|see you|later)\b/.test(q) && q.length < 25) { mood("happy", 1500); bot("Bye for now" + withName() + "! It was lovely chatting. Come back anytime, I'll be right here. ✨"); return; }
     if (/\b(who are you|your name|are you (a )?(bot|human|real|ai)|what are you)\b/.test(q)) {
       mood("happy", 1500); bot("I'm " + NAME + ", Lyamii's baby peacock! 🦚 I'm a friendly helper bot, not a person, but I can connect you with our team anytime."); return;
     }
@@ -957,7 +1008,15 @@
     if (!met) {
       store.set(LS, "lg-met", "1");
       root.classList.add("hint");
-      say("Namaste! 🙏 I'm " + NAME + ", your little Lyamii guide. Shall I show you around?", [["Show me around", function () { openChat(true); startSiteTour(); }], ["Suggest a trip", function () { openChat(true); startQuiz(); }]], 14000);
+      say("Namaste" + withName() + ", and welcome to Lyamii! 🙏 I'm " + NAME + ", here to help you explore our platform. Shall I show you around?", [["Show me around", function () { openChat(true); startSiteTour(); }], ["Suggest a trip", function () { openChat(true); startQuiz(); }]], 15000);
+      return;
+    }
+    if (newSession && returning) {
+      if (lastTour && !currentTour) {
+        say(partOfDay() + withName() + ", welcome back! 🦚 Still dreaming of " + decode(lastTour[0]) + "?", [["Take me there", function () { location.href = lastTour[1]; }], ["Something new", function () { openChat(true); startQuiz(); }]], 14000);
+      } else {
+        say(partOfDay() + withName() + ", welcome back to Lyamii! 🦚 So lovely to see you again. Need a hand today?", [["Chat with " + NAME, openChat]], 12000);
+      }
       return;
     }
     if (seenHere) { return; }
