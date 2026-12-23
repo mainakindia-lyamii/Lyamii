@@ -61,3 +61,8 @@ LYAMII WEBSITE: UPLOAD AND SETUP GUIDE
 7. AFTER LAUNCH
    - Add the site to Google Search Console and submit https://lyamii.in/sitemap.xml
    - Keep private/ and api/ exactly as uploaded. The private folder is blocked from the web.
+
+8. CHRISTMAS DECORATIONS
+   - Files: css/christmas.css and js/christmas.js. They show by themselves from 1 December to 6 January.
+   - Change the dates at the top of js/christmas.js. Add ?xmas=on or ?xmas=off to any address to preview.
+   - If you edit either file, change its ?v= number in the pages so browsers fetch the new copy.
