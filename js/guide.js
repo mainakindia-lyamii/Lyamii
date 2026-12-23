@@ -564,10 +564,9 @@
   me.setAttribute("aria-label", "Chat with " + NAME + ", the Lyamii guide");
   me.setAttribute("aria-expanded", "false");
   me.innerHTML = SVG;
-  var tag = el("span", "lg-tag", NAME);
   var back = el("button", "lg-back"); back.type = "button"; back.textContent = "🦚 " + NAME;
   back.setAttribute("aria-label", "Bring back " + NAME);
-  root.appendChild(me); root.appendChild(tag); root.appendChild(back);
+  root.appendChild(me); root.appendChild(back);
 
   var bubble = el("div", "lg-bubble"); bubble.setAttribute("role", "status");
   var bText = el("div"); var bActs = el("div", "lg-bacts");
@@ -578,7 +577,7 @@
   panel.setAttribute("role", "dialog"); panel.setAttribute("aria-label", NAME + ", Lyamii guide chat");
   var head = el("div", "lg-head");
   var av = el("div", "lg-av"); var avImg = el("img"); avImg.src = url("images/mayu-avatar.webp"); avImg.alt = ""; av.appendChild(avImg);
-  var ht = el("div"); ht.appendChild(el("b", null, NAME)); ht.appendChild(el("small", null, "Your Lyamii guide "));
+  var ht = el("div"); ht.appendChild(el("b", null, NAME)); ht.appendChild(el("small", null, "At your service "));
   var hb = el("div", "lg-hb");
   var bReset = el("button", null, "↺"); bReset.type = "button"; bReset.title = "Start over"; bReset.setAttribute("aria-label", "Start over");
   var bHide = el("button", null, "⌄"); bHide.type = "button"; bHide.title = "Hide " + NAME; bHide.setAttribute("aria-label", "Hide " + NAME);
