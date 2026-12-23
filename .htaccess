@@ -23,6 +23,19 @@ RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [L,R=301]
 RewriteCond %{THE_REQUEST} \s/+((?:[^?\s]*/)?)index\.html[?\s]
 RewriteRule (^|/)index\.html$ https://%{HTTP_HOST}/%1 [R=301,L]
 
+# Show pages without .html: /tours, not /tours.html. Old .html links are sent to the new address.
+DirectorySlash Off
+RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+RewriteCond %{THE_REQUEST} \s/+([^?\s]+)\.html[?\s]
+RewriteRule \.html$ https://%{HTTP_HOST}/%1 [R=301,L]
+# /tours/ becomes /tours (not for real folders such as /festivals/, which open the page directly)
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^([A-Za-z0-9/_-]+)/$ https://%{HTTP_HOST}/$1 [R=301,L]
+# /tours opens the file tours.html behind the scenes
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^([A-Za-z0-9/_-]+?)/?$ $1.html [L]
+
 <IfModule mod_deflate.c>
 AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript application/json image/svg+xml application/xml text/xml application/manifest+json text/plain
 </IfModule>

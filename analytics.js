@@ -50,7 +50,7 @@
     d.style.cssText = "position:fixed;left:16px;bottom:16px;z-index:9998;max-width:360px;background:#14181a;color:#fff;" +
       "font:14px/1.5 'Plus Jakarta Sans',system-ui,sans-serif;padding:16px 18px;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.35)";
     d.innerHTML = '<div style="margin-bottom:12px">We use privacy-friendly analytics to see which pages help travellers, so we can improve Lyamii. ' +
-      '<a href="privacy.html" style="color:#8fd16b;text-decoration:underline">Details</a></div>' +
+      '<a href="privacy" style="color:#8fd16b;text-decoration:underline">Details</a></div>' +
       '<div style="display:flex;gap:10px"><button type="button" data-v="yes" style="flex:1;min-height:44px;border:0;border-radius:10px;background:#3a7d22;color:#fff;font-family:inherit;font-weight:600;font-size:14px;cursor:pointer">Accept</button>' +
       '<button type="button" data-v="no" style="flex:1;min-height:44px;border:1px solid rgba(255,255,255,.35);border-radius:10px;background:transparent;color:#fff;font-family:inherit;font-weight:600;font-size:14px;cursor:pointer">No thanks</button></div>';
     d.addEventListener("click", function (e) {

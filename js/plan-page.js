@@ -46,6 +46,6 @@
     if (e.target.closest && e.target.closest('.blk[data-step="4"]')) { f.dataset.who = "1"; }
     update();
   });
-  /* links like plan-my-trip.html#Nepal pre-select a destination (the page script does this too) */
+  /* links like plan-my-trip#Nepal pre-select a destination (the page script does this too) */
   setTimeout(update, 0);
 })();

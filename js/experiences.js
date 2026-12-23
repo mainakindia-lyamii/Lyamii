@@ -17,7 +17,7 @@
   ];
   var CAT2FAM = { textile: "textile", art: "art", clay: "art", food: "food", nature: "food", metal: "metal", stone: "metal", music: "calm", dance: "calm", wellness: "calm" };
   var famOf = function (w) { var d = D[w.title]; return FAM.filter(function (f) { return f.id === CAT2FAM[d && d.cat]; })[0] || FAM[0]; };
-  W.forEach(function (w) { w._f = famOf(w); w._d = D[w.title] || {}; w._u = "experience.html?x=" + slug(w.city + " " + w.title); });
+  W.forEach(function (w) { w._f = famOf(w); w._d = D[w.title] || {}; w._u = "experience?x=" + slug(w.city + " " + w.title); });
   var place = function (w) { var s = w._d.state || ""; return w.city + (s && w.city.indexOf(s) < 0 && s !== w.city ? ", " + s : ""); };
   var cap = function (s) { s = String(s || ""); return s.charAt(0).toUpperCase() + s.slice(1); };
 

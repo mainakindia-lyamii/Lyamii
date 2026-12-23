@@ -18,8 +18,8 @@
     { "src": "/images/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
-    { "name": "All tours", "url": "/tours.html?source=app", "icons": [{ "src": "/images/icons/icon-192.png", "sizes": "192x192" }] },
-    { "name": "Lyamii Royal", "url": "/royal.html?source=app", "icons": [{ "src": "/images/icons/icon-192.png", "sizes": "192x192" }] },
-    { "name": "Plan my trip", "url": "/plan-my-trip.html?source=app", "icons": [{ "src": "/images/icons/icon-192.png", "sizes": "192x192" }] }
+    { "name": "All tours", "url": "/tours?source=app", "icons": [{ "src": "/images/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Lyamii Royal", "url": "/royal?source=app", "icons": [{ "src": "/images/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Plan my trip", "url": "/plan-my-trip?source=app", "icons": [{ "src": "/images/icons/icon-192.png", "sizes": "192x192" }] }
   ]
 }

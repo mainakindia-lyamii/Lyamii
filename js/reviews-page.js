@@ -28,9 +28,9 @@
   if (!list.length) { blanks = 6; }
   if (preview) {
     var S = [
-      ["Sample guest", "Germany", "DE", "The Desert Kingdoms", "royal.html", 5, "Sample headline", "This is sample text to preview the design. Your guest's own words will replace it once you add their review in data/reviews.js. A longer review wraps over several lines and gets a Read more button when it runs long, so every card stays neat on the wall."],
-      ["Sample guest", "France", "FR", "The Imperial Triangle", "royal.html", 5, "", "Sample text to check how a shorter review looks on the wall."],
-      ["Sample guest", "Italy", "IT", "Kingdoms of the South", "royal.html", 4, "Sample headline", "Sample text. A medium-length review sits here, so you can see how the cards of different lengths stack together in the wall."]
+      ["Sample guest", "Germany", "DE", "The Desert Kingdoms", "royal", 5, "Sample headline", "This is sample text to preview the design. Your guest's own words will replace it once you add their review in data/reviews.js. A longer review wraps over several lines and gets a Read more button when it runs long, so every card stays neat on the wall."],
+      ["Sample guest", "France", "FR", "The Imperial Triangle", "royal", 5, "", "Sample text to check how a shorter review looks on the wall."],
+      ["Sample guest", "Italy", "IT", "Kingdoms of the South", "royal", 4, "Sample headline", "Sample text. A medium-length review sits here, so you can see how the cards of different lengths stack together in the wall."]
     ];
     R = R.concat(S.map(function (s, i) { return { name: s[0], country: s[1], cc: s[2], trip: s[3], tripUrl: s[4], rating: s[5], title: s[6], text: s[7], date: "2026-0" + (9 - i), sample: true }; }));
     blanks = Math.max(0, blanks - 3);

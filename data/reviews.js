@@ -2,7 +2,7 @@
    Add only REAL reviews from guests who agreed to have them published.
    The reviews section stays hidden on the homepage until this list has at least one filled review.
    A review needs at least a name and text to appear. rating is 1 to 5 and may use halves (4.5); with 0 no stars are shown.
-   An entry with an empty name or text shows as a "coming soon" slot on reviews.html.
+   An entry with an empty name or text shows as a "coming soon" slot on reviews.
 
    Copy this block for each review (remove the // at the start of each line):
    // {
@@ -10,7 +10,7 @@
    //   country: "Germany",              // shown with a flag
    //   cc: "DE",                        // two-letter country code for the flag
    //   trip: "Golden Triangle",         // tour or trip name
-   //   tripUrl: "golden-triangle.html", // optional link to the tour page
+   //   tripUrl: "golden-triangle", // optional link to the tour page
    //   date: "2026-11",                 // year-month of travel
    //   rating: 5,                       // 1 to 5 stars
    //   title: "Our first trip to India", // optional short headline

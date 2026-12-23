@@ -65,7 +65,7 @@ function trips_for($email) {
         }
         $guide = (isset($t['guide']) && is_array($t['guide'])) ? $t['guide'] : array();
         $tour = str_field($t, 'tour', 120);
-        if ($tour !== '' && !preg_match('/^[a-z0-9-]+\.html$/', $tour)) { $tour = ''; }
+        if ($tour !== '' && !preg_match('/^[a-z0-9-]+(\.html)?$/', $tour)) { $tour = ''; }
         $out[] = array(
             'id'         => str_field($t, 'id', 40),
             'title'      => str_field($t, 'title', 120),

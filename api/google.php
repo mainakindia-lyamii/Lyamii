@@ -4,7 +4,7 @@ define('LYAMII', 1);
 require __DIR__ . '/_bootstrap.php';
 start_session();
 
-$login    = base_url() . '/login.html';
+$login    = base_url() . '/login';
 $id       = cfg_nested('google', 'client_id');
 $secret   = cfg_nested('google', 'client_secret');
 $redirect = base_url() . '/api/google.php';
@@ -70,4 +70,4 @@ try {
 } catch (Exception $e) {
     redirect($login . '?error=failed');
 }
-redirect(base_url() . '/profile.html');
+redirect(base_url() . '/profile');

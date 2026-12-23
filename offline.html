@@ -44,8 +44,9 @@ p{color:rgba(255,255,255,.78)}
     var list = document.getElementById("list"), n = 0;
     keys.forEach(function (r) {
       var path = new URL(r.url).pathname;
-      if (path === "/offline.html" || path === "/login.html" || n >= 12) { return; }
-      var name = path === "/" || path === "/index.html" ? "Home" : path.replace(/^\//, "").replace(/\.html$/, "").replace(/-/g, " ");
+      path = path.replace(/\.html$/, "");
+      if (path === "/offline" || path === "/login" || n >= 12) { return; }
+      var name = path === "/" || path === "/index" ? "Home" : path.replace(/^\//, "").replace(/\.html$/, "").replace(/-/g, " ");
       name = name.charAt(0).toUpperCase() + name.slice(1);
       var li = document.createElement("li"), a = document.createElement("a");
       a.href = path; a.textContent = name; li.appendChild(a); list.appendChild(li); n++;
@@ -54,6 +55,6 @@ p{color:rgba(255,255,255,.78)}
   });
 })();
 </script>
-<script src="js/guide.js?v=20261224b" defer></script>
+<script src="js/guide.js?v=20261224c" defer></script>
 </body>
 </html>

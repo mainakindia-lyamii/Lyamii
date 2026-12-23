@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>/* slash off: /comics/ and /festivals/ are also folders, so tidy the address before any link is read */
+if(/.\/$/.test(location.pathname)&&history.replaceState)history.replaceState(null,"",location.pathname.replace(/\/+$/,"")+location.search+location.hash);</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Festivals of India: Every Land, Faith and Season | Lyamii</title>
@@ -274,24 +276,24 @@ body,.top,.lmenu,.book,.blk,.pk,.ct{transition:background-color .25s,color .25s,
 .dots i{background:transparent!important;cursor:pointer}.dots i.on{background:#e3b95a!important}
 </style>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("lyamii-theme")||"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
-<link rel="canonical" href="https://lyamii.in/festivals.html">
-<link rel="icon" type="image/png" sizes="64x64" href="images/favicon.png">
-<link rel="icon" href="favicon.ico" sizes="32x32">
-<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="canonical" href="https://lyamii.in/festivals">
+<link rel="icon" type="image/png" sizes="64x64" href="/images/favicon.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
 <meta name="theme-color" content="#0d0828">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lyamii">
 <meta property="og:title" content="Festivals of India: Every Land, Faith and Season | Lyamii">
 <meta property="og:description" content="An illustrated guide to more than 140 festivals of India, from Diwali, Holi and Durga Puja to Hornbill, Losar and Onam, with their stories, seasons and regions.">
-<meta property="og:url" content="https://lyamii.in/festivals.html">
+<meta property="og:url" content="https://lyamii.in/festivals">
 <meta property="og:image" content="https://lyamii.in/images/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="css/header.css?v=20261223k">
-<link rel="stylesheet" href="css/footer.css?v=6">
-<link rel="stylesheet" href="css/motion.css?v=20261215m">
+<link rel="stylesheet" href="/css/header.css?v=20261224c">
+<link rel="stylesheet" href="/css/footer.css?v=6">
+<link rel="stylesheet" href="/css/motion.css?v=20261215m">
 <style id="festivals-css">
 /* Festivals of India page styles */
-/* Lyamii: Festivals of India page (festivals.html). Works with the Light, Warm and Dark colour tones. */
+/* Lyamii: Festivals of India page (festivals). Works with the Light, Warm and Dark colour tones. */
 
 /* ---------- illustration animation kit ---------- */
 .fa,.hero-art{display:block;width:100%;height:100%}
@@ -692,20 +694,20 @@ dialog.fd::backdrop{background:rgba(10,6,20,.72);backdrop-filter:blur(4px)}
 @media(max-width:700px){.cal-tools .ics-b{flex:1 1 100%}}
 
 </style>
-<link rel="stylesheet" href="css/guide.css?v=20261224b">
-<link rel="stylesheet" href="css/christmas.css?v=2">
+<link rel="stylesheet" href="/css/guide.css?v=20261224b">
+<link rel="stylesheet" href="/css/christmas.css?v=2">
 </head>
 <body>
 <div class="top"><div class="wrap">
   <nav>
-   <a class="logo" href="/" aria-label="Lyamii home"><img src="images/logo.png" alt="Lyamii" width="173" height="52"></a>
+   <a class="logo" href="/" aria-label="Lyamii home"><img src="/images/logo.png" alt="Lyamii" width="173" height="52"></a>
    <button class="burger" id="bg" aria-label="Menu" aria-expanded="false">☰</button>
-   <div class="links" id="nl"><a href="tours.html">Tours</a><a href="wildlife.html">Wildlife</a><a href="royal.html">Royal</a><a href="experiences.html">Experiences</a><a href="india-map.html">Map</a><a href="before-you-go.html">Essentials</a><a href="dmc.html">DMC</a><a href="about.html">About us</a></div>
+   <div class="links" id="nl"><a href="/tours">Tours</a><a href="/wildlife">Wildlife</a><a href="/royal">Royal</a><a href="/experiences">Experiences</a><a href="/india-map">Map</a><a href="/before-you-go">Essentials</a><a href="/dmc">DMC</a><a href="/about">About us</a></div>
    <a class="btn line sm" href="#contact" data-enq>Enquire Now</a>
    <div class="lang"><button type="button" class="btn lang-b sm" id="lb" aria-haspopup="true" aria-expanded="false">🌐 <span id="ll">EN</span> ▾</button>
     <div class="lmenu" id="lm" hidden translate="no"><p>Language</p><button type="button" data-lang="en">English</button><button type="button" data-lang="it">Italiano</button><button type="button" data-lang="fr">Français</button><button type="button" data-lang="es">Español</button><button type="button" data-lang="ru">Русский</button><button type="button" data-lang="de">Deutsch</button><button type="button" data-lang="zh">中文</button><button type="button" data-lang="ja">日本語</button><button type="button" data-lang="pt">Português</button></div></div>
    <div class="lang theme"><button type="button" class="btn lang-b sm" id="tb" aria-haspopup="true" aria-expanded="false" aria-label="Colour tone"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg> <span id="tl">Light</span></button><div class="lmenu" id="tm" hidden><p>Colour tone</p><button type="button" data-theme="light">Light</button><button type="button" data-theme="warm">Warm</button><button type="button" data-theme="dark">Dark</button></div></div>
-   <a class="btn green sm" href="login.html">Login</a>
+   <a class="btn green sm" href="/login">Login</a>
   </nav>
  </div></div>
 <section class="fhero" aria-labelledby="fh">
@@ -797,10 +799,10 @@ dialog.fd::backdrop{background:rgba(10,6,20,.72);backdrop-filter:blur(4px)}
   <h2 id="rd-h">More festival stories from Lyamii</h2>
   <p class="sub">First-hand stories and illustrated comics about the festivals on this page.</p>
   <div class="reads">
-   <a class="read" href="first-holi-in-india-festival-of-colours.html"><img src="images/bl-holi.jpg" alt="Friends covered in Holi colours" loading="lazy" width="480" height="300"><div><small>Story</small><b>Holi in India: a first-timer’s guide to the festival of colours</b></div></a>
-   <a class="read" href="india-festival-travel-guide.html"><img src="images/bl-diwali.jpg" alt="Diwali lamps glowing at dusk" loading="lazy" width="480" height="300"><div><small>Guide</small><b>A first journey through India’s festivals</b></div></a>
-   <a class="read" href="comics.html"><img src="images/comic-diwali.jpg" alt="Cover of the Diwali comic" loading="lazy" width="480" height="300"><div><small>Comic</small><b>The story of Diwali, illustrated</b></div></a>
-   <a class="read" href="comics.html"><img src="images/comic-maa-durga.jpg" alt="Cover of the Maa Durga comic" loading="lazy" width="480" height="300"><div><small>Comic</small><b>Maa Durga: the story behind Durga Puja</b></div></a>
+   <a class="read" href="/first-holi-in-india-festival-of-colours"><img src="/images/bl-holi.jpg" alt="Friends covered in Holi colours" loading="lazy" width="480" height="300"><div><small>Story</small><b>Holi in India: a first-timer’s guide to the festival of colours</b></div></a>
+   <a class="read" href="/india-festival-travel-guide"><img src="/images/bl-diwali.jpg" alt="Diwali lamps glowing at dusk" loading="lazy" width="480" height="300"><div><small>Guide</small><b>A first journey through India’s festivals</b></div></a>
+   <a class="read" href="/comics"><img src="/images/comic-diwali.jpg" alt="Cover of the Diwali comic" loading="lazy" width="480" height="300"><div><small>Comic</small><b>The story of Diwali, illustrated</b></div></a>
+   <a class="read" href="/comics"><img src="/images/comic-maa-durga.jpg" alt="Cover of the Maa Durga comic" loading="lazy" width="480" height="300"><div><small>Comic</small><b>Maa Durga: the story behind Durga Puja</b></div></a>
   </div>
  </section>
 </main>
@@ -809,16 +811,16 @@ dialog.fd::backdrop{background:rgba(10,6,20,.72);backdrop-filter:blur(4px)}
 
 <footer id="contact" class="ft"><div class="wrap">
  <div class="ft-grid">
-  <div class="ft-brand"><a class="logo" href="/" aria-label="Lyamii home"><img src="images/logo.png" alt="Lyamii" width="173" height="52" loading="lazy"></a><p></p>
+  <div class="ft-brand"><a class="logo" href="/" aria-label="Lyamii home"><img src="/images/logo.png" alt="Lyamii" width="173" height="52" loading="lazy"></a><p></p>
    <div class="ft-ic"><a class="ft-i ft-wa" href="https://wa.me/917319234506" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" data-tip="WhatsApp"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg></a><a class="ft-i" href="mailto:namaste@lyamii.in" aria-label="Email namaste@lyamii.in" data-tip="namaste@lyamii.in"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></a><a class="ft-i" href="tel:+917319234506" aria-label="Call +91 73192 34506" data-tip="+91 73192 34506"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h3l2 5-2.5 1.5a11 11 0 0 0 7 7L16 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg></a><span class="ft-sep" aria-hidden="true"></span><a class="ft-i" href="https://www.instagram.com/lyamii.india" target="_blank" rel="noopener me" aria-label="Lyamii on Instagram" data-soc="instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg></a><a class="ft-i" href="https://www.facebook.com/share/1DMuNzoWrj/" target="_blank" rel="noopener me" aria-label="Lyamii on Facebook" data-soc="facebook"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8.5c0-.3.2-.5.5-.5z"/></svg></a></div>
    <p class="ft-time"><span class="ft-dot" aria-hidden="true"></span><span data-ist="{t} in India · we reply around the clock">We reply around the clock</span></p>
   </div>
-  <div><h5>Travel</h5><ul><li><a href="tours.html">Tours</a></li><li><a href="wildlife.html">Wildlife</a></li><li><a href="royal.html">Royal</a></li><li><a href="experiences.html">Experiences</a></li><li><a href="festivals.html">Festivals of India</a></li></ul></div>
-  <div><h5>Plan</h5><ul><li><a href="plan-my-trip.html">Plan My Trip</a></li><li><a href="before-you-go.html">Essentials</a></li><li><a href="travel-guide.html">Travel Guide</a></li><li><a href="faqs.html">FAQs</a></li></ul></div>
-  <div><h5>Company</h5><ul><li><a href="about.html">About Us</a></li><li><a href="team.html">Our Team</a></li><li><a href="reviews.html">Reviews</a></li><li><a href="community.html">Community</a></li></ul></div>
-  <div><h5>More</h5><ul><li><a href="comics.html">Blogs &amp; Comics</a></li><li><a href="shop.html">Shop</a></li><li><a href="mailto:support@lyamii.in">Booking support</a></li><li><a href="dmc.html">Partner with us</a></li></ul></div>
+  <div><h5>Travel</h5><ul><li><a href="/tours">Tours</a></li><li><a href="/wildlife">Wildlife</a></li><li><a href="/royal">Royal</a></li><li><a href="/experiences">Experiences</a></li><li><a href="/festivals">Festivals of India</a></li></ul></div>
+  <div><h5>Plan</h5><ul><li><a href="/plan-my-trip">Plan My Trip</a></li><li><a href="/before-you-go">Essentials</a></li><li><a href="/travel-guide">Travel Guide</a></li><li><a href="/faqs">FAQs</a></li></ul></div>
+  <div><h5>Company</h5><ul><li><a href="/about">About Us</a></li><li><a href="/team">Our Team</a></li><li><a href="/reviews">Reviews</a></li><li><a href="/community">Community</a></li></ul></div>
+  <div><h5>More</h5><ul><li><a href="/comics">Blogs &amp; Comics</a></li><li><a href="/shop">Shop</a></li><li><a href="mailto:support@lyamii.in">Booking support</a></li><li><a href="/dmc">Partner with us</a></li></ul></div>
  </div>
- <div class="ft-bot"><div class="copy">© 2026 Lyamii. All rights reserved.</div><div class="ft-legal"><a href="terms.html">Terms &amp; Conditions</a><a href="privacy.html">Privacy Policy</a><a href="booking-policy.html">Booking Policy</a></div></div>
+ <div class="ft-bot"><div class="copy">© 2026 Lyamii. All rights reserved.</div><div class="ft-legal"><a href="/terms">Terms &amp; Conditions</a><a href="/privacy">Privacy Policy</a><a href="/booking-policy">Booking Policy</a></div></div>
 </div></footer>
 <script>(function(){var e=document.querySelectorAll("[data-ist]");if(!e.length||!window.Intl)return;function t(){var s=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Kolkata",hour:"2-digit",minute:"2-digit"}).format(new Date());e.forEach(function(x){x.textContent=x.getAttribute("data-ist").replace("{t}",s)})}t();setInterval(t,30000)})();</script>
 <a class="float" href="https://wa.me/917319234506" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">✆</a>
@@ -1021,9 +1023,9 @@ window.LYAMII_FEST_2027 = {
 </script>
 <script>
 /* ===== FESTIVAL STORIES: names, places, text, illustration (mo, v, p) ===== */
-/* Lyamii Festivals of India: content for festivals.html.
+/* Lyamii Festivals of India: content for festivals.
    Each entry:
-     id   short web id (used in links: festivals.html#diwali)
+     id   short web id (used in links: festivals#diwali)
      n    name, nn native name (optional)
      r    region: pan, north, west, south, east, ne, himalaya, central
      w    where it is celebrated
@@ -1636,7 +1638,7 @@ window.LYAMII_FESTIVALS = [
 <script>
 /* ===== ILLUSTRATIONS ===== */
 /* Lyamii festival illustrations.
-   Every picture on festivals.html is drawn here as SVG, so it stays sharp on any screen and weighs almost nothing.
+   Every picture on festivals is drawn here as SVG, so it stays sharp on any screen and weighs almost nothing.
    FestArt.draw(festival) returns one animated illustration, built from a motif (diya, kite, chariot...),
    a palette and an optional variant. FestArt.hero() returns the large opening scene.
    Animation lives in the festivals-css style block (classes a-*); it pauses off-screen and for reduced motion. */
@@ -3621,7 +3623,7 @@ window.LYAMII_FESTIVALS = [
       calFest().forEach(function (f) {
         f.spans.forEach(function (s, k) {
           L.push("BEGIN:VEVENT", "UID:" + f.id + "-" + YEAR + "-" + k + "@lyamii.in", "DTSTAMP:" + stamp, "DTSTART;VALUE=DATE:" + iso(s[0]).replace(/-/g, ""), "DTEND;VALUE=DATE:" + iso(addDays(s[1], 1)).replace(/-/g, ""),
-            fold("SUMMARY:" + tx(f.n + (f.est ? " (date estimated)" : ""))), fold("LOCATION:" + tx(f.w)), fold("DESCRIPTION:" + tx(f.a + (f.dnote ? "\n\n" + f.dnote : "") + "\n\nhttps://lyamii.in/festivals.html#" + f.id)), "TRANSP:TRANSPARENT", "END:VEVENT");
+            fold("SUMMARY:" + tx(f.n + (f.est ? " (date estimated)" : ""))), fold("LOCATION:" + tx(f.w)), fold("DESCRIPTION:" + tx(f.a + (f.dnote ? "\n\n" + f.dnote : "") + "\n\nhttps://lyamii.in/festivals#" + f.id)), "TRANSP:TRANSPARENT", "END:VEVENT");
         });
       });
       L.push("END:VCALENDAR");
@@ -3689,7 +3691,7 @@ window.LYAMII_FESTIVALS = [
   function card(f) {
     return '<article class="fc" data-id="' + f.id + '"><div class="pic" data-f="' + f.id + '"><span class="when">' + esc(badge(f)) + '</span><span class="rg">' + esc(REG[f.r]) + "</span></div>" +
       '<div class="bd"><h3><button type="button" data-open="' + f.id + '">' + esc(f.n) + "</button>" + (f.nn ? '<span class="nn">' + esc(f.nn) + "</span>" : "") + "</h3>" +
-      '<p class="wh">' + esc(f.w) + '</p><p class="ab">' + esc(f.a) + '</p><div class="ftags">' + f.tags.slice(0, 3).map(function (t) { return '<span class="ftag">' + esc(TAG[t]) + "</span>"; }).join("") + '</div><a class="fc-more" href="festivals/' + f.id + '.html">Full guide<span class="sr"> to ' + esc(f.n) + "</span> \u2192</a></div></article>";
+      '<p class="wh">' + esc(f.w) + '</p><p class="ab">' + esc(f.a) + '</p><div class="ftags">' + f.tags.slice(0, 3).map(function (t) { return '<span class="ftag">' + esc(TAG[t]) + "</span>"; }).join("") + '</div><a class="fc-more" href="/festivals/' + f.id + '">Full guide<span class="sr"> to ' + esc(f.n) + "</span> \u2192</a></div></article>";
   }
 
   document.addEventListener("click", function (e) {
@@ -3721,7 +3723,7 @@ window.LYAMII_FESTIVALS = [
     $(".fd-tx", dlg).innerHTML =
       '<div><h2 id="fd-h">' + esc(f.n) + "</h2>" + (f.nn ? '<span class="nn">' + esc(f.nn) + "</span>" : "") + "</div>" +
       '<div class="fd-date"><span class="fd-cal" aria-hidden="true"><small>' + (f.start ? MON[f.start.getMonth()] : f.mo27.length ? MON[f.mo27[0] - 1] : YEAR) + "</small><b>" + (f.start ? f.start.getDate() : "\u2014") + "</b></span><div><small>In " + YEAR + "</small><b>" + esc(d27 || "Not held in " + YEAR) + (f.est ? ' <em class="est">\u2248 estimated</em>' : "") + "</b>" + (f.dnote ? "<p>" + esc(f.dnote) + "</p>" : "") + "</div>" + cd + "</div>" +
-      '<a class="fd-full" href="festivals/' + f.id + '.html">Read the full guide: history, rituals, food, where to go <span aria-hidden="true">\u2192</span></a>' +
+      '<a class="fd-full" href="/festivals/' + f.id + '">Read the full guide: history, rituals, food, where to go <span aria-hidden="true">\u2192</span></a>' +
       '<div class="fd-col"><dl class="fd-facts"><dt>Usually</dt><dd>' + esc(when(f)) + "</dd><dt>Where</dt><dd>" + esc(f.w) + "</dd>" + (f.r === "pan" ? "" : "<dt>Region</dt><dd>" + esc(REG[f.r]) + "</dd>") + "<dt>Kind</dt><dd>" + esc(f.tags.map(function (t) { return TAG[t]; }).join(", ")) + "</dd></dl>" +
       (f.k ? "<h4>Good to know</h4><p>" + esc(f.k) + "</p>" : "") + "</div>" +
       '<div class="fd-col"><h4>The story</h4><p>' + esc(f.a) + "</p><h4>What you will see</h4><p>" + esc(f.s) + "</p></div>" +
@@ -3764,18 +3766,18 @@ window.LYAMII_FESTIVALS = [
   });
 
   draw();
-  /* open a festival from the address, e.g. festivals.html#onam */
+  /* open a festival from the address, e.g. festivals#onam */
   var h = decodeURIComponent(location.hash.slice(1));
   if (h && byId[h]) setTimeout(function () { open(h, current); }, 150);
 })();
 
 </script>
-<script src="site-config.js?v=20261215t"></script>
-<script src="js/motion.js?v=20261215m"></script>
-<script src="js/site.js?v=20261223k"></script>
-<script src="js/translate.js?v=20261223m"></script>
-<script src="js/circuit-footer.js?v=4" defer></script>
-<script src="js/guide.js?v=20261224b" defer></script>
-<script src="js/christmas.js?v=3" defer></script>
+<script src="/site-config.js?v=20261215t"></script>
+<script src="/js/motion.js?v=20261215m"></script>
+<script src="/js/site.js?v=20261224c"></script>
+<script src="/js/translate.js?v=20261223m"></script>
+<script src="/js/circuit-footer.js?v=4" defer></script>
+<script src="/js/guide.js?v=20261224c" defer></script>
+<script src="/js/christmas.js?v=20261224c" defer></script>
 </body>
 </html>

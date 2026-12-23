@@ -7,6 +7,7 @@ LYAMII WEBSITE: UPLOAD AND SETUP GUIDE
    - Delete the default placeholder file, then upload EVERYTHING in this folder,
      including the hidden .htaccess file and the folders: api, private, images, data, comics, js.
    - Open your domain. index.html is the homepage.
+   - Addresses show without .html (lyamii.in/tours). The hidden .htaccess file does this, so always upload it with the pages.
 
 2. TURN ON HTTPS
    - hPanel > Security > SSL: activate the free SSL for your domain.

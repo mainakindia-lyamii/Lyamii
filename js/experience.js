@@ -1,9 +1,9 @@
-/* Detail page for one workshop: experience.html?x=slug */
+/* Detail page for one workshop: experience?x=slug */
 (function(){
 const slug=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const W=window.LYAMII_WORKSHOPS||[],D=window.LYAMII_DETAILS||{},esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
 const id=new URLSearchParams(location.search).get("x"),w=W.find(a=>slug(a.city+" "+a.title)===id);
-if(!w||!D[w.title]){location.replace("experiences.html");return}
+if(!w||!D[w.title]){location.replace("experiences");return}
 const d=D[w.title],root=document.getElementById("ex");
 /* category: label, two colours, particle shape, who it suits, etiquette */
 const C={
@@ -21,7 +21,7 @@ wellness:["Wellbeing","#1f5d6e","#07161c","ring",["Solo travellers","Couples","A
 document.title=w.title+", "+w.city+" | Lyamii Experiences";
 const set=(q,v)=>{const e=document.querySelector(q);if(e)e.setAttribute(e.tagName==="LINK"?"href":"content",v)};
 set('meta[name=description]',d.intro);set('meta[property="og:title"]',w.title+", "+w.city);set('meta[property="og:description"]',d.intro);
-set('link[rel=canonical]',"https://lyamii.in/experience.html?x="+id);set('meta[property="og:url"]',"https://lyamii.in/experience.html?x="+id);
+set('link[rel=canonical]',"https://lyamii.in/experience?x="+id);set('meta[property="og:url"]',"https://lyamii.in/experience?x="+id);
 if(w.img)set('meta[property="og:image"]',"https://lyamii.in/"+w.img);
 const topic=esc("Workshop: "+w.city+", "+w.title),wa="https://wa.me/917319234506?text="+encodeURIComponent("Hello Lyamii! I'd like to know about "+w.title+" in "+w.city+".");
 const PIN='<svg viewBox="0 0 24 24"><path d="M12 21s7-5.5 7-11a7 7 0 0 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>';
@@ -32,7 +32,7 @@ const li=a=>a.map(x=>"<li>"+esc(x)+"</li>").join("");
 root.style.setProperty("--c1",C[1]);root.style.setProperty("--c2",C[2]);
 root.innerHTML=
 '<header class="ex-hero"><canvas id="fx" aria-hidden="true"></canvas><div class="wrap"><div>'+
-'<nav class="crumb" aria-label="Breadcrumb"><a href="experiences.html">&larr; All experiences</a></nav><span class="ex-cat">'+C[0]+'</span><h1>'+esc(w.title)+'</h1><div class="ex-loc">'+esc(w.city+(w.city===d.state||w.city.includes(d.state)?"":", "+d.state))+'</div><p>'+esc(d.intro)+'</p>'+
+'<nav class="crumb" aria-label="Breadcrumb"><a href="experiences">&larr; All experiences</a></nav><span class="ex-cat">'+C[0]+'</span><h1>'+esc(w.title)+'</h1><div class="ex-loc">'+esc(w.city+(w.city===d.state||w.city.includes(d.state)?"":", "+d.state))+'</div><p>'+esc(d.intro)+'</p>'+
 '<div class="ex-chips"><span>&#9201; '+esc(d.dur)+'</span><span>&#8962; '+esc(d.setting)+'</span><span>&#10003; '+esc(d.level)+'</span></div>'+
 '<div class="ex-btns"><a class="btn ex-gold" href="#" data-tour="'+topic+'">Enquire now</a><a class="btn ghost" href="'+wa+'" target="_blank" rel="noopener">Chat on WhatsApp</a></div></div>'+
 '<div class="tilt-box"><div class="tilt" id="tilt"><img src="'+esc(w.img||"images/x-hero.jpg")+'" alt="'+esc(w.title+" in "+w.city)+'" draggable="false"><div class="glare"></div><div class="frame"></div><div class="medal">'+w.icon+'</div><div class="xtag">'+esc(w.city)+'</div></div></div></div></header>'+
@@ -48,7 +48,7 @@ root.insertAdjacentHTML("beforeend",
 '<section class="exd-sec rv"><h2>What’s included</h2><div class="exd-two"><div class="exd-panel"><h3>Usually included</h3><ul class="exd-y"><li>A local host or master maker</li><li>'+esc(INC)+'</li><li>Booking and timing arranged by Lyamii</li><li>24/7 trip support</li></ul></div><div class="exd-panel"><h3>Not included</h3><ul class="exd-n"><li>Transport to the venue, unless it’s part of your tour</li><li>Pieces you choose to buy</li><li>Tips for your host</li></ul></div></div><p class="exd-small">We confirm the exact inclusions, timing and price when you enquire.</p></section>'+
 '</div><aside class="exd-book"><small>Price</small><div class="exd-pr">On request</div><dl><div><dt>Time</dt><dd>'+esc(d.dur)+'</dd></div><div><dt>Setting</dt><dd>'+esc(d.setting)+'</dd></div><div><dt>Level</dt><dd>'+esc(d.level)+'</dd></div><div><dt>Best time</dt><dd>'+esc(d.best)+'</dd></div><div><dt>Great for</dt><dd>'+esc(C[4].join(", "))+'</dd></div></dl>'+
 '<a class="btn green" href="#" data-tour="'+topic+'">Enquire about this workshop</a><a class="btn wa2" href="'+wa+'" target="_blank" rel="noopener">✆ Chat on WhatsApp</a><p>Book it on its own or add it to any Lyamii tour. Free to enquire, no payment now.</p></aside></div>'+
-'<div class="wrap"><section class="ex-sec rv"><h2>You may also like</h2><p class="ex-sub">More hands-on experiences</p><div class="rel">'+rel.slice(0,4).map(a=>'<a class="wc2" href="experience.html?x='+slug(a.city+" "+a.title)+'" style="background-image:url('+esc((/^images\/([^\/?]+)\.(jpe?g|png|webp)(\?.*)?$/i.exec(a.img||"")?"images/thumb/"+RegExp.$1+".webp":a.img)||"")+')"><span class="pin">'+PIN+esc(a.city)+'</span><b>'+esc(a.title)+'</b><span class="go3">&rarr;</span></a>').join("")+'</div></section></div>'+
+'<div class="wrap"><section class="ex-sec rv"><h2>You may also like</h2><p class="ex-sub">More hands-on experiences</p><div class="rel">'+rel.slice(0,4).map(a=>'<a class="wc2" href="experience?x='+slug(a.city+" "+a.title)+'" style="background-image:url('+esc((/^images\/([^\/?]+)\.(jpe?g|png|webp)(\?.*)?$/i.exec(a.img||"")?"images/thumb/"+RegExp.$1+".webp":a.img)||"")+')"><span class="pin">'+PIN+esc(a.city)+'</span><b>'+esc(a.title)+'</b><span class="go3">&rarr;</span></a>').join("")+'</div></section></div>'+
 '<div class="ex-bar"><a class="btn ex-gold" href="#" data-tour="'+topic+'">Enquire now</a><a class="btn wa2" href="'+wa+'" target="_blank" rel="noopener">WhatsApp</a></div>');
 
 const still=matchMedia("(prefers-reduced-motion: reduce)").matches;

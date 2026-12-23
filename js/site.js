@@ -22,8 +22,8 @@
     if (u) { a.href = u; a.target = "_blank"; a.rel = "noopener me"; a.removeAttribute("data-soon"); }
   });
   /* Highlight the current section in the header. */
-  var here = location.pathname.split("/").pop() || "index.html";
-  var same = { "index.html": "/", "experience.html": "experiences.html", "blog-post.html": "blogs.html", "india-wildlife-first-safari-guide.html": "blogs.html", "quiet-morning-himalayas-india.html": "blogs.html", "attending-indian-wedding-travel-guide.html": "blogs.html", "responsible-village-tourism-india.html": "blogs.html", "rishikesh-yoga-wellness-travel-guide.html": "blogs.html", "gujarat-culture-crafts-travel-guide.html": "blogs.html", "kolkata-first-time-travel-guide.html": "blogs.html", "tamil-nadu-temple-travel-guide.html": "blogs.html", "kerala-coast-responsible-travel.html": "blogs.html", "india-festival-travel-guide.html": "blogs.html", "my-first-48-hours-in-india.html": "blogs.html", "rajasthan-more-than-i-imagined.html": "blogs.html", "varanasi-a-city-that-made-me-reflect.html": "blogs.html", "an-indian-family-invited-me-for-dinner.html": "blogs.html", "india-travel-guide-first-time-visitors.html": "blogs.html", "kerala-backwaters-taught-me-to-slow-down.html": "blogs.html", "indian-train-journey-became-a-destination.html": "blogs.html", "first-holi-in-india-festival-of-colours.html": "blogs.html", "indian-street-food-guide-for-foreigners.html": "blogs.html" };
+  var here = (location.pathname.split("/").pop() || "index").replace(/\.html$/, "");
+  var same = { "index": "/", "experience": "experiences", "blog-post": "blogs", "india-wildlife-first-safari-guide": "blogs", "quiet-morning-himalayas-india": "blogs", "attending-indian-wedding-travel-guide": "blogs", "responsible-village-tourism-india": "blogs", "rishikesh-yoga-wellness-travel-guide": "blogs", "gujarat-culture-crafts-travel-guide": "blogs", "kolkata-first-time-travel-guide": "blogs", "tamil-nadu-temple-travel-guide": "blogs", "kerala-coast-responsible-travel": "blogs", "india-festival-travel-guide": "blogs", "my-first-48-hours-in-india": "blogs", "rajasthan-more-than-i-imagined": "blogs", "varanasi-a-city-that-made-me-reflect": "blogs", "an-indian-family-invited-me-for-dinner": "blogs", "india-travel-guide-first-time-visitors": "blogs", "kerala-backwaters-taught-me-to-slow-down": "blogs", "indian-train-journey-became-a-destination": "blogs", "first-holi-in-india-festival-of-colours": "blogs", "indian-street-food-guide-for-foreigners": "blogs" };
   document.querySelectorAll("#nl a").forEach(function (a) {
     if (a.getAttribute("href") === (same[here] || here)) { a.classList.add("here"); a.setAttribute("aria-current", "page"); }
   });
@@ -44,20 +44,20 @@
   var nl = document.getElementById("nl");
   if (nl && !nl.querySelector("a.mlogin")) {
     var ml = document.createElement("a");
-    ml.className = "mlogin"; ml.href = upDir + "login.html"; ml.textContent = "Sign in";
+    ml.className = "mlogin"; ml.href = upDir + "login"; ml.textContent = "Sign in";
     nl.appendChild(ml);
   }
-  var onProfile = /\/profile\.html$/.test(location.pathname);
+  var onProfile = /\/profile(\.html)?$/.test(location.pathname);
   if (nm) {
     var initial = nm.charAt(0).toUpperCase();
     document.querySelectorAll(".top nav>a.btn.green").forEach(function (a) {
-      a.classList.add("me"); a.href = upDir + "profile.html"; a.title = "Signed in as " + nm;
+      a.classList.add("me"); a.href = upDir + "profile"; a.title = "Signed in as " + nm;
       a.innerHTML = '<span class="me-av" aria-hidden="true"></span><span class="me-t">My profile</span>';
       a.firstChild.textContent = initial;
       if (onProfile) a.setAttribute("aria-current", "page");
     });
     document.querySelectorAll("a.mlogin").forEach(function (a) {
-      a.href = upDir + "profile.html"; a.textContent = "My profile (" + nm + ")";
+      a.href = upDir + "profile"; a.textContent = "My profile (" + nm + ")";
       if (onProfile) { a.setAttribute("aria-current", "page"); a.classList.add("here"); }
     });
   }
@@ -348,11 +348,11 @@ fill();new MutationObserver(fill).observe(document.body,{childList:true,subtree:
 /* Footer link to the Festivals of India guide. Added here, in the shared script, so no page has to be edited. */
 (function(){
   function add(){
-    var foot=document.querySelector("footer");if(!foot||foot.querySelector('a[href$="festivals.html"]'))return;
+    var foot=document.querySelector("footer");if(!foot||foot.querySelector('a[href$="festivals"]'))return;
     var up=/\/festivals\//.test(location.pathname)?"../":"";
     var hs=[].slice.call(foot.querySelectorAll("h5")),h=hs.filter(function(x){return /^(travel|explore)$/i.test(x.textContent.trim())})[0];
     var ul=h&&h.nextElementSibling;if(!ul||ul.tagName!=="UL")return;
-    var li=document.createElement("li"),a=document.createElement("a");a.href=up+"festivals.html";a.textContent="Festivals";li.appendChild(a);ul.appendChild(li);
+    var li=document.createElement("li"),a=document.createElement("a");a.href=up+"festivals";a.textContent="Festivals";li.appendChild(a);ul.appendChild(li);
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",add);else add();
 })();

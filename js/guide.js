@@ -15,66 +15,66 @@
 
   /* Tours: [name, page, days, price in EUR (0 = on request), style, route, extra search words] */
   var TOURS = [
-    ["Golden Triangle", "golden-triangle.html", 6, 1200, "cultural", "Delhi, Agra, Jaipur", "taj mahal first time bestseller"],
-    ["Royal Rajasthan Explorer", "royal-rajasthan.html", 11, 1800, "cultural", "Jaipur, Pushkar, Jodhpur, Jaisalmer, Udaipur", "forts desert camel thar palace"],
-    ["Kerala Country Tour", "kerala.html", 8, 1400, "honeymoon", "Kochi, Munnar, Thekkady, Marari, Alleppey", "houseboat backwaters tea nature south"],
-    ["Himalayan Escape", "himalayan-escape.html", 9, 1400, "adventure", "Delhi, Rishikesh, Mussoorie, Shimla", "mountains hills himalaya yoga"],
-    ["Incredible Northeast India", "northeast-india.html", 9, 1600, "adventure", "Guwahati, Shillong, Cherrapunji, Dawki, Kaziranga", "meghalaya rhino root bridges offbeat waterfalls assam"],
-    ["Varanasi & the Spiritual Ganges", "varanasi.html", 6, 1250, "spiritual", "Delhi, Varanasi, Sarnath, Varanasi", "ganga aarti ghats banaras benares"],
-    ["Kashmir: Paradise on Earth", "kashmir.html", 7, 1500, "honeymoon", "Srinagar, Sonamarg, Gulmarg, Pahalgam, Srinagar", "dal lake shikara snow mountains"],
-    ["Goa: Tropical India", "goa.html", 6, 1150, "beach", "Panjim, Old Goa, North Goa, South Goa, Palolem", "beaches churches spice"],
-    ["Andaman Islands: Tropical Paradise", "andaman.html", 7, 1600, "beach", "Port Blair, Havelock Island, Neil Island, Port Blair", "island snorkelling diving beaches"],
-    ["Ladakh: The Land of High Passes", "ladakh.html", 8, 1700, "adventure", "Leh, Nubra Valley, Pangong Lake, Leh", "mountains monasteries high altitude himalaya"],
-    ["South India Temple & Heritage Trail", "south-india-temples.html", 10, 1700, "cultural", "Chennai, Mahabalipuram, Pondicherry, Thanjavur, Madurai, Rameswaram", "temples tamil nadu"],
-    ["Buddhist India: In the Footsteps of Buddha", "buddhist-india.html", 9, 1600, "spiritual", "Varanasi, Sarnath, Bodh Gaya, Rajgir, Nalanda, Kushinagar", "buddha pilgrimage meditation"],
-    ["Central India Wildlife Safari", "central-india-wildlife.html", 9, 1900, "wildlife", "Jabalpur, Kanha National Park, Bandhavgarh National Park, Khajuraho", "tiger safari jungle"],
-    ["Darjeeling & Sikkim Himalayan Journey", "darjeeling-sikkim.html", 9, 1600, "adventure", "Bagdogra, Darjeeling, Pelling, Gangtok, Tsomgo Lake", "tea toy train kanchenjunga himalaya mountains"],
-    ["Karnataka: Lost Kingdoms & Coffee Hills", "karnataka.html", 10, 1700, "cultural", "Bengaluru, Mysuru, Coorg, Hampi, Badami", "mysore palace coffee ruins"],
-    ["Golden Triangle with Tigers", "golden-triangle-ranthambore.html", 8, 0, "wildlife", "Delhi, Agra, Ranthambore, Jaipur", "tiger safari taj mahal"],
-    ["Golden Triangle & Varanasi", "golden-triangle-varanasi.html", 9, 0, "cultural", "Delhi, Jaipur, Agra, Varanasi", "taj mahal ganga first time"],
-    ["Mumbai, Ajanta & Ellora Caves", "mumbai-ajanta-ellora.html", 7, 0, "cultural", "Mumbai, Aurangabad, Ellora, Ajanta", "caves unesco bombay"],
-    ["Golden Temple & Dharamshala", "amritsar-dharamshala.html", 8, 0, "spiritual", "Delhi, Amritsar, Dharamshala, McLeod Ganj", "sikh wagah tibetan dalai lama mountains"],
-    ["Rishikesh Yoga & Wellness", "rishikesh-yoga-retreat.html", 7, 0, "spiritual", "Delhi, Haridwar, Rishikesh", "yoga meditation ayurveda wellness retreat"],
-    ["Kerala Ayurveda & Backwaters", "kerala-ayurveda-wellness.html", 8, 0, "honeymoon", "Kochi, Kumarakom, Alleppey, Varkala", "ayurveda wellness spa houseboat beach relax"],
-    ["Grand South India: Temples to Backwaters", "grand-south-india.html", 11, 0, "cultural", "Chennai, Madurai, Thekkady, Alleppey, Kochi", "temples backwaters kerala tamil nadu"],
-    ["Spiti Valley Road Adventure", "spiti-valley.html", 11, 0, "adventure", "Manali, Kaza, Key, Tabo, Manali", "road trip mountains monasteries himalaya"],
-    ["Gujarat: White Desert & Lions", "gujarat-kutch-gir.html", 10, 0, "cultural", "Ahmedabad, Bhuj, Rann of Kutch, Gir, Diu", "lions crafts salt desert offbeat"],
-    ["Heart of India Heritage", "madhya-pradesh-heritage.html", 9, 0, "cultural", "Delhi, Gwalior, Orchha, Khajuraho, Sanchi, Bhopal", "madhya pradesh forts temples"],
-    ["Odisha Temples & Craft Villages", "odisha-temples-crafts.html", 6, 0, "cultural", "Bhubaneswar, Puri, Konark, Chilika", "sun temple crafts pattachitra"],
-    ["Kolkata & the Sundarbans", "kolkata-sundarbans.html", 7, 0, "wildlife", "Kolkata, Sundarbans, Shantiniketan, Kolkata", "calcutta mangroves tiger bengal"],
-    ["Hampi Ruins & Goa Beaches", "hampi-goa.html", 8, 0, "beach", "Bengaluru, Hampi, Gokarna, Goa", "ruins beaches"],
-    ["Hyderabad Food & Heritage", "hyderabad-telangana.html", 5, 0, "cultural", "Hyderabad, Warangal, Ramappa, Hyderabad", "biryani food charminar golconda short"],
-    ["Udaipur & Jodhpur Romance", "rajasthan-honeymoon.html", 8, 0, "honeymoon", "Udaipur, Kumbhalgarh, Jodhpur, Jaipur", "romantic couples lakes rajasthan"],
-    ["Nepal Himalayan Highlights", "nepal.html", 7, 0, "adventure", "Kathmandu, Pokhara, Chitwan", "nepal himalaya abroad"],
-    ["Bhutan: Land of the Thunder Dragon", "bhutan.html", 6, 0, "spiritual", "Paro, Thimphu, Punakha, Paro", "bhutan tiger's nest monastery abroad"],
-    ["Sri Lanka Cultural Circle", "sri-lanka.html", 8, 0, "cultural", "Colombo, Sigiriya, Kandy, Nuwara Eliya, Galle", "sri lanka tea abroad"],
-    ["Japan Highlights", "japan.html", 8, 0, "cultural", "Tokyo, Hakone, Kyoto, Osaka", "japan fuji abroad"],
-    ["Thailand: Temples, Hills & Beaches", "thailand.html", 8, 0, "beach", "Bangkok, Chiang Mai, Phuket", "thailand elephants abroad"],
-    ["South Korea: Seoul to Busan", "south-korea.html", 8, 0, "cultural", "Seoul, Gyeongju, Busan", "korea abroad"],
-    ["Bali Escape, Indonesia", "indonesia.html", 7, 0, "beach", "Ubud, Seminyak, Nusa Penida", "bali indonesia abroad"],
-    ["Vietnam: Hanoi, Ha Long Bay & Hoi An", "vietnam.html", 8, 0, "cultural", "Hanoi, Ha Long Bay, Hoi An, Ho Chi Minh City", "vietnam ha long abroad"],
-    ["Philippines: Island Hopping in Palawan & Cebu", "philippines.html", 8, 0, "beach", "Manila, El Nido, Coron, Cebu", "philippines palawan islands beaches abroad"],
-    ["Kazakhstan: Almaty Lakes & Astana", "kazakhstan.html", 8, 0, "adventure", "Almaty, Charyn Canyon, Kolsai Lakes, Astana", "kazakhstan lakes canyon abroad"],
-    ["Uzbekistan: Silk Road Cities", "uzbekistan.html", 8, 0, "cultural", "Tashkent, Samarkand, Bukhara, Khiva", "uzbekistan silk road samarkand abroad"],
-    ["Mongolia: Steppe & Gobi Adventure", "mongolia.html", 11, 0, "adventure", "Ulaanbaatar, Kharkhorin, Gobi Desert", "mongolia gobi steppe abroad"],
-    ["Laos: Luang Prabang & the Mekong", "laos.html", 7, 0, "spiritual", "Luang Prabang, Kuang Si Falls, Vientiane", "laos mekong abroad"],
-    ["UAE: Dubai & Abu Dhabi", "uae.html", 6, 0, "city", "Dubai, Desert, Abu Dhabi", "dubai abu dhabi desert city abroad"],
-    ["Malaysia & Singapore: Cities, Hills & Coast", "malaysia-singapore.html", 8, 0, "cultural", "Kuala Lumpur, Cameron Highlands, Penang, Singapore", "malaysia singapore abroad"],
-    ["Ranthambore Tiger Safari", "ranthambore.html", 4, 0, "wildlife", "Jaipur, Ranthambore", "tiger tigers rajasthan safari fort wildlife safari national park"],
-    ["Bandhavgarh Tiger Safari", "bandhavgarh.html", 4, 0, "wildlife", "Jabalpur, Bandhavgarh", "tiger tigers madhya pradesh safari wildlife safari national park"],
-    ["Tadoba Tiger Safari", "tadoba.html", 4, 0, "wildlife", "Nagpur, Tadoba", "tiger tigers maharashtra safari wildlife safari national park"],
-    ["Kaziranga Rhino Safari", "kaziranga.html", 5, 0, "wildlife", "Guwahati, Kaziranga", "rhino rhinos elephants assam safari wildlife safari national park"],
-    ["Gir Asiatic Lion Safari", "gir.html", 4, 0, "wildlife", "Gir, Gujarat", "lion lions gujarat safari wildlife safari national park"],
-    ["Hemis Snow Leopard Expedition", "hemis.html", 8, 0, "wildlife", "Leh, Hemis", "snow leopard ladakh winter expedition wildlife safari national park"],
-    ["Jawai Leopard Safari", "jawai.html", 4, 0, "wildlife", "Udaipur, Jawai", "leopard leopards rajasthan safari wildlife safari national park"],
-    ["Jim Corbett Safari", "jim-corbett.html", 5, 0, "wildlife", "Delhi, Jim Corbett", "tiger elephants birds uttarakhand safari wildlife safari national park"],
-    ["Keoladeo Birding, Bharatpur", "keoladeo.html", 3, 0, "wildlife", "Agra, Bharatpur", "birds birding birdwatching wetlands wildlife safari national park"],
-    ["Manas Safari", "manas.html", 4, 0, "wildlife", "Guwahati, Manas", "golden langur rhino assam safari wildlife safari national park"],
-    ["Nagarhole & Kabini Safari", "nagarhole-kabini.html", 4, 0, "wildlife", "Bengaluru, Kabini", "elephants tiger leopard karnataka safari river wildlife safari national park"],
-    ["Periyar Tiger Reserve", "periyar.html", 4, 0, "wildlife", "Thekkady, Periyar", "elephants boat kerala bamboo rafting wildlife safari national park"],
-    ["Satpura Safari", "satpura.html", 4, 0, "wildlife", "Satpura, Madhya Pradesh", "walking safari canoe sloth bear leopard wildlife safari national park"],
-    ["Sundarbans Boat Safari", "sundarbans.html", 4, 0, "wildlife", "Kolkata, Sundarbans", "tiger mangroves crocodile boat bengal wildlife safari national park"],
-    ["Bhitarkanika Boat Safari", "bhitarkanika.html", 3, 0, "wildlife", "Odisha, Bhitarkanika", "crocodiles mangroves boat odisha wildlife safari national park"]
+    ["Golden Triangle", "golden-triangle", 6, 1200, "cultural", "Delhi, Agra, Jaipur", "taj mahal first time bestseller"],
+    ["Royal Rajasthan Explorer", "royal-rajasthan", 11, 1800, "cultural", "Jaipur, Pushkar, Jodhpur, Jaisalmer, Udaipur", "forts desert camel thar palace"],
+    ["Kerala Country Tour", "kerala", 8, 1400, "honeymoon", "Kochi, Munnar, Thekkady, Marari, Alleppey", "houseboat backwaters tea nature south"],
+    ["Himalayan Escape", "himalayan-escape", 9, 1400, "adventure", "Delhi, Rishikesh, Mussoorie, Shimla", "mountains hills himalaya yoga"],
+    ["Incredible Northeast India", "northeast-india", 9, 1600, "adventure", "Guwahati, Shillong, Cherrapunji, Dawki, Kaziranga", "meghalaya rhino root bridges offbeat waterfalls assam"],
+    ["Varanasi & the Spiritual Ganges", "varanasi", 6, 1250, "spiritual", "Delhi, Varanasi, Sarnath, Varanasi", "ganga aarti ghats banaras benares"],
+    ["Kashmir: Paradise on Earth", "kashmir", 7, 1500, "honeymoon", "Srinagar, Sonamarg, Gulmarg, Pahalgam, Srinagar", "dal lake shikara snow mountains"],
+    ["Goa: Tropical India", "goa", 6, 1150, "beach", "Panjim, Old Goa, North Goa, South Goa, Palolem", "beaches churches spice"],
+    ["Andaman Islands: Tropical Paradise", "andaman", 7, 1600, "beach", "Port Blair, Havelock Island, Neil Island, Port Blair", "island snorkelling diving beaches"],
+    ["Ladakh: The Land of High Passes", "ladakh", 8, 1700, "adventure", "Leh, Nubra Valley, Pangong Lake, Leh", "mountains monasteries high altitude himalaya"],
+    ["South India Temple & Heritage Trail", "south-india-temples", 10, 1700, "cultural", "Chennai, Mahabalipuram, Pondicherry, Thanjavur, Madurai, Rameswaram", "temples tamil nadu"],
+    ["Buddhist India: In the Footsteps of Buddha", "buddhist-india", 9, 1600, "spiritual", "Varanasi, Sarnath, Bodh Gaya, Rajgir, Nalanda, Kushinagar", "buddha pilgrimage meditation"],
+    ["Central India Wildlife Safari", "central-india-wildlife", 9, 1900, "wildlife", "Jabalpur, Kanha National Park, Bandhavgarh National Park, Khajuraho", "tiger safari jungle"],
+    ["Darjeeling & Sikkim Himalayan Journey", "darjeeling-sikkim", 9, 1600, "adventure", "Bagdogra, Darjeeling, Pelling, Gangtok, Tsomgo Lake", "tea toy train kanchenjunga himalaya mountains"],
+    ["Karnataka: Lost Kingdoms & Coffee Hills", "karnataka", 10, 1700, "cultural", "Bengaluru, Mysuru, Coorg, Hampi, Badami", "mysore palace coffee ruins"],
+    ["Golden Triangle with Tigers", "golden-triangle-ranthambore", 8, 0, "wildlife", "Delhi, Agra, Ranthambore, Jaipur", "tiger safari taj mahal"],
+    ["Golden Triangle & Varanasi", "golden-triangle-varanasi", 9, 0, "cultural", "Delhi, Jaipur, Agra, Varanasi", "taj mahal ganga first time"],
+    ["Mumbai, Ajanta & Ellora Caves", "mumbai-ajanta-ellora", 7, 0, "cultural", "Mumbai, Aurangabad, Ellora, Ajanta", "caves unesco bombay"],
+    ["Golden Temple & Dharamshala", "amritsar-dharamshala", 8, 0, "spiritual", "Delhi, Amritsar, Dharamshala, McLeod Ganj", "sikh wagah tibetan dalai lama mountains"],
+    ["Rishikesh Yoga & Wellness", "rishikesh-yoga-retreat", 7, 0, "spiritual", "Delhi, Haridwar, Rishikesh", "yoga meditation ayurveda wellness retreat"],
+    ["Kerala Ayurveda & Backwaters", "kerala-ayurveda-wellness", 8, 0, "honeymoon", "Kochi, Kumarakom, Alleppey, Varkala", "ayurveda wellness spa houseboat beach relax"],
+    ["Grand South India: Temples to Backwaters", "grand-south-india", 11, 0, "cultural", "Chennai, Madurai, Thekkady, Alleppey, Kochi", "temples backwaters kerala tamil nadu"],
+    ["Spiti Valley Road Adventure", "spiti-valley", 11, 0, "adventure", "Manali, Kaza, Key, Tabo, Manali", "road trip mountains monasteries himalaya"],
+    ["Gujarat: White Desert & Lions", "gujarat-kutch-gir", 10, 0, "cultural", "Ahmedabad, Bhuj, Rann of Kutch, Gir, Diu", "lions crafts salt desert offbeat"],
+    ["Heart of India Heritage", "madhya-pradesh-heritage", 9, 0, "cultural", "Delhi, Gwalior, Orchha, Khajuraho, Sanchi, Bhopal", "madhya pradesh forts temples"],
+    ["Odisha Temples & Craft Villages", "odisha-temples-crafts", 6, 0, "cultural", "Bhubaneswar, Puri, Konark, Chilika", "sun temple crafts pattachitra"],
+    ["Kolkata & the Sundarbans", "kolkata-sundarbans", 7, 0, "wildlife", "Kolkata, Sundarbans, Shantiniketan, Kolkata", "calcutta mangroves tiger bengal"],
+    ["Hampi Ruins & Goa Beaches", "hampi-goa", 8, 0, "beach", "Bengaluru, Hampi, Gokarna, Goa", "ruins beaches"],
+    ["Hyderabad Food & Heritage", "hyderabad-telangana", 5, 0, "cultural", "Hyderabad, Warangal, Ramappa, Hyderabad", "biryani food charminar golconda short"],
+    ["Udaipur & Jodhpur Romance", "rajasthan-honeymoon", 8, 0, "honeymoon", "Udaipur, Kumbhalgarh, Jodhpur, Jaipur", "romantic couples lakes rajasthan"],
+    ["Nepal Himalayan Highlights", "nepal", 7, 0, "adventure", "Kathmandu, Pokhara, Chitwan", "nepal himalaya abroad"],
+    ["Bhutan: Land of the Thunder Dragon", "bhutan", 6, 0, "spiritual", "Paro, Thimphu, Punakha, Paro", "bhutan tiger's nest monastery abroad"],
+    ["Sri Lanka Cultural Circle", "sri-lanka", 8, 0, "cultural", "Colombo, Sigiriya, Kandy, Nuwara Eliya, Galle", "sri lanka tea abroad"],
+    ["Japan Highlights", "japan", 8, 0, "cultural", "Tokyo, Hakone, Kyoto, Osaka", "japan fuji abroad"],
+    ["Thailand: Temples, Hills & Beaches", "thailand", 8, 0, "beach", "Bangkok, Chiang Mai, Phuket", "thailand elephants abroad"],
+    ["South Korea: Seoul to Busan", "south-korea", 8, 0, "cultural", "Seoul, Gyeongju, Busan", "korea abroad"],
+    ["Bali Escape, Indonesia", "indonesia", 7, 0, "beach", "Ubud, Seminyak, Nusa Penida", "bali indonesia abroad"],
+    ["Vietnam: Hanoi, Ha Long Bay & Hoi An", "vietnam", 8, 0, "cultural", "Hanoi, Ha Long Bay, Hoi An, Ho Chi Minh City", "vietnam ha long abroad"],
+    ["Philippines: Island Hopping in Palawan & Cebu", "philippines", 8, 0, "beach", "Manila, El Nido, Coron, Cebu", "philippines palawan islands beaches abroad"],
+    ["Kazakhstan: Almaty Lakes & Astana", "kazakhstan", 8, 0, "adventure", "Almaty, Charyn Canyon, Kolsai Lakes, Astana", "kazakhstan lakes canyon abroad"],
+    ["Uzbekistan: Silk Road Cities", "uzbekistan", 8, 0, "cultural", "Tashkent, Samarkand, Bukhara, Khiva", "uzbekistan silk road samarkand abroad"],
+    ["Mongolia: Steppe & Gobi Adventure", "mongolia", 11, 0, "adventure", "Ulaanbaatar, Kharkhorin, Gobi Desert", "mongolia gobi steppe abroad"],
+    ["Laos: Luang Prabang & the Mekong", "laos", 7, 0, "spiritual", "Luang Prabang, Kuang Si Falls, Vientiane", "laos mekong abroad"],
+    ["UAE: Dubai & Abu Dhabi", "uae", 6, 0, "city", "Dubai, Desert, Abu Dhabi", "dubai abu dhabi desert city abroad"],
+    ["Malaysia & Singapore: Cities, Hills & Coast", "malaysia-singapore", 8, 0, "cultural", "Kuala Lumpur, Cameron Highlands, Penang, Singapore", "malaysia singapore abroad"],
+    ["Ranthambore Tiger Safari", "ranthambore", 4, 0, "wildlife", "Jaipur, Ranthambore", "tiger tigers rajasthan safari fort wildlife safari national park"],
+    ["Bandhavgarh Tiger Safari", "bandhavgarh", 4, 0, "wildlife", "Jabalpur, Bandhavgarh", "tiger tigers madhya pradesh safari wildlife safari national park"],
+    ["Tadoba Tiger Safari", "tadoba", 4, 0, "wildlife", "Nagpur, Tadoba", "tiger tigers maharashtra safari wildlife safari national park"],
+    ["Kaziranga Rhino Safari", "kaziranga", 5, 0, "wildlife", "Guwahati, Kaziranga", "rhino rhinos elephants assam safari wildlife safari national park"],
+    ["Gir Asiatic Lion Safari", "gir", 4, 0, "wildlife", "Gir, Gujarat", "lion lions gujarat safari wildlife safari national park"],
+    ["Hemis Snow Leopard Expedition", "hemis", 8, 0, "wildlife", "Leh, Hemis", "snow leopard ladakh winter expedition wildlife safari national park"],
+    ["Jawai Leopard Safari", "jawai", 4, 0, "wildlife", "Udaipur, Jawai", "leopard leopards rajasthan safari wildlife safari national park"],
+    ["Jim Corbett Safari", "jim-corbett", 5, 0, "wildlife", "Delhi, Jim Corbett", "tiger elephants birds uttarakhand safari wildlife safari national park"],
+    ["Keoladeo Birding, Bharatpur", "keoladeo", 3, 0, "wildlife", "Agra, Bharatpur", "birds birding birdwatching wetlands wildlife safari national park"],
+    ["Manas Safari", "manas", 4, 0, "wildlife", "Guwahati, Manas", "golden langur rhino assam safari wildlife safari national park"],
+    ["Nagarhole & Kabini Safari", "nagarhole-kabini", 4, 0, "wildlife", "Bengaluru, Kabini", "elephants tiger leopard karnataka safari river wildlife safari national park"],
+    ["Periyar Tiger Reserve", "periyar", 4, 0, "wildlife", "Thekkady, Periyar", "elephants boat kerala bamboo rafting wildlife safari national park"],
+    ["Satpura Safari", "satpura", 4, 0, "wildlife", "Satpura, Madhya Pradesh", "walking safari canoe sloth bear leopard wildlife safari national park"],
+    ["Sundarbans Boat Safari", "sundarbans", 4, 0, "wildlife", "Kolkata, Sundarbans", "tiger mangroves crocodile boat bengal wildlife safari national park"],
+    ["Bhitarkanika Boat Safari", "bhitarkanika", 3, 0, "wildlife", "Odisha, Bhitarkanika", "crocodiles mangroves boat odisha wildlife safari national park"]
   ];
   var ABROAD = /nepal|bhutan|sri-lanka|japan|thailand|south-korea|indonesia|vietnam|philippines|kazakhstan|uzbekistan|mongolia|laos|uae|malaysia-singapore/;
   var STYLE_ICON = { cultural: "🏰", adventure: "🏔️", beach: "🏝️", spiritual: "🪔", wildlife: "🐅", honeymoon: "💞", city: "🏙️" };
@@ -117,29 +117,29 @@
 
   /* Site pages, in the order of the guided tour. */
   var STOPS = [
-    ["index.html", "Home", "🏠", "Our homepage: featured journeys, ideas by travel style, and stories from India."],
-    ["tours.html", "Tours", "🧭", "Every ready-made journey across India and Asia. Filter by destination, travel style, length and budget."],
-    ["wildlife.html", "Wildlife", "🐅", "15 safaris with naturalist guides: tigers, rhinos, Gir lions, snow leopards, mangroves and birds."],
-    ["royal.html", "Royal", "👑", "Private journeys through India's heritage palaces, with your own chauffeur and personal care."],
-    ["experiences.html", "Experiences", "🎨", "38 hands-on workshops with local makers in 35 Indian cities, from block printing to tea tasting."],
-    ["india-map.html", "India Map", "🗺️", "An interactive 3D map of India. Turn it, filter places and tap a pin to discover landmarks."],
-    ["before-you-go.html", "Essentials", "🧳", "Visas, the e-Arrival card, UPI and money, SIMs, trains, scams and emergency numbers, all in one place."],
-    ["festivals.html", "Festivals", "🪔", "An illustrated guide to more than 140 festivals of India, with their stories, seasons and regions."],
-    ["blogs.html", "Blogs", "📖", "Travel stories and practical notes on festivals, food, trains, wildlife and etiquette."],
-    ["reviews.html", "Reviews", "⭐", "What international travellers say about their journeys with Lyamii, and a place to share yours."],
-    ["plan-my-trip.html", "Plan My Trip", "✍️", "Tell us your dates, interests and budget and we'll design a trip just for you."],
-    ["faqs.html", "FAQs", "❓", "Quick answers about planning, booking and travelling with Lyamii."]
+    ["index", "Home", "🏠", "Our homepage: featured journeys, ideas by travel style, and stories from India."],
+    ["tours", "Tours", "🧭", "Every ready-made journey across India and Asia. Filter by destination, travel style, length and budget."],
+    ["wildlife", "Wildlife", "🐅", "15 safaris with naturalist guides: tigers, rhinos, Gir lions, snow leopards, mangroves and birds."],
+    ["royal", "Royal", "👑", "Private journeys through India's heritage palaces, with your own chauffeur and personal care."],
+    ["experiences", "Experiences", "🎨", "38 hands-on workshops with local makers in 35 Indian cities, from block printing to tea tasting."],
+    ["india-map", "India Map", "🗺️", "An interactive 3D map of India. Turn it, filter places and tap a pin to discover landmarks."],
+    ["before-you-go", "Essentials", "🧳", "Visas, the e-Arrival card, UPI and money, SIMs, trains, scams and emergency numbers, all in one place."],
+    ["festivals", "Festivals", "🪔", "An illustrated guide to more than 140 festivals of India, with their stories, seasons and regions."],
+    ["blogs", "Blogs", "📖", "Travel stories and practical notes on festivals, food, trains, wildlife and etiquette."],
+    ["reviews", "Reviews", "⭐", "What international travellers say about their journeys with Lyamii, and a place to share yours."],
+    ["plan-my-trip", "Plan My Trip", "✍️", "Tell us your dates, interests and budget and we'll design a trip just for you."],
+    ["faqs", "FAQs", "❓", "Quick answers about planning, booking and travelling with Lyamii."]
   ];
   var EXTRA_PAGES = {
-    "about.html": ["About Us", "ℹ️", "Who we are, what we believe and where we travel."],
-    "comics.html": ["Comics", "💭", "Illustrated stories of Indian myths, history and places. Read online or download."],
-    "travel-guide.html": ["Travel Guide", "🗓️", "Best time to go, visas, health, money, packing and etiquette."],
-    "dmc.html": ["DMC", "🤝", "For travel agencies, agents and creators: white-label journeys in India and Asia."],
-    "shop.html": ["Shop", "🛍️", "Handpicked crafts, textiles and gifts from artisans across India. Opening soon!"],
-    "community.html": ["Community", "🌏", "A space for travellers, hosts and artisans. Coming soon."],
-    "booking-policy.html": ["Booking Policy", "📄", "How booking, payment, changes and cancellations work."],
-    "login.html": ["Sign in", "🔑", "Create an optional account or sign in."],
-    "profile.html": ["Your profile", "👤", "Your Lyamii account."]
+    "about": ["About Us", "ℹ️", "Who we are, what we believe and where we travel."],
+    "comics": ["Comics", "💭", "Illustrated stories of Indian myths, history and places. Read online or download."],
+    "travel-guide": ["Travel Guide", "🗓️", "Best time to go, visas, health, money, packing and etiquette."],
+    "dmc": ["DMC", "🤝", "For travel agencies, agents and creators: white-label journeys in India and Asia."],
+    "shop": ["Shop", "🛍️", "Handpicked crafts, textiles and gifts from artisans across India. Opening soon!"],
+    "community": ["Community", "🌏", "A space for travellers, hosts and artisans. Coming soon."],
+    "booking-policy": ["Booking Policy", "📄", "How booking, payment, changes and cancellations work."],
+    "login": ["Sign in", "🔑", "Create an optional account or sign in."],
+    "profile": ["Your profile", "👤", "Your Lyamii account."]
   };
 
   /* Workshops come from data/workshops.js when the page loads it. */
@@ -191,19 +191,19 @@
 
   /* Answers to common questions: [pattern, answer, optional links [[label, href]]] */
   var FAQ = [
-    [/\b(includ|included|cover)/, "Our prices are guide prices per person, based on two people sharing a double room. They include accommodation, the planned land arrangements, and the train tickets, ferries and permits listed for your tour. Flights, personal expenses and optional activities are extra.", [["Booking policy", "booking-policy.html"]]],
-    [/\b(price on request|on request)\b/, "Safaris and some trips depend on season, permits and group size, so we price them for your exact dates. Send an enquiry and we'll reply with a clear price.", [["Plan my trip", "plan-my-trip.html"]]],
+    [/\b(includ|included|cover)/, "Our prices are guide prices per person, based on two people sharing a double room. They include accommodation, the planned land arrangements, and the train tickets, ferries and permits listed for your tour. Flights, personal expenses and optional activities are extra.", [["Booking policy", "booking-policy"]]],
+    [/\b(price on request|on request)\b/, "Safaris and some trips depend on season, permits and group size, so we price them for your exact dates. Send an enquiry and we'll reply with a clear price.", [["Plan my trip", "plan-my-trip"]]],
     [/\bflight|airfare|plane ticket/, "International and domestic flights aren't included in our starting prices, but we're happy to help you plan them."],
-    [/\be-?arrival|arrival card/, "Since October 2025, all foreign visitors fill in a free e-Arrival card online within 72 hours before landing in India.", [["Essentials", "before-you-go.html"]]],
-    [/\bvisa|e-?visa|passport|entry requirement/, "Most visitors need a visa for India, and citizens of many countries can apply online for an e-Visa on the official government portal. Your passport should be valid for at least six months after you arrive, with two blank pages.", [["Essentials", "before-you-go.html"]]],
+    [/\be-?arrival|arrival card/, "Since October 2025, all foreign visitors fill in a free e-Arrival card online within 72 hours before landing in India.", [["Essentials", "before-you-go"]]],
+    [/\bvisa|e-?visa|passport|entry requirement/, "Most visitors need a visa for India, and citizens of many countries can apply online for an e-Visa on the official government portal. Your passport should be valid for at least six months after you arrive, with two blank pages.", [["Essentials", "before-you-go"]]],
     [/\bpermit/, "Some areas, such as parts of Ladakh, Sikkim and the Northeast, need special permits for foreign visitors. Safari permits are limited too. Where your trip needs one, we tell you and arrange it."],
     [/\binsurance/, "We strongly recommend travel insurance that covers cancellation, medical care and evacuation."],
-    [/\bcustomi[sz]|tailor|change the itinerary|personali[sz]|my own trip|bespoke/, "Yes! Every itinerary can be changed to suit your dates, hotel preferences and the people travelling. Tell us what you'd like and we'll design it.", [["Plan my trip", "plan-my-trip.html"]]],
-    [/\b(how (do|can) i )?(book|pay|payment|deposit|reserve)\b/, "It's simple: send an enquiry, get your itinerary and price, then confirm in writing. A deposit secures your booking and the balance is due before you travel. We never take card details through this website.", [["Booking policy", "booking-policy.html"], ["Plan my trip", "plan-my-trip.html"]]],
-    [/\bcancel|refund|change my booking|reschedul/, "You can change your booking, subject to availability. Cancellation charges depend on how early you tell us: from 10% at 45 days or more before departure, up to 100% inside 7 days. Refunds go back to the payment method you used.", [["Booking policy", "booking-policy.html"]]],
-    [/^(?!.*\b(bargain|haggl|packing|pack)).*\b(tip|tips|tipping)\b/, "Tips are personal and not usually part of the package. Our Essentials page has a simple guide.", [["Essentials", "before-you-go.html"]]],
-    [/\b(upi|cash|card|atm|rupee|money)\b/, "India uses the rupee (₹). Cards work in hotels and larger shops, but carry some cash for markets, rickshaws and tips. Many visitors can pay by UPI through UPI One World.", [["Essentials", "before-you-go.html"]]],
-    [/\b(sim|esim|phone|internet|mobile data|wifi|wi-fi)\b/, "An eSIM is easiest if your phone supports it; a local SIM is cheaper for longer trips. Signal can be weak in mountains, national parks and on some train routes.", [["Essentials", "before-you-go.html"]]],
+    [/\bcustomi[sz]|tailor|change the itinerary|personali[sz]|my own trip|bespoke/, "Yes! Every itinerary can be changed to suit your dates, hotel preferences and the people travelling. Tell us what you'd like and we'll design it.", [["Plan my trip", "plan-my-trip"]]],
+    [/\b(how (do|can) i )?(book|pay|payment|deposit|reserve)\b/, "It's simple: send an enquiry, get your itinerary and price, then confirm in writing. A deposit secures your booking and the balance is due before you travel. We never take card details through this website.", [["Booking policy", "booking-policy"], ["Plan my trip", "plan-my-trip"]]],
+    [/\bcancel|refund|change my booking|reschedul/, "You can change your booking, subject to availability. Cancellation charges depend on how early you tell us: from 10% at 45 days or more before departure, up to 100% inside 7 days. Refunds go back to the payment method you used.", [["Booking policy", "booking-policy"]]],
+    [/^(?!.*\b(bargain|haggl|packing|pack)).*\b(tip|tips|tipping)\b/, "Tips are personal and not usually part of the package. Our Essentials page has a simple guide.", [["Essentials", "before-you-go"]]],
+    [/\b(upi|cash|card|atm|rupee|money)\b/, "India uses the rupee (₹). Cards work in hotels and larger shops, but carry some cash for markets, rickshaws and tips. Many visitors can pay by UPI through UPI One World.", [["Essentials", "before-you-go"]]],
+    [/\b(sim|esim|phone|internet|mobile data|wifi|wi-fi)\b/, "An eSIM is easiest if your phone supports it; a local SIM is cheaper for longer trips. Signal can be weak in mountains, national parks and on some train routes.", [["Essentials", "before-you-go"]]],
     [/\b(kid|kids|child|children|family|elderly|older|senior|wheelchair|mobility)/, "Many trips can be adapted for children and older travellers. Just tell us ages and any mobility needs when you enquire."],
     [/\b(solo|alone|by myself)\b/, "Yes, we plan private trips for one, with a driver, local guides and support throughout."],
     [/\b(private|small group|group size|join a group)/, "Our trips run as private or small-group journeys. Tell us your group size and we'll suggest the best option."],
@@ -214,90 +214,90 @@
     [/\b(pack|packing|wear|clothes|dress)\b/, "Light layers, clothes that cover shoulders and knees, comfortable walking shoes and a warm layer for mornings or the mountains. On safari, neutral colours, a hat and a scarf against dust."],
     [/\bweather|monsoon|rain/, "Monsoon season varies by region. If weather affects your trip, we'll work with you to rearrange it or find a comparable alternative. Ask me \"best time for Kerala\" (or any place) for the ideal months."],
     [/\b(altitude|acclimati)/, "It can matter: Leh is about 3,500 metres high, so our Ladakh and Spiti itineraries start with rest days to acclimatise."],
-    [/\b(vaccin|health|medic|doctor|sick|malaria|water safe|food safe)/, "Please speak to your doctor or a travel clinic a few weeks before you go; we can't give medical advice. Drink bottled or filtered water and choose freshly cooked food.", [["Essentials", "before-you-go.html"]]],
+    [/\b(vaccin|health|medic|doctor|sick|malaria|water safe|food safe)/, "Please speak to your doctor or a travel clinic a few weeks before you go; we can't give medical advice. Drink bottled or filtered water and choose freshly cooked food.", [["Essentials", "before-you-go"]]],
     [/\b(emergency|police|ambulance|112)\b/, "In an emergency, call 112, India's emergency number, then contact your Lyamii team."],
-    [/\b(safe|safety|scam|scams)/, "Millions of visitors travel safely every year. Usual city sense, a trusted driver and good local guides make it easy. Watch out for the classics: \"your hotel is closed\", fake ticket offices and pushy shopping detours.", [["Essentials", "before-you-go.html"]]],
+    [/\b(safe|safety|scam|scams)/, "Millions of visitors travel safely every year. Usual city sense, a trusted driver and good local guides make it easy. Watch out for the classics: \"your hotel is closed\", fake ticket offices and pushy shopping detours.", [["Essentials", "before-you-go"]]],
     [/\b(temple etiquette|etiquette|temple rules|shoes)\b/, "At temples, remove your shoes, cover shoulders and knees, and follow any signs about photography."],
-    [/\b(see a tiger|tiger sighting|guarantee)/, "No one can promise a sighting, but several drives in a good season give you a strong chance. Ranthambore, Bandhavgarh and Tadoba are three of the best reserves.", [["Wildlife safaris", "wildlife.html"]]],
+    [/\b(see a tiger|tiger sighting|guarantee)/, "No one can promise a sighting, but several drives in a good season give you a strong chance. Ranthambore, Bandhavgarh and Tadoba are three of the best reserves.", [["Wildlife safaris", "wildlife"]]],
     [/\b(park|parks) (open|close|closed)|national parks? open/, "Most national parks are open from October to June. Many core zones close in the monsoon, roughly July to September."],
-    [/\b(account|sign ?up|log ?in|register|password|profile)\b/, "You don't need an account to enquire. If you'd like one, you can create it on the Sign in page.", [["Sign in", "login.html"]]],
-    [/\b(privacy|personal data|my data|gdpr)\b/, "We only use your information to reply to you, plan and run your trip, and meet legal duties. We never sell it.", [["Privacy policy", "privacy.html"]]],
+    [/\b(account|sign ?up|log ?in|register|password|profile)\b/, "You don't need an account to enquire. If you'd like one, you can create it on the Sign in page.", [["Sign in", "login"]]],
+    [/\b(privacy|personal data|my data|gdpr)\b/, "We only use your information to reply to you, plan and run your trip, and meet legal duties. We never sell it.", [["Privacy policy", "privacy"]]],
     [/\b(support|while travel|during (my|the) trip)/, "You'll get our trip support contacts before you travel, and you can message us on WhatsApp any time at " + PHONE + "."],
-    [/\b(dmc|travel agen|agency|agencies|b2b|white.?label|creator|influencer)/, "Lyamii DMC works with travel agencies, overseas agents and travel creators: white-label journeys in India and Asia, fast quotes and a ground team that looks after your clients.", [["Lyamii DMC", "dmc.html"]]],
-    [/\b(partner|partnership|guide job|hotel owner|work with you|collaborat|host)/, "We'd love to hear from local guides, hosts and hotels! Write to " + PARTNER + ".", [["About us", "about.html"]]],
-    [/\b(palace|luxury|royal|premium|heritage hotel)\b/, "Lyamii Royal is our collection of private journeys through India's heritage palaces and royal residences, with private transfers and personal care, from €5,200 per guest.", [["Explore Lyamii Royal", "royal.html"]]],
-    [/\b(review|reviews|testimonial|feedback|rating)/, "You can read what travellers say about their journeys with us, and share your own experience.", [["Reviews", "reviews.html"]]],
-    [/\b(festival|festivals|diwali|holi|durga puja|onam|hornbill|losar|pongal|navratri)/, "Our illustrated Festivals guide covers more than 140 festivals of India, with their stories, seasons and regions. Planning around one? Tell us and we'll build your trip around it.", [["Festivals of India", "festivals.html"]]],
-    [/\b(€1|1 euro|one euro|cheap gift|small gift|stocking filler)/, "Our €1 corner has bindis, bookmarks, keychains, chai sachets and postcards. Tuck them into any order; they ride in the same box, so delivery doesn't change. On their own, pick at least 5.", [["€1 gifts", "shop.html#one"]]],
-    [/\b(antique|antiques|vintage)\b/, "Our antiques are vintage finds under 100 years old, dated by our team, because Indian law doesn't allow older antiquities to leave the country. Each is one of a kind, and we can hold one for 48 hours.", [["Antiques shelf", "shop.html#shop"]]],
-    [/\b(deliver|delivery|shipping|ship to|courier|tracking|customs|duty|duties)\b/, "Shop orders are delivered to your door, tracked and insured: about 3–5 days in India, 7–12 days to Europe and the UK, 8–14 to the USA. We pack, ship and do the customs paperwork. Free delivery to Europe, the UK and the USA over €150.", [["Delivery & returns", "shop.html#delivery"]]],
-    [/\b(return|returns|exchange|broken|damaged)\b/, "Shop items can be returned within 14 days of delivery. If something arrives damaged, send us a photo within 7 days and we replace or refund it, no need to send it back.", [["Delivery & returns", "shop.html#delivery"]]],
-    [/\b(size|sizes|kurta|saree|sari|stole|shawl|attire|clothes to buy|jewel|jewellery|jewelry|earring|bangle)\b/, "The shop has kurtas, stoles, shawls, sarees, mojaris and silver, kundan and temple jewellery. Sizes are listed on each piece; need something custom? Add a note to your order and we'll ask the maker.", [["Shop attire & jewellery", "shop.html#shop"]]],
-    [/\b(shop|buy|souvenir|gift|merch|bazaar|order)\b/, "The Lyamii Shop is open! Attire, décor, jewellery, vintage finds and €1 gifts from Indian makers. Fair prices, doorstep delivery, and we handle all the packing and paperwork.", [["Visit the shop", "shop.html"]]],
-    [/\b(taj mahal)\b/, "The Taj Mahal is closed on Fridays. Go at sunrise for soft light and fewer crowds. It's in Agra, about 3 hours from Delhi by road or under 2 by fast train.", [["Golden Triangle tour", "golden-triangle.html"]]],
-    [/\b(train|trains|railway|rail)\b/, "Indian trains are an adventure in the best way. Book early: tickets open 60 days ahead and go fast. AC classes (1A, 2A, 3A) are comfy for overnight trips.", [["India train guide", "india-train-travel-guide.html"]]],
+    [/\b(dmc|travel agen|agency|agencies|b2b|white.?label|creator|influencer)/, "Lyamii DMC works with travel agencies, overseas agents and travel creators: white-label journeys in India and Asia, fast quotes and a ground team that looks after your clients.", [["Lyamii DMC", "dmc"]]],
+    [/\b(partner|partnership|guide job|hotel owner|work with you|collaborat|host)/, "We'd love to hear from local guides, hosts and hotels! Write to " + PARTNER + ".", [["About us", "about"]]],
+    [/\b(palace|luxury|royal|premium|heritage hotel)\b/, "Lyamii Royal is our collection of private journeys through India's heritage palaces and royal residences, with private transfers and personal care, from €5,200 per guest.", [["Explore Lyamii Royal", "royal"]]],
+    [/\b(review|reviews|testimonial|feedback|rating)/, "You can read what travellers say about their journeys with us, and share your own experience.", [["Reviews", "reviews"]]],
+    [/\b(festival|festivals|diwali|holi|durga puja|onam|hornbill|losar|pongal|navratri)/, "Our illustrated Festivals guide covers more than 140 festivals of India, with their stories, seasons and regions. Planning around one? Tell us and we'll build your trip around it.", [["Festivals of India", "festivals"]]],
+    [/\b(€1|1 euro|one euro|cheap gift|small gift|stocking filler)/, "Our €1 corner has bindis, bookmarks, keychains, chai sachets and postcards. Tuck them into any order; they ride in the same box, so delivery doesn't change. On their own, pick at least 5.", [["€1 gifts", "shop#one"]]],
+    [/\b(antique|antiques|vintage)\b/, "Our antiques are vintage finds under 100 years old, dated by our team, because Indian law doesn't allow older antiquities to leave the country. Each is one of a kind, and we can hold one for 48 hours.", [["Antiques shelf", "shop#shop"]]],
+    [/\b(deliver|delivery|shipping|ship to|courier|tracking|customs|duty|duties)\b/, "Shop orders are delivered to your door, tracked and insured: about 3–5 days in India, 7–12 days to Europe and the UK, 8–14 to the USA. We pack, ship and do the customs paperwork. Free delivery to Europe, the UK and the USA over €150.", [["Delivery & returns", "shop#delivery"]]],
+    [/\b(return|returns|exchange|broken|damaged)\b/, "Shop items can be returned within 14 days of delivery. If something arrives damaged, send us a photo within 7 days and we replace or refund it, no need to send it back.", [["Delivery & returns", "shop#delivery"]]],
+    [/\b(size|sizes|kurta|saree|sari|stole|shawl|attire|clothes to buy|jewel|jewellery|jewelry|earring|bangle)\b/, "The shop has kurtas, stoles, shawls, sarees, mojaris and silver, kundan and temple jewellery. Sizes are listed on each piece; need something custom? Add a note to your order and we'll ask the maker.", [["Shop attire & jewellery", "shop#shop"]]],
+    [/\b(shop|buy|souvenir|gift|merch|bazaar|order)\b/, "The Lyamii Shop is open! Attire, décor, jewellery, vintage finds and €1 gifts from Indian makers. Fair prices, doorstep delivery, and we handle all the packing and paperwork.", [["Visit the shop", "shop"]]],
+    [/\b(taj mahal)\b/, "The Taj Mahal is closed on Fridays. Go at sunrise for soft light and fewer crowds. It's in Agra, about 3 hours from Delhi by road or under 2 by fast train.", [["Golden Triangle tour", "golden-triangle"]]],
+    [/\b(train|trains|railway|rail)\b/, "Indian trains are an adventure in the best way. Book early: tickets open 60 days ahead and go fast. AC classes (1A, 2A, 3A) are comfy for overnight trips.", [["India train guide", "india-train-travel-guide"]]],
     [/\b(adapter|plug|socket|voltage|charger)\b/, "India uses 230V with type C, D and M sockets. A universal adapter does the trick; most hotels have a few spare too."],
     [/\b(time zone|timezone|ist|what time is it|time in india)\b/, "India runs on IST, GMT+5:30. Yes, the half hour is real. It confused me for years. 🕰️"],
     [/\b(hindi|phrases|useful words|say hello|how do you say)\b/, "Handy words: Namaste (hello), Dhanyavaad (thank you), Kitna? (how much?), Accha (okay / nice / really?), Bas (enough!), and the most useful: Chai milega? (Can I get chai?) ☕"],
-    [/\b(food|eat|cuisine|dish|dishes|street food|spicy|curry|biryani|dosa)\b/, "India's food changes every 100 km! Try dosa in the south, biryani in Hyderabad, momos in the Himalaya and chaat in Delhi. Ask for 'less spicy' (kam teekha) if you're new to chilli. 🌶️", [["Street food guide", "indian-street-food-guide-for-foreigners.html"]]],
+    [/\b(food|eat|cuisine|dish|dishes|street food|spicy|curry|biryani|dosa)\b/, "India's food changes every 100 km! Try dosa in the south, biryani in Hyderabad, momos in the Himalaya and chaat in Delhi. Ask for 'less spicy' (kam teekha) if you're new to chilli. 🌶️", [["Street food guide", "indian-street-food-guide-for-foreigners"]]],
     [/\b(alcohol|beer|wine|drink alcohol|liquor|bar|bars|dry state)\b/, "Alcohol is easy to find in most cities and hotels. A few states, like Gujarat and Bihar, are 'dry', and some holy towns are alcohol-free. Your guide will always tell you."],
     [/\b(drone|photo|photograph|photography|camera)\b/, "Photos are welcome almost everywhere, but always ask before photographing people, and check signs in temples. Drones need government permission in India, so leave yours at home."],
-    [/\b(yoga|ayurveda|wellness|meditat|retreat|spa)\b/, "Rishikesh is the yoga capital, and Kerala is home to Ayurveda. We can add a retreat to any trip, from 3 days to 3 weeks.", [["Rishikesh yoga", "rishikesh-yoga-retreat.html"], ["Kerala Ayurveda", "kerala-ayurveda-wellness.html"]]],
-    [/\b(honeymoon|romantic|couple|anniversary|propose|proposal)\b/, "Romance mode on! 💞 Rajasthan's palaces, Kerala houseboats or the Andaman beaches are our favourite honeymoons. We love arranging little surprises too.", [["Rajasthan honeymoon", "rajasthan-honeymoon.html"]]],
-    [/\b(women|woman|female|girl) (travel|travelling|traveling|solo|alone|safe)|\bsolo (female|woman)/, "Lots of women travel India happily. Dress modestly, use trusted transport, and our team is a WhatsApp away the whole trip.", [["Women's travel guide", "women-travelling-in-india-guide.html"]]],
+    [/\b(yoga|ayurveda|wellness|meditat|retreat|spa)\b/, "Rishikesh is the yoga capital, and Kerala is home to Ayurveda. We can add a retreat to any trip, from 3 days to 3 weeks.", [["Rishikesh yoga", "rishikesh-yoga-retreat"], ["Kerala Ayurveda", "kerala-ayurveda-wellness"]]],
+    [/\b(honeymoon|romantic|couple|anniversary|propose|proposal)\b/, "Romance mode on! 💞 Rajasthan's palaces, Kerala houseboats or the Andaman beaches are our favourite honeymoons. We love arranging little surprises too.", [["Rajasthan honeymoon", "rajasthan-honeymoon"]]],
+    [/\b(women|woman|female|girl) (travel|travelling|traveling|solo|alone|safe)|\bsolo (female|woman)/, "Lots of women travel India happily. Dress modestly, use trusted transport, and our team is a WhatsApp away the whole trip.", [["Women's travel guide", "women-travelling-in-india-guide"]]],
     [/\b(lgbt|gay|lesbian|queer|same.sex)\b/, "Everyone is welcome with Lyamii. 🏳️‍🌈 Same-sex relationships are legal in India; public displays of affection are best kept low-key for everyone, and we choose friendly hotels."],
-    [/\b(crowd|crowds|busy|quiet|offbeat|off the beaten|hidden gem|less touristy)\b/, "For quieter India, try Spiti, the Northeast, Odisha or Karnataka's Hampi. Stunning, and nobody elbows you for the photo.", [["Spiti Valley", "spiti-valley.html"], ["Northeast India", "northeast-india.html"]]],
-    [/\b(snow|ski|skiing|cold|winter sport)\b/, "For snow, think Kashmir (Gulmarg skiing, December to March), Himachal or Sikkim. Bring layers. Lots of layers.", [["Kashmir", "kashmir.html"]]],
+    [/\b(crowd|crowds|busy|quiet|offbeat|off the beaten|hidden gem|less touristy)\b/, "For quieter India, try Spiti, the Northeast, Odisha or Karnataka's Hampi. Stunning, and nobody elbows you for the photo.", [["Spiti Valley", "spiti-valley"], ["Northeast India", "northeast-india"]]],
+    [/\b(snow|ski|skiing|cold|winter sport)\b/, "For snow, think Kashmir (Gulmarg skiing, December to March), Himachal or Sikkim. Bring layers. Lots of layers.", [["Kashmir", "kashmir"]]],
     [/\b(cow|cows|monkey|monkeys|elephant|elephants)\b/, "Cows have right of way, monkeys have no manners and elephants have excellent memories. Keep snacks out of sight near monkeys. Trust me. 🐒"],
     [/\b(traffic|honk|honking|drive myself|self.drive|rent a car)\b/, "Indian traffic is a beautiful, honking dance. We recommend a private driver rather than self-drive; it's affordable and much less stressful. 🚗"],
     [/\b(how are you|how r u|how's it going|how are things|wassup|what's up|sup)\b/, "I'm feather-fantastic, thank you! 🦚 Even better now you're here. Where are we travelling today?"],
     [/\b(love you|i love you|marry me|you're cute|you are cute|so cute|adorable)\b/, "Stop it, you'll make my crest blush! 💚 I love helping you too. Shall we find you a trip?"],
     [/\b(are you single|boyfriend|girlfriend|date me)\b/, "My heart belongs to monsoon clouds and mango season. 🥭 But I'd love to plan your romantic trip!"],
     [/\b(bored|boring|sad|tired|stressed)\b/, "Oh no! Here's my cure: close your eyes, imagine a Kerala houseboat, a coconut in hand, no emails. Better? 🥥 I can make it real."],
-    [/\b(hungry|starving|snack)\b/, "Me too, always! Our street food guide will make it worse. Sorry in advance. 🍛", [["Street food guide", "indian-street-food-guide-for-foreigners.html"]]],
+    [/\b(hungry|starving|snack)\b/, "Me too, always! Our street food guide will make it worse. Sorry in advance. 🍛", [["Street food guide", "indian-street-food-guide-for-foreigners"]]],
     [/\b(sing|song|dance for me|dance)\b/, "🎶 Dhin-dhin-dha, dhin-dhin-dha… That's all I know. I'm better at dancing in the rain. 💃"],
     [/\b(how old are you|your age|birthday)\b/, "I'm a baby peacock, so young enough to still be growing my tail, old enough to know every tour on this site. 🦚"],
     [/\b(where do you live|your home|where are you from)\b/, "I live right here in the corner of your screen, with a lovely view of Lyamii. Before that? Rajasthan, among the forts."],
     [/\b(meaning of|what does lyamii mean|why lyamii)\b/, "Lyamii is our little name for big journeys across India and Asia. I just like how it sounds when you say it with a smile. 😊"],
-    [/\b(comic|myth|mytholog|story for kids)/, "We make illustrated comics on Indian myths and history, from Krishna and Ganesha to the Mauryas. Read online or download.", [["Read the comics", "comics.html"]]],
-    [/\b(blog|stories|article|read about)/, "Our blog has stories and practical notes on festivals, street food, trains, weddings, wildlife and more.", [["Read the blogs", "blogs.html"]]],
-    [/\b(map|3d)\b/, "Try our interactive 3D India map: turn it, filter places and tap a pin to discover landmarks.", [["Open the India map", "india-map.html"]]],
-    [/\b(community|forum)/, "The Lyamii community for travellers, hosts and artisans is coming soon.", [["Community", "community.html"]]],
+    [/\b(comic|myth|mytholog|story for kids)/, "We make illustrated comics on Indian myths and history, from Krishna and Ganesha to the Mauryas. Read online or download.", [["Read the comics", "comics"]]],
+    [/\b(blog|stories|article|read about)/, "Our blog has stories and practical notes on festivals, street food, trains, weddings, wildlife and more.", [["Read the blogs", "blogs"]]],
+    [/\b(map|3d)\b/, "Try our interactive 3D India map: turn it, filter places and tap a pin to discover landmarks.", [["Open the India map", "india-map"]]],
+    [/\b(community|forum)/, "The Lyamii community for travellers, hosts and artisans is coming soon.", [["Community", "community"]]],
     [/\b(language|translat|italian|french|spanish|german|russian|chinese|japanese|portuguese)/, "Use the language button at the top of any page to read the site in nine languages."],
     [/\b(dark mode|theme|colour tone|color tone)/, "You can switch between Light, Warm and Dark tones with the colour button in the header."],
     [/\b(currency|euro|euros|dollar|eur|usd|inr|gbp|aud|cad)\b/, "Our website shows guide prices per person in euros (€). Your final price is the one in your itinerary."],
-    [/\b(what is lyamii|who are you guys|about lyamii|about you|company)/, "Lyamii designs personal journeys across India and Asia, working with local guides, drivers and hosts. We stay with you from your first message until you're home again.", [["About us", "about.html"]]],
+    [/\b(what is lyamii|who are you guys|about lyamii|about you|company)/, "Lyamii designs personal journeys across India and Asia, working with local guides, drivers and hosts. We stay with you from your first message until you're home again.", [["About us", "about"]]],
     [/\b(water|tap water|bottled water|drinking water)\b/, "Drink bottled or filtered water, and skip ice from street stalls. Many hotels give you free refills, so bring a reusable bottle. 💧"],
     [/\b(toilet|toilets|restroom|bathroom|loo)\b/, "Hotels, restaurants and monuments have Western-style toilets. Carry tissues and hand gel for road stops; our drivers know the cleanest ones."],
     [/\b(bargain|bargaining|haggle|haggling|negotiate)\b/, "In markets, bargaining is part of the fun: start around half, smile, and settle somewhere in the middle. Fixed-price shops and our online shop don't haggle. 😉"],
     [/\b(laundry|washing clothes)\b/, "Almost every hotel offers laundry, often back the same day and very affordable. Pack light!"],
     [/\b(domestic flight|internal flight|fly within|baggage|luggage allowance|luggage limit)\b/, "Domestic flights in India usually allow 15 kg checked and 7 kg in the cabin. Keep power banks in your hand luggage. We can book flights within India for you."],
-    [/\b(uber|ola|taxi|cab|rickshaw|tuk.?tuk|auto)\b/, "Uber and Ola work in most cities. Autorickshaws are fun for short hops; agree the fare first or ask for the meter. On our tours, your private driver does the hard work. 🛺", [["Getting around cities", "getting-around-indian-cities.html"]]],
-    [/\b(sleeper|1a|2a|3a|train class|overnight train)\b/, "On overnight trains, 1A has private cabins, 2A has curtained berths, and 3A is cosier and cheaper. Bedding comes included in AC classes.", [["India train guide", "india-train-travel-guide.html"]]],
+    [/\b(uber|ola|taxi|cab|rickshaw|tuk.?tuk|auto)\b/, "Uber and Ola work in most cities. Autorickshaws are fun for short hops; agree the fare first or ask for the meter. On our tours, your private driver does the hard work. 🛺", [["Getting around cities", "getting-around-indian-cities"]]],
+    [/\b(sleeper|1a|2a|3a|train class|overnight train)\b/, "On overnight trains, 1A has private cabins, 2A has curtained berths, and 3A is cosier and cheaper. Bedding comes included in AC classes.", [["India train guide", "india-train-travel-guide"]]],
     [/\b(cricket|ipl)\b/, "Cricket is India's other religion! 🏏 The IPL runs roughly March to May. We can try to get you match tickets; ask early."],
     [/\b(bollywood|movie|movies|cinema|film)\b/, "Watching a Bollywood film in an Indian cinema is an experience: whistles, cheers and a long interval with samosas. Mumbai has studio tours too. 🎬"],
-    [/\b(religion|religions|hindu|muslim|sikh|buddhis\w*|jain|christian)\b/, "India is home to Hindus, Muslims, Sikhs, Christians, Buddhists, Jains and more, often side by side. Visitors are welcome at most places of worship; just dress modestly and follow local customs.", [["Buddhist India", "buddhist-india.html"]]],
+    [/\b(religion|religions|hindu|muslim|sikh|buddhis\w*|jain|christian)\b/, "India is home to Hindus, Muslims, Sikhs, Christians, Buddhists, Jains and more, often side by side. Visitors are welcome at most places of worship; just dress modestly and follow local customs.", [["Buddhist India", "buddhist-india"]]],
     [/\b(languages? (spoken|do they speak)|speak english|english spoken)\b/, "India has 22 official languages and hundreds more. English is widely spoken in hotels, shops and by our guides, so you'll be fine."],
     [/\b(capital|population|how big is india)\b/, "New Delhi is India's capital. With over 1.4 billion people, India is the world's most populous country, and about 3.3 million km² in size. Big place. Many snacks."],
     [/\b(jet ?lag)\b/, "Tip for jet lag: plan an easy first day, get outside in daylight, and stay awake until local evening. A short Delhi food walk works wonders. 😴"],
     [/\b(pet|pets|dog|dogs|cat)\b/, "We love pets, but travelling with them in India is tricky: few hotels and monuments allow them. Better to leave them with a cuddly sitter. 🐶"],
     [/\b(student|students|discount|cheaper for kids|child price)\b/, "Children usually travel at a reduced price when sharing a room with adults. Ask us for a family or group quote."],
-    [/\b(group|groups|friends trip|team trip|corporate|incentive)\b/, "We plan trips for friends, families, clubs and companies. Tell us the group size and dates and we'll build something special.", [["Plan my trip", "plan-my-trip.html"]]],
-    [/\b(wedding|indian wedding|marriage)\b/, "Indian weddings are a riot of colour, music and food. We can arrange a wedding experience, and our guide explains what to wear.", [["Attending an Indian wedding", "attending-indian-wedding-travel-guide.html"]]],
-    [/\b(village|rural|homestay|responsible|sustainab\w*|eco)\b/, "We love responsible travel: homestays, village walks, local guides and craft workshops where your money stays in the community.", [["Responsible village tourism", "responsible-village-tourism-india.html"]]],
+    [/\b(group|groups|friends trip|team trip|corporate|incentive)\b/, "We plan trips for friends, families, clubs and companies. Tell us the group size and dates and we'll build something special.", [["Plan my trip", "plan-my-trip"]]],
+    [/\b(wedding|indian wedding|marriage)\b/, "Indian weddings are a riot of colour, music and food. We can arrange a wedding experience, and our guide explains what to wear.", [["Attending an Indian wedding", "attending-indian-wedding-travel-guide"]]],
+    [/\b(village|rural|homestay|responsible|sustainab\w*|eco)\b/, "We love responsible travel: homestays, village walks, local guides and craft workshops where your money stays in the community.", [["Responsible village tourism", "responsible-village-tourism-india"]]],
     [/\b(volunteer|volunteering|charity|ngo)\b/, "We can add visits to trusted community projects, but we avoid orphanage tourism. Ask us for ethical options."],
-    [/\b(trek|trekking|hike|hiking|climb)\b/, "Great treks: Ladakh's Markha Valley, Sikkim's Goecha La, Nepal's Annapurna and gentle walks around Rishikesh and Munnar. Tell us your fitness level.", [["Himalayan Escape", "himalayan-escape.html"]]],
+    [/\b(trek|trekking|hike|hiking|climb)\b/, "Great treks: Ladakh's Markha Valley, Sikkim's Goecha La, Nepal's Annapurna and gentle walks around Rishikesh and Munnar. Tell us your fitness level.", [["Himalayan Escape", "himalayan-escape"]]],
     [/\b(rafting|adventure sport|paraglid\w*|scuba|diving|snorkel|surf)\b/, "Adventure ideas: rafting in Rishikesh, paragliding in Bir, diving and snorkelling in the Andamans, surfing in Goa or Kerala's Varkala."],
-    [/\b(beach|beaches|seaside|coast)\b(?!.*\b(tour|trip)\b)/, "Best beaches: Goa for fun, the Andamans for turquoise water, Kerala's Varkala for cliffs, Gokarna for chill. Sri Lanka and Thailand are close too. 🏖️", [["Goa", "goa.html"], ["Andaman", "andaman.html"]]],
-    [/\b(mountain|mountains|hill station|hills)\b/, "For mountains: Ladakh and Spiti for drama, Himachal and Uttarakhand for greenery, Darjeeling and Sikkim for tea and Kanchenjunga views. 🏔️", [["Himalayan Escape", "himalayan-escape.html"]]],
+    [/\b(beach|beaches|seaside|coast)\b(?!.*\b(tour|trip)\b)/, "Best beaches: Goa for fun, the Andamans for turquoise water, Kerala's Varkala for cliffs, Gokarna for chill. Sri Lanka and Thailand are close too. 🏖️", [["Goa", "goa"], ["Andaman", "andaman"]]],
+    [/\b(mountain|mountains|hill station|hills)\b/, "For mountains: Ladakh and Spiti for drama, Himachal and Uttarakhand for greenery, Darjeeling and Sikkim for tea and Kanchenjunga views. 🏔️", [["Himalayan Escape", "himalayan-escape"]]],
     [/\b(itinerary|plan for \d+|days in india|(\d+) ?days?)\b/, null],
-    [/\b(diwali)\b/, "Diwali, the festival of lights, falls in October or November. Cities glow with lamps and fireworks; Jaipur and Varanasi are magical. 🪔", [["Festivals of India", "festivals.html"]]],
-    [/\b(holi)\b/, "Holi, the festival of colours, is in March. Mathura, Vrindavan and Jaipur are the most famous places to play. Wear old white clothes! 🌈", [["My first Holi", "first-holi-in-india-festival-of-colours.html"]]],
+    [/\b(diwali)\b/, "Diwali, the festival of lights, falls in October or November. Cities glow with lamps and fireworks; Jaipur and Varanasi are magical. 🪔", [["Festivals of India", "festivals"]]],
+    [/\b(holi)\b/, "Holi, the festival of colours, is in March. Mathura, Vrindavan and Jaipur are the most famous places to play. Wear old white clothes! 🌈", [["My first Holi", "first-holi-in-india-festival-of-colours"]]],
     [/\b(christmas|new year|new year's eve)\b/, "For Christmas and New Year, Goa, Kerala and Rajasthan are lovely, but book early: it's peak season and hotels fill fast. 🎄"],
     [/\b(summer holiday|school holiday|july|august)\b(?!.*\b(best|when)\b)/, "In July and August, think Ladakh, Spiti, Bhutan, Bali or Mongolia, which are at their best while the monsoon soaks the plains."],
     [/\b(sunrise|sunset)\b/, "Favourite sunrises: the Taj Mahal, Varanasi's ghats and Tiger Hill in Darjeeling. Sunsets: Udaipur's Lake Pichola, Jaisalmer's dunes and any Goa beach. 🌅"],
     [/\b(tea|chai|coffee)\b/, "Chai is everywhere, sweet and spiced. Tea lovers should visit Darjeeling, Munnar or Assam; coffee lovers, Coorg in Karnataka. ☕"],
-    [/\b(street food safe|delhi belly|stomach|diarrh\w*)\b/, "Eat where it's busy and freshly cooked, peel your fruit, and start gently. Our guides know the safe and delicious spots. Pack rehydration salts just in case.", [["Staying healthy", "staying-healthy-in-india.html"]]],
+    [/\b(street food safe|delhi belly|stomach|diarrh\w*)\b/, "Eat where it's busy and freshly cooked, peel your fruit, and start gently. Our guides know the safe and delicious spots. Pack rehydration salts just in case.", [["Staying healthy", "staying-healthy-in-india"]]],
     [/\b(heat|hot|temperature|humid)\b/, "April to June gets very hot on the plains (often 40°C+). Head to the mountains then, or travel October to March when it's pleasant almost everywhere. ☀️"],
     [/\b(smog|pollution|air quality)\b/, "Air quality in north Indian cities can be poor around November and December. Kerala, Goa, the mountains and the south are usually much clearer."],
     [/\b(credit card|visa card|mastercard|amex|pay by card)\b/, "Visa and Mastercard work widely; Amex less so. Tell your bank you're travelling, and keep some cash for small shops."],
@@ -309,32 +309,32 @@
   ];
 
   var GREETINGS = {
-    "index.html": ["Hello again! 🦚 I'm right here whenever you'd like a quick tour or a trip idea.", "Welcome! I'd offer you chai, but my wings are terrible at pouring. ☕", "Namaste! I've memorised every tour on this site. My brain is small, but very well organised.", "Psst… the Taj Mahal is open today. Not for me though, they have a strict no-peacocks policy. 🦚"],
-    "tours.html": ["So many journeys! Tell me what you love and I'll pick a few for you.", "Scrolling through tours? Careful, it's how all my best holidays started. 🗺️", "Too many choices? Tell me beaches, tigers or palaces and I'll narrow it down faster than a Delhi rickshaw.", "I'd book them all, but I only get pocket money in birdseed."],
-    "experiences.html": ["Fancy getting your hands dirty? Ask me for a workshop in any city.", "Pottery, cooking, block printing… I tried them all. The potter still finds feathers in his clay. 🏺", "Fun fact: I once took a cooking class in Jaipur. I'm now banned from the chilli shelf. 🌶️"],
-    "india-map.html": ["Give the map a spin! Tap a pin, then ask me for tours nearby.", "Spin the map! Don't worry, I've already got dizzy for you. 🌀", "India is huge. I flew it once and needed three naps and a samosa."],
-    "royal.html": ["Dreaming of a palace stay? I can connect you with our Royal team.", "Palaces, butlers, rose petals… I'd fit right in. Peacocks are basically royalty with better outfits. 👑", "Rajasthan's palaces have peacocks on the walls. Some of them are my relatives. Very proud family."],
-    "plus.html": ["Dreaming of a palace stay? I can connect you with our Royal team."],
-    "wildlife.html": ["Tigers, rhinos, lions or snow leopards? Ask me the best season for any safari. 🐅", "Binoculars ready! The tigers here are shy. The monkeys are not. Hide your snacks. 🐒", "Safari tip from a bird: sit still, stay quiet, and never wear a hat that looks like lunch.", "I spotted a tiger once. Well, it spotted me first. We agreed to stay friends from a distance. 🐅"],
-    "before-you-go.html": ["Getting ready for India? Ask me about visas, the e-Arrival card, money or SIMs.", "Packing list check: passport, adapter, sunscreen, patience for traffic, and room for shopping. 🧳", "Before you go: learn one word. 'Accha'. It means yes, okay, nice, really? and sometimes 'I have no idea'."],
-    "festivals.html": ["So many festivals! Tell me one you love and I'll help you plan a trip around it. 🪔", "India has a festival almost every week. My calendar is just glitter and sweets. 🎉", "Holi tip: wear white, expect rainbow. I was pink for a week. Worth it. 🌈"],
-    "dmc.html": ["Working with clients? Our DMC team replies fast. I can connect you.", "Agents and creators welcome! Our team answers faster than I can fan my tail. And that's fast. 🦚"],
-    "reviews.html": ["So many happy travellers! Ask me anything, or share your own story.", "Reading reviews? I wrote none of them. I tried, but typing with wings takes forever. ✍️"],
-    "blogs.html": ["Looking for a good read? Festivals, food and trains are favourites.", "Grab a chai and a story. The field guides are great, I've read them twice, once upside down. 📚", "Got a travel story? Upload your PDF at the bottom. I promise not to peck at it."],
-    "comics.html": ["I love these comics! Krishna wears a peacock feather, so he's my favourite.", "Ganesha wrote the Mahabharata with a broken tusk. I can't even write a postcard with a feather. ✍️", "These comics have gods, demons and heroes. And zero peacock villains. As it should be."],
-    "travel-guide.html": ["Ask me the best month for any place. I've flown over them all.", "Monsoon, summer, winter… India has six seasons and I have an outfit for each. ☀️🌧️❄️"],
-    "plan-my-trip.html": ["Fill in the form, or let me ask you a few quick questions first.", "Planning a trip? I'm taking notes. Very serious notes. With a very small pencil. 📝", "Tell us your dream trip. Ours is a rainy day in Kerala and unlimited banana chips."],
-    "faqs.html": ["Can't find your answer? Ask me, or I can get a human on WhatsApp.", "Questions are my favourite food. Right after seeds. And mango. Okay, third favourite. 🥭"],
-    "about.html": ["Nice to meet you! We're a small team who love sharing India and Asia.", "Meet the team! I'm the only one with feathers, but they let me sit in on meetings. 🦚"],
-    "team.html": ["Meet the humans behind Lyamii. I'm the unofficial office mascot. Unpaid. Mostly snacks."],
-    "shop.html": ["Welcome to the bazaar! No haggling needed. I already argued the prices down with my cutest face. 🛍️", "Bindis, bangles and €1 gifts! I'd buy everything, but I keep forgetting where I left my wallet.", "We deliver to your door, so your suitcase can finally relax. 🧳", "The antiques here are vintage, not ancient. Like me: young, but full of stories."],
-    "booking-policy.html": ["Policies can be dry. Ask me anything and I'll keep it short.", "Booking rules, explained by a peacock: ask, get a plan, say yes, pack. Done. 🧳", "Try the cancellation calculator. It's the most fun maths I've ever done. Which says a lot about my week."],
-    "terms.html": ["Terms and conditions! I read all of them. Twice. Ask me for the short version. 📜", "Legal pages make me sleepy, so I put the important bits in the 'In short' boxes. You're welcome. 😴"],
-    "privacy.html": ["Your data stays safe with us. I can't even remember where I hid my seeds, so I'm no threat. 🔒", "Privacy policy, in one line: we use your info to plan your trip, and we never sell it. 🛡️"],
-    "login.html": ["Signing in? Don't worry, I won't peek at your password. I'm looking at the ceiling. 👀"],
-    "profile.html": ["Your little corner of Lyamii! Saved trips look happiest when they become booked trips. 😉"],
-    "community.html": ["The community is coming soon. I'm already practising my welcome dance. 💃"],
-    "404.html": ["Oops, this page flew away. Happens to me too. Let me help you find your way. 🧭"]
+    "index": ["Hello again! 🦚 I'm right here whenever you'd like a quick tour or a trip idea.", "Welcome! I'd offer you chai, but my wings are terrible at pouring. ☕", "Namaste! I've memorised every tour on this site. My brain is small, but very well organised.", "Psst… the Taj Mahal is open today. Not for me though, they have a strict no-peacocks policy. 🦚"],
+    "tours": ["So many journeys! Tell me what you love and I'll pick a few for you.", "Scrolling through tours? Careful, it's how all my best holidays started. 🗺️", "Too many choices? Tell me beaches, tigers or palaces and I'll narrow it down faster than a Delhi rickshaw.", "I'd book them all, but I only get pocket money in birdseed."],
+    "experiences": ["Fancy getting your hands dirty? Ask me for a workshop in any city.", "Pottery, cooking, block printing… I tried them all. The potter still finds feathers in his clay. 🏺", "Fun fact: I once took a cooking class in Jaipur. I'm now banned from the chilli shelf. 🌶️"],
+    "india-map": ["Give the map a spin! Tap a pin, then ask me for tours nearby.", "Spin the map! Don't worry, I've already got dizzy for you. 🌀", "India is huge. I flew it once and needed three naps and a samosa."],
+    "royal": ["Dreaming of a palace stay? I can connect you with our Royal team.", "Palaces, butlers, rose petals… I'd fit right in. Peacocks are basically royalty with better outfits. 👑", "Rajasthan's palaces have peacocks on the walls. Some of them are my relatives. Very proud family."],
+    "plus": ["Dreaming of a palace stay? I can connect you with our Royal team."],
+    "wildlife": ["Tigers, rhinos, lions or snow leopards? Ask me the best season for any safari. 🐅", "Binoculars ready! The tigers here are shy. The monkeys are not. Hide your snacks. 🐒", "Safari tip from a bird: sit still, stay quiet, and never wear a hat that looks like lunch.", "I spotted a tiger once. Well, it spotted me first. We agreed to stay friends from a distance. 🐅"],
+    "before-you-go": ["Getting ready for India? Ask me about visas, the e-Arrival card, money or SIMs.", "Packing list check: passport, adapter, sunscreen, patience for traffic, and room for shopping. 🧳", "Before you go: learn one word. 'Accha'. It means yes, okay, nice, really? and sometimes 'I have no idea'."],
+    "festivals": ["So many festivals! Tell me one you love and I'll help you plan a trip around it. 🪔", "India has a festival almost every week. My calendar is just glitter and sweets. 🎉", "Holi tip: wear white, expect rainbow. I was pink for a week. Worth it. 🌈"],
+    "dmc": ["Working with clients? Our DMC team replies fast. I can connect you.", "Agents and creators welcome! Our team answers faster than I can fan my tail. And that's fast. 🦚"],
+    "reviews": ["So many happy travellers! Ask me anything, or share your own story.", "Reading reviews? I wrote none of them. I tried, but typing with wings takes forever. ✍️"],
+    "blogs": ["Looking for a good read? Festivals, food and trains are favourites.", "Grab a chai and a story. The field guides are great, I've read them twice, once upside down. 📚", "Got a travel story? Upload your PDF at the bottom. I promise not to peck at it."],
+    "comics": ["I love these comics! Krishna wears a peacock feather, so he's my favourite.", "Ganesha wrote the Mahabharata with a broken tusk. I can't even write a postcard with a feather. ✍️", "These comics have gods, demons and heroes. And zero peacock villains. As it should be."],
+    "travel-guide": ["Ask me the best month for any place. I've flown over them all.", "Monsoon, summer, winter… India has six seasons and I have an outfit for each. ☀️🌧️❄️"],
+    "plan-my-trip": ["Fill in the form, or let me ask you a few quick questions first.", "Planning a trip? I'm taking notes. Very serious notes. With a very small pencil. 📝", "Tell us your dream trip. Ours is a rainy day in Kerala and unlimited banana chips."],
+    "faqs": ["Can't find your answer? Ask me, or I can get a human on WhatsApp.", "Questions are my favourite food. Right after seeds. And mango. Okay, third favourite. 🥭"],
+    "about": ["Nice to meet you! We're a small team who love sharing India and Asia.", "Meet the team! I'm the only one with feathers, but they let me sit in on meetings. 🦚"],
+    "team": ["Meet the humans behind Lyamii. I'm the unofficial office mascot. Unpaid. Mostly snacks."],
+    "shop": ["Welcome to the bazaar! No haggling needed. I already argued the prices down with my cutest face. 🛍️", "Bindis, bangles and €1 gifts! I'd buy everything, but I keep forgetting where I left my wallet.", "We deliver to your door, so your suitcase can finally relax. 🧳", "The antiques here are vintage, not ancient. Like me: young, but full of stories."],
+    "booking-policy": ["Policies can be dry. Ask me anything and I'll keep it short.", "Booking rules, explained by a peacock: ask, get a plan, say yes, pack. Done. 🧳", "Try the cancellation calculator. It's the most fun maths I've ever done. Which says a lot about my week."],
+    "terms": ["Terms and conditions! I read all of them. Twice. Ask me for the short version. 📜", "Legal pages make me sleepy, so I put the important bits in the 'In short' boxes. You're welcome. 😴"],
+    "privacy": ["Your data stays safe with us. I can't even remember where I hid my seeds, so I'm no threat. 🔒", "Privacy policy, in one line: we use your info to plan your trip, and we never sell it. 🛡️"],
+    "login": ["Signing in? Don't worry, I won't peek at your password. I'm looking at the ceiling. 👀"],
+    "profile": ["Your little corner of Lyamii! Saved trips look happiest when they become booked trips. 😉"],
+    "community": ["The community is coming soon. I'm already practising my welcome dance. 💃"],
+    "404": ["Oops, this page flew away. Happens to me too. Let me help you find your way. 🧭"]
   };
   var TOUR_LINES = ["Ooh, good choice. I'd pack already, but I'd only bring feathers.", "This trip has my official tail-shake of approval. 🦚", "Plot twist: you'll come home with more souvenirs than clothes.", "My cousins live near here. They'll pretend not to know me. Typical peacocks.", "Warning: side effects include falling in love with India. 💚"];
   var BLOG_LINES = ["Enjoying the story? Ask me about tours to this place when you're done reading. 📖", "Good read, right? I cried a little at the chai part. Peacocks are very emotional. 🥲", "Reading on the sofa now, travelling there next? I can make that happen. ✈️", "Grab a snack, this one's a page-turner. I'll guard the comments. 🦚"];
@@ -350,8 +350,8 @@
   })();
   function url(p) { return !p || /^(https?:|mailto:|tel:|#)/.test(p) ? p : BASE + p; }
   var inSub = /\/festivals\//.test(location.pathname);
-  var here = inSub ? "festival" : (location.pathname.split("/").pop() || "index.html").toLowerCase();
-  if (here.indexOf(".") === -1) { here += ".html"; }
+  var here = inSub ? "festival" : (location.pathname.split("/").pop() || "index").toLowerCase();
+  here = here.replace(/\.html$/, "");
   var store = {
     get: function (s, k) { try { return s.getItem(k); } catch (e) { return null; } },
     set: function (s, k, v) { try { s.setItem(k, v); } catch (e) {} },
@@ -389,7 +389,7 @@
   var visitor = store.get(LS, "lg-name") || cookieName();
   function withName(sep) { return visitor ? (sep || ", ") + visitor.split(" ")[0] : ""; }
   function partOfDay() { var h = new Date().getHours(); return h < 5 ? "Hello" : h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening"; }
-  var lastTour = tourByFile(store.get(LS, "lg-last-tour") || "");
+  var lastTour = tourByFile((store.get(LS, "lg-last-tour") || "").replace(/\.html$/, ""));
   if (currentTour) { store.set(LS, "lg-last-tour", currentTour[1]); }
   var newSession = !store.get(SS, "lg-session");
   if (newSession) { store.set(SS, "lg-session", "1"); store.set(LS, "lg-visits", String((parseInt(store.get(LS, "lg-visits"), 10) || 0) + 1)); }
@@ -972,7 +972,7 @@
     var s = STOPS[i], next = STOPS[i + 1];
     var acts = [];
     if (next) { acts.push(["Next: " + next[1] + " →", function () { goStop(i + 1); }]); }
-    else { acts.push(["Plan my trip", function () { location.href = url("plan-my-trip.html"); }]); }
+    else { acts.push(["Plan my trip", function () { location.href = url("plan-my-trip"); }]); }
     acts.push([next ? "End tour" : "Done", function () { store.del(SS, "lg-tour"); say(next ? "Tour ended. Click me anytime!" : "That's the whole tour! 🎉"); }]);
     var t = s[2] + " " + s[1] + ": " + s[3] + (next ? "" : " That was our last stop. Thanks for walking with me!");
     if (!next) { store.del(SS, "lg-tour"); }
@@ -1016,7 +1016,7 @@
       return [s, t];
     }).filter(function (x) { return x[0] >= 4; }).sort(function (a, b) { return b[0] - a[0]; }).slice(0, 3);
     if (!scored.length) {
-      bot("Hmm, nothing fits that perfectly, so let our team design one just for you!", [["Plan my trip", "plan-my-trip.html"]]);
+      bot("Hmm, nothing fits that perfectly, so let our team design one just for you!", [["Plan my trip", "plan-my-trip"]]);
     } else {
       react("twirl", 300);
       bot("Here are my top picks for you. The ✓ ones are in season right now:", null, scored.map(function (x) { return tourCard(x[1], m); }));
@@ -1044,7 +1044,7 @@
     if (!good.length) { bot("That's a tricky month almost everywhere. Ask our team for ideas!"); return; }
     bot("In " + name + ", these are great: " + good.slice(0, 6).map(function (s) { return s[0]; }).join("; ") + ".");
     var tours = [];
-    good.forEach(function (s) { s[4].split(" ").forEach(function (f) { var t = tourByFile(f + ".html"); if (t && tours.indexOf(t) < 0) { tours.push(t); } }); });
+    good.forEach(function (s) { s[4].split(" ").forEach(function (f) { var t = tourByFile(f); if (t && tours.indexOf(t) < 0) { tours.push(t); } }); });
     tours.sort(function (a, b) { return (b[3] ? 1 : 0) - (a[3] ? 1 : 0); });
     if (tours.length) { bot("A few tours to match:", null, tours.slice(0, 3).map(function (t) { return tourCard(t, mo); })); }
     setChips([["✨ Recommend a trip", startQuiz], ["📅 Another month", askMonth], ["🏠 Main menu", function () { bot("What else can I help with?"); defaultChips(); }]]);
@@ -1057,10 +1057,10 @@
       queue.then(function () {
         closeChat();
         var t = document.getElementById("etopic"); if (t && topic) { t.value = topic; }
-        try { dlg.showModal(); } catch (e) { location.href = url("plan-my-trip.html"); }
+        try { dlg.showModal(); } catch (e) { location.href = url("plan-my-trip"); }
       });
     } else {
-      bot("Our team will reply with a tailored plan.", [["Plan my trip", "plan-my-trip.html"], ["WhatsApp us", waLink(topic ? "Hello Lyamii! I'd like to enquire about " + topic + "." : "")]]);
+      bot("Our team will reply with a tailored plan.", [["Plan my trip", "plan-my-trip"], ["WhatsApp us", waLink(topic ? "Hello Lyamii! I'd like to enquire about " + topic + "." : "")]]);
     }
   }
 
@@ -1074,36 +1074,36 @@
 
   /* ---------- Places: "tell me about X", "what to see in X", "how many days for X" ---------- */
   var PLACES = [
-    [/\b(rajasthan)\b/, "Rajasthan", "The land of kings: hilltop forts, painted havelis, camel rides in the Thar desert and palace hotels. Jaipur is pink, Jodhpur blue, Udaipur all lakes, Jaisalmer pure gold.", "10–14 days", "royal-rajasthan.html"],
-    [/\b(jaipur|pink city)\b/, "Jaipur", "The Pink City: Amber Fort, Hawa Mahal, the City Palace and bazaars full of block prints and gems. Ideal for a first taste of Rajasthan.", "2–3 days", "golden-triangle.html"],
-    [/\b(udaipur|city of lakes)\b/, "Udaipur", "The most romantic city in India: Lake Pichola, the City Palace, sunset boat rides and rooftop dinners.", "2–3 days", "royal-rajasthan.html"],
-    [/\b(jodhpur|blue city)\b/, "Jodhpur", "The Blue City under the mighty Mehrangarh Fort. Great for a zipline over the ramparts and the best makhaniya lassi.", "1–2 days", "royal-rajasthan.html"],
-    [/\b(jaisalmer|thar|desert|camel)\b/, "Jaisalmer and the Thar", "A golden fort that people still live in, carved havelis, and a night under the stars at a desert camp with camels and folk music.", "2 days", "royal-rajasthan.html"],
-    [/\b(agra|taj)\b/, "Agra", "Home of the Taj Mahal (closed Fridays), plus Agra Fort and the ghost city of Fatehpur Sikri nearby. Sunrise at the Taj is unforgettable.", "1–2 days", "golden-triangle.html"],
-    [/\b(delhi|new delhi)\b/, "Delhi", "Old Delhi's spice lanes and Jama Masjid, Mughal tombs like Humayun's, Qutub Minar, and some of India's best food.", "2–3 days", "golden-triangle.html"],
-    [/\b(varanasi|benaras|banaras|kashi|ganges|ganga)\b/, "Varanasi", "One of the oldest living cities on earth: sunrise boat rides on the Ganges, the evening aarti on the ghats, and narrow lanes full of silk and sweets.", "2–3 days", "varanasi.html"],
-    [/\b(kerala|backwater|backwaters|alleppey|alappuzha|munnar|kochi|cochin)\b/, "Kerala", "God's Own Country: houseboats on the backwaters, tea hills in Munnar, spice gardens, Ayurveda and Kathakali dancers in Kochi.", "7–10 days", "kerala.html"],
-    [/\b(goa)\b/, "Goa", "Beaches, Portuguese churches, spice farms, seafood and sunsets. North Goa is lively, the south is calm and lovely.", "3–5 days", "goa.html"],
-    [/\b(ladakh|leh)\b/, "Ladakh", "High desert, monasteries, blue lakes like Pangong and roads over the world's highest passes. Plan rest days for the altitude.", "7–10 days", "ladakh.html"],
-    [/\b(spiti)\b/, "Spiti Valley", "Remote, raw and beautiful: cliff-top monasteries, fossil villages and starry skies. For travellers who like the road less taken.", "10–12 days", "spiti-valley.html"],
-    [/\b(kashmir|srinagar|gulmarg|dal lake)\b/, "Kashmir", "Houseboats on Dal Lake, Mughal gardens, shikara rides and meadows in Gulmarg and Pahalgam. Snow in winter, flowers in spring.", "5–7 days", "kashmir.html"],
-    [/\b(rishikesh)\b/, "Rishikesh", "The yoga capital of the world on the Ganges: ashrams, evening aarti, rafting and hikes in the foothills.", "3–5 days", "rishikesh-yoga-retreat.html"],
-    [/\b(darjeeling|sikkim|gangtok)\b/, "Darjeeling and Sikkim", "Tea gardens, the toy train, monasteries and Kanchenjunga at sunrise.", "6–8 days", "darjeeling-sikkim.html"],
-    [/\b(northeast|meghalaya|shillong|cherrapunji|assam|nagaland|arunachal)\b/, "Northeast India", "Living root bridges, the wettest place on earth, crystal rivers at Dawki, rhinos in Kaziranga and tribal festivals like Hornbill.", "8–12 days", "northeast-india.html"],
-    [/\b(kolkata|calcutta)\b/, "Kolkata", "India's cultural capital: colonial streets, Durga Puja, the Howrah Bridge, sweets like rosogolla and the gateway to the Sundarbans.", "2–3 days", "kolkata-sundarbans.html"],
-    [/\b(mumbai|bombay)\b/, "Mumbai", "The city that never sleeps: Gateway of India, Marine Drive, Bollywood, street food and day trips to the Ajanta and Ellora caves.", "2–3 days", "mumbai-ajanta-ellora.html"],
-    [/\b(hampi)\b/, "Hampi", "A boulder-strewn kingdom of ruined temples and royal bazaars. Rent a bicycle and get lost.", "2–3 days", "hampi-goa.html"],
-    [/\b(tamil nadu|madurai|chennai|thanjavur|mahabalipuram|pondicherry|puducherry)\b/, "Tamil Nadu", "Towering temple gateways in Madurai and Thanjavur, shore temples at Mahabalipuram and French-flavoured Pondicherry.", "7–10 days", "south-india-temples.html"],
-    [/\b(karnataka|mysore|mysuru|coorg|bangalore|bengaluru)\b/, "Karnataka", "Mysuru's palace, coffee hills in Coorg, Hampi's ruins and tiger country at Kabini.", "7–10 days", "karnataka.html"],
-    [/\b(odisha|orissa|puri|konark|bhubaneswar)\b/, "Odisha", "The Sun Temple of Konark, Puri's Jagannath temple, craft villages and quiet beaches.", "5–7 days", "odisha-temples-crafts.html"],
-    [/\b(gujarat|kutch|rann)\b/, "Gujarat", "The white salt desert of Kutch, Asiatic lions at Gir, stepwells and the best embroidery in India.", "7–9 days", "gujarat-kutch-gir.html"],
-    [/\b(andaman|havelock|neil island)\b/, "the Andaman Islands", "Turquoise water, Radhanagar beach, snorkelling, diving and a slower pace of life.", "5–7 days", "andaman.html"],
-    [/\b(amritsar|golden temple|dharamshala|mcleod)\b/, "Amritsar and Dharamshala", "The Golden Temple and its free community kitchen, the Wagah border ceremony, then the Dalai Lama's hill town.", "5–6 days", "amritsar-dharamshala.html"],
-    [/\b(madhya pradesh|khajuraho|orchha|gwalior)\b/, "Madhya Pradesh", "Khajuraho's carved temples, Orchha's palaces and some of India's best tiger reserves.", "6–9 days", "madhya-pradesh-heritage.html"],
-    [/\b(hyderabad|telangana|charminar)\b/, "Hyderabad", "Charminar, Golconda Fort, pearls and the best biryani you'll ever eat.", "2–3 days", "hyderabad-telangana.html"],
-    [/\b(nepal|kathmandu|pokhara)\b/, "Nepal", "Kathmandu's temples, lakeside Pokhara, Himalayan views and treks from easy to epic.", "7–12 days", "nepal.html"],
-    [/\b(bhutan|paro|thimphu)\b/, "Bhutan", "The land of Gross National Happiness: the Tiger's Nest monastery, dzongs and pristine valleys. Visitors pay a daily sustainable development fee, which we include in your quote.", "5–8 days", "bhutan.html"],
-    [/\b(sri lanka|ceylon)\b/, "Sri Lanka", "Ancient Sigiriya, tea country trains, leopards in Yala and golden beaches in the south.", "8–12 days", "sri-lanka.html"]
+    [/\b(rajasthan)\b/, "Rajasthan", "The land of kings: hilltop forts, painted havelis, camel rides in the Thar desert and palace hotels. Jaipur is pink, Jodhpur blue, Udaipur all lakes, Jaisalmer pure gold.", "10–14 days", "royal-rajasthan"],
+    [/\b(jaipur|pink city)\b/, "Jaipur", "The Pink City: Amber Fort, Hawa Mahal, the City Palace and bazaars full of block prints and gems. Ideal for a first taste of Rajasthan.", "2–3 days", "golden-triangle"],
+    [/\b(udaipur|city of lakes)\b/, "Udaipur", "The most romantic city in India: Lake Pichola, the City Palace, sunset boat rides and rooftop dinners.", "2–3 days", "royal-rajasthan"],
+    [/\b(jodhpur|blue city)\b/, "Jodhpur", "The Blue City under the mighty Mehrangarh Fort. Great for a zipline over the ramparts and the best makhaniya lassi.", "1–2 days", "royal-rajasthan"],
+    [/\b(jaisalmer|thar|desert|camel)\b/, "Jaisalmer and the Thar", "A golden fort that people still live in, carved havelis, and a night under the stars at a desert camp with camels and folk music.", "2 days", "royal-rajasthan"],
+    [/\b(agra|taj)\b/, "Agra", "Home of the Taj Mahal (closed Fridays), plus Agra Fort and the ghost city of Fatehpur Sikri nearby. Sunrise at the Taj is unforgettable.", "1–2 days", "golden-triangle"],
+    [/\b(delhi|new delhi)\b/, "Delhi", "Old Delhi's spice lanes and Jama Masjid, Mughal tombs like Humayun's, Qutub Minar, and some of India's best food.", "2–3 days", "golden-triangle"],
+    [/\b(varanasi|benaras|banaras|kashi|ganges|ganga)\b/, "Varanasi", "One of the oldest living cities on earth: sunrise boat rides on the Ganges, the evening aarti on the ghats, and narrow lanes full of silk and sweets.", "2–3 days", "varanasi"],
+    [/\b(kerala|backwater|backwaters|alleppey|alappuzha|munnar|kochi|cochin)\b/, "Kerala", "God's Own Country: houseboats on the backwaters, tea hills in Munnar, spice gardens, Ayurveda and Kathakali dancers in Kochi.", "7–10 days", "kerala"],
+    [/\b(goa)\b/, "Goa", "Beaches, Portuguese churches, spice farms, seafood and sunsets. North Goa is lively, the south is calm and lovely.", "3–5 days", "goa"],
+    [/\b(ladakh|leh)\b/, "Ladakh", "High desert, monasteries, blue lakes like Pangong and roads over the world's highest passes. Plan rest days for the altitude.", "7–10 days", "ladakh"],
+    [/\b(spiti)\b/, "Spiti Valley", "Remote, raw and beautiful: cliff-top monasteries, fossil villages and starry skies. For travellers who like the road less taken.", "10–12 days", "spiti-valley"],
+    [/\b(kashmir|srinagar|gulmarg|dal lake)\b/, "Kashmir", "Houseboats on Dal Lake, Mughal gardens, shikara rides and meadows in Gulmarg and Pahalgam. Snow in winter, flowers in spring.", "5–7 days", "kashmir"],
+    [/\b(rishikesh)\b/, "Rishikesh", "The yoga capital of the world on the Ganges: ashrams, evening aarti, rafting and hikes in the foothills.", "3–5 days", "rishikesh-yoga-retreat"],
+    [/\b(darjeeling|sikkim|gangtok)\b/, "Darjeeling and Sikkim", "Tea gardens, the toy train, monasteries and Kanchenjunga at sunrise.", "6–8 days", "darjeeling-sikkim"],
+    [/\b(northeast|meghalaya|shillong|cherrapunji|assam|nagaland|arunachal)\b/, "Northeast India", "Living root bridges, the wettest place on earth, crystal rivers at Dawki, rhinos in Kaziranga and tribal festivals like Hornbill.", "8–12 days", "northeast-india"],
+    [/\b(kolkata|calcutta)\b/, "Kolkata", "India's cultural capital: colonial streets, Durga Puja, the Howrah Bridge, sweets like rosogolla and the gateway to the Sundarbans.", "2–3 days", "kolkata-sundarbans"],
+    [/\b(mumbai|bombay)\b/, "Mumbai", "The city that never sleeps: Gateway of India, Marine Drive, Bollywood, street food and day trips to the Ajanta and Ellora caves.", "2–3 days", "mumbai-ajanta-ellora"],
+    [/\b(hampi)\b/, "Hampi", "A boulder-strewn kingdom of ruined temples and royal bazaars. Rent a bicycle and get lost.", "2–3 days", "hampi-goa"],
+    [/\b(tamil nadu|madurai|chennai|thanjavur|mahabalipuram|pondicherry|puducherry)\b/, "Tamil Nadu", "Towering temple gateways in Madurai and Thanjavur, shore temples at Mahabalipuram and French-flavoured Pondicherry.", "7–10 days", "south-india-temples"],
+    [/\b(karnataka|mysore|mysuru|coorg|bangalore|bengaluru)\b/, "Karnataka", "Mysuru's palace, coffee hills in Coorg, Hampi's ruins and tiger country at Kabini.", "7–10 days", "karnataka"],
+    [/\b(odisha|orissa|puri|konark|bhubaneswar)\b/, "Odisha", "The Sun Temple of Konark, Puri's Jagannath temple, craft villages and quiet beaches.", "5–7 days", "odisha-temples-crafts"],
+    [/\b(gujarat|kutch|rann)\b/, "Gujarat", "The white salt desert of Kutch, Asiatic lions at Gir, stepwells and the best embroidery in India.", "7–9 days", "gujarat-kutch-gir"],
+    [/\b(andaman|havelock|neil island)\b/, "the Andaman Islands", "Turquoise water, Radhanagar beach, snorkelling, diving and a slower pace of life.", "5–7 days", "andaman"],
+    [/\b(amritsar|golden temple|dharamshala|mcleod)\b/, "Amritsar and Dharamshala", "The Golden Temple and its free community kitchen, the Wagah border ceremony, then the Dalai Lama's hill town.", "5–6 days", "amritsar-dharamshala"],
+    [/\b(madhya pradesh|khajuraho|orchha|gwalior)\b/, "Madhya Pradesh", "Khajuraho's carved temples, Orchha's palaces and some of India's best tiger reserves.", "6–9 days", "madhya-pradesh-heritage"],
+    [/\b(hyderabad|telangana|charminar)\b/, "Hyderabad", "Charminar, Golconda Fort, pearls and the best biryani you'll ever eat.", "2–3 days", "hyderabad-telangana"],
+    [/\b(nepal|kathmandu|pokhara)\b/, "Nepal", "Kathmandu's temples, lakeside Pokhara, Himalayan views and treks from easy to epic.", "7–12 days", "nepal"],
+    [/\b(bhutan|paro|thimphu)\b/, "Bhutan", "The land of Gross National Happiness: the Tiger's Nest monastery, dzongs and pristine valleys. Visitors pay a daily sustainable development fee, which we include in your quote.", "5–8 days", "bhutan"],
+    [/\b(sri lanka|ceylon)\b/, "Sri Lanka", "Ancient Sigiriya, tea country trains, leopards in Yala and golden beaches in the south.", "8–12 days", "sri-lanka"]
   ];
   var TYPO = [[/\bkerela\b/g, "kerala"], [/\brajastan|rajsthan|rajastahn\b/g, "rajasthan"], [/\bladak\b/g, "ladakh"], [/\bvaranashi|varansi|varnasi\b/g, "varanasi"], [/\bjaypur\b/g, "jaipur"], [/\bdehli|dilli\b/g, "delhi"], [/\bdarjiling|darjeling\b/g, "darjeeling"], [/\bkashmeer\b/g, "kashmir"], [/\btaj mahel|tajmahal\b/g, "taj mahal"], [/\bvisas\b/g, "visa"], [/\bsafary|safarai\b/g, "safari"], [/\btigar|tiger's\b/g, "tiger"], [/\bhimalayas|himalya\b/g, "himalaya"], [/\bbudjet\b/g, "budget"], [/\bwether|whether in\b/g, "weather"], [/\bresturant|restaraunt\b/g, "restaurant"], [/\brecomend|reccomend\b/g, "recommend"], [/\bitenary|itinery|itinerery\b/g, "itinerary"], [/\bhoneymon\b/g, "honeymoon"], [/\bu\b/g, "you"], [/\bur\b/g, "your"], [/\bpls|plz\b/g, "please"]];
   function fixTypos(q) { TYPO.forEach(function (t) { q = q.replace(t[0], t[1]); }); return q; }
@@ -1159,7 +1159,7 @@
     if (/\b(peacock|peahen|peafowl|bird|mayu|cute|joke|funny|fact|feathers?)\b/.test(q) && q.length < 50) {
       flash("hop", 750); mood("happy", 1500);
       bot(pick(/joke|funny/.test(q) ? ["Why did the peacock refuse the safari jeep? It already had its own fan club. 🦚", "What do you call a tiger who tells jokes? A roar-some comedian. 🐅", "Why don't elephants use computers? They're scared of the mouse. 🐘", "I asked a cow for directions in Varanasi. She just stood there. Classic local guide. 🐄", "Why did the chai go to school? To become a little more 'cultured'. ☕", "How do you know a peacock is lying? Its tail gets a little bigger. Mine is tiny, so you can trust me. 😇", "I tried to fly to Goa, but I got stuck in Mumbai traffic. Yes, even in the air. 🛺"] : ["Fun fact: the peacock has been India's national bird since 1963. No pressure. 🦚", "A grown peacock's train can have more than 200 feathers. I'm still growing mine!", "Peacocks dance when the monsoon clouds roll in. Kerala in the rain is my favourite stage. 🌧️", "You'll spot wild peacocks strolling around Ranthambore and the forts of Rajasthan. Say hi from me!", "Lord Krishna wears a peacock feather in his crown. I like to think it was one of my cousins'. ✨", "Only male peacocks have the big fancy tail. The females, peahens, have the brains. I'm told. 🤫", "A group of peacocks is called a 'party'. Which explains a lot about my family gatherings. 🎉"]));
-      if (/peacock|bird|mayu|fact|feather/.test(q)) { setChips([["🐅 Golden Triangle with Tigers", function () { location.href = url("golden-triangle-ranthambore.html"); }], ["🏠 Main menu", function () { bot("What else can I help with?"); defaultChips(); }]]); }
+      if (/peacock|bird|mayu|fact|feather/.test(q)) { setChips([["🐅 Golden Triangle with Tigers", function () { location.href = url("golden-triangle-ranthambore"); }], ["🏠 Main menu", function () { bot("What else can I help with?"); defaultChips(); }]]); }
       return;
     }
 
@@ -1178,8 +1178,8 @@
     /* recommend */
     if (/\b(recommend|suggest|suggestion|ideas?|inspire|help me (choose|pick|decide)|where should|not sure where|first time|what should i)\b/.test(q) && !/\bworkshop/.test(q)) {
       if (/\bfirst time\b/.test(q)) {
-        bot("For a first trip, the Golden Triangle is the classic: Delhi, the Taj Mahal and Jaipur in 6 days. Add Varanasi or tigers for a richer journey.", null, ["golden-triangle.html", "golden-triangle-varanasi.html", "golden-triangle-ranthambore.html"].map(function (f) { return tourCard(tourByFile(f), new Date().getMonth() + 1); }));
-        bot("Our first-timer's guide is worth a read too.", [["India guide for first-time visitors", "india-travel-guide-first-time-visitors.html"]]);
+        bot("For a first trip, the Golden Triangle is the classic: Delhi, the Taj Mahal and Jaipur in 6 days. Add Varanasi or tigers for a richer journey.", null, ["golden-triangle", "golden-triangle-varanasi", "golden-triangle-ranthambore"].map(function (f) { return tourCard(tourByFile(f), new Date().getMonth() + 1); }));
+        bot("Our first-timer's guide is worth a read too.", [["India guide for first-time visitors", "india-travel-guide-first-time-visitors"]]);
         return;
       }
       startQuiz(); return;
@@ -1202,7 +1202,7 @@
     var nd = dm ? parseInt(dm[1], 10) : wk ? { one: 7, a: 7, two: 14, three: 21, "1": 7, "2": 14, "3": 21 }[wk[1]] : 0;
     if (nd && !/\b(cancel|refund|return|deliver|before|within|ago)\b/.test(q)) {
       var fit = TOURS.filter(function (t) { return Math.abs(t[2] - nd) <= (nd > 11 ? 4 : 2); }).sort(function (a, b) { return Math.abs(a[2] - nd) - Math.abs(b[2] - nd); });
-      if (fit.length) { bot("With about " + nd + " days, these fit nicely:", null, fit.slice(0, 4).map(function (t) { return tourCard(t, new Date().getMonth() + 1); })); bot("Every trip can be stretched or shortened to match your dates.", [["Plan my trip", "plan-my-trip.html"]]); return; }
+      if (fit.length) { bot("With about " + nd + " days, these fit nicely:", null, fit.slice(0, 4).map(function (t) { return tourCard(t, new Date().getMonth() + 1); })); bot("Every trip can be stretched or shortened to match your dates.", [["Plan my trip", "plan-my-trip"]]); return; }
     }
 
     /* months and best time */
@@ -1216,8 +1216,8 @@
       SEASONS.forEach(function (s) { s[3].split(" ").forEach(function (w) { if (w.length > 2 && q.indexOf(" " + w) > -1) { sMatch = sMatch || s; } }); });
       if (!sMatch && currentTour && mo < 0) { sMatch = seasonFor(currentTour[1]); }
       if (sMatch && mo < 0) {
-        bot("The best time for " + sMatch[0] + " is " + sMatch[1] + ". ☀️", [["Travel guide", "travel-guide.html"]]);
-        var ts = sMatch[4].split(" ").map(function (f) { return tourByFile(f + ".html"); }).filter(Boolean).slice(0, 3);
+        bot("The best time for " + sMatch[0] + " is " + sMatch[1] + ". ☀️", [["Travel guide", "travel-guide"]]);
+        var ts = sMatch[4].split(" ").map(function (f) { return tourByFile(f); }).filter(Boolean).slice(0, 3);
         if (ts.length) { bot("Tours there:", null, ts.map(function (t) { return tourCard(t, 0); })); }
         return;
       }
@@ -1248,9 +1248,9 @@
       var list = TOURS.filter(function (t) { return t[3] && t[3] <= cap$; }).sort(function (a, b) { return a[3] - b[3]; });
       if (list.length) {
         bot((money ? "Tours from €" + cap$ + " or less" : "Our most affordable journeys") + " (per person, two sharing):", null, list.slice(0, 4).map(function (t) { return tourCard(t, 0); }));
-        bot("Many other tours are \"price on request\" and we can tailor any trip to your budget.", [["Plan my trip", "plan-my-trip.html"]]);
+        bot("Many other tours are \"price on request\" and we can tailor any trip to your budget.", [["Plan my trip", "plan-my-trip"]]);
       } else {
-        bot("Our starting prices begin at €" + Math.min.apply(null, TOURS.filter(function (t) { return t[3]; }).map(function (t) { return t[3]; })).toLocaleString("en") + " per person. Tell us your budget and we'll tailor something!", [["Plan my trip", "plan-my-trip.html"]]);
+        bot("Our starting prices begin at €" + Math.min.apply(null, TOURS.filter(function (t) { return t[3]; }).map(function (t) { return t[3]; })).toLocaleString("en") + " per person. Tell us your budget and we'll tailor something!", [["Plan my trip", "plan-my-trip"]]);
       }
       return;
     }
@@ -1260,11 +1260,11 @@
       var found = findWorkshops(q);
       if (text === "workshops" || !found.length) {
         var all = workshops();
-        bot("We run " + all.length + " hands-on workshops with local masters. A few favourites:", null, all.slice(0, 5).map(function (w) { return [w[2], w[1], w[0], "experiences.html"]; }));
-        bot("Ask me for a city (like \"workshops in Jaipur\") or see them all.", [["All experiences", "experiences.html"]]);
+        bot("We run " + all.length + " hands-on workshops with local masters. A few favourites:", null, all.slice(0, 5).map(function (w) { return [w[2], w[1], w[0], "experiences"]; }));
+        bot("Ask me for a city (like \"workshops in Jaipur\") or see them all.", [["All experiences", "experiences"]]);
       } else {
-        bot("Here's what I found:", null, found.slice(0, 5).map(function (w) { return [w[2], w[1], w[0], "experiences.html"]; }));
-        bot("Workshops can be added to any trip!", [["All experiences", "experiences.html"]]);
+        bot("Here's what I found:", null, found.slice(0, 5).map(function (w) { return [w[2], w[1], w[0], "experiences"]; }));
+        bot("Workshops can be added to any trip!", [["All experiences", "experiences"]]);
       }
       return;
     }
@@ -1279,7 +1279,7 @@
     var hits = scoreTours(q);
     if (hits.length) {
       bot(hits.length === 1 ? "This one looks perfect:" : "Here's what I found:", null, hits.slice(0, 3).map(function (x) { return tourCard(x[1], new Date().getMonth() + 1); }));
-      if (hits.length > 3) { bot("There's more on our tours page.", [["See all tours", "tours.html"]]); }
+      if (hits.length > 3) { bot("There's more on our tours page.", [["See all tours", "tours"]]); }
       return;
     }
 
@@ -1319,8 +1319,8 @@
   });
 
   /* ---------- Page moments: a prop that suits the page ---------- */
-  var PAGE_ACT = { "wildlife.html": "scout", "india-map.html": "map", "tours.html": "map", "goa.html": "shades", "andaman.html": "shades", "indonesia.html": "shades", "philippines.html": "shades",
-    "plan-my-trip.html": "jot", "faqs.html": "jot", "before-you-go.html": "jot", "experiences.html": "chai", "kerala.html": "chai", "darjeeling-sikkim.html": "chai" };
+  var PAGE_ACT = { "wildlife": "scout", "india-map": "map", "tours": "map", "goa": "shades", "andaman": "shades", "indonesia": "shades", "philippines": "shades",
+    "plan-my-trip": "jot", "faqs": "jot", "before-you-go": "jot", "experiences": "chai", "kerala": "chai", "darjeeling-sikkim": "chai" };
   if (currentTour && currentTour[4] === "wildlife") { PAGE_ACT[here] = "scout"; }
   if (PAGE_ACT[here] && !reduced) { setTimeout(function () { if (!isOpen && !root.classList.contains("away")) { react(PAGE_ACT[here]); } }, 6500); }
 
@@ -1365,7 +1365,7 @@
     } else if (GREETINGS[here]) {
       say(pick(GREETINGS[here]));
     } else if (inSub) {
-      say(pick(FEST_LINES), [["Plan a trip", function () { location.href = url("plan-my-trip.html"); }]]);
+      say(pick(FEST_LINES), [["Plan a trip", function () { location.href = url("plan-my-trip"); }]]);
     } else if (isBlog) {
       say(pick(BLOG_LINES));
     } else {

@@ -160,11 +160,11 @@
   /* ---------- upcoming ---------- */
   var CHECKS = [
     ["passport", "Passport valid 6 months after your trip", "Check the expiry date and that you have two blank pages."],
-    ["visa", "Visa approved", 'Most guests apply online for an e-Visa. <a href="before-you-go.html#visa">How to apply</a>'],
+    ["visa", "Visa approved", 'Most guests apply online for an e-Visa. <a href="before-you-go#visa">How to apply</a>'],
     ["insurance", "Travel insurance bought", "Make sure it covers medical care and cancellations."],
     ["flights", "Flight details sent to us", 'So your driver is waiting when you land. <a href="https://wa.me/' + WA + '" target="_blank" rel="noopener">Send on WhatsApp</a>'],
     ["health", "Food and health needs shared", 'Allergies, diet and mobility. <a href="#details">Add them in My details</a>'],
-    ["essentials", "Read our Essentials guide", 'Money, SIM cards, scams to avoid. <a href="before-you-go.html">Open Essentials</a>']
+    ["essentials", "Read our Essentials guide", 'Money, SIM cards, scams to avoid. <a href="before-you-go">Open Essentials</a>']
   ];
   function readyText(n) {
     return n === CHECKS.length ? "All done. See you soon." : (CHECKS.length - n) + " of " + CHECKS.length + " steps left";
@@ -185,7 +185,7 @@
       '<div class="px-facts"><div>Dates<b>' + esc(range(t)) + "</b></div><div>Travellers<b>" + t.travellers + "</b></div><div>Length<b>" + plural(t.nights + 1, "day") + "</b></div></div>" +
       (t.note ? '<p class="px-note">' + esc(t.note) + "</p>" : "") + plan +
       '</div><div class="px-stub"><div class="px-cd">' + cd + '</div><div class="px-cdl">' + (cd === 1 ? "day to go" : "days to go") + "</div>" +
-      (t.tour ? '<a href="' + esc(t.tour) + '">View tour</a>' : "") + "</div></article>" +
+      (t.tour ? '<a href="' + esc(t.tour.replace(/\.html$/, "")) + '">View tour</a>' : "") + "</div></article>" +
       '<section class="px-card px-ready" aria-label="Ready to travel checklist"><div class="px-ready-h"><div class="px-ring" style="--p:' + Math.round(n / CHECKS.length * 100) + '"><span>' + n + "/" + CHECKS.length + '</span></div><div><h3>Ready to travel?</h3><p class="rt">' + readyText(n) + "</p></div></div>" +
       '<ul class="px-checks">' + CHECKS.map(function (c) {
         return '<li><label><input type="checkbox" data-item="' + c[0] + '"' + (done.indexOf(c[0]) > -1 ? " checked" : "") + '><span class="px-box">' + CHECK_SVG + "</span><span><b>" + c[1] + "</b><small>" + c[2] + "</small></span></label></li>";
@@ -196,11 +196,11 @@
   var INKS = ["#2f6fb0", "#b0442f", "#2f8a5b", "#7a3fb0", "#a8651f"];
   function renderStamp(t, i) {
     var when = fmt(t.start, { month: "long", year: "numeric" }), place = t.route[0] || t.title;
-    var rv = "reviews.html?trip=" + encodeURIComponent(t.title) + "&when=" + encodeURIComponent(when) + "#share";
+    var rv = "reviews?trip=" + encodeURIComponent(t.title) + "&when=" + encodeURIComponent(when) + "#share";
     return '<article class="px-stamp"><div class="px-ink" style="--c:' + INKS[i % INKS.length] + ";--r:" + [-9, 6, -4, 10, -12][i % 5] + 'deg"><div><b>' + esc(place.toUpperCase()) + "</b><small>" +
       esc(fmt(t.start, { month: "short", year: "numeric" }).toUpperCase()) + "</small></div></div>" +
       "<h3>" + esc(t.title) + "</h3><p>" + esc(range(t)) + "</p>" +
-      '<div class="px-btns"><a class="btn green" href="' + rv + '">Write a review</a><a class="btn soft" href="' + esc(t.tour || "plan-my-trip.html") + '">Go again</a></div></article>';
+      '<div class="px-btns"><a class="btn green" href="' + rv + '">Write a review</a><a class="btn soft" href="' + esc((t.tour || "plan-my-trip").replace(/\.html$/, "")) + '">Go again</a></div></article>';
   }
 
   /* ---------- new guest: getting started ---------- */
@@ -211,7 +211,7 @@
       { done: true, t: "Create your account", s: $("pfVia").textContent ? $("pfVia").textContent + "." : "You’re signed in." },
       { done: !!(p.phone && p.country), t: "Add your contact details", s: "Your phone or WhatsApp and the country you live in, so your trip planner can reach you.", a: '<a class="btn soft sm" href="#details" data-go="pf-phone">Add details</a>' },
       { done: (p.interests || []).length > 0, t: "Pick what you love", s: "Choose a few interests and we’ll suggest trips that suit you.", a: '<a class="btn soft sm" href="#details" data-go="pfInt">Choose interests</a>' },
-      { done: false, t: "Plan your first trip", s: "Tell us your dates and ideas. We reply within 24 hours.", a: '<a class="btn green sm" href="plan-my-trip.html">Plan my trip</a>' }
+      { done: false, t: "Plan your first trip", s: "Tell us your dates and ideas. We reply within 24 hours.", a: '<a class="btn green sm" href="plan-my-trip">Plan my trip</a>' }
     ];
     var n = steps.filter(function (x) { return x.done; }).length, next = -1;
     steps.forEach(function (x, i) { if (!x.done && next < 0) next = i; });
@@ -229,7 +229,7 @@
       "Where most of our guests start. Pick what you love in My details and these will change to suit you.";
     $("ideaBox").innerHTML = '<div class="px-ideas">' + picks.map(function (o) {
       var x = o.x;
-      return '<a class="px-idea" href="' + x.id + '.html"><figure><img src="images/tours/card/' + x.id + '.webp" alt="" width="640" height="480" loading="lazy"><span>' + x.d + " days</span></figure>" +
+      return '<a class="px-idea" href="' + x.id + '"><figure><img src="images/tours/card/' + x.id + '.webp" alt="" width="640" height="480" loading="lazy"><span>' + x.d + " days</span></figure>" +
         "<div><h3>" + esc(x.t) + "</h3><p>" + esc(x.s) + "</p>" + (o.hit.length ? "<em>Matches " + esc(andList(o.hit)) + "</em>" : "<em>View tour</em>") + "</div></a>";
     }).join("") + "</div>";
     renderMap([], picks);
@@ -294,7 +294,7 @@
     $("upHead").querySelector("h2").textContent = isNew ? "Get started" : "Upcoming trips";
     $("upHead").querySelector("p").textContent = isNew ? "Four quick steps, and we can plan a trip that fits you." : "Your booked trips, and what to sort out before you fly.";
     $("upBox").innerHTML = up.length ? up.map(renderUp).join("") : isNew ? renderStart() : (live.length ? "" :
-      '<div class="px-empty"><p><strong>No upcoming trips</strong>Once you book with us, your dates, route and a checklist to get ready appear here.</p><div class="px-btns"><a class="btn green" href="plan-my-trip.html">Plan my trip</a><a class="btn soft" href="tours.html">Browse tours</a></div></div>');
+      '<div class="px-empty"><p><strong>No upcoming trips</strong>Once you book with us, your dates, route and a checklist to get ready appear here.</p><div class="px-btns"><a class="btn green" href="plan-my-trip">Plan my trip</a><a class="btn soft" href="tours">Browse tours</a></div></div>');
     $("ideaHead").hidden = $("ideaBox").hidden = !isNew;
     if (isNew) renderIdeas();
     $("nUp").textContent = live.length + up.length; $("nUp").hidden = !(live.length + up.length);
@@ -416,13 +416,13 @@
   $("pfOut").addEventListener("click", function () {
     fetch("api/auth.php?action=logout", {
       method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ csrf: CSRF })
-    }).then(function () { location.href = "login.html"; }, function () { location.href = "login.html"; });
+    }).then(function () { location.href = "login"; }, function () { location.href = "login"; });
   });
   addEventListener("beforeunload", function (e) { if (D && snapshot() !== saved) { e.preventDefault(); e.returnValue = ""; } });
 
   /* ---------- load ---------- */
   fetch(API, { credentials: "same-origin" }).then(function (r) {
-    if (r.status === 401) { location.replace("login.html?next=profile"); throw "out"; }
+    if (r.status === 401) { location.replace("login?next=profile"); throw "out"; }
     return r.json();
   }).then(function (j) {
     if (!j || !j.ok) throw 0;
@@ -431,6 +431,6 @@
   }).catch(function (e) {
     if (e === "out") return;
     $("pfState").className = "";
-    $("pfState").innerHTML = '<div class="px-err"><p>We couldn’t load your profile just now. Please refresh the page, or email <a href="mailto:support@lyamii.in">support@lyamii.in</a> if it keeps happening.</p><a class="btn green" href="login.html">Go to sign in</a></div>';
+    $("pfState").innerHTML = '<div class="px-err"><p>We couldn’t load your profile just now. Please refresh the page, or email <a href="mailto:support@lyamii.in">support@lyamii.in</a> if it keeps happening.</p><a class="btn green" href="login">Go to sign in</a></div>';
   });
 })();
