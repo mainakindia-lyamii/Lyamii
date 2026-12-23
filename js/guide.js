@@ -1344,7 +1344,7 @@
     if (!met) {
       store.set(LS, "lg-met", "1");
       root.classList.add("hint"); greet();
-      say("Namaste" + withName() + ", and welcome to Lyamii! 🙏 I'm " + NAME + ", here to help you explore our platform. Shall I show you around?", [["Show me around", function () { openChat(true); startSiteTour(); }], ["Suggest a trip", function () { openChat(true); startQuiz(); }]], 15000);
+      say((window.LYAMII_XMAS && new Date().getMonth() === 11 && new Date().getDate() < 27 ? "Merry Christmas" : "Namaste") + withName() + ", and welcome to Lyamii! 🙏 I'm " + NAME + ", here to help you explore our platform. Shall I show you around?", [["Show me around", function () { openChat(true); startSiteTour(); }], ["Suggest a trip", function () { openChat(true); startQuiz(); }]], 15000);
       return;
     }
     if (newSession && returning) {

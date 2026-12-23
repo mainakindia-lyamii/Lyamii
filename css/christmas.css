@@ -1,93 +1,127 @@
 /* Lyamii Christmas layer. Everything here is switched on by the "xmas" class that js/christmas.js adds,
    so outside the season these rules do nothing. */
-html.xmas{--xr:#d6323a;--xg:#f3c65b;--xs:#fffdf8}
-
-/* ---- snowfall ---- */
+.xm-defs{position:absolute;width:0;height:0;overflow:hidden}
 .xm-snow{position:fixed;inset:0;width:100%;height:100%;z-index:15;pointer-events:none}
 
-/* ---- string of lights under the header ---- */
-.xm-lights{position:absolute;left:0;right:0;top:100%;height:40px;overflow:hidden;pointer-events:none;transition:opacity .4s}
-.xm-lights svg{display:block;position:absolute;top:0;left:0}
-.xm-lights .g{opacity:.28;transition:opacity .3s}
-.xm-lights .b{animation:xmGlow 2.8s ease-in-out infinite;animation-delay:var(--d)}
-@keyframes xmGlow{0%,100%{opacity:1}50%{opacity:.35}}
-.top:has(.links.open)>.xm-lights,html.xm-low .xm-lights{opacity:0}
+/* ---- pine garlands and their bulbs ---- */
+.xm-gar,.xm-gar2{position:absolute;left:0;right:0;pointer-events:none;overflow:hidden}
+.xm-gar{top:calc(100% - 7px);height:58px;transition:opacity .4s}
+.xm-gar2{height:74px}
+.xm-gar canvas:first-child,.xm-gar2 canvas:first-child{filter:drop-shadow(0 5px 6px rgba(0,0,0,.35))}
+.xm-gar canvas,.xm-gar2 canvas{position:absolute;left:0;top:0}
+.xm-gar2.on-sc{top:-12px;z-index:5}
+html.xmas #comics{position:relative}
+.xm-gar2.on-hc{top:20px;left:10px;right:10px;z-index:2}
+html.xmas #comics .hc{padding-top:62px}
+.xm-tw{will-change:opacity;animation:xmTw 3.6s ease-in-out infinite}
+.xm-tw.t1{animation-delay:-1.2s}.xm-tw.t2{animation-delay:-2.4s}
+@keyframes xmTw{0%,100%{opacity:1}50%{opacity:.3}}
 
-/* ---- Santa hats on the logo and on Mayu ---- */
+/* ---- paper star lanterns ---- */
+.xm-star{position:absolute;top:100%;pointer-events:none;transform-origin:50% 0;will-change:transform;animation:xmSway 5.5s ease-in-out infinite alternate;transition:opacity .4s}
+.xm-star i{display:block;width:1.5px;margin:0 auto;background:linear-gradient(#21402c,#caa25a)}
+.xm-star svg{display:block;width:100%;height:auto;overflow:visible;margin-top:-1px;filter:drop-shadow(0 0 16px rgba(255,180,80,.6))}
+.xm-star.s1{left:max(10px,calc(50% - 690px));width:56px}.xm-star.s1 i{height:74px}
+.xm-star.s2{right:max(12px,calc(50% - 700px));width:74px;animation-delay:-2s}.xm-star.s2 i{height:112px}
+.xm-star.s3{right:max(98px,calc(50% - 610px));width:44px;animation-delay:-3.6s}.xm-star.s3 i{height:52px}
+@keyframes xmSway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+@media(max-width:1330px){.xm-star.s1{display:none}}
+@media(max-width:1023px){.xm-star.s2{display:none}.xm-star.s3{right:16px;width:34px}.xm-star.s3 i{height:34px}}
+.top:has(.links.open)>.xm-gar,.top:has(.links.open)>.xm-star,html.xm-low .xm-gar,html.xm-low .xm-star{opacity:0}
+html.xm-low .xm-gar *,html.xm-low .xm-star{animation-play-state:paused}
+
+/* ---- hats ---- */
 html.xmas .top .logo{position:relative}
-.xm-hat{position:absolute;pointer-events:none;width:21px;left:-7px;top:-6px;transform:rotate(-16deg);height:auto}
+.xm-hat{position:absolute;pointer-events:none;width:24px;left:-9px;top:-7px;transform:rotate(-17deg);height:auto;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))}
 html.xmas #lg .lm-crest{display:none}
 
-/* ---- Santa's sleigh ---- */
-.xm-fly{position:fixed;left:0;top:0;z-index:16;pointer-events:none;width:330px;will-change:transform;filter:drop-shadow(0 5px 9px rgba(0,0,0,.35))}
+/* ---- settled snow ---- */
+.xm-cap{position:absolute;pointer-events:none;line-height:0;filter:drop-shadow(0 2px 2px rgba(20,40,80,.28))}
+.xm-cap.in{left:0;top:-1px;z-index:1}
+.xm-cap.on{left:11px;top:-20px;z-index:2}
+html.xmas a.has-cph>.tag{top:22px}
+
+/* ---- the sleigh ---- */
+.xm-fly{position:fixed;left:0;top:0;z-index:16;pointer-events:none;width:430px;will-change:transform}
 .xm-fly svg{display:block;width:100%;height:auto;overflow:visible}
-.xm-deer{animation:xmTrot .62s ease-in-out infinite alternate}
-.xm-deer.b{animation-delay:-.31s}
-@keyframes xmTrot{from{transform:translateY(-2.5px) rotate(-1.5deg)}to{transform:translateY(2.5px) rotate(1.5deg)}}
-.xm-deer,.xm-leg{transform-box:fill-box;transform-origin:50% 50%}
-.xm-drop{position:fixed;left:0;top:0;z-index:16;width:24px;height:24px;pointer-events:none}
-.xm-drop svg{display:block;width:100%;height:100%;overflow:visible}
+.xm-deer{transform-box:fill-box;transform-origin:50% 60%;animation:xmTrot .5s ease-in-out infinite alternate}
+@keyframes xmTrot{from{transform:translateY(-2.5px) rotate(-3deg)}to{transform:translateY(2.5px) rotate(3deg)}}
 
-/* ---- snow resting on photos, bows on some cards ---- */
-html.xmas a.has-cph>.cph::before{content:"";position:absolute;left:0;right:0;top:-1px;height:24px;z-index:1;pointer-events:none;
- background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='24'%3E%3Cpath d='M0 0h240v9c-9 0-11 7-20 7s-12-6-21-5-10 11-20 11-12-9-22-9-11 5-20 5-13-8-23-7-10 10-19 10-12-9-21-9-11 6-20 6-12-7-21-7-10 7-18 7S9 9 0 9z' fill='%23c9dcec'/%3E%3Cpath d='M0 0h240v6c-9 0-11 7-20 7s-12-6-21-5-10 11-20 11-12-9-22-9-11 5-20 5-13-8-23-7-10 10-19 10-12-9-21-9-11 6-20 6-12-7-21-7-10 7-18 7S9 6 0 6z' fill='%23fff'/%3E%3C/svg%3E") 0 0/240px 24px repeat-x}
-html.xmas a.has-cph>.tag{top:24px}
-.xm-bow{position:absolute;right:8px;bottom:8px;width:46px;height:46px;z-index:3;pointer-events:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
-html.xmas .sp-fab .xm-bow{right:auto;bottom:auto;left:-10px;top:-16px;width:34px;height:34px}
-
-/* ---- holly beside section headings ---- */
-.xm-holly{display:inline-block;width:1.25em;height:1em;margin-right:.35em;vertical-align:-.1em}
-
-/* ---- the snowy scene above the footer ---- */
-.xm-scene{position:relative;z-index:1;isolation:isolate;overflow:visible;color:#fff;background:linear-gradient(180deg,#0a1530 0%,#132a4d 52%,#2c4d75 100%);font-family:"Plus Jakarta Sans",system-ui,sans-serif;clear:both}
-.xm-stage{position:relative;height:460px;overflow:hidden}
-.xm-stage>svg{position:absolute;display:block}
-.xm-stars{inset:0;width:100%;height:100%}
-.xm-stars circle{animation:xmGlow 4s ease-in-out infinite;animation-delay:var(--d)}
-.xm-hills{left:50%;bottom:0;width:1200px;height:300px;margin-left:-600px;overflow:visible}
-.xm-msg{position:absolute;left:0;right:0;top:44px;text-align:center;padding:0 20px;z-index:3}
+/* ---- the toy train scene above the footer ---- */
+.xm-scene{position:relative;z-index:1;isolation:isolate;color:#fff;background:#101f47;font-family:"Plus Jakarta Sans",system-ui,sans-serif;clear:both}
+html.xmas .xm-scene{padding:0;margin:0}
+.xm-stage{position:relative;height:680px;overflow:hidden}
+.xm-art,.xm-art canvas{position:absolute;left:0;top:0}
+.xm-msg{position:absolute;left:0;right:0;top:88px;text-align:center;padding:0 20px;transition:opacity .3s}
 .xm-msg p{margin:0}
-.xm-msg .xm-t{font-family:Playball,cursive;font-size:clamp(34px,4.6vw,60px);line-height:1.1;color:#fff6df;text-shadow:0 2px 18px rgba(6,12,30,.6)}
-.xm-msg .xm-s{margin-top:8px;font-size:15px;color:#dfe9f6;min-height:3em;max-width:54ch;margin-inline:auto;line-height:1.5}
-.xm-msg .xm-s a{color:var(--xg);font-weight:700;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
-.xm-tree{bottom:46px;height:215px;width:auto;left:50%;margin-left:-300px;z-index:1}
-.xm-tree .b{animation:xmGlow 2.6s ease-in-out infinite;animation-delay:var(--d)}
-.xm-santa{bottom:26px;height:178px;width:auto;left:50%;margin-left:-125px;z-index:2}
-.xm-wave{transform-box:view-box;transform-origin:100px 82px;animation:xmWave 1.5s ease-in-out infinite alternate}
-@keyframes xmWave{from{transform:rotate(-7deg)}to{transform:rotate(13deg)}}
-.xm-gifts{position:absolute;bottom:26px;left:50%;margin-left:80px;display:flex;align-items:flex-end;gap:16px;z-index:2}
-.xm-gift{all:unset;box-sizing:border-box;cursor:pointer;display:block;position:relative;width:84px;height:92px;-webkit-tap-highlight-color:transparent;transition:transform .25s cubic-bezier(.3,1.5,.5,1)}
-.xm-gift:nth-child(2){width:98px;height:108px}
-.xm-gift svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 6px 6px rgba(20,40,70,.35))}
-.xm-gift:hover{transform:translateY(-5px) rotate(-2deg)}
-.xm-gift:focus-visible{outline:3px solid var(--xg);outline-offset:4px;border-radius:10px}
-.xm-gift .lid{transform-box:fill-box;transform-origin:0% 100%;transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
-.xm-gift[aria-pressed="true"] .lid{transform:translate(-5px,-13px) rotate(-17deg)}
-.xm-gift .in{opacity:0;transition:opacity .3s}
-.xm-gift[aria-pressed="true"] .in{opacity:1}
-.xm-drip{position:absolute;left:0;top:calc(100% - 1px);width:100%;height:26px;pointer-events:none;
- background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='26'%3E%3Cpath d='M0 0h360v7c-14 0-16 9-29 9s-17-8-30-7-15 15-29 15-18-13-32-13-16 7-30 7-18-11-32-10-15 14-28 14-17-12-30-12-16 8-29 8-17-9-30-9-14 9-26 9S14 7 0 7z' fill='%23eaf2fa'/%3E%3C/svg%3E") 0 0/360px 26px repeat-x}
-.xm-off{position:absolute;right:20px;top:16px;z-index:4;font:600 13px/1 "Plus Jakarta Sans",system-ui,sans-serif;color:#fff;background:rgba(10,20,44,.55);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:11px 15px;cursor:pointer}
-.xm-off:hover{background:rgba(10,20,44,.9)}
-.xm-off:focus-visible{outline:3px solid var(--xg);outline-offset:2px}
+.xm-msg .xm-t{font-family:Playball,cursive;font-size:clamp(38px,5.2vw,72px);line-height:1.05;color:#fff4d8;text-shadow:0 0 34px rgba(255,190,96,.45),0 2px 10px rgba(4,8,24,.6)}
+.xm-msg .xm-s{margin:14px auto 0;font-size:16px;line-height:1.55;color:#e8eefb;max-width:56ch;text-shadow:0 1px 6px rgba(4,8,24,.8);text-wrap:balance}
+.xm-tstar{position:absolute;translate:-50% -52%;filter:drop-shadow(0 0 18px rgba(255,200,90,.9))}
+.xm-tstar svg{display:block;width:100%;height:auto;overflow:visible}
+.xm-tstar svg>path:last-child{display:none}
 
-@media(min-width:1980px){.xm-stage{height:580px}.xm-hills{width:1800px;height:450px;margin-left:-900px;bottom:-20px}}
+.xm-train{position:absolute;left:50%;width:700px;margin-left:-330px;bottom:150px}
+.xm-train.away{visibility:hidden}
+.xm-train>svg{display:block;position:relative;width:100%;height:auto;overflow:visible;pointer-events:none}
+.xm-wh{transform-box:fill-box;transform-origin:center}
+.xm-train.run .xm-rod{visibility:hidden}
+.xm-arm{transform-box:view-box;transform-origin:520px 106px;animation:xmWave .9s ease-in-out infinite alternate}
+.xm-arm{transform-box:fill-box;transform-origin:0% 100%}
+@keyframes xmWave{from{transform:rotate(-10deg)}to{transform:rotate(14deg)}}
+.xm-steam{position:absolute;left:93%;top:16%;width:0;height:0}
+.xm-steam i{will-change:transform,opacity;position:absolute;left:-13px;top:-13px;width:26px;height:26px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.85),rgba(226,232,248,.42) 45%,rgba(210,220,244,0));opacity:0;animation:xmPuff 4.2s linear infinite}
+.xm-steam i:nth-child(2){animation-delay:-.7s}.xm-steam i:nth-child(3){animation-delay:-1.4s}.xm-steam i:nth-child(4){animation-delay:-2.1s}.xm-steam i:nth-child(5){animation-delay:-2.8s}.xm-steam i:nth-child(6){animation-delay:-3.5s}
+@keyframes xmPuff{0%{opacity:0;transform:translate(0,0) scale(.5)}10%{opacity:.85}100%{opacity:0;transform:translate(-120px,-104px) scale(5)}}
+
+.xm-gifts{position:absolute;inset:0}
+.xm-gift{all:unset;box-sizing:border-box;cursor:pointer;display:block;position:absolute;bottom:36.5%;width:13.4%;aspect-ratio:100/112;-webkit-tap-highlight-color:transparent;transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
+.xm-gift:nth-child(1){left:4.3%}.xm-gift:nth-child(2){left:25.7%}.xm-gift:nth-child(3){left:47.1%}
+/* a finger-sized target that also covers the wagon the gift sits in */
+.xm-gift::after{content:"";position:absolute;left:-18%;right:-18%;top:0;bottom:-52%}
+.xm-gift svg{display:block;width:100%;height:100%;overflow:visible}
+.xm-gift:hover{transform:translateY(-7%) rotate(-2deg)}
+.xm-gift:focus-visible{outline:3px solid #ffd877;outline-offset:4px;border-radius:8px}
+.xm-gift .lid{transform-box:fill-box;transform-origin:0% 100%;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.xm-gift[aria-expanded="true"] .lid{transform:translate(-8px,-20px) rotate(-24deg)}
+.xm-gift .in{opacity:0;transition:opacity .4s}
+.xm-gift[aria-expanded="true"] .in{opacity:1}
+
+/* the postcard inside a gift */
+.xm-open .xm-msg{opacity:0;visibility:hidden}
+.xm-card{position:absolute;z-index:6;left:50%;top:70px;width:min(620px,calc(100% - 32px));translate:-50% 0;display:grid;grid-template-columns:47% 1fr;background:#fdf8ec;color:#2a2320;padding:12px;border-radius:4px;box-shadow:0 30px 60px -14px rgba(2,6,22,.75),0 2px 0 #e4d8bd;transform:rotate(-1.2deg);animation:xmCard .6s cubic-bezier(.2,1.2,.4,1)}
+.xm-card[hidden]{display:none}
+@keyframes xmCard{from{opacity:0;transform:translateY(150px) scale(.35) rotate(9deg)}}
+.xm-card img{display:block;width:100%;height:100%;min-height:210px;object-fit:cover;border-radius:2px}
+.xm-card>div{padding:16px 16px 12px 24px;display:flex;flex-direction:column;align-items:flex-start}
+.xm-card h3{font-family:Playball,cursive;font-weight:400;font-size:29px;line-height:1.12;margin:0 28px 10px 0;color:#a81824}
+.xm-card p{margin:0 0 16px;font-size:15px;line-height:1.55}
+.xm-card a{margin-top:auto;background:#1b5a3e;color:#fff;font-weight:700;font-size:14px;padding:12px 18px;border-radius:8px;text-decoration:none}
+.xm-card a:hover{background:#124430}
+.xm-card a:focus-visible,.xm-x:focus-visible,.xm-off:focus-visible{outline:3px solid #e2ab45;outline-offset:2px}
+.xm-x{position:absolute;right:6px;top:6px;width:44px;height:44px;border:0;background:none;color:#5a4d45;font-size:17px;cursor:pointer}
+.xm-off{position:absolute;right:92px;bottom:24px;z-index:4;font:600 13px/1 "Plus Jakarta Sans",system-ui,sans-serif;color:#16294f;background:rgba(255,255,255,.78);border:0;border-radius:8px;padding:13px 16px;cursor:pointer}
+.xm-off:hover{background:#fff}
+.xm-edge{position:absolute;left:0;top:calc(100% - 1px);line-height:0;pointer-events:none}
+.xm-idle *{animation-play-state:paused!important}
+
+@media(max-width:1100px){.xm-train{width:min(700px,76vw);margin-left:calc(min(700px,76vw) * -.47)}}
 @media(max-width:760px){
- .xm-hills{width:960px;height:240px;margin-left:-480px;bottom:112px}
- .xm-lights{height:32px}
- .xm-fly{width:210px}
- .xm-stage{height:600px}
- .xm-msg{top:68px}
- .xm-tree{height:165px;margin-left:-172px;bottom:140px}
- .xm-santa{height:150px;margin-left:-22px;bottom:128px}
- .xm-gifts{margin-left:-62px;gap:10px;bottom:22px}
- .xm-gift{width:58px;height:64px}
- .xm-gift:nth-child(2){width:66px;height:73px}
- .xm-off{right:50%;transform:translateX(50%);white-space:nowrap}
- .xm-bow{width:38px;height:38px}
+ .xm-fly{width:250px}
+ .xm-stage{height:690px}
+ .xm-msg{top:80px}
+ .xm-msg .xm-s{font-size:15px}
+ .xm-train{width:min(376px,98vw);margin-left:calc(min(376px,98vw) / -2)}
+ .xm-steam i{width:15px;height:15px;left:-7px;top:-7px}
+ .xm-card{top:62px;grid-template-columns:1fr;max-width:350px}
+ .xm-card img{min-height:0;height:150px}
+ .xm-card>div{padding:14px 8px 6px}
+ .xm-card h3{font-size:26px;margin-right:0}
+ .xm-card p{font-size:14px;margin-bottom:12px}
+ .xm-x{right:14px;top:14px;background:#fdf8ec;border-radius:50%}
+ .xm-off{right:50%;translate:50% 0;bottom:20px;white-space:nowrap}
 }
 
 /* paused by the visitor, or by their device's reduced-motion setting: decorations stay, movement stops */
-html.xm-still .xm-lights *,html.xm-still .xm-scene *{animation:none!important}
-@media(prefers-reduced-motion:reduce){.xm-lights *,.xm-scene *{animation:none!important;transition:none!important}}
-@media print{.xm-snow,.xm-lights,.xm-fly,.xm-drop,.xm-scene,.xm-hat,.xm-bow,.xm-holly{display:none!important}}
+html.xm-still .xm-gar *,html.xm-still .xm-gar2 *,html.xm-still .xm-star,html.xm-still .xm-scene *{animation:none!important}
+@media(prefers-reduced-motion:reduce){.xm-gar *,.xm-gar2 *,.xm-star,.xm-scene *{animation:none!important;transition:none!important}}
+@media print{.xm-snow,.xm-gar,.xm-gar2,.xm-star,.xm-fly,.xm-scene,.xm-hat,.xm-cap{display:none!important}}
