@@ -25,7 +25,10 @@ $labels = array(
     'plan'       => 'Plan my trip',
     'notify'     => 'Notify me',
     'newsletter' => 'Newsletter signup',
-    'contact'    => 'Contact'
+    'review'     => 'Guest review (check before publishing)',
+    'contact'    => 'Contact',
+    'partner'    => 'Partnership enquiry (DMC)',
+    'order'      => 'Shop order request'
 );
 $type = isset($in['type']) ? clean_line($in['type'], 30) : 'enquiry';
 if (!isset($labels[$type])) { $type = 'enquiry'; }
@@ -71,7 +74,7 @@ if ($type === 'newsletter') {
     }
 }
 
-$from = (string)cfg('mail_from', 'no-reply@lyamii.in');
+$from = (string)cfg('mail_from', 'namaste@lyamii.in');
 $to   = (string)cfg('mail_to', 'namaste@lyamii.in');
 
 $subject = '[Lyamii] ' . $labels[$type] . ($name !== '' ? ': ' . $name : ': ' . $contact);

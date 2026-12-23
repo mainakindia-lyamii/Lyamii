@@ -36,38 +36,26 @@ root.innerHTML=
 '<div class="ex-chips"><span>&#9201; '+esc(d.dur)+'</span><span>&#8962; '+esc(d.setting)+'</span><span>&#10003; '+esc(d.level)+'</span></div>'+
 '<div class="ex-btns"><a class="btn ex-gold" href="#" data-tour="'+topic+'">Enquire now</a><a class="btn ghost" href="'+wa+'" target="_blank" rel="noopener">Chat on WhatsApp</a></div></div>'+
 '<div class="tilt-box"><div class="tilt" id="tilt"><img src="'+esc(w.img||"images/x-hero.jpg")+'" alt="'+esc(w.title+" in "+w.city)+'" draggable="false"><div class="glare"></div><div class="frame"></div><div class="medal">'+w.icon+'</div><div class="xtag">'+esc(w.city)+'</div></div></div></div></header>'+
-'<div class="wrap">'+
-'<section class="ex-sec"><h2>Your visit, step by step</h2><p class="ex-sub">Swipe, drag or use the arrows</p><div class="ring-stage" id="stage"><div class="ring" id="ring">'+steps.map((s,n)=>'<div class="xstep"><i>'+(n+1)+'</i><h3>'+esc(s[0])+'</h3><p>'+esc(s[1].charAt(0).toUpperCase()+s[1].slice(1))+'</p></div>').join("")+'</div></div><div class="ring-nav"><button type="button" id="pv" aria-label="Previous step">&#8249;</button><span id="sn" aria-live="polite"></span><button type="button" id="nx" aria-label="Next step">&#8250;</button></div></section>'+
-'<section class="ex-sec ex-two rv"><div class="panel"><h3>The story</h3><p>'+esc(d.story)+'</p></div><div class="panel xfacts"><h3>Good to know</h3><dl><dt>Typical time</dt><dd>'+esc(d.dur)+'</dd><dt>Setting</dt><dd>'+esc(d.setting)+'</dd><dt>Level</dt><dd>'+esc(d.level)+'</dd><dt>Best time</dt><dd>'+esc(d.best)+'</dd><dt>Suits</dt><dd>'+esc(C[4].join(", "))+'</dd></dl></div></section>'+
-'<section class="ex-sec rv"><h2>Did you know?</h2><p class="ex-sub">Tap a card to flip it</p><div class="flips">'+d.facts.map(f=>'<button type="button" class="flip" aria-pressed="false"><span><span class="fa">'+esc(f[0])+'<small>Tap to reveal</small></span><span class="fb">'+esc(f[1])+'</span></span></button>').join("")+'</div></section>'+
-'<section class="ex-sec ex-two rv"><div class="panel"><h3>Local etiquette</h3><ul>'+li(C[5])+'</ul></div><div class="panel note"><h3>Before you go</h3><p>'+esc(d.note)+'</p></div></section>'+
-'<div class="cta2 rv"><div><h3>Interested in this experience?</h3><p>Send your dates and group size. We’ll confirm availability, timing, what’s included and the price.</p></div><div class="ex-btns"><a class="btn green" href="#" data-tour="'+topic+'">Enquire now</a></div></div>'+
-'<section class="ex-sec rv"><h2>You may also like</h2><p class="ex-sub">More hands-on experiences</p><div class="rel">'+rel.slice(0,4).map(a=>'<a class="wc2" href="experience.html?x='+slug(a.city+" "+a.title)+'" style="background-image:url('+esc(a.img||"")+')"><span class="pin">'+PIN+esc(a.city)+'</span><b>'+esc(a.title)+'</b><span class="go3">&rarr;</span></a>').join("")+'</div></section></div>'+
-'<div class="ex-bar"><a class="btn ex-gold" href="#" data-tour="'+topic+'">Enquire now</a><a class="btn wa2" href="'+wa+'" target="_blank" rel="noopener">WhatsApp</a></div>';
+'';
+const INC={food:"Ingredients, cooking and a shared meal or tasting",nature:"A guided visit, with tastings where offered",music:"A private or small-group session with the musicians",dance:"The class or performance with your host",wellness:"The session with your teacher and any materials"}[d.cat]||"Materials and tools for your piece, which you take home when it’s ready";
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+root.insertAdjacentHTML("beforeend",
+'<div class="wrap exd"><div class="exd-main">'+
+'<section class="exd-sec rv"><h2>About this experience</h2><p class="exd-lead">'+esc(d.intro)+'</p><p>'+esc(d.story)+'</p>'+(d.about||[]).map(t=>'<p>'+esc(t)+'</p>').join("")+'</section>'+
+'<section class="exd-sec rv"><h2>What you’ll do</h2><ol class="exd-steps">'+steps.map((s,n)=>'<li><i>'+(n+1)+'</i><div><h3>'+esc(s[0])+'</h3><p>'+esc(cap(s[1]))+'</p></div></li>').join("")+'</ol></section>'+
+'<section class="exd-sec rv"><h2>Did you know?</h2><div class="exd-facts">'+d.facts.map(f=>'<div><h3>'+esc(f[0])+'</h3><p>'+esc(f[1])+'</p></div>').join("")+'</div></section>'+
+'<section class="exd-sec rv"><h2>Good to know</h2><div class="exd-two"><div class="exd-panel"><h3>Local etiquette</h3><ul>'+li(C[5])+'</ul></div><div class="exd-panel exd-note"><h3>Before you go</h3><p>'+esc(d.note)+'</p><p class="exd-best"><b>Best time:</b> '+esc(d.best)+'</p></div></div></section>'+
+'<section class="exd-sec rv"><h2>What’s included</h2><div class="exd-two"><div class="exd-panel"><h3>Usually included</h3><ul class="exd-y"><li>A local host or master maker</li><li>'+esc(INC)+'</li><li>Booking and timing arranged by Lyamii</li><li>24/7 trip support</li></ul></div><div class="exd-panel"><h3>Not included</h3><ul class="exd-n"><li>Transport to the venue, unless it’s part of your tour</li><li>Pieces you choose to buy</li><li>Tips for your host</li></ul></div></div><p class="exd-small">We confirm the exact inclusions, timing and price when you enquire.</p></section>'+
+'</div><aside class="exd-book"><small>Price</small><div class="exd-pr">On request</div><dl><div><dt>Time</dt><dd>'+esc(d.dur)+'</dd></div><div><dt>Setting</dt><dd>'+esc(d.setting)+'</dd></div><div><dt>Level</dt><dd>'+esc(d.level)+'</dd></div><div><dt>Best time</dt><dd>'+esc(d.best)+'</dd></div><div><dt>Great for</dt><dd>'+esc(C[4].join(", "))+'</dd></div></dl>'+
+'<a class="btn green" href="#" data-tour="'+topic+'">Enquire about this workshop</a><a class="btn wa2" href="'+wa+'" target="_blank" rel="noopener">✆ Chat on WhatsApp</a><p>Book it on its own or add it to any Lyamii tour. Free to enquire, no payment now.</p></aside></div>'+
+'<div class="wrap"><section class="ex-sec rv"><h2>You may also like</h2><p class="ex-sub">More hands-on experiences</p><div class="rel">'+rel.slice(0,4).map(a=>'<a class="wc2" href="experience.html?x='+slug(a.city+" "+a.title)+'" style="background-image:url('+esc((/^images\/([^\/?]+)\.(jpe?g|png|webp)(\?.*)?$/i.exec(a.img||"")?"images/thumb/"+RegExp.$1+".webp":a.img)||"")+')"><span class="pin">'+PIN+esc(a.city)+'</span><b>'+esc(a.title)+'</b><span class="go3">&rarr;</span></a>').join("")+'</div></section></div>'+
+'<div class="ex-bar"><a class="btn ex-gold" href="#" data-tour="'+topic+'">Enquire now</a><a class="btn wa2" href="'+wa+'" target="_blank" rel="noopener">WhatsApp</a></div>');
 
 const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-/* flip cards */
-root.querySelectorAll(".flip").forEach(b=>b.addEventListener("click",()=>b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true")));
 
 /* reveal on scroll */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}}),{threshold:.08});
 root.querySelectorAll(".rv").forEach(e=>io.observe(e));
-
-/* 3D step carousel */
-const ring=document.getElementById("ring"),stage=document.getElementById("stage"),cards=[...ring.children],N=cards.length,A=360/N;
-let cur=0,off=0,R=0,sx=null,used=false;
-function lay(){R=ring.offsetWidth/2/Math.tan(Math.PI/N)+34;cards.forEach((c,n)=>c.style.transform="rotateY("+n*A+"deg) translateZ("+R+"px)");draw()}
-function draw(){ring.style.transform="translateZ("+-R+"px) rotateY("+(-cur*A+off)+"deg)";const k=((cur%N)+N)%N;cards.forEach((c,n)=>c.style.opacity=n===k?1:.5);document.getElementById("sn").textContent="Step "+(k+1)+" of "+N}
-const go=n=>{used=true;cur+=n;draw()};
-document.getElementById("pv").onclick=()=>go(-1);document.getElementById("nx").onclick=()=>go(1);
-stage.addEventListener("pointerdown",e=>{sx=e.clientX;used=true;ring.classList.add("drag")});
-addEventListener("pointermove",e=>{if(sx!==null){off=(e.clientX-sx)*.3;draw()}});
-const up=()=>{if(sx===null)return;sx=null;ring.classList.remove("drag");cur-=Math.round(off/A)||(Math.abs(off)>12?Math.sign(off):0);off=0;draw()};
-addEventListener("pointerup",up);addEventListener("pointercancel",up);
-addEventListener("resize",lay);lay();
-let seen=false;new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(stage);
-if(!still)setInterval(()=>{if(seen&&!used){cur++;draw()}},3200);
 
 /* 3D tilt photo + floating particles */
 const tilt=document.getElementById("tilt"),hero=root.querySelector(".ex-hero"),cv=document.getElementById("fx"),g=cv.getContext("2d");
