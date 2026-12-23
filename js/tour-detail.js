@@ -55,7 +55,7 @@
         var fig = document.createElement("figure"); fig.className = "td-ph";
         var im = new Image(); im.alt = (document.querySelector(".phero h1") || { textContent: "" }).textContent + " tour"; im.decoding = "async"; im.loading = "lazy";
         im.onerror = function () { fig.remove(); wrap.style.gridTemplateColumns = "1fr"; };
-        im.src = "images/tours/" + slug + ".jpg?v=20261218";
+        im.src = /safari/i.test(ov.el.querySelector("h2").textContent) ? "images/safari/" + slug + "-720.webp" : "images/tours/" + slug + ".jpg?v=20261218";
         fig.appendChild(im); var cap = document.createElement("figcaption"); cap.innerHTML = "<b>" + esc(routeTxt) + "</b><span>" + esc(dur) + "</span>"; fig.appendChild(cap);
         wrap.appendChild(fig);
         if (!reduce) { window.addEventListener("scroll", function () { var r = fig.getBoundingClientRect(), h = innerHeight; if (r.bottom < 0 || r.top > h) { return; } fig.style.setProperty("--py", (((r.top + r.height / 2) / h - .5) * -26).toFixed(1) + "px"); }, { passive: true }); }

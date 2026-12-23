@@ -161,3 +161,6 @@ main.td>aside.book{top:calc(var(--td-top,64px) + 72px)}
 .alsol li a:hover b,.alsol p a{color:var(--green);text-decoration:underline}
 .alsol p{grid-column:1/-1;margin:0;font-size:15px;color:var(--muted)}
 @media(max-width:700px){.attr,.alsol{grid-template-columns:1fr}.attr article{padding:18px}}
+
+/* On phones Mayu stands above the price bar, so the price stays readable. */
+@media(max-width:900px){body.td-has-cta #lg{bottom:calc(var(--lg-y) + 74px + env(safe-area-inset-bottom,0px))}body.td-has-cta .lg-bubble{margin-bottom:74px}}
