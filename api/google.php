@@ -70,4 +70,4 @@ try {
 } catch (Exception $e) {
     redirect($login . '?error=failed');
 }
-redirect($login . '?welcome=1');
+redirect(base_url() . '/profile.html');

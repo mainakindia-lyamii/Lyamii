@@ -1,228 +1,11 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>About Lyamii: Travel Across India &amp; Asia</title>
-<meta name="description" content="Lyamii designs personal journeys across India and Asia with local guides, drivers and hosts.">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playball&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#f6f7f5;--surface:#fff;--ink:#14181a;--muted:#5d6670;--line:#e3e6e2;--green:#4f9d2d;--green-d:#3d8120;--dark:#0e1210;--darktext:#fff;--chip:#eef3ea;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-
-:root[data-theme="dark"]{color-scheme:dark;--bg:#0b0e0c;--surface:#151a17;--ink:#eef1ee;--muted:#9aa5a0;--line:#26302a;--chip:#1c251d}
-html{scroll-padding-top:calc(76px + env(safe-area-inset-top,0px));scroll-behavior:smooth}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
-a{color:inherit;text-decoration:none}
-a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #8fd16b;outline-offset:2px}
-.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
-.script{font-family:Playball,cursive;color:var(--green);font-weight:400}
-/* header + hero */
-.hero{position:relative;color:#fff;background:
- none 50% 60%/cover no-repeat,#1d3a5c;padding-bottom:70px}
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,12,10,.62) 0%,rgba(8,12,10,.28) 50%,rgba(8,12,10,.18) 100%)}
-.hero>*{position:relative}
-nav{display:flex;align-items:center;gap:26px;padding:20px 0;flex-wrap:wrap}
-.logo{font-size:34px;font-weight:700;letter-spacing:-1px;font-family:Playball,cursive}
-nav .links{display:flex;gap:22px;font-size:14px;font-weight:500;flex:1;flex-wrap:wrap}
-nav .links a{opacity:.92}
-.btn{display:inline-flex;align-items:center;gap:8px;border-radius:10px;padding:12px 22px;font-weight:600;font-size:15px;border:1px solid transparent;cursor:pointer;font-family:inherit}
-.btn.green{background:var(--green);color:#fff}.btn.green:hover{background:var(--green-d)}
-.btn.ghost{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.55);color:#fff}
-.btn.sm{padding:9px 16px;font-size:13px}
-.btn.line{border-color:#6fbf4a;color:#fff;background:transparent}
-.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:start;padding-top:120px}
-.hero h1{font-size:clamp(36px,5vw,56px);line-height:1.08;margin:8px 0 18px;letter-spacing:-1.2px}
-.hero p.lead{max-width:430px;font-size:17px;margin:0 0 24px}
-.trust{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:520px;margin-bottom:30px}
-.trust>div{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(6px);border-radius:12px;padding:11px 13px}
-.trust i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--green);display:grid;place-items:center;font-style:normal;font-size:15px}
-.trust b{display:block;font-size:13.5px;line-height:1.25}.trust small{display:block;font-size:11.5px;opacity:.85;line-height:1.3;margin-top:2px}
-@media(max-width:520px){.trust{grid-template-columns:1fr}}
-.cta{display:flex;gap:14px;flex-wrap:wrap}
-.search{background:rgba(14,18,16,.9);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:20px;backdrop-filter:blur(6px)}
-.tabs{display:flex;gap:18px;font-size:13px;border-bottom:1px solid rgba(255,255,255,.12);padding-bottom:12px;margin-bottom:14px;flex-wrap:wrap}
-.tabs .on{color:#8fd16b;font-weight:600}
-.search label{display:block;font-size:13px;margin:12px 0 6px;font-weight:500}
-.search select,.search input{width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#fff;border-radius:9px;padding:12px;font:inherit;font-size:13px}
-.search option{color:#000}
-.search .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.search .btn{width:100%;justify-content:center;margin-top:18px}
-/* assistance bar */
-.assist{position:relative;margin-top:-36px;z-index:3}
-.assist .box{background:var(--surface);border-radius:18px;box-shadow:0 8px 30px rgba(0,0,0,.18);padding:18px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.assist small{color:var(--muted);display:block;font-size:12px}
-.faces{display:flex}.faces i{width:34px;height:34px;border-radius:50%;border:2px solid var(--surface);margin-left:-8px;background:linear-gradient(135deg,#c89b7b,#7a5a44)}
-.faces i:nth-child(2){background:linear-gradient(135deg,#e0b9a0,#8a6a56)}.faces i:nth-child(3){background:linear-gradient(135deg,#a97c5f,#5a4030)}
-.wa{width:36px;height:36px;border-radius:50%;background:#25d366;display:inline-grid;place-items:center;color:#fff;font-weight:700}
-/* sections */
-section{padding:34px 0 0}
-.sh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px;gap:12px}
-.sh h2{margin:0;font-size:22px;letter-spacing:-.4px}
-.sh h2 span{font-weight:400;color:var(--muted);font-size:18px}
-.sh a{font-size:13px;font-weight:500;white-space:nowrap}
-.rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(170px,1fr);gap:14px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
-.dest{position:relative;height:195px;border-radius:14px;color:#fff;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
-.dest::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.78))}
-.dest>*{position:relative}
-.dest b{font-size:14px}.dest small{font-size:12px;opacity:.9}.dest .from{font-size:12px;margin-top:6px;display:flex;justify-content:space-between;align-items:center}
-.dest .from b{font-size:13px}
-.go{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:12px}
-.tag{position:absolute!important;top:10px;left:10px;background:rgba(14,18,16,.8);border-radius:6px;font-size:11px;padding:3px 8px;font-weight:600}
-.countries{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:12px}
-.c{text-align:center;font-size:13px;font-weight:500}
-.c i{display:block;height:58px;border-radius:9px;margin-bottom:7px}
-.c.others i{background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:20px;color:var(--muted)}
-.two{display:grid;grid-template-columns:1.15fr 1fr;gap:36px}
-.deals{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
-.deal{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:13px}
-.deal .img{height:100px;position:relative}
-.deal .tag{font-size:10px}
-.deal .b{padding:10px 12px}.deal b{display:block;font-size:14px}.deal small{color:var(--muted)}
-.price{font-weight:700;font-size:16px;margin-top:4px}.price s{font-weight:400;font-size:11px;color:var(--muted);margin-left:4px}
-.save{color:var(--green);font-size:12px;font-weight:600}
-.rev{display:grid;grid-template-columns:44px 1fr 90px;gap:12px;align-items:center;margin-bottom:14px}
-.av{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#d3a98c,#6b4a38)}
-.rev b{font-size:14px}.stars{color:#f0a500;letter-spacing:1px;font-size:12px;margin-left:6px}
-.rev p{margin:0;font-size:12.5px;color:var(--muted)}
-.rev .th{height:50px;border-radius:8px}
-.custom{margin-top:30px;background:linear-gradient(90deg,#0e1210 55%,#33402f);border-radius:16px;padding:22px 26px;display:grid;grid-template-columns:1fr repeat(3,minmax(170px,.6fr));gap:16px;align-items:center;color:#fff}
-.custom h3{margin:0 0 4px;font-size:22px}.custom p{margin:0 0 6px;font-size:13px;opacity:.85}
-.ch{background:#fff;color:#14181a;border-radius:10px;padding:12px 14px;display:flex;gap:12px;align-items:center;font-size:12px}
-.ch b{display:block;font-size:13px}
-.ch i{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:700;flex:none}
-.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:190px;gap:12px}
-.gal a{position:relative;border-radius:12px;overflow:hidden;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:12px;font-size:13px;font-weight:600}
-.gal a::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.7))}
-.gal a>*{position:relative}
-.gal small{font-weight:500;opacity:.85;font-size:11px}
-
-.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:20px;font-size:12px;color:var(--muted)}
-.why div{display:flex;gap:12px;align-items:flex-start}
-.why i{flex:none;width:40px;height:40px;border-radius:10px;background:var(--chip);display:grid;place-items:center;color:var(--green);font-style:normal}
-.why b{display:block;color:var(--ink);font-size:13px}
-/* newsletter + footer */
-.news{margin-top:34px;background:var(--dark);color:#fff;padding:26px 0}
-.news .wrap{display:flex;gap:28px;align-items:center;flex-wrap:wrap;justify-content:space-between}
-.news h4{margin:0 0 4px;font-size:16px}.news p{margin:0;font-size:12px;opacity:.8;max-width:250px}
-.sub{display:flex;flex:1;min-width:260px;max-width:480px}
-.sub input{flex:1;min-width:0;border:0;padding:14px;border-radius:8px 0 0 8px;font:inherit;font-size:13px}
-.sub button{border:0;background:var(--green);color:#fff;font-weight:600;padding:0 22px;border-radius:0 8px 8px 0;font-family:inherit;cursor:pointer}
-.perks{display:flex;gap:26px;font-size:11px;text-align:center;flex-wrap:wrap}
-.perks div::before{content:"◆";display:block;color:#8fd16b;margin-bottom:6px;font-size:16px}
-footer{background:#0a0d0b;color:#d8ddd9;padding:34px 0 20px;font-size:13px}
-.fg{display:grid;grid-template-columns:1.3fr repeat(3,1fr) 1.2fr;gap:28px}
-footer h5{margin:0 0 12px;color:#fff;font-size:14px}
-footer li{list-style:none;margin-bottom:8px}footer ul{margin:0;padding:0}
-.logo img{display:block;height:52px;width:auto}
-footer .logo{color:#fff;margin-bottom:12px}
-.copy{text-align:center;font-size:12px;margin-top:26px;color:#9aa5a0}
-dialog{border:0;border-radius:16px;padding:22px;width:min(440px,92vw);background:var(--surface);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.4)}
-dialog::backdrop{background:rgba(0,0,0,.6)}
-.dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.dh h3{margin:0;font-size:20px}
-.x{border:0;background:none;color:inherit;font-size:18px;cursor:pointer}
-dialog label{display:block;font-size:13px;font-weight:500;margin:10px 0 5px}
-dialog input,dialog textarea{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:9px;padding:11px;font:inherit;font-size:13px}
-.dbtn{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}.dbtn .btn{flex:1;justify-content:center}
-.btn.alt{background:var(--chip);color:var(--ink);border-color:var(--line)}
-.none{padding:24px;min-width:260px;background:var(--surface);border:1px dashed var(--line);border-radius:12px;font-size:14px;grid-column:1/-1}.none a{color:var(--green);font-weight:600}
-.top{position:fixed;top:0;left:0;right:0;z-index:20;background:rgba(10,14,12,.8);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;border-bottom:1px solid rgba(255,255,255,.1);padding-top:env(safe-area-inset-top,0px)}
-.top nav{padding:10px 0;gap:20px;flex-wrap:nowrap}
-.top .logo img{height:44px}
-.top nav .links{gap:18px;font-size:13.5px;white-space:nowrap}
-.top nav .links a{padding:6px 0;border-bottom:2px solid transparent}.top nav .links a:hover{border-color:#8fd16b;opacity:1}
-.burger{display:none;margin-left:auto;background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:8px;font-size:20px;line-height:1;padding:8px 12px;cursor:pointer}
-@media(max-width:1100px){.top nav .btn.line{display:none}}
-@media(max-width:900px){.top nav{flex-wrap:wrap}.burger{display:inline-block}.top nav .links{display:none;flex-basis:100%;order:5;flex-direction:column;gap:0;padding:4px 0 10px}.top nav .links.open{display:flex}.top nav .links a{padding:12px 4px;border-top:1px solid rgba(255,255,255,.12);border-bottom:0}}
-.lang{position:relative}.lang-b{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.4);color:#fff}
-.lmenu{position:absolute;right:0;top:calc(100% + 10px);min-width:200px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:8px;box-shadow:0 12px 30px rgba(0,0,0,.35);z-index:30}
-.lmenu p{margin:4px 8px 6px;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
-.lmenu button{display:flex;justify-content:space-between;width:100%;background:none;border:0;color:inherit;font:inherit;font-size:13px;padding:9px 8px;border-radius:8px;cursor:pointer;text-align:left}
-.lmenu button:hover:not(:disabled){background:var(--chip)}.lmenu button:disabled{opacity:.5;cursor:default}.lmenu small{font-size:10px;color:var(--green);font-weight:700}
-@media(max-width:600px){.top nav{gap:8px}.top .btn.sm{padding:8px 10px;font-size:12px}.top .logo img{height:36px}}
-.step{display:flex;gap:12px;align-items:center}.step i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:14px}
-.step b{display:block;font-size:14px}.step small{display:block}
-.step i{width:40px;height:40px;border-radius:11px;background:var(--chip);color:var(--green)}
-.step svg,.why .wi svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.why{grid-template-columns:repeat(3,1fr);gap:16px}
-.why article{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;transition:transform .2s,box-shadow .2s}
-.why article:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.12)}
-.why .wi{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:var(--chip);color:var(--green);margin-bottom:14px}
-.why article b{display:block;font-size:16px;color:var(--ink);margin-bottom:6px}
-.why article p{margin:0;font-size:13.5px;color:var(--muted)}
-@media(max-width:900px){.why{grid-template-columns:1fr 1fr}}@media(max-width:560px){.why{grid-template-columns:1fr}}
-.trust svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.float{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:52px;height:52px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;font-weight:800;box-shadow:0 6px 18px rgba(0,0,0,.3);z-index:9}
-@media(max-width:900px){.hero-grid,.two,.custom,.fg{grid-template-columns:1fr}nav .links{display:none}.rev{grid-template-columns:44px 1fr}.rev .th{display:none}.gal{grid-template-columns:repeat(2,1fr)}}
-
-.phero{position:relative;color:#fff;padding:120px 0 34px;background:linear-gradient(180deg,rgba(8,12,10,.45),rgba(8,12,10,.78)),url(images/hero-banner.jpg) 50% 55%/cover no-repeat,#2b2218}
-.crumb{font-size:13px;opacity:.9;margin-bottom:14px}.crumb a:hover{text-decoration:underline}
-.pill{display:inline-block;background:var(--green);font-size:12px;font-weight:700;border-radius:999px;padding:4px 12px;margin-bottom:10px}
-.phero h1{font-size:clamp(34px,5vw,54px);line-height:1.1;margin:0;letter-spacing:-1px}
-.route{font-size:19px;margin:8px 0 22px;opacity:.95}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;max-width:760px}
-.facts div{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:10px 14px;font-size:14px;font-weight:600}
-.facts small{display:block;font-weight:500;font-size:11px;opacity:.8;text-transform:uppercase;letter-spacing:.06em}
-.detail{display:grid;grid-template-columns:1fr 340px;gap:32px;padding-top:34px;padding-bottom:10px;align-items:start}
-.detail h2{font-size:22px;margin:30px 0 12px;letter-spacing:-.4px}.detail h2:first-child{margin-top:0}
-.detail p{color:var(--muted);margin:0 0 12px}
-.hl{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0;margin:0;list-style:none}
-.hl li,.inc li{position:relative;padding-left:26px;font-size:14px}
-.hl li::before,.inc.y li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:700}
-.inc.n li::before{content:"✕";position:absolute;left:0;color:#c0533a;font-weight:700}
-.inc{list-style:none;padding:0;margin:0;display:grid;gap:9px}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.cols>div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}.cols h3{margin:0 0 12px;font-size:16px}
-details{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden}
-summary{cursor:pointer;padding:14px 16px;font-weight:600;font-size:15px;display:flex;gap:12px;align-items:center;list-style:none}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";margin-left:auto;color:var(--green);font-size:20px}details[open] summary::after{content:"–"}
-.dn{background:var(--chip);color:var(--green);border-radius:8px;padding:3px 10px;font-size:12px;font-weight:700;white-space:nowrap}
-details p{padding:0 16px 14px;margin:0}
-.book{position:sticky;top:90px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 8px 26px rgba(0,0,0,.08)}
-.book .pr{font-size:32px;font-weight:800;margin:2px 0}.book .pr small{font-size:13px;font-weight:500;color:var(--muted)}
-.book ul{list-style:none;padding:0;margin:14px 0;font-size:13px;color:var(--muted);display:grid;gap:6px}
-.book .btn{width:100%;justify-content:center;margin-top:10px}
-.book .btn.wa2{background:#25d366;color:#fff}
-.more{margin-top:40px}
-@media(max-width:900px){.detail{grid-template-columns:1fr}.book{position:static;order:-1}.hl,.cols{grid-template-columns:1fr}}
-
-.phero.s{padding-bottom:44px}
-.sec{margin-top:44px}.sec:first-child{margin-top:0}
-.sec h2{font-size:24px;letter-spacing:-.4px;margin:0 0 12px}
-.sec p.lead2{font-size:17px;color:var(--muted);max-width:760px;margin:0 0 12px}
-.why.two{grid-template-columns:1fr 1fr}.why p a{color:var(--green);font-weight:600}
-@media(max-width:560px){.why.two{grid-template-columns:1fr}}
-.cta2{background:linear-gradient(90deg,#0e1210 55%,#33402f);color:#fff;border-radius:18px;padding:28px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
-.cta2 h3{margin:0 0 4px;font-size:22px}.cta2 p{margin:0;font-size:14px;opacity:.85;max-width:520px}.cta2 .btn.wa2{background:#25d366;color:#fff}
-.mt{margin-top:44px}
-footer a:hover{color:#8fd16b;text-decoration:underline}
-
-:root[data-theme="warm"]{color-scheme:light;--bg:#f6ecdc;--surface:#fffaf1;--ink:#2b1c10;--muted:#7b6551;--line:#e6d5ba;--chip:#f3e2c4;--green:#a8651f;--green-d:#8c5316}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#0b0e0c;--surface:#151a17;--ink:#eef1ee;--muted:#9aa5a0;--line:#26302a;--chip:#1c251d}
-.theme .lmenu button.on{font-weight:700;color:var(--green)}
-.theme .lmenu button.on::after{content:"✓"}
-body,.top,.lmenu,.book,.blk,.pk,.ct{transition:background-color .25s,color .25s,border-color .25s}
-@media(max-width:600px){#tl{display:none}.theme .lang-b{padding:8px 10px}}
-
-:root{--green:#3a7d22;--green-d:#2e6619}
-:root[data-theme="warm"]{--green:#8f5417;--green-d:#75440f}
-:root[data-theme="dark"]{--green:#6cc04a;--green-d:#58a83a}
-:root[data-theme="dark"] .btn.green,:root[data-theme="dark"] .pill,:root[data-theme="dark"] .chip.on,:root[data-theme="dark"] .tabs2 a.on,:root[data-theme="dark"] .sub button,:root[data-theme="dark"] .step i.fill{color:#0b1a07}
-.btn.wa2,.float,.wa{background:#0f7a3d!important;color:#fff}
-.hero .script,.shero .script,.ahero .script{color:#9bd97a}
-.jband .eyebrow,.finalb .eyebrow,.ch .eyebrow,.xh .eyebrow{color:#e3b95a}
-.detail>*,.jg>*,.car,.bfeat>*{min-width:0}
-.mlogin{display:none}@media(max-width:900px){.top nav .links a.mlogin{display:block}}@media(max-width:600px){.top nav>a.btn.green{display:none}}
-.socs{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}.socs span{font-size:12px;opacity:.8;margin-right:6px}.soc{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.35);display:grid;place-items:center;color:#fff;transition:background .2s}.soc:hover{background:var(--green)}.soc svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.fsoc{justify-content:flex-start;margin-top:12px}
-.fstat{margin-top:10px;font-size:13px;border-radius:10px;padding:10px 12px;background:var(--chip);color:var(--ink)}.fstat.err{background:#fde7e3;color:#8a2514}:root[data-theme="dark"] .fstat.err{background:#3a1a15;color:#ffb4a6}
-.lang .lmenu button.on{font-weight:700;color:var(--green)}.lang .lmenu button.on::after{content:"\2713"}
-#tr-toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#0e1210;color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;z-index:70;box-shadow:0 8px 24px rgba(0,0,0,.35);display:none;max-width:90vw;text-align:center}
-:lang(zh) body{font-family:"Plus Jakarta Sans","PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif}:lang(ja) body{font-family:"Plus Jakarta Sans","Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif}:lang(zh) h1,:lang(zh) h2,:lang(zh) h3,:lang(ja) h1,:lang(ja) h2,:lang(ja) h3{font-family:inherit}
-.dots i{background:transparent!important;cursor:pointer}.dots i.on{background:#e3b95a!important}
-</style>
-<script>try{document.documentElement.dataset.theme=localStorage.getItem("lyamii-theme")||"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>About Lyamii | India, thoughtfully connected</title>
+<meta content="Lyamii designs thoughtfully connected journeys across India, with local people, seamless planning and support all the way." name="description"/>
 <link rel="canonical" href="https://lyamii.in/about.html">
 <link rel="icon" type="image/png" sizes="64x64" href="images/favicon.png">
 <link rel="icon" href="favicon.ico" sizes="32x32">
@@ -230,68 +13,289 @@ body,.top,.lmenu,.book,.blk,.pk,.ct{transition:background-color .25s,color .25s,
 <meta name="theme-color" content="#0e1210">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lyamii">
-<meta property="og:title" content="About Lyamii: Travel Across India &amp; Asia">
-<meta property="og:description" content="Lyamii designs personal journeys across India and Asia with local guides, drivers and hosts.">
+<meta property="og:title" content="About Lyamii | India, thoughtfully connected">
+<meta property="og:description" content="Lyamii designs thoughtfully connected journeys across India, with local people, seamless planning and support all the way.">
 <meta property="og:url" content="https://lyamii.in/about.html">
-<meta property="og:image" content="https://lyamii.in/images/og-image.jpg">
+<meta property="og:image" content="https://lyamii.in/images/about-banner.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="css/header.css?v=20261215b">
-<link rel="stylesheet" href="css/motion.css?v=20261215m">
+
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Tiro+Devanagari+Hindi&amp;display=swap" rel="stylesheet"/>
+<style>:root{--cream:#F7F2E7;--cream2:#EFE7D4;--ink:#16201a;--muted:#5d6670;--green:#4f9d2d;--green-d:#3d8120;--green-dd:#34701b;--deep:#1c3524;--deep2:#12251a;--gold:#B8893A;--gold-t:#85601C;--gold2:#D9B56A;--line:#dfd5bd;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Plus Jakarta Sans',system-ui,sans-serif;--ease:cubic-bezier(.22,1,.36,1)}:root{--card:#fff;--deep-t:var(--deep)}:root[data-theme="light"]{--cream:#f6f7f5;--cream2:#eceee9;--line:#e1e5de}:root[data-theme="warm"]{--cream:#f6ecdc;--cream2:#efdfc4;--ink:#2b1c10;--muted:#7b6551;--line:#e6d5ba;--card:#fffaf1;--gold-t:#8a5a1a;--deep-t:#5a3a14}:root[data-theme="dark"]{color-scheme:dark;--cream:#0b0e0c;--cream2:#18201b;--ink:#eef1ee;--muted:#9aa5a0;--line:#2a352e;--card:#151a17;--gold-t:#d9b56a;--deep-t:#cfe6c4}:root[data-theme="dark"] .stats .card,:root[data-theme="dark"] .people{box-shadow:0 20px 50px rgba(0,0,0,.35)}:root[data-theme="dark"] .how,:root[data-theme="dark"] .ops{background:#122218}*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{background:var(--cream);color:var(--ink);font-family:var(--sans);line-height:1.65;overflow-x:hidden}img{display:block;width:100%;height:100%;object-fit:cover}a{color:inherit;text-decoration:none}.wrap{width:min(1180px,100% - 44px);margin-inline:auto}.eyebrow{font-size:12px;letter-spacing:.26em;text-transform:uppercase;font-weight:600;color:var(--green-dd)}h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;letter-spacing:-.01em}h2{font-size:clamp(34px,4.4vw,58px)}em{font-style:italic;color:var(--gold-t)}.how em{color:var(--gold2)}.lead{font-size:17px;color:var(--muted);max-width:560px}.draft-tag{position:fixed;left:14px;bottom:14px;z-index:70;background:#14181a;color:#fff;font-size:11px;letter-spacing:.14em;padding:7px 12px;border-radius:99px}.logo{font-family:'Playball',var(--serif);font-size:30px;color:#fff;transition:color .4s}.cta{background:#fff;color:#16201a;font-size:13.5px;font-weight:600;padding:12px 20px;border-radius:99px;transition:background .3s,color .3s}.cta:hover{background:var(--gold2)}.btn{display:inline-flex;align-items:center;gap:10px;font:600 14.5px var(--sans);padding:15px 26px;border-radius:99px;border:1.5px solid transparent;cursor:pointer;transition:translate .35s var(--ease),box-shadow .35s,background .25s}.btn:hover{translate:0 -2px;box-shadow:0 12px 26px rgba(0,0,0,.22)}.btn.g{background:var(--green-d);color:#fff}.btn.g:hover{background:var(--green-dd)}.btn.o{border-color:rgba(255,255,255,.7);color:#fff}.btn.o:hover{background:rgba(255,255,255,.12)}.hero{position:relative;min-height:92svh;display:grid;align-items:center;text-align:center;color:#fff;overflow:hidden;isolation:isolate;padding:130px 0 150px}.hero .bg{position:absolute;inset:-6% 0;z-index:-2;will-change:transform}.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,18,12,.55),rgba(10,18,12,.35) 45%,rgba(10,18,12,.72))}.hero .eyebrow{color:var(--gold2);letter-spacing:.4em}.hero h1{font-size:clamp(40px,6.2vw,88px);margin:18px auto 22px;max-width:19ch;font-weight:500}.hero h1 em{display:block}.hero h1 em{color:var(--gold2)}.hero p{max-width:600px;margin:0 auto 32px;font-size:18px;color:rgba(255,255,255,.88)}.hero .row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}.rise{animation:rise 1.2s var(--ease) backwards}@keyframes rise{from{opacity:0;translate:0 34px}}.stats{position:relative;z-index:5;margin:-30px 0 96px}.stats .card{background:var(--card);border-radius:22px;box-shadow:0 24px 60px rgba(22,32,26,.14);padding:34px 34px;display:grid;grid-template-columns:1.2fr repeat(6,1fr);gap:8px;align-items:center}.stats .intro h2{font-size:30px}.stats .intro p{font-size:13.5px;color:var(--muted);margin-top:6px}.st{text-align:center;padding:6px 8px;border-left:1px solid var(--line)}.st b{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(28px,3vw,40px);line-height:1.1;color:var(--deep-t)}.st>span{font-size:12.5px;color:var(--muted);line-height:1.35;display:block;margin-top:4px}.st i{font-style:normal;color:var(--green);font-size:20px}section{padding:110px 0}.split{display:grid;grid-template-columns:1fr 1.05fr;gap:64px;align-items:center}.photo{border-radius:22px;overflow:hidden;aspect-ratio:3/2.15;position:relative}.photo img{width:100%;height:100%;object-fit:cover;object-position:0% 100%}.photo img{transition:scale 1.6s var(--ease)}.photo:hover img{scale:1.05}.two{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:24px}.two h3{font-size:30px;margin:10px 0 12px}.two p{color:var(--muted);font-size:15.5px}.two>div+div{border-left:1px solid var(--line);padding-left:36px}.how{background:var(--deep);color:#fff;padding:96px 0;position:relative;overflow:hidden}.how h2{max-width:16ch}.how .eyebrow{color:var(--gold2)}.how .how-top{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:60px}.how .how-top p{max-width:340px;color:#c9d6cc;font-size:15.5px}.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;position:relative}.steps::before{content:"";position:absolute;top:34px;left:8%;right:8%;border-top:1.5px dashed rgba(217,181,106,.35)}.steps .line{position:absolute;top:34px;left:8%;right:8%;height:2px;background:var(--gold2);transform:scaleX(0);transform-origin:left;transition:transform 2.4s var(--ease) .3s}.steps.in .line{transform:scaleX(1)}.stp{text-align:center;position:relative}.stp .ic{width:68px;height:68px;margin:0 auto 18px;border-radius:50%;background:var(--deep);border:1.5px solid var(--gold2);display:grid;place-items:center;color:var(--gold2);font-family:var(--serif);font-size:26px;transition:background .4s,color .4s,translate .5s var(--ease)}.stp:hover .ic{background:var(--gold2);color:var(--deep);translate:0 -4px}.stp h3{font-size:25px;margin-bottom:6px}.stp p{font-size:14px;color:#c0cec4;line-height:1.55}.people{display:grid;grid-template-columns:1.1fr 1fr;gap:0;background:var(--card);border-radius:28px;overflow:hidden;box-shadow:0 20px 50px rgba(22,32,26,.08)}.people .sk{padding:56px 52px;display:flex;flex-direction:column;justify-content:center}.deva{font-family:'Tiro Devanagari Hindi',serif;font-size:clamp(34px,4vw,50px);color:var(--gold-t);line-height:1.2}.people .sk .it{font-family:var(--serif);font-style:italic;font-size:26px;color:var(--deep-t);margin:2px 0 12px}.people .sk h3{font-size:30px;margin:0 0 12px}.people .sk p{color:var(--muted);font-size:16px;margin-bottom:12px}.people .sub{margin-top:18px;padding-top:20px;border-top:1px solid var(--line)}.people .sub .eyebrow{display:block;margin-bottom:8px}.people .sub h3{font-size:34px}.mvv{display:grid;grid-template-columns:1fr 1fr;gap:28px}.mv{padding:40px;border-radius:22px;background:var(--card);border:1px solid var(--line);transition:translate .5s var(--ease),box-shadow .5s}.mv:hover{translate:0 -6px;box-shadow:0 22px 44px rgba(22,32,26,.1)}.mv .n{font-family:var(--serif);font-size:18px;color:var(--gold-t);letter-spacing:.2em}.mv h3{font-size:38px;margin:8px 0 12px}.mv p{color:var(--muted);font-size:16px}.values{margin-top:28px;display:grid;grid-template-columns:repeat(2,1fr);gap:14px 18px}.val{display:flex;gap:16px;align-items:flex-start;padding:22px 24px;border-radius:18px;background:var(--cream2);transition:background .4s,translate .5s var(--ease)}.val:hover{background:var(--card);translate:0 -4px}.tk{flex:none;width:34px;height:34px;margin-top:1px;position:relative}.tk::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #1d8cf0;opacity:0}.tk svg{width:34px;height:34px;display:block;overflow:visible}.tk circle{fill:#1d8cf0;transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .6s cubic-bezier(.3,1.6,.5,1) calc(var(--d,0s) + .45s)}.tk path{fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:16;stroke-dashoffset:16;transition:stroke-dashoffset .55s ease calc(var(--d,0s) + .85s)}.val.in .tk circle{transform:scale(1)}.val.in .tk path{stroke-dashoffset:0}.val.in .tk::after{animation:tkRing 1s ease-out calc(var(--d,0s) + .9s) 1}@keyframes tkRing{from{transform:scale(.8);opacity:.7}to{transform:scale(1.7);opacity:0}}.val h4{font:600 16.5px var(--sans);margin:5px 0 4px}.val p{font-size:14px;color:var(--muted);line-height:1.5}.vhd{display:flex;justify-content:space-between;align-items:end;margin:72px 0 0;gap:20px;flex-wrap:wrap}.tl{background:var(--cream2)}.tl h2{text-align:center;max-width:22ch;margin:12px auto 64px}.tl .eyebrow{display:block;text-align:center}.yrs{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;align-items:end}.yr{background:var(--card);border-radius:20px;padding:26px 22px 24px;position:relative;display:flex;flex-direction:column;min-height:330px}.yr .y{font-family:var(--serif);font-size:34px;color:var(--deep-t);line-height:1}.yr h3{font:700 15px var(--sans);margin:10px 0 6px}.yr p{font-size:13.5px;color:var(--muted);line-height:1.5;flex:1}.yr .bar{height:calc(var(--h)*1px);min-height:6px;background:linear-gradient(var(--green),#8fd16b);border-radius:6px 6px 0 0;margin:18px 0 12px;transform-origin:bottom;transform:scaleY(0);transition:transform 1.4s var(--ease) .3s}.yr.in .bar{transform:scaleY(1)}.yr .num{font-family:var(--serif);font-size:36px;color:var(--ink);line-height:1}.yr .num small{font:500 12.5px var(--sans);color:var(--muted);display:block;margin-top:2px}.yr.next{background:var(--deep);color:#fff}.yr.next .y{color:var(--gold2)}.yr.next p{color:#c0cec4}.yr.next .bar{background:repeating-linear-gradient(45deg,var(--gold2) 0 7px,#b08c3e 7px 14px)}.yr.next .num{color:var(--gold2)}.yr.next .num small{color:#c0cec4}.partner{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:34px 40px}.partner h3{font-size:34px}.partner p{color:var(--muted);max-width:520px;margin-top:6px}.partner a.btn{background:var(--deep);color:#fff}.final-s{padding:64px 0 96px}.final{position:relative;color:#fff;text-align:center;padding:110px 28px;border-radius:28px;overflow:hidden;isolation:isolate;background:radial-gradient(60% 90% at 50% 120%,rgba(240,120,42,.32),transparent 70%),radial-gradient(40% 60% at 85% 0%,rgba(217,181,106,.16),transparent 70%),linear-gradient(180deg,#16301f,#1c3524 55%,#14281c)}.final::after{content:"";position:absolute;inset:0;z-index:-1;background:repeating-radial-gradient(circle at 50% 135%,rgba(255,255,255,.045) 0 1px,transparent 1px 26px)}.final h2{font-size:clamp(40px,6.4vw,88px);font-style:italic;font-weight:400}.final p{font-size:18px;margin:14px auto 30px;color:rgba(255,255,255,.9);max-width:520px}.final .row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}.legal{border-top:1px solid rgba(255,255,255,.12);padding-top:20px;font-size:12.5px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}:focus-visible{outline:3px solid var(--deep);outline-offset:3px;border-radius:6px}.hero :focus-visible,.how :focus-visible,.final :focus-visible{outline-color:#fff}.skip{position:fixed;left:12px;top:-60px;z-index:90;background:var(--card);color:var(--ink);padding:12px 18px;border-radius:99px;font-weight:600;font-size:14px;transition:top .25s}.skip:focus{top:12px}.note{text-align:center;font-size:12.5px;color:var(--muted);margin-top:22px}.rv{opacity:0;translate:0 44px;transition:opacity 1s ease,translate 1.1s var(--ease);transition-delay:var(--d,0s)}.rv.in{opacity:1;translate:0 0}@media(max-width:980px){.stats .card{grid-template-columns:repeat(3,1fr);padding:26px 18px}.stats .intro{grid-column:1/-1;margin-bottom:10px}.st{border-left:0;border-top:1px solid var(--line);padding:14px 6px}.split,.people,.mvv{grid-template-columns:1fr}.photo{aspect-ratio:3/2}.people .sk{padding:36px 26px}.steps{grid-template-columns:repeat(2,1fr);gap:34px 14px}.steps::before,.steps .line{display:none}.values{grid-template-columns:1fr}.val{padding:18px 18px}.final-s{padding:48px 0 72px}.final{padding:80px 20px;border-radius:22px}.vhd{margin-top:56px}.yrs{grid-template-columns:repeat(2,1fr)}.yr.next{grid-column:1/-1}section{padding:78px 0}.two{grid-template-columns:1fr}.two>div+div{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:24px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;translate:none}.yr .bar,.steps .line{transform:none}}.pgbar{position:relative;z-index:25;display:flex;justify-content:center;padding:30px 24px 0}.pgt{position:relative;z-index:26;display:inline-flex;gap:2px;padding:4px;border-radius:99px;background:var(--card);border:1.5px solid var(--line);box-shadow:0 8px 22px rgba(22,32,26,.07)}.pgt a{display:inline-flex;align-items:center;min-height:44px;padding:0 28px;border-radius:99px;color:var(--ink);font:600 14px var(--sans);transition:background .3s,color .3s}.pgt a:hover{background:var(--cream2)}.pgt a[aria-current="page"]{background:var(--deep);color:#fff;pointer-events:none}</style>
+<style id="homepage-shell-styles">/* Shared Lyamii header, footer and enquiry form (copied from the standard pages, limited to .home-shell) */
+.home-shell{--bg:#f6f7f5;--surface:#fff;--ink:#14181a;--muted:#5d6670;--line:#e3e6e2;--green:#4f9d2d;--green-d:#3d8120;--dark:#0e1210;--darktext:#fff;--chip:#eef3ea;--green:#3a7d22;--green-d:#2e6619;font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+:root[data-theme="dark"] .home-shell{color-scheme:dark;--bg:#0b0e0c;--surface:#151a17;--ink:#eef1ee;--muted:#9aa5a0;--line:#26302a;--chip:#1c251d}:root[data-theme="warm"] .home-shell{color-scheme:light;--bg:#f6ecdc;--surface:#fffaf1;--ink:#2b1c10;--muted:#7b6551;--line:#e6d5ba;--chip:#f3e2c4;--green:#a8651f;--green-d:#8c5316}:root[data-theme="dark"] .home-shell{color-scheme:dark;--bg:#0b0e0c;--surface:#151a17;--ink:#eef1ee;--muted:#9aa5a0;--line:#26302a;--chip:#1c251d}:root[data-theme="warm"] .home-shell{--green:#8f5417;--green-d:#75440f}:root[data-theme="dark"] .home-shell{--green:#6cc04a;--green-d:#58a83a}
+.home-shell nav{display:flex;align-items:center;gap:26px;padding:20px 0;flex-wrap:wrap}.home-shell .logo{font-size:34px;font-weight:700;letter-spacing:-1px;font-family:Playball,cursive}.home-shell nav .links{display:flex;gap:22px;font-size:14px;font-weight:500;flex:1;flex-wrap:wrap}.home-shell nav .links a{opacity:.92}.home-shell .btn{display:inline-flex;align-items:center;gap:8px;border-radius:10px;padding:12px 22px;font-weight:600;font-size:15px;border:1px solid transparent;cursor:pointer;font-family:inherit}.home-shell .btn.green{background:var(--green);color:#fff}.home-shell .btn.green:hover{background:var(--green-d)}.home-shell .btn.ghost{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.55);color:#fff}.home-shell .btn.sm{padding:9px 16px;font-size:13px}.home-shell .btn.line{border-color:#6fbf4a;color:#fff;background:transparent}.home-shell .search .btn{width:100%;justify-content:center;margin-top:18px}.home-shell footer{background:#0a0d0b;color:#d8ddd9;padding:34px 0 20px;font-size:13px}.home-shell .fg{display:grid;grid-template-columns:1.3fr repeat(3,1fr) 1.2fr;gap:28px}.home-shell footer h5{margin:0 0 12px;color:#fff;font-size:14px}.home-shell footer li{list-style:none;margin-bottom:8px}.home-shell footer ul{margin:0;padding:0}.home-shell .logo img{display:block;height:52px;width:auto}.home-shell footer .logo{color:#fff;margin-bottom:12px}.home-shell .copy{text-align:center;font-size:12px;margin-top:26px;color:#9aa5a0}.home-shell dialog{border:0;border-radius:16px;padding:22px;width:min(440px,92vw);background:var(--surface);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.4)}.home-shell dialog::backdrop{background:rgba(0,0,0,.6)}.home-shell .dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.home-shell .dh h3{margin:0;font-size:20px}.home-shell .x{border:0;background:none;color:inherit;font-size:18px;cursor:pointer}.home-shell dialog label{display:block;font-size:13px;font-weight:500;margin:10px 0 5px}.home-shell dialog input,.home-shell dialog textarea{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:9px;padding:11px;font:inherit;font-size:13px}.home-shell .dbtn{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}.home-shell .dbtn .btn{flex:1;justify-content:center}.home-shell .btn.alt{background:var(--chip);color:var(--ink);border-color:var(--line)}.home-shell .top{position:fixed;top:0;left:0;right:0;z-index:20;background:rgba(10,14,12,.8);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;border-bottom:1px solid rgba(255,255,255,.1);padding-top:env(safe-area-inset-top,0px)}.home-shell .top nav{padding:10px 0;gap:20px;flex-wrap:nowrap}.home-shell .top .logo img{height:44px}.home-shell .top nav .links{gap:18px;font-size:13.5px;white-space:nowrap}.home-shell .top nav .links a{padding:6px 0;border-bottom:2px solid transparent}.home-shell .top nav .links a:hover{border-color:#8fd16b;opacity:1}.home-shell .burger{display:none;margin-left:auto;background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:8px;font-size:20px;line-height:1;padding:8px 12px;cursor:pointer}@media(max-width:1100px){.home-shell .top nav .btn.line{display:none}}@media(max-width:900px){.home-shell .top nav{flex-wrap:wrap}.home-shell .burger{display:inline-block}.home-shell .top nav .links{display:none;flex-basis:100%;order:5;flex-direction:column;gap:0;padding:4px 0 10px}.home-shell .top nav .links.open{display:flex}.home-shell .top nav .links a{padding:12px 4px;border-top:1px solid rgba(255,255,255,.12);border-bottom:0}}.home-shell .lang{position:relative}.home-shell .lang-b{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.4);color:#fff}.home-shell .lmenu{position:absolute;right:0;top:calc(100% + 10px);min-width:200px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:8px;box-shadow:0 12px 30px rgba(0,0,0,.35);z-index:30}.home-shell .lmenu p{margin:4px 8px 6px;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.home-shell .lmenu button{display:flex;justify-content:space-between;width:100%;background:none;border:0;color:inherit;font:inherit;font-size:13px;padding:9px 8px;border-radius:8px;cursor:pointer;text-align:left}.home-shell .lmenu button:hover:not(:disabled){background:var(--chip)}.home-shell .lmenu button:disabled{opacity:.5;cursor:default}.home-shell .lmenu small{font-size:10px;color:var(--green);font-weight:700}@media(max-width:600px){.home-shell .top nav{gap:8px}.home-shell .top .btn.sm{padding:8px 10px;font-size:12px}.home-shell .top .logo img{height:36px}}.home-shell .float{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:52px;height:52px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;font-weight:800;box-shadow:0 6px 18px rgba(0,0,0,.3);z-index:9}@media(max-width:900px){.home-shell .hero-grid,.home-shell .two,.home-shell .custom,.home-shell .fg{grid-template-columns:1fr}.home-shell nav .links{display:none}}.home-shell .book .btn{width:100%;justify-content:center;margin-top:10px}.home-shell .book .btn.wa2{background:#25d366;color:#fff}.home-shell footer a:hover{color:#8fd16b;text-decoration:underline}.home-shell .theme .lmenu button.on{font-weight:700;color:var(--green)}.home-shell .theme .lmenu button.on::after{content:"✓"}.home-shell .top,.home-shell .lmenu,.home-shell .book,.home-shell .blk,.home-shell .pk,.home-shell .ct{transition:background-color .25s,color .25s,border-color .25s}@media(max-width:600px){.home-shell .theme .lang-b{padding:8px 10px}}:root[data-theme="dark"] .home-shell .btn.green,:root[data-theme="dark"] .home-shell .pill,:root[data-theme="dark"] .home-shell .chip.on,:root[data-theme="dark"] .home-shell .tabs2 a.on,:root[data-theme="dark"] .home-shell .sub button,:root[data-theme="dark"] .home-shell .step i.fill{color:#0b1a07}.home-shell .btn.wa2,.home-shell .float,.home-shell .wa{background:#0f7a3d!important;color:#fff}.home-shell .mlogin{display:none}@media(max-width:900px){.home-shell .top nav .links a.mlogin{display:block}}@media(max-width:600px){.home-shell .top nav>a.btn.green{display:none}}.home-shell .socs{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}.home-shell .socs span{font-size:12px;opacity:.8;margin-right:6px}.home-shell .soc{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.35);display:grid;place-items:center;color:#fff;transition:background .2s}.home-shell .soc:hover{background:var(--green)}.home-shell .soc svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.home-shell .fsoc{justify-content:flex-start;margin-top:12px}.home-shell .fstat{margin-top:10px;font-size:13px;border-radius:10px;padding:10px 12px;background:var(--chip);color:var(--ink)}.home-shell .fstat.err{background:#fde7e3;color:#8a2514}:root[data-theme="dark"] .home-shell .fstat.err{background:#3a1a15;color:#ffb4a6}.home-shell .lang .lmenu button.on{font-weight:700;color:var(--green)}.home-shell .lang .lmenu button.on::after{content:"\2713"}
+.home-shell img{height:auto}.home-shell .top .logo img{display:block;height:44px;width:auto}.home-shell footer .logo img{display:block;height:52px;width:auto}
+.home-shell .soc svg{width:18px;height:18px}.home-shell a{color:inherit;text-decoration:none}
+.lotus{position:relative;min-height:460px;display:grid;place-items:center;background:transparent}
+.al-svg{position:relative;width:min(420px,86%);height:auto;overflow:visible}
+.al-float{transform-box:view-box;transform-origin:100px 160px;will-change:transform}
+.in .al-float{animation:alFloat 6.5s cubic-bezier(.45,0,.55,1) 3s infinite}
+.al-shadow{fill:#c96a1c;opacity:0;transform-box:fill-box;transform-origin:center;filter:blur(5px)}
+.in .al-shadow{opacity:.14;transition:opacity 2.4s ease 1s;animation:alShad 6.5s cubic-bezier(.45,0,.55,1) 3s infinite}
+.al-rise{transform-box:view-box;transform-origin:100px 150px;transform:translateY(34px) scale(.82);opacity:0;transition:transform 3s cubic-bezier(.33,0,.15,1),opacity 1.8s ease}
+.in .al-rise{transform:none;opacity:1}
+.al-flower{transform-box:view-box;transform-origin:100px 152px}.in .al-flower{animation:alSway 9s cubic-bezier(.45,0,.55,1) 5s infinite}
+.al-p{transform-box:view-box;transform-origin:100px 150px;transform:rotate(calc(var(--a)*.05)) scale(.62,.74);transition:transform 4.6s cubic-bezier(.45,.05,.2,1) var(--d);will-change:transform}
+.in .al-p{transform:rotate(var(--a)) scale(1)}
+.al-v{fill:none;stroke:rgba(255,240,220,.45);stroke-width:1;stroke-linecap:round}
+.al-core{fill:#b5640c;transform-box:view-box;transform-origin:100px 142px;transform:scale(0);opacity:0;transition:transform 2.2s cubic-bezier(.33,0,.15,1) 4.2s,opacity 1.4s ease 4.2s}
+.in .al-core{transform:scale(1);opacity:1}
+.al-pad{opacity:0;transition:opacity 2.4s ease .6s,transform 3s cubic-bezier(.33,0,.15,1) .6s;transform-box:fill-box;transform-origin:center}.al-pad1{transform:translateX(-16px) scale(.9)}.al-pad2{transform:translateX(16px) scale(.9)}
+.in .al-pad{opacity:1;transform:none}
+.al-dust circle{fill:#e8893a;opacity:0}
+.in .al-dust circle{animation:alDust 8s cubic-bezier(.45,0,.55,1) calc(6s + var(--t)) infinite}
+@keyframes alFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-9px) rotate(.6deg)}}
+@keyframes alShad{0%,100%{transform:scaleX(1);opacity:.14}50%{transform:scaleX(.86);opacity:.08}}
+@keyframes alSway{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}
+@keyframes alDust{0%{transform:translate(0,0);opacity:0}25%{opacity:.7}100%{transform:translate(var(--x),-80px);opacity:0}}
+@media(max-width:980px){.lotus{min-height:320px}}
+@media(prefers-reduced-motion:reduce){.al-p{transform:rotate(var(--a))}.al-rise,.al-pad,.al-core{opacity:1;transform:none}}</style><script src="analytics.js" defer></script>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Lyamii">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<script src="js/pwa.js?v=20261216q" defer></script>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("lyamii-theme")||"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
+<link rel="stylesheet" href="css/header.css?v=20261218c">
+<style>
+/* About us: one horizon line from the Himalaya to the Kerala coast instead of a photo */
+.ab{background:#F3EAD3;color:var(--ink);padding:128px 0 0;overflow:hidden;--ink:#16201a;--muted:#5d6670;--deep:#1c3524;--deep-t:#1c3524;--gold-t:#85601C;--line:#dfd5bd;--cream:#F7F2E7;--cream2:#EFE7D4;--card:#fff}
+.ab .wrap{text-align:center}
+.ab h1{font-family:var(--serif);font-weight:500;font-size:clamp(38px,4.6vw,66px);line-height:1.04;letter-spacing:-.01em;margin:0 auto 20px;max-width:22ch}
+.ab h1 span{display:block;font-style:italic;color:#7a5a1e}
+.ab p{max-width:600px;margin:0 auto 28px;font-size:17px;line-height:1.65;color:#4a5048}
+.ab .row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.ab .btn.o{border-color:var(--deep-t);color:var(--deep-t)}
+.ab .btn.o:hover{background:var(--deep);color:#fff}
+.ab-land{margin:36px 0 0;position:relative}
+.ab-land svg{display:block;width:100%;height:auto;animation:abreveal 2.6s var(--ease) .5s backwards}
+.ab-legend{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);background:var(--deep2);color:#F7F2E7}
+.ab-legend li{padding:16px 14px 22px;border-left:1px solid rgba(247,242,231,.12);font-size:13px;line-height:1.45;color:rgba(247,242,231,.72)}
+.ab-legend li:first-child{border-left:0}
+.ab-legend b{display:block;font:500 20px/1.15 var(--serif);color:#F7F2E7;margin-bottom:3px}
+@keyframes abreveal{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@media(max-width:860px){.ab{padding-top:120px}.ab-land{margin-top:44px}.ab-legend{grid-template-columns:repeat(3,1fr)}.ab-legend li:nth-child(4){border-left:0}.ab-legend li{border-top:1px solid rgba(247,242,231,.12)}}
+@media(max-width:520px){.ab-legend{grid-template-columns:repeat(2,1fr)}.ab-legend li:nth-child(odd){border-left:0}.ab-legend li:nth-child(4){border-left:1px solid rgba(247,242,231,.12)}}
+@media(prefers-reduced-motion:reduce){.ab-land svg{animation:none}}
+</style>
+<link rel="stylesheet" href="css/footer.css?v=6">
+<link rel="stylesheet" href="css/guide.css?v=20261221n">
+<link rel="stylesheet" href="css/christmas.css?v=2">
 </head>
-<body>
-<div class="top"><div class="wrap">
-  <nav>
-   <a class="logo" href="/" aria-label="Lyamii home"><img src="images/logo.png" alt="Lyamii" width="173" height="52"></a>
-   <button class="burger" id="bg" aria-label="Menu" aria-expanded="false">☰</button>
-   <div class="links" id="nl"><a class="monly" href="/">Home</a><a href="tours.html">Tours</a><a href="experiences.html">Experiences</a><a href="india-map.html">India Map</a><a href="plus.html">Lyamii Plus</a><a href="shop.html">Shop</a><a href="about.html">About Us</a><a class="monly menq" href="#contact" data-enq>Enquire Now</a><a class="mlogin" href="login.html">Login</a></div>
-   <a class="btn line sm" href="#contact" data-enq>Enquire Now</a>
-   <div class="lang"><button type="button" class="btn lang-b sm" id="lb" aria-haspopup="true" aria-expanded="false">🌐 <span id="ll">EN</span> ▾</button>
-    <div class="lmenu" id="lm" hidden translate="no"><p>Language</p><button type="button" data-lang="en">English</button><button type="button" data-lang="it">Italiano</button><button type="button" data-lang="fr">Français</button><button type="button" data-lang="es">Español</button><button type="button" data-lang="ru">Русский</button><button type="button" data-lang="de">Deutsch</button><button type="button" data-lang="zh">中文</button><button type="button" data-lang="ja">日本語</button><button type="button" data-lang="pt">Português</button></div></div>
-   <div class="lang theme"><button type="button" class="btn lang-b sm" id="tb" aria-haspopup="true" aria-expanded="false" aria-label="Colour tone"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg> <span id="tl">Light</span></button><div class="lmenu" id="tm" hidden><p>Colour tone</p><button type="button" data-theme="light">Light</button><button type="button" data-theme="warm">Warm</button><button type="button" data-theme="dark">Dark</button></div></div>
-   <a class="btn green sm" href="login.html">Login</a>
-  </nav>
- </div></div>
-<header class="phero s"><div class="wrap">
-<nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / About Us</nav>
-<h1>About Lyamii</h1><p class="route" style="margin-bottom:0">Journeys across Asia, designed with the people who know it best.</p>
-</div></header>
-<main class="wrap" style="padding-top:34px;padding-bottom:10px">
-<div class="sec"><h2>Who we are</h2>
-<p class="lead2">Lyamii designs journeys across India and the rest of Asia. We plan every trip around you, your pace, your interests and your budget, so it feels personal rather than packaged.</p>
-<p class="lead2">We work with local guides, drivers and hosts who know their cities and villages well, and we stay close to you from your first message until you’re home again.</p></div>
-<div class="sec"><h2>What we believe</h2><div class="why">
-<article><span class="wi"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><b>Travel should feel personal</b><p>No two travellers are the same, so no two itineraries should be either.</p></article>
-<article><span class="wi"><svg viewBox="0 0 24 24"><path d="M12 21s7-5.5 7-11a7 7 0 0 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><b>Local people make the trip</b><p>The best moments come from guides and hosts who love where they live.</p></article>
-<article><span class="wi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg></span><b>Clear and honest</b><p>You know what’s included, what it costs and who to call before you book.</p></article></div></div>
-<div class="sec"><h2>What we offer</h2><div class="why two">
-<article><span class="wi"><svg viewBox="0 0 24 24"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h9M17 18h3"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="15" cy="18" r="2"/></svg></span><b>Tailor-made trips</b><p>Tell us what you love and we’ll design a trip around it. <a href="plan-my-trip.html">Plan my trip →</a></p></article>
-<article><span class="wi"><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg></span><b>Ready-made tours</b><p>Tried and tested routes across India and Asia, ready to customise. <a href="tours.html">Browse all tours →</a></p></article>
-<article><span class="wi"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.6 0 4.5 2 4.5 5"/></svg></span><b>Private &amp; small groups</b><p>Travel with the people you choose, at a pace that suits you.</p></article>
-<article><span class="wi"><svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M19 20c0 1.2-1.5 2-4 2h-2"/></svg></span><b>Support along the way</b><p>Local teams and a number to call, so you’re never on your own.</p></article></div></div>
-<div class="sec"><h2>Where we travel</h2><p class="lead2" style="font-size:15px">Tap a country to see our tours, or ask us to plan somewhere new.</p><div class="countries"><a class="c" href="tours.html#India"><i style="background:linear-gradient(160deg,#d9a56a,#4a3b2c)"></i>India</a><a class="c" href="plan-my-trip.html#Maldives"><i style="background:linear-gradient(160deg,#3fb6c9,#1a4a5a)"></i>Maldives</a><a class="c" href="indonesia.html"><i style="background:linear-gradient(160deg,#f08a3c,#3a2a3a)"></i>Indonesia</a><a class="c" href="plan-my-trip.html#Vietnam"><i style="background:linear-gradient(160deg,#3a9f9a,#e8b07a)"></i>Vietnam</a><a class="c" href="japan.html"><i style="background:linear-gradient(160deg,#7fb0e0,#d05a4a)"></i>Japan</a><a class="c" href="plan-my-trip.html"><i style="background:linear-gradient(160deg,#c9554a,#1a2330)"></i>Nepal</a><a class="c" href="plan-my-trip.html"><i style="background:linear-gradient(160deg,#d9a24a,#1a2330)"></i>Bhutan</a><a class="c" href="plan-my-trip.html"><i style="background:linear-gradient(160deg,#2f8f9a,#1a2330)"></i>Sri Lanka</a><a class="c" href="plan-my-trip.html"><i style="background:linear-gradient(160deg,#c9a24a,#1a2330)"></i>Thailand</a></div></div>
-<div class="sec"><div class="cta2"><div><h3>Work with us</h3><p>Are you a local guide, host, hotel or fellow travel agent? We’d love to hear from you.</p></div><a class="btn green" href="mailto:partnership@lyamii.in?subject=Partnership%20with%20Lyamii">✉ partnership@lyamii.in</a></div></div>
-<div class="sec mt" style="margin-top:20px"><div class="cta2"><div><h3>Ready to start planning?</h3><p>Tell us where you’d like to go and we’ll take it from there.</p></div><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn green" href="plan-my-trip.html">Plan my trip</a><a class="btn wa2" href="https://wa.me/917319234506" target="_blank" rel="noopener">✆ Chat on WhatsApp</a></div></div></div>
+<body><div class="home-shell"><div class="top"><div class="wrap">
+<nav>
+<a aria-label="Lyamii home" class="logo" href="/"><img alt="Lyamii" height="52" src="images/logo.png" width="173"/></a>
+<button aria-expanded="false" aria-label="Menu" class="burger" id="bg">☰</button>
+<div class="links" id="nl"><a href="tours.html">Tours</a><a href="wildlife.html">Wildlife</a><a href="royal.html">Royal</a><a href="experiences.html">Experiences</a><a href="india-map.html">Map</a><a href="before-you-go.html">Essentials</a><a href="dmc.html">DMC</a><a href="about.html">About us</a></div>
+<a class="btn line sm" data-enq="" href="#contact">Enquire Now</a>
+<div class="lang"><button aria-expanded="false" aria-haspopup="true" class="btn lang-b sm" id="lb" type="button">🌐 <span id="ll">EN</span> ▾</button>
+<div class="lmenu" hidden="" id="lm" translate="no"><p>Language</p><button data-lang="en" type="button">English</button><button data-lang="it" type="button">Italiano</button><button data-lang="fr" type="button">Français</button><button data-lang="es" type="button">Español</button><button data-lang="ru" type="button">Русский</button><button data-lang="de" type="button">Deutsch</button><button data-lang="zh" type="button">中文</button><button data-lang="ja" type="button">日本語</button><button data-lang="pt" type="button">Português</button></div></div>
+<div class="lang theme"><button aria-expanded="false" aria-haspopup="true" aria-label="Colour tone" class="btn lang-b sm" id="tb" type="button"><svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" style="vertical-align:-3px" viewbox="0 0 24 24" width="16"><circle cx="12" cy="12" r="9"></circle><path d="M12 3v18"></path><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"></path></svg> <span id="tl">Light</span></button><div class="lmenu" hidden="" id="tm"><p>Colour tone</p><button data-theme="light" type="button">Light</button><button data-theme="warm" type="button">Warm</button><button data-theme="dark" type="button">Dark</button></div></div>
+<a class="btn green sm" href="login.html">Login</a>
+</nav>
+</div></div></div>
+
+
+
+
+
+<header class="ab">
+<div class="wrap">
+<h1 class="rise" style="animation-delay:.1s">India is not just a destination. <span>It's a continent in a country.</span></h1>
+<p class="rise" style="animation-delay:.3s">Snowy mountains, golden deserts, ancient cities, lush forests and tropical coasts, all within one extraordinary country. We're here to help you experience it, seamlessly.</p>
+<div class="row rise" style="animation-delay:.45s">
+<a class="btn g" href="tours.html">Explore our journeys</a>
+<a class="btn o" href="#how">How we work</a>
+</div>
+</div>
+<div class="ab-land">
+<svg viewBox="0 0 1200 230" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="absky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3EAD3" stop-opacity="0"/><stop offset="1" stop-color="#EBDDBA"/></linearGradient></defs>
+<rect width="1200" height="230" fill="url(#absky)"/>
+<path fill="#6d7c86" d="M0 230V128L22 96L34 108L58 52L74 78L92 40L118 92L134 70L152 104L170 84L192 120L214 138V230Z"/>
+<path fill="#F7F2E7" d="M50 66L58 52L66 64L61 62L57 68ZM84 54L92 40L101 58L95 55L90 61ZM129 76L134 70L140 80L135 78Z"/>
+<path fill="#D9B56A" d="M214 230V138C236 124 258 128 280 146C302 126 330 124 352 144C372 130 392 132 412 154V230Z"/>
+<path fill="#c79c4e" d="M248 230C262 190 300 168 340 176C318 186 300 204 290 230Z" opacity=".55"/>
+<path fill="#8fa75a" d="M412 230V154C470 158 540 160 610 162V230Z"/>
+<path fill="none" stroke="#5e8fa3" stroke-width="5" stroke-linecap="round" d="M418 200C450 186 480 212 516 198C552 184 580 206 608 194"/>
+<path fill="#7d9450" d="M482 162V148L486 136L490 148V162ZM498 162V144L503 128L508 144V162ZM514 162V150L518 140L522 150V162Z"/>
+<path fill="#a8733a" d="M610 230V162L640 158L650 130L700 130L712 152L744 148L756 120L800 120L812 150V230Z"/>
+<path fill="#c98d4c" d="M650 130H700L704 138H646ZM756 120H800L804 128H752Z" opacity=".6"/>
+<path fill="#3d6b3a" d="M812 230V150C832 118 856 108 878 126C898 98 932 96 950 124C968 106 996 110 1008 140V230Z"/>
+<path fill="#2f5a2e" d="M840 230C850 170 890 150 920 160C900 180 892 206 888 230Z" opacity=".6"/>
+<path fill="#e7d3a1" d="M1008 230V140C1030 150 1046 162 1062 174H1200V230Z"/>
+<path fill="#3f8c8c" d="M1062 178H1200V230H1040Z"/>
+<path fill="none" stroke="#F7F2E7" stroke-opacity=".6" stroke-width="2" d="M1080 192q10-5 20 0t20 0M1130 206q10-5 20 0t20 0M1090 218q10-5 20 0t20 0"/>
+<path fill="#2f4a2b" d="M1034 168C1036 146 1040 132 1046 122M1046 122C1036 118 1026 122 1020 128M1046 122C1054 114 1064 116 1070 122M1046 122C1044 112 1048 104 1054 100M1046 122C1036 112 1030 110 1024 112" stroke="#2f4a2b" stroke-width="3" stroke-linecap="round"/>
+</svg>
+<ul class="ab-legend" aria-label="India from north to south">
+<li><b>Himalaya</b>Peaks above 8,000 metres</li>
+<li><b>Thar Desert</b>Dunes and desert forts</li>
+<li><b>Ganga plains</b>River towns and ghats</li>
+<li><b>Deccan plateau</b>Rock forts and old capitals</li>
+<li><b>Western Ghats</b>Monsoon forests and tea hills</li>
+<li><b>Kerala coast</b>Backwaters and beaches</li>
+</ul>
+</div>
+</header>
+<div class="pgbar"><div aria-label="About pages" class="pgt" role="navigation"><a aria-current="page" href="about.html">About us</a><a href="team.html">Our team</a></div></div>
+<main id="main">
+
+<section>
+<div class="wrap split">
+<div class="photo rv"><img alt="Lyamii written in the snow below Machapuchare in the Annapurna Himalaya" src="images/about-lyamii-snow.jpg" width="1600" height="900" loading="lazy" decoding="async"/></div>
+<div>
+<div class="eyebrow rv">Why we exist</div>
+<h2 class="rv" style="margin:12px 0 0">One country, <em>infinite</em> ways to see it</h2>
+<div class="two">
+<div class="rv" style="--d:.1s">
+<div class="eyebrow" style="color:var(--gold-t)">The challenge</div>
+<h3>A country of infinite possibilities</h3>
+<p>Planning a multi-destination trip in India is exciting, but complex: hotels, transfers, trains or flights, local permits and guides across very different regions.</p>
+</div>
+<div class="rv" style="--d:.2s">
+<div class="eyebrow">Our solution</div>
+<h3>Seamless, all-inclusive journeys</h3>
+<p>We bring it all together: thoughtfully planned itineraries, handpicked stays, reliable transport, curated experiences and on-ground support, so you simply immerse yourself in the journey.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<div class="stats">
+<div class="wrap">
+<div class="card rv">
+<div class="intro"><div class="eyebrow">The scale of India</div><h2>India in numbers</h2><p>A diversity few countries can match.</p></div>
+<div class="st"><b><span data-n="28">28</span> + <span data-n="8">8</span></b><span>States and Union Territories</span></div>
+<div class="st"><b data-n="22">22</b><span>Scheduled languages</span></div>
+<div class="st"><b data-n="44">44</b><span>UNESCO World Heritage Sites</span></div>
+<div class="st"><b data-n="106">106</b><span>National Parks</span></div>
+<div class="st"><b data-c="1" data-n="11098">11,098</b><span>km of coastline, including islands</span></div>
+<div class="st"><b>3.28 M</b><span>km², the 7th largest country</span></div>
+</div>
+</div>
+</div>
+<section class="how" id="how">
+<div class="wrap">
+<div class="how-top">
+<div><div class="eyebrow rv">How it works</div><h2 class="rv" style="margin-top:12px">Your India journey, <em>thoughtfully connected</em></h2></div>
+<p class="rv">From your first enquiry to your final departure, we take care of every detail.</p>
+</div>
+<div class="steps" id="steps">
+<div class="line"></div>
+<div class="stp rv"><div class="ic">1</div><h3>Plan</h3><p>Share your interests and travel goals.</p></div>
+<div class="stp rv" style="--d:.1s"><div class="ic">2</div><h3>Design</h3><p>A personalised, all-inclusive itinerary.</p></div>
+<div class="stp rv" style="--d:.2s"><div class="ic">3</div><h3>Travel</h3><p>Coordinated stays, transfers and experiences.</p></div>
+<div class="stp rv" style="--d:.3s"><div class="ic">4</div><h3>Explore</h3><p>With trusted local experts beside you.</p></div>
+<div class="stp rv" style="--d:.4s"><div class="ic">5</div><h3>Support</h3><p>On-ground assistance, 24/7 trip support.</p></div>
+<div class="stp rv" style="--d:.5s"><div class="ic">6</div><h3>Return</h3><p>Home with lasting memories.</p></div>
+</div>
+</div>
+</section>
+<section>
+<div class="wrap">
+<div class="people rv">
+<div class="lotus" id="lotus" role="img" aria-label="An orange lotus slowly blooming on a still pond"><svg class="al-svg" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><defs><radialGradient id="alH"><stop offset="0" stop-color="#ffb066" stop-opacity=".55"/><stop offset=".5" stop-color="#ff8a2a" stop-opacity=".14"/><stop offset="1" stop-color="#ff8a2a" stop-opacity="0"/></radialGradient><linearGradient id="alB" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#b0420e"/><stop offset="1" stop-color="#f0782a"/></linearGradient><linearGradient id="alM" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#dc5a12"/><stop offset=".7" stop-color="#ff9a48"/><stop offset="1" stop-color="#ffcf98"/></linearGradient><linearGradient id="alC" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ee6a16"/><stop offset=".6" stop-color="#ffb064"/><stop offset="1" stop-color="#ffe6c2"/></linearGradient><linearGradient id="alF" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#f87a22"/><stop offset="1" stop-color="#ffd7a8"/></linearGradient><radialGradient id="alS" cx=".45" cy=".4"><stop offset="0" stop-color="#fff0b0"/><stop offset="1" stop-color="#e0a018"/></radialGradient><linearGradient id="alP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f8a52"/><stop offset="1" stop-color="#1f5a33"/></linearGradient></defs><ellipse class="al-shadow" cx="100" cy="176" rx="58" ry="5"/><g class="al-float"><path class="al-pad al-pad1" d="M18 166c4-12 40-16 58-8l-18 6 16 6c-20 6-52 6-56-4Z" fill="url(#alP)"/><path class="al-pad al-pad2" d="M182 162c-3-10-34-14-50-7l15 5-13 5c17 5 45 5 48-3Z" fill="url(#alP)"/><g class="al-rise"><g class="al-flower"><g class="al-p al-o" style="--a:-84deg;--d:1.38s"><path d="M100 150C81 126.9 86.32 95.88 100 84C113.68 95.88 119 126.9 100 150Z" fill="url(#alB)"/><path class="al-v" d="M100 142.08V97.2"/></g><g class="al-p al-o" style="--a:-62deg;--d:1.28s"><path d="M100 150C81 126.9 86.32 95.88 100 84C113.68 95.88 119 126.9 100 150Z" fill="url(#alB)"/><path class="al-v" d="M100 142.08V97.2"/></g><g class="al-p al-o" style="--a:62deg;--d:1.28s"><path d="M100 150C81 126.9 86.32 95.88 100 84C113.68 95.88 119 126.9 100 150Z" fill="url(#alB)"/><path class="al-v" d="M100 142.08V97.2"/></g><g class="al-p al-o" style="--a:84deg;--d:1.38s"><path d="M100 150C81 126.9 86.32 95.88 100 84C113.68 95.88 119 126.9 100 150Z" fill="url(#alB)"/><path class="al-v" d="M100 142.08V97.2"/></g><g class="al-p al-m" style="--a:-44deg;--d:2.10s"><path d="M100 150C81 120.6 86.32 81.12 100 66C113.68 81.12 119 120.6 100 150Z" fill="url(#alM)"/><path class="al-v" d="M100 139.92V82.8"/></g><g class="al-p al-m" style="--a:-24deg;--d:2.01s"><path d="M100 150C81 120.6 86.32 81.12 100 66C113.68 81.12 119 120.6 100 150Z" fill="url(#alM)"/><path class="al-v" d="M100 139.92V82.8"/></g><g class="al-p al-m" style="--a:24deg;--d:2.01s"><path d="M100 150C81 120.6 86.32 81.12 100 66C113.68 81.12 119 120.6 100 150Z" fill="url(#alM)"/><path class="al-v" d="M100 139.92V82.8"/></g><g class="al-p al-m" style="--a:44deg;--d:2.10s"><path d="M100 150C81 120.6 86.32 81.12 100 66C113.68 81.12 119 120.6 100 150Z" fill="url(#alM)"/><path class="al-v" d="M100 139.92V82.8"/></g><g class="al-p al-c" style="--a:-9deg;--d:2.94s"><path d="M100 150C83 117.8 87.76 74.56 100 58C112.24 74.56 117 117.8 100 150Z" fill="url(#alC)"/><path class="al-v" d="M100 138.96V76.4"/></g><g class="al-p al-c" style="--a:9deg;--d:2.94s"><path d="M100 150C83 117.8 87.76 74.56 100 58C112.24 74.56 117 117.8 100 150Z" fill="url(#alC)"/><path class="al-v" d="M100 138.96V76.4"/></g><g class="al-p al-c" style="--a:0deg;--d:3.30s"><path d="M100 150C83 116.4 87.76 71.28 100 54C112.24 71.28 117 116.4 100 150Z" fill="url(#alC)"/><path class="al-v" d="M100 138.48V73.2"/></g><g class="al-p al-f" style="--a:-72deg;--d:1.83s"><path d="M100 150C83 130.4 87.76 104.08 100 94C112.24 104.08 117 130.4 100 150Z" fill="url(#alF)"/><path class="al-v" d="M100 143.28V105.2"/></g><g class="al-p al-f" style="--a:-50deg;--d:1.73s"><path d="M100 150C83 130.4 87.76 104.08 100 94C112.24 104.08 117 130.4 100 150Z" fill="url(#alF)"/><path class="al-v" d="M100 143.28V105.2"/></g><g class="al-p al-f" style="--a:-28deg;--d:1.63s"><path d="M100 150C83 130.4 87.76 104.08 100 94C112.24 104.08 117 130.4 100 150Z" fill="url(#alF)"/><path class="al-v" d="M100 143.28V105.2"/></g><g class="al-p al-f" style="--a:28deg;--d:1.63s"><path d="M100 150C83 130.4 87.76 104.08 100 94C112.24 104.08 117 130.4 100 150Z" fill="url(#alF)"/><path class="al-v" d="M100 143.28V105.2"/></g><g class="al-p al-f" style="--a:50deg;--d:1.73s"><path d="M100 150C83 130.4 87.76 104.08 100 94C112.24 104.08 117 130.4 100 150Z" fill="url(#alF)"/><path class="al-v" d="M100 143.28V105.2"/></g><g class="al-p al-f" style="--a:72deg;--d:1.83s"><path d="M100 150C83 130.4 87.76 104.08 100 94C112.24 104.08 117 130.4 100 150Z" fill="url(#alF)"/><path class="al-v" d="M100 143.28V105.2"/></g><g class="al-core"><ellipse cx="100" cy="142" rx="15" ry="8" fill="url(#alS)"/><circle cx="93" cy="141" r="1.4"/><circle cx="100" cy="139" r="1.4"/><circle cx="107" cy="141" r="1.4"/><circle cx="96.5" cy="143.6" r="1.4"/><circle cx="103.5" cy="143.6" r="1.4"/></g></g></g><g class="al-dust"><circle cx="84" cy="120" r="1.3" style="--x:-10px;--t:0.0s"/><circle cx="112" cy="120" r="1.0" style="--x:8px;--t:1.6s"/><circle cx="96" cy="120" r="1.5" style="--x:4px;--t:3.1s"/><circle cx="122" cy="120" r="1.1" style="--x:-6px;--t:4.4s"/><circle cx="76" cy="120" r="0.9" style="--x:6px;--t:5.6s"/></g></g></svg></div>
+<div class="sk">
+<div class="deva">अतिथि देवो भव:</div>
+<div class="it">Atithi Devo Bhava</div>
+<h3>The guest is God.</h3>
+<p>An enduring Indian philosophy that inspires everything we do: to welcome every traveller with warmth, respect and genuine care.</p>
+<div class="sub">
+<span class="eyebrow">Our people</span>
+<h3>The people behind every journey</h3>
+<p>Our greatest strength is our network of enthusiastic, respectful and trusted local guides, coordinators and hosts across India, who love their culture and go the extra mile to make you feel at home.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section style="padding:20px 0 64px">
+<div class="wrap">
+<div class="mvv">
+<div class="mv rv"><div class="n">01</div><h3>Our mission</h3><p>To make discovering India easier, more personal and more meaningful through thoughtfully planned, all-inclusive vacations, authentic experiences and dependable local support.</p></div>
+<div class="mv rv" style="--d:.12s"><div class="n">02</div><h3>Our vision</h3><p>To become a trusted bridge between India and the world, making cross-cultural travel more accessible through exceptional hospitality, local connections and thoughtful innovation.</p></div>
+</div>
+<div class="vhd"><h2 class="rv" style="font-size:clamp(30px,3.4vw,44px)">What we <em>stand for</em></h2></div>
+<div class="values" style="margin-top:22px">
+<div class="val rv"><span class="tk" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11"/><path d="M7 12.4l3.3 3.3L17.2 8.8"/></svg></span><div><h4>Hospitality with heart</h4><p>Inspired by Atithi Devo Bhava.</p></div></div>
+<div class="val rv" style="--d:.14s"><span class="tk" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11"/><path d="M7 12.4l3.3 3.3L17.2 8.8"/></svg></span><div><h4>People before processes</h4><p>Human care, always.</p></div></div>
+<div class="val rv"><span class="tk" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11"/><path d="M7 12.4l3.3 3.3L17.2 8.8"/></svg></span><div><h4>Local understanding</h4><p>Real knowledge and authentic experiences.</p></div></div>
+<div class="val rv" style="--d:.14s"><span class="tk" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11"/><path d="M7 12.4l3.3 3.3L17.2 8.8"/></svg></span><div><h4>Dependability</h4><p>You're never alone.</p></div></div>
+<div class="val rv"><span class="tk" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11"/><path d="M7 12.4l3.3 3.3L17.2 8.8"/></svg></span><div><h4>Authentic discovery</h4><p>Beyond the usual tourist trail.</p></div></div>
+<div class="val rv" style="--d:.14s"><span class="tk" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11"/><path d="M7 12.4l3.3 3.3L17.2 8.8"/></svg></span><div><h4>Responsible exploration</h4><p>Respect for places and communities.</p></div></div>
+<div class="val rv"><span class="tk" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11"/><path d="M7 12.4l3.3 3.3L17.2 8.8"/></svg></span><div><h4>Honest pricing</h4><p>Clear quotes with everything included, and no surprises later.</p></div></div>
+<div class="val rv" style="--d:.14s"><span class="tk" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11"/><path d="M7 12.4l3.3 3.3L17.2 8.8"/></svg></span><div><h4>Safety at every step</h4><p>Vetted drivers, stays and partners, checked before you arrive.</p></div></div>
+<div class="val rv"><span class="tk" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11"/><path d="M7 12.4l3.3 3.3L17.2 8.8"/></svg></span><div><h4>Your pace, your way</h4><p>Itineraries shaped around how you like to travel.</p></div></div>
+<div class="val rv" style="--d:.14s"><span class="tk" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11"/><path d="M7 12.4l3.3 3.3L17.2 8.8"/></svg></span><div><h4>Supporting local makers</h4><p>Your journey sustains artisans, hosts and family-run businesses.</p></div></div>
+</div>
+</div>
+</section>
+
+<section style="padding:0">
+<div class="wrap">
+<div class="partner rv">
+<div><div class="eyebrow">Work with us</div><h3 style="margin-top:6px">Guide, host, hotel or fellow travel agent?</h3><p>We'd love to hear from you. Great journeys are built together.</p></div>
+<a class="btn" href="mailto:partnership@lyamii.in">partnership@lyamii.in</a>
+</div>
+</div>
+</section>
+<section class="final-s">
+<div class="wrap"><div class="final">
+<h2 class="rv">Discover India differently</h2>
+<p class="rv" style="--d:.1s">Your journey, thoughtfully connected. Your experience, genuinely cared for.</p>
+<div class="row rv" style="--d:.2s">
+<a class="btn g" href="tours.html">Explore our journeys →</a>
+<a class="btn o" href="https://wa.me/917319234506">Talk to our team</a>
+</div>
+</div></div>
+</section>
 </main>
 
-<footer id="contact"><div class="wrap">
- <div class="fg">
-  <div><div class="logo"><img src="images/logo.png" alt="Lyamii" width="173" height="52"></div><p style="font-size:12px;max-width:230px">Your trusted travel partner for exploring the beauty, culture and adventures across Asia and beyond.</p><div class="socs fsoc"><a class="soc" href="https://www.instagram.com/lyamii.india" target="_blank" rel="noopener me" aria-label="Lyamii on Instagram" data-soc="instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg></a><a class="soc" href="https://www.facebook.com/share/1DMuNzoWrj/" target="_blank" rel="noopener me" aria-label="Lyamii on Facebook" data-soc="facebook"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8.5c0-.3.2-.5.5-.5z"/></svg></a><a class="soc" href="https://wa.me/917319234506" target="_blank" rel="noopener me" aria-label="Lyamii on WhatsApp" data-soc="whatsapp"><svg style="fill:currentColor;stroke:none" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a></div></div>
-  <div><h5>Explore</h5><ul><li><a href="plus.html">Lyamii Plus</a></li><li><a href="tours.html">Tours</a></li><li><a href="experiences.html">Experiences</a></li><li><a href="comics.html">Blogs &amp; Comics</a></li></ul></div>
-  <div><h5>Company</h5><ul><li><a href="about.html">About Us</a></li><li><a href="about.html">Our Team</a></li><li><a href="community.html">Community</a></li></ul></div>
-  <div><h5>Support</h5><ul><li><a href="faqs.html">FAQs</a></li><li><a href="travel-guide.html">Travel Guide</a></li><li><a href="terms.html">Terms &amp; Conditions</a></li><li><a href="privacy.html">Privacy Policy</a></li><li><a href="booking-policy.html">Booking Policy</a></li></ul></div>
-  <div><h5>Contact Us</h5><ul><li><a href="mailto:namaste@lyamii.in">✉ namaste@lyamii.in</a></li><li><a href="mailto:partnership@lyamii.in">✉ partnership@lyamii.in</a></li><li><a href="mailto:support@lyamii.in">✉ support@lyamii.in</a></li><li><a href="tel:+917319234506">☏ +91 73192 34506</a></li><li><a href="https://wa.me/917319234506" target="_blank" rel="noopener">✆ WhatsApp chat</a></li></ul></div>
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)},reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);if(e.target.querySelectorAll)e.target.querySelectorAll('[data-n]').forEach(count);if(e.target.hasAttribute&&e.target.hasAttribute('data-n'))count(e.target)}})},{threshold:.18,rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('.rv,#steps,.yr,[data-n],#lotus').forEach(function(el){io.observe(el)});
+  function count(el){
+    if(el.__d)return;el.__d=1;var to=+el.dataset.n,c=el.dataset.c,t0=null;
+    if(reduce){el.textContent=c?to.toLocaleString('en-IN'):to;return}
+    (function s(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1600),v=Math.round(to*(1-Math.pow(1-p,3)));el.textContent=c?v.toLocaleString('en-US'):v;if(p<1)requestAnimationFrame(s)})(performance.now());
+  }
+  /* Header, menu and forms are handled by the shared site scripts below. */
+  var hb=$('#heroBg'),tick=false;
+  function f(){tick=false;var y=scrollY;if(!reduce&&hb){hb.style.transform='translate3d(0,'+(y*.2)+'px,0)'}}
+  addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(f)}},{passive:true});f();
+})();
+</script>
+<div class="home-shell"><footer id="contact" class="ft"><div class="wrap">
+ <div class="ft-grid">
+  <div class="ft-brand"><a class="logo" href="/" aria-label="Lyamii home"><img src="images/logo.png" alt="Lyamii" width="173" height="52" loading="lazy"></a><p></p>
+   <div class="ft-ic"><a class="ft-i ft-wa" href="https://wa.me/917319234506" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" data-tip="WhatsApp"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg></a><a class="ft-i" href="mailto:namaste@lyamii.in" aria-label="Email namaste@lyamii.in" data-tip="namaste@lyamii.in"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></a><a class="ft-i" href="tel:+917319234506" aria-label="Call +91 73192 34506" data-tip="+91 73192 34506"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h3l2 5-2.5 1.5a11 11 0 0 0 7 7L16 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg></a><span class="ft-sep" aria-hidden="true"></span><a class="ft-i" href="https://www.instagram.com/lyamii.india" target="_blank" rel="noopener me" aria-label="Lyamii on Instagram" data-soc="instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg></a><a class="ft-i" href="https://www.facebook.com/share/1DMuNzoWrj/" target="_blank" rel="noopener me" aria-label="Lyamii on Facebook" data-soc="facebook"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8.5c0-.3.2-.5.5-.5z"/></svg></a></div>
+   <p class="ft-time"><span class="ft-dot" aria-hidden="true"></span><span data-ist="{t} in India · we reply around the clock">We reply around the clock</span></p>
+  </div>
+  <div><h5>Travel</h5><ul><li><a href="tours.html">Tours</a></li><li><a href="wildlife.html">Wildlife</a></li><li><a href="royal.html">Royal</a></li><li><a href="experiences.html">Experiences</a></li><li><a href="festivals.html">Festivals of India</a></li></ul></div>
+  <div><h5>Plan</h5><ul><li><a href="plan-my-trip.html">Plan My Trip</a></li><li><a href="before-you-go.html">Essentials</a></li><li><a href="travel-guide.html">Travel Guide</a></li><li><a href="faqs.html">FAQs</a></li></ul></div>
+  <div><h5>Company</h5><ul><li><a href="about.html">About Us</a></li><li><a href="team.html">Our Team</a></li><li><a href="reviews.html">Reviews</a></li><li><a href="community.html">Community</a></li></ul></div>
+  <div><h5>More</h5><ul><li><a href="comics.html">Blogs &amp; Comics</a></li><li><a href="shop.html">Shop</a></li><li><a href="mailto:support@lyamii.in">Booking support</a></li><li><a href="dmc.html">Partner with us</a></li></ul></div>
  </div>
- <div class="copy">© 2026 Lyamii. All rights reserved.</div>
+ <div class="ft-bot"><div class="copy">© 2026 Lyamii. All rights reserved.</div><div class="ft-legal"><a href="terms.html">Terms &amp; Conditions</a><a href="privacy.html">Privacy Policy</a><a href="booking-policy.html">Booking Policy</a></div></div>
 </div></footer>
-<a class="float" href="https://wa.me/917319234506" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">✆</a>
+<script>(function(){var e=document.querySelectorAll("[data-ist]");if(!e.length||!window.Intl)return;function t(){var s=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Kolkata",hour:"2-digit",minute:"2-digit"}).format(new Date());e.forEach(function(x){x.textContent=x.getAttribute("data-ist").replace("{t}",s)})}t();setInterval(t,30000)})();</script>
 <dialog id="enq"><div class="dh"><h3>Plan my journey</h3><button type="button" class="x" data-close aria-label="Close">✕</button></div>
 <p style="margin:0;font-size:13px;color:var(--muted)">Tell us a little and we’ll reply with a tailored itinerary.</p>
 <form id="ef"><label for="etopic">Tour or destination</label><input id="etopic" name="topic" placeholder="e.g. Kerala Backwaters">
-<label for="en">Your name</label><input id="en" name="name" required><label for="ec">Phone or email</label><input id="ec" name="contact" required>
-<label for="eno">Anything else?</label><textarea id="eno" name="note" rows="3" placeholder="Dates, group size, interests…"></textarea>
-<div class="dbtn"><button class="btn green" type="submit" value="wa">Send on WhatsApp</button><button class="btn alt" type="submit" value="mail">Send enquiry</button></div></form></dialog>
+<label for="en">Your name</label><input id="en" name="name" required><label for="ec">Email or WhatsApp number</label><input id="ec" name="contact" required autocomplete="email"><div style="display:grid;grid-template-columns:1fr 1fr;gap:0 12px"><div><label for="edt">When are you travelling?</label><input id="edt" name="dates" placeholder="e.g. March 2027"></div><div><label for="etr">Travellers</label><input id="etr" name="travellers" type="number" min="1" max="40" inputmode="numeric" placeholder="2"></div></div><label for="ecy">Your country</label><input id="ecy" name="country" autocomplete="country-name" placeholder="e.g. United Kingdom">
+<label for="eno">Anything else?</label><textarea id="eno" name="note" rows="3" placeholder="Interests, pace, special occasions…"></textarea>
+<div class="dbtn"><button class="btn green" type="submit" value="wa">Send on WhatsApp</button><button class="btn alt" type="submit" value="mail">Send enquiry</button></div></form><p class="rtime">Free and no obligation. We reply within 24 hours, usually the same day (India time, GMT+5:30).</p></dialog>
 <dialog id="vid"><div class="dh"><h3 id="vt">Coming soon</h3><button type="button" class="x" data-close aria-label="Close">✕</button></div><div id="vbox"><p style="font-size:14px;color:var(--muted)">Our brand video is coming soon.</p></div></dialog>
-
+<a class="float" href="https://wa.me/917319234506" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">✆</a>
+</div>
 <script>
 const WA="917319234506",MAIL="namaste@lyamii.in",TOUR="",$=s=>document.querySelector(s),enq=$("#enq"),vid=$("#vid");
 document.addEventListener("click",e=>{
@@ -328,9 +332,10 @@ document.querySelectorAll(".car").forEach(c=>{const t=c.querySelector(".track"),
  dt.forEach((d,k)=>d.addEventListener("click",()=>{const m=t.scrollWidth-t.clientWidth;t.scrollTo({left:m*k/(dt.length-1),behavior:"smooth"})}));
  t.addEventListener("scroll",sync,{passive:true});addEventListener("resize",()=>{chk();sync()});addEventListener("load",()=>{chk();sync()});chk();sync()});
 </script>
-<script src="site-config.js?v=20261215b"></script>
-<script src="js/motion.js?v=20261215m"></script>
-<script src="js/site.js?v=20261215m"></script>
-<script src="js/translate.js?v=20261215b"></script>
+<script>window.LYAMII_MOTION=true;</script>
+<script src="site-config.js?v=20261215t"></script><script src="js/site.js?v=20261223h"></script><script src="js/translate.js?v=20261215b"></script>
+<script src="js/circuit-footer.js?v=4" defer></script>
+<script src="js/guide.js?v=20261223x" defer></script>
+<script src="js/christmas.js?v=2" defer></script>
 </body>
 </html>

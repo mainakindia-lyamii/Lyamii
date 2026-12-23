@@ -32,15 +32,32 @@
     try { return decodeURIComponent(m[1].replace(/\+/g, " ")); } catch (e) { return ""; }
   }
   var nm = cookie("lyamii_name");
+  /* phones hide the header button, so the menu always carries a Sign in / My profile link */
+  var upDir = /\/festivals\//.test(location.pathname) ? "../" : ""; /* festival pages sit one folder down */
+  var nl = document.getElementById("nl");
+  if (nl && !nl.querySelector("a.mlogin")) {
+    var ml = document.createElement("a");
+    ml.className = "mlogin"; ml.href = upDir + "login.html"; ml.textContent = "Sign in";
+    nl.appendChild(ml);
+  }
+  var onProfile = /\/profile\.html$/.test(location.pathname);
   if (nm) {
-    document.querySelectorAll(".top nav>a.btn.green, a.mlogin").forEach(function (a) {
-      a.textContent = "Hi, " + nm; a.href = "login.html";
+    var initial = nm.charAt(0).toUpperCase();
+    document.querySelectorAll(".top nav>a.btn.green").forEach(function (a) {
+      a.classList.add("me"); a.href = upDir + "profile.html"; a.title = "Signed in as " + nm;
+      a.innerHTML = '<span class="me-av" aria-hidden="true"></span><span class="me-t">My profile</span>';
+      a.firstChild.textContent = initial;
+      if (onProfile) a.setAttribute("aria-current", "page");
+    });
+    document.querySelectorAll("a.mlogin").forEach(function (a) {
+      a.href = upDir + "profile.html"; a.textContent = "My profile (" + nm + ")";
+      if (onProfile) { a.setAttribute("aria-current", "page"); a.classList.add("here"); }
     });
   }
 
   /* Enquiry forms */
-  var TYPES = { ef: "enquiry", pf: "plan", nt: "notify", nf: "newsletter" };
-  var SUBJ = { ef: "Travel enquiry", pf: "Trip planning request", nt: "Notify me", nf: "Newsletter signup" };
+  var TYPES = { ef: "enquiry", pf: "plan", nt: "notify", nf: "newsletter", rf: "review" };
+  var SUBJ = { ef: "Travel enquiry", pf: "Trip planning request", nt: "Notify me", nf: "Newsletter signup", rf: "Guest review" };
 
   Object.keys(TYPES).forEach(function (id) {
     var f = document.getElementById(id);
@@ -80,7 +97,16 @@
       return "Hello Lyamii! Please keep me posted about " + document.title.split("|")[0].trim() + ".\nName: " + (o.name || "") + "\nContact: " + (o.contact || "");
     }
     if (id === "nf") { return "Please add me to the Lyamii newsletter: " + (o.contact || ""); }
-    return "Hello Lyamii! I\u2019d like to enquire" + (o.topic ? " about " + o.topic : "") + ".\nName: " + (o.name || "") + "\nContact: " + (o.contact || "") + "\n" + (o.note || "");
+    if (id === "rf") {
+      return ["Hello Lyamii! Here is my review.", "", "Name: " + (o.name || ""), "Country: " + (o.country || ""),
+        "Trip: " + (o.trip || ""), "Travelled: " + (o.travelled || ""), "Rating: " + (o.rating || "") + " / 5",
+        o.title ? "Headline: " + o.title : "", "", o.review || "", "", "Consent to publish: " + (o.consent || "No"),
+        "Contact: " + (o.contact || "")].filter(function (x, i, a) { return x !== "" || a[i - 1] !== ""; }).join("\n");
+    }
+    return ["Hello Lyamii! I\u2019d like to enquire" + (o.topic ? " about " + o.topic : "") + ".",
+      "Name: " + (o.name || ""), "Contact: " + (o.contact || ""),
+      o.dates ? "When: " + o.dates : "", o.travellers ? "Travellers: " + o.travellers : "",
+      o.country ? "Country: " + o.country : "", o.note || ""].filter(Boolean).join("\n");
   }
 
   function status(form, text, kind) {
@@ -101,12 +127,14 @@
     if (id === "nf") { var em = f.querySelector("input[type=email]"); o.contact = em ? em.value : ""; }
 
     if (mode === "wa") {
+      if (window.lyTrack) { window.lyTrack("whatsapp_click", { form: TYPES[id] }); }
       window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(message(id, o)), "_blank", "noopener");
       status(f, "Opening WhatsApp\u2026"); return;
     }
 
     var btn = e.submitter; if (btn) { btn.disabled = true; }
-    status(f, "Sending\u2026");
+    var anim = btn && btn.classList.contains("snd") ? sndStart(btn) : null, t0 = Date.now();
+    status(f, anim ? "" : "Sending\u2026");
     var hp = f.querySelector("input[name=website]");
     var payload = Object.assign({ type: TYPES[id], page: location.pathname }, o, { website: hp ? hp.value : "" });
 
@@ -114,31 +142,78 @@
       .then(function (r) { return r.json().then(function (j) { return { r: r, j: j }; }); })
       .then(function (x) {
         if (x.j && x.j.ok) {
-          status(f, "Thank you! We have your message and will reply soon.", "ok");
-          f.reset();
-          if (id === "ef") { setTimeout(function () { var d = f.closest("dialog"); if (d && d.open) { d.close(); } }, 2200); }
+          if (window.lyTrack) { window.lyTrack("generate_lead", { form: TYPES[id] }); }
+          var okMsg = id === "rf" ? "Thank you for your review! We\u2019ll publish it once we\u2019ve read it." : "Thank you! We have your message and will reply soon.";
+          if (anim) {
+            setTimeout(function () {
+              sndDone(btn);
+              setTimeout(function () { sndThanks(btn); status(f, okMsg, "ok"); f.reset(); }, 1300);
+              if (id === "ef") { setTimeout(function () { var d = f.closest("dialog"); if (d && d.open) { d.close(); } }, 3900); }
+              setTimeout(function () { sndReset(btn); }, id === "ef" ? 4300 : 6500);
+            }, Math.max(0, 900 - (Date.now() - t0)));
+          } else {
+            status(f, okMsg, "ok"); f.reset();
+            if (id === "ef") { setTimeout(function () { var d = f.closest("dialog"); if (d && d.open) { d.close(); } }, 2200); }
+          }
         } else if (x.r.status === 422 || x.r.status === 429) {
+          if (anim) { sndReset(btn); }
           status(f, (x.j && x.j.error) || "Please check your details and try again.", "err");
         } else { throw new Error("send failed"); }
       })
       .catch(function () {
+        if (anim) { sndReset(btn); }
         status(f, "We couldn\u2019t send that directly, so we\u2019re opening your email app instead.", "err");
         location.href = "mailto:" + MAIL + "?subject=" + encodeURIComponent(SUBJ[id]) + "&body=" + encodeURIComponent(message(id, o));
       })
-      .then(function () { if (btn) { btn.disabled = false; } });
+      .then(function () { if (btn && !anim) { btn.disabled = false; } });
   }, true);
+
+  /* Animated send button for the enquiry and trip-planning forms: shrinks to a circle, the plane flies off,
+     then a check and a burst of colour, and a short thank-you before it returns to normal. */
+  var SND_COLS = ["#2ec4b6", "#f4a523", "#ff4f8b"];
+  function sndSetup(b) {
+    if (b.classList.contains("snd")) { return; }
+    var label = b.textContent.trim(), burst = "";
+    for (var k = 0; k < 12; k++) { burst += '<i style="--a:' + (k * 30) + 'deg;--c:' + SND_COLS[k % 3] + '"></i>'; }
+    b.classList.add("snd"); b.dataset.label = label;
+    b.innerHTML = '<span class="snd-l">' + label + '</span>' +
+      '<svg class="snd-p" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 21 3l-6.5 18-3.2-7.3L3 11.5Z"/><path d="m11.3 13.7 3.4-3.4"/></svg>' +
+      '<svg class="snd-s" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg>' +
+      '<svg class="snd-k" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>' +
+      '<span class="snd-b" aria-hidden="true">' + burst + '</span>';
+  }
+  function sndStart(b) {
+    var w = b.offsetWidth, h = b.offsetHeight;
+    b.dataset.w = w; b.style.width = w + "px"; void b.offsetWidth;
+    b.classList.add("is-busy"); b.style.width = h + "px"; b.setAttribute("aria-label", "Sending");
+    return true;
+  }
+  function sndDone(b) { b.classList.remove("is-busy"); b.classList.add("is-done"); b.setAttribute("aria-label", "Sent"); }
+  function sndThanks(b) {
+    b.classList.remove("is-done"); b.classList.add("is-thanks");
+    b.querySelector(".snd-l").textContent = "Sent. Thank you!";
+    b.style.width = Math.max(+b.dataset.w || 0, 170) + "px";
+  }
+  function sndReset(b) {
+    b.classList.remove("is-busy", "is-done", "is-thanks"); b.removeAttribute("aria-label");
+    b.querySelector(".snd-l").textContent = b.dataset.label; b.style.width = ""; b.disabled = false;
+  }
+  document.querySelectorAll('#ef button[value="mail"], #pf button[value="mail"]').forEach(sndSetup);
 })();
 
 /* Tour cards: 4:3 photo slot. Put the photo in images/tours/<page-name>.jpg and it appears by itself. */
-(function(){var S="golden-triangle royal-rajasthan kerala himalayan-escape northeast-india varanasi kashmir goa andaman ladakh south-india-temples buddhist-india central-india-wildlife darjeeling-sikkim karnataka nepal bhutan sri-lanka japan thailand south-korea indonesia golden-triangle-ranthambore golden-triangle-varanasi mumbai-ajanta-ellora amritsar-dharamshala rishikesh-yoga-retreat kerala-ayurveda-wellness grand-south-india spiti-valley gujarat-kutch-gir madhya-pradesh-heritage odisha-temples-crafts kolkata-sundarbans hampi-goa hyderabad-telangana rajasthan-honeymoon".split(" "),X=["jpg","jpeg","png","webp","JPG"];
+(function(){var S="golden-triangle royal-rajasthan kerala himalayan-escape northeast-india varanasi kashmir goa andaman ladakh south-india-temples buddhist-india central-india-wildlife darjeeling-sikkim karnataka nepal bhutan sri-lanka japan thailand south-korea indonesia vietnam philippines kazakhstan uzbekistan mongolia laos uae malaysia-singapore golden-triangle-ranthambore golden-triangle-varanasi mumbai-ajanta-ellora amritsar-dharamshala rishikesh-yoga-retreat kerala-ayurveda-wellness grand-south-india spiti-valley gujarat-kutch-gir madhya-pradesh-heritage odisha-temples-crafts kolkata-sundarbans hampi-goa hyderabad-telangana rajasthan-honeymoon".split(" "),X=["jpg","jpeg","png","webp","JPG"];
 function fill(){document.querySelectorAll("a.tc,a.dest").forEach(function(a){
  if(a.querySelector(".cph"))return;
  var s=(a.getAttribute("href")||"").split(/[?#]/)[0].replace(/\.html$/,"");if(S.indexOf(s)<0)return;
- var b=document.createElement("span"),m=new Image(),i=0;b.className="cph";b.textContent="Photo";
- m.alt=(a.querySelector("h3,b")||a).textContent+" tour";m.loading="lazy";m.onload=function(){m.className="ok"};
- m.onerror=function(){if(++i<X.length)m.src="images/tours/"+s+"."+X[i];else m.remove()};
- m.src="images/tours/"+s+"."+X[0];b.appendChild(m);
- a.classList.remove("ph");a.removeAttribute("style");a.classList.add("has-cph");a.insertBefore(b,a.firstChild)})}
+ var b=document.createElement("span"),m=new Image(),i=-1;b.className="cph";b.textContent="Photo";
+ m.alt=(a.querySelector("h3,b")||a).textContent+" tour";m.loading="lazy";m.decoding="async";m.onload=function(){m.className="ok"};
+ /* Small, fast card photo first (images/tours/card/<page>.webp); the full-size photo is the fallback. */
+ m.onerror=function(){if(++i<X.length)m.src="images/tours/"+s+"."+X[i]+"?v=20261218";else m.remove()};
+ b.appendChild(m);
+ a.classList.remove("ph");a.removeAttribute("style");a.classList.add("has-cph");a.insertBefore(b,a.firstChild);
+ /* Set the address only once the photo is on the page, so the browser can wait until it is near the screen. */
+ m.src="images/tours/card/"+s+".webp?v=20261218"})}
 fill();new MutationObserver(fill).observe(document.body,{childList:true,subtree:true})})();
 
 /* Content below the screen eases in once as you reach it. Nothing already visible is touched. */
@@ -174,4 +249,103 @@ fill();new MutationObserver(fill).observe(document.body,{childList:true,subtree:
   }, 180); }, { passive: true });
   addEventListener("beforeprint", function () { list.forEach(done); });
   document.addEventListener("focusin", function (e) { var el = e.target.closest(".rv"); if (el) { done(el); } });
+})();
+
+/* Currency: show euro prices in the visitor's chosen currency (approximate).
+   Rates live in site-config.js. The choice is remembered on this device. */
+(function () {
+  var R = window.LYAMII_RATES; if (!R) { return; }
+  var SYM = { EUR: "€", USD: "US$", GBP: "£", AUD: "A$", CAD: "C$", INR: "₹" };
+  var KEY = "lyamii-cur", cur = "EUR";
+  try { cur = localStorage.getItem(KEY) || "EUR"; } catch (e) {}
+  if (!R[cur]) { cur = "EUR"; }
+  var RX = /€\s?(\d[\d,]*)/g;
+
+  function fmt(eur) {
+    if (cur === "EUR") { return "€" + eur.toLocaleString("en-GB"); }
+    var v = eur * R[cur], step = cur === "INR" ? 1000 : 10;
+    v = Math.round(v / step) * step;
+    return "≈ " + SYM[cur] + v.toLocaleString(cur === "INR" ? "en-IN" : "en-GB");
+  }
+  function walk(root) {
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n, todo = [];
+    while ((n = w.nextNode())) {
+      if (n.parentNode && (n.parentNode.closest(".cur-pick") || n.parentNode.tagName === "SCRIPT")) { continue; }
+      if (n.__eur === undefined && RX.test(n.nodeValue)) { n.__eur = n.nodeValue; }
+      RX.lastIndex = 0;
+      if (n.__eur !== undefined) { todo.push(n); }
+    }
+    todo.forEach(function (t) {
+      var out = t.__eur.replace(RX, function (_, d) { return fmt(parseInt(d.replace(/,/g, ""), 10)); });
+      if (t.nodeValue !== out) { t.nodeValue = out; }
+    });
+  }
+  function picker() {
+    var wrap = document.createElement("label"); wrap.className = "cur-pick";
+    var s = document.createElement("select"); s.setAttribute("aria-label", "Show prices in");
+    Object.keys(R).forEach(function (c) { var o = document.createElement("option"); o.value = c; o.textContent = c; if (c === cur) { o.selected = true; } s.appendChild(o); });
+    s.addEventListener("change", function () {
+      cur = s.value; try { localStorage.setItem(KEY, cur); } catch (e) {}
+      document.querySelectorAll(".cur-pick select").forEach(function (x) { x.value = cur; });
+      walk(document.body);
+    });
+    wrap.appendChild(document.createTextNode("Prices in ")); wrap.appendChild(s);
+    return wrap;
+  }
+  function note() {
+    var p = document.createElement("small"); p.className = "cur-note";
+    p.textContent = "Other currencies are approximate. We quote and confirm prices in euros.";
+    return p;
+  }
+  var book = document.querySelector(".book .pr");
+  if (book) { book.parentNode.insertBefore(picker(), book.nextSibling); }
+  var copy = document.querySelector("footer .copy");
+  if (copy) { var d = document.createElement("div"); d.className = "cur-foot"; d.appendChild(picker()); d.appendChild(note()); copy.parentNode.insertBefore(d, copy); }
+  walk(document.body);
+  var busy = false;
+  new MutationObserver(function () {
+    if (busy) { return; } busy = true;
+    requestAnimationFrame(function () { walk(document.body); busy = false; });
+  }).observe(document.body, { childList: true, subtree: true });
+})();
+
+/* Accessibility: a "skip to content" link for keyboard users. */
+(function () {
+  var m = document.querySelector("main"); if (!m) { return; }
+  if (!m.id) { m.id = "main"; }
+  if (!m.hasAttribute("tabindex")) { m.setAttribute("tabindex", "-1"); }
+  var a = document.createElement("a"); a.className = "skip"; a.href = "#" + m.id; a.textContent = "Skip to content";
+  document.body.insertBefore(a, document.body.firstChild);
+})();
+
+/* 3D tour cards: tilt toward the pointer (mouse only), glare and photo parallax follow it. Phones keep the plain card. */
+(function(){
+ if(!window.matchMedia||!matchMedia("(hover:hover) and (pointer:fine)").matches||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ var cur=null,raf=0,ev=null,SEL="a.tc.has-cph,a.dest.has-cph",P=["--rx","--ry","--gx","--gy","--px","--py"];
+ function paint(){raf=0;if(!cur||!ev)return;var r=cur.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width,y=(ev.clientY-r.top)/r.height,s=cur.style;
+  s.setProperty("--ry",((x-.5)*9).toFixed(2)+"deg");s.setProperty("--rx",((.5-y)*7).toFixed(2)+"deg");
+  s.setProperty("--gx",(x*100).toFixed(1)+"%");s.setProperty("--gy",(y*100).toFixed(1)+"%");
+  s.setProperty("--px",((x-.5)*2).toFixed(2));s.setProperty("--py",((y-.5)*2).toFixed(2))}
+ function release(a){if(!a)return;a.classList.remove("tilt");P.forEach(function(p){a.style.removeProperty(p)})}
+ document.addEventListener("pointermove",function(e){
+  if(e.pointerType!=="mouse")return;
+  var a=e.target.closest?e.target.closest(SEL):null;
+  if(a!==cur){release(cur);cur=a;if(a)a.classList.add("tilt")}
+  if(cur){ev=e;if(!raf)raf=requestAnimationFrame(paint)}
+ },{passive:true});
+ document.addEventListener("pointerleave",function(){release(cur);cur=null},true);
+ window.addEventListener("scroll",function(){release(cur);cur=null},{passive:true});
+})();
+
+
+/* Footer link to the Festivals of India guide. Added here, in the shared script, so no page has to be edited. */
+(function(){
+  function add(){
+    var foot=document.querySelector("footer");if(!foot||foot.querySelector('a[href$="festivals.html"]'))return;
+    var up=/\/festivals\//.test(location.pathname)?"../":"";
+    var hs=[].slice.call(foot.querySelectorAll("h5")),h=hs.filter(function(x){return /^(travel|explore)$/i.test(x.textContent.trim())})[0];
+    var ul=h&&h.nextElementSibling;if(!ul||ul.tagName!=="UL")return;
+    var li=document.createElement("li"),a=document.createElement("a");a.href=up+"festivals.html";a.textContent="Festivals";li.appendChild(a);ul.appendChild(li);
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",add);else add();
 })();
