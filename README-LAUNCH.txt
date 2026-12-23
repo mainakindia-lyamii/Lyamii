@@ -22,6 +22,7 @@ LYAMII WEBSITE: UPLOAD AND SETUP GUIDE
    - Enquiry forms email you through api/enquiry.php. If the server is unavailable the form
      opens the visitor's email app instead, so nothing is lost.
    - Newsletter sign-ups are also saved in private/subscribers.csv (download it from File Manager).
+   - Every enquiry is also saved in private/enquiries.csv. Check it weekly against your inbox.
 
 4. SIGN-IN (login.html)
    - Email and password accounts work as soon as the files are uploaded.

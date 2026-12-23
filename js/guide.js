@@ -1334,8 +1334,11 @@
   }
   if (store.get(LS, "lg-away")) { root.classList.add("away"); }
   var tourStep = store.get(SS, "lg-tour");
-  setTimeout(function () {
+  setTimeout(function hello() {
     if (root.classList.contains("away")) { return; }
+    /* Homepage: wait until the main buttons have scrolled away, so the greeting never covers them. */
+    var cta = tourStep === null && document.querySelector(".jh-cta");
+    if (cta && cta.getBoundingClientRect().bottom > 0) { setTimeout(hello, 1000); return; }
     if (tourStep !== null && STOPS[+tourStep] && STOPS[+tourStep][0] === here) { tourArrive(+tourStep); return; }
     if (tourStep !== null) { store.del(SS, "lg-tour"); }
     var met = store.get(LS, "lg-met");

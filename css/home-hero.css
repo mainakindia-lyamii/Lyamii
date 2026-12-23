@@ -99,3 +99,9 @@
  .jh-stub small{display:none}
 }
 @media(prefers-reduced-motion:reduce){.jh-m3,.jh-lift.up{animation:none}.jh-m3,.jh-tag{transition:none}}
+
+/* Main actions under the headline, visible on the first screen of a phone. */
+.jh .jh-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.jh .jh-cta .btn{min-height:48px;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.jh .jh-cta .line{color:#fff;border-color:rgba(255,255,255,.55);background:transparent}
+@media(max-width:600px){.jh .jh-cta{margin-top:20px}.jh .jh-cta .btn{flex:1 1 150px;padding:12px 8px;font-size:15px;white-space:nowrap}}

@@ -74,6 +74,24 @@ if ($type === 'newsletter') {
     }
 }
 
+// Keep a copy of every other message too: a server can accept an email that later lands in spam or is lost.
+// If the email itself fails, the visitor is still sent to their own email app, as before.
+// Download private/enquiries.csv from the Hostinger File Manager. The web cannot open it.
+if ($type !== 'newsletter') {
+    $fh = @fopen(__DIR__ . '/../private/enquiries.csv', 'a');
+    if ($fh) {
+        $row = array(date('c'), $labels[$type], $name, $contact, implode(' | ', $lines));
+        foreach ($row as $i => $cell) {
+            if (preg_match('/^[=+\-@\t\r]/', $cell)) { $row[$i] = "'" . $cell; }
+        }
+        if (flock($fh, LOCK_EX)) {
+            fputcsv($fh, $row);
+            flock($fh, LOCK_UN);
+        }
+        fclose($fh);
+    }
+}
+
 $from = (string)cfg('mail_from', 'namaste@lyamii.in');
 $to   = (string)cfg('mail_to', 'namaste@lyamii.in');
 
