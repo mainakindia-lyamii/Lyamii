@@ -191,7 +191,7 @@
 
   /* Answers to common questions: [pattern, answer, optional links [[label, href]]] */
   var FAQ = [
-    [/\b(includ|included|cover)/, "Our prices are guide prices per person, based on two people sharing a double room. They include accommodation and the planned land arrangements. Flights, personal expenses and optional activities are extra.", [["Booking policy", "booking-policy.html"]]],
+    [/\b(includ|included|cover)/, "Our prices are guide prices per person, based on two people sharing a double room. They include accommodation, the planned land arrangements, and the train tickets, ferries and permits listed for your tour. Flights, personal expenses and optional activities are extra.", [["Booking policy", "booking-policy.html"]]],
     [/\b(price on request|on request)\b/, "Safaris and some trips depend on season, permits and group size, so we price them for your exact dates. Send an enquiry and we'll reply with a clear price.", [["Plan my trip", "plan-my-trip.html"]]],
     [/\bflight|airfare|plane ticket/, "International and domestic flights aren't included in our starting prices, but we're happy to help you plan them."],
     [/\be-?arrival|arrival card/, "Since October 2025, all foreign visitors fill in a free e-Arrival card online within 72 hours before landing in India.", [["Essentials", "before-you-go.html"]]],
