@@ -438,7 +438,7 @@
 
   /* ---------- falling snow ---------- */
   var cv = deco(document.body, "canvas", "xm-snow"), cx = cv.getContext("2d");
-  var W, H, flakes = [], sparks = [], raf = 0, last = 0, dpr = Math.min(1.5, DPR), wind = 0, lastY = scrollY, rows = [], sampled = 0;
+  var W, H, flakes = [], sparks = [], raf = 0, last = 0, dpr = Math.min(innerWidth < 760 ? 1 : 1.5, DPR), wind = 0, lastY = scrollY, rows = [], sampled = 0;
   function sprite(rgb, soft) {
     var c = document.createElement("canvas"), q = c.getContext("2d"), g; c.width = c.height = 64;
     g = q.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, "rgba(" + rgb + ",1)"); g.addColorStop(soft ? .2 : .5, "rgba(" + rgb + "," + (soft ? .7 : .95) + ")"); g.addColorStop(1, "rgba(" + rgb + ",0)");
@@ -456,7 +456,7 @@
     return de.dataset.theme !== "dark";
   }
   function sample(t) {
-    if (t - sampled < 220) { return; } sampled = t;
+    if (t - sampled < 450) { return; } sampled = t;
     for (var i = 0; i < 10; i++) { rows[i] = isLight(document.elementFromPoint(W * .03, H * (i + .5) / 10)); }
   }
   function size() {
@@ -471,6 +471,7 @@
   function draw(t) {
     raf = 0;
     if (!moving() || document.hidden) { cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, cv.width, cv.height); sparks = []; return; }
+    if (t - last < 30) { raf = requestAnimationFrame(draw); return; }   /* about 30 frames a second is plenty for snow and keeps scrolling smooth */
     var d = Math.min(.05, (t - last) / 1000 || 0); last = t; sample(t);
     var dy = scrollY - lastY; lastY = scrollY;
     wind = Math.sin(t / 5300) * 16 + Math.sin(t / 1900) * 7;

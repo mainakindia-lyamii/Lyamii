@@ -479,11 +479,17 @@
   });
 
   /* ---------- loop ---------- */
+  var swayGap = 40, cost = 0, lastScroll = -1e4;
+  addEventListener("scroll", function () { lastScroll = performance.now(); }, { passive: true });
   function frame(now) {
     if (visible) {
       if (anim) { anim(now); dirty = true; }
-      if (swayOn && now - lastSway > 40) { cam.yaw = Math.sin(now / 3200) * 9; cam.pitch = DEF.pitch + Math.sin(now / 4300) * 3; lastSway = now; dirty = true; }
-      if (dirty) { dirty = false; render(); }
+      if (swayOn && now - lastSway > swayGap && now - lastScroll > 220) { cam.yaw = Math.sin(now / 3200) * 9; cam.pitch = DEF.pitch + Math.sin(now / 4300) * 3; lastSway = now; dirty = true; }
+      if (dirty) {
+        dirty = false; var t0 = performance.now(); render(); cost = cost * 0.7 + (performance.now() - t0) * 0.3;
+        /* the idle sway may use about a sixth of the time; on slow devices the map simply holds still */
+        swayGap = Math.max(40, cost * 6); if (cost > 45) { swayOn = false; }
+      }
     }
     requestAnimationFrame(frame);
   }

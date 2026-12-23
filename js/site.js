@@ -1,5 +1,12 @@
 /* Lyamii site scripts: social links, sign-in name, and enquiry forms. */
 (function () {
+  /* While the page is scrolling, small decorative animations hold still so scrolling stays smooth. */
+  var scrT = 0, root = document.documentElement;
+  addEventListener("scroll", function () {
+    if (!scrT) { root.classList.add("scrolling"); } else { clearTimeout(scrT); }
+    scrT = setTimeout(function () { scrT = 0; root.classList.remove("scrolling"); }, 160);
+  }, { passive: true });
+
   var WA = "917319234506", MAIL = "namaste@lyamii.in", API = "api/";
 
   /* Social links come from site-config.js. Icons with no link are hidden. */

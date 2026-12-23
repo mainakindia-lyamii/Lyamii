@@ -754,3 +754,14 @@ dialog.fd::backdrop{background:rgba(10,6,20,.72);backdrop-filter:blur(4px)}
 .pn a:hover{border-color:var(--green)}
 @media(max-width:980px){.fp-hin{grid-template-columns:1fr;gap:26px;padding-top:100px}.fp-art{transform:none;order:-1}.fp-grid{grid-template-columns:1fr;gap:20px}.fp-side{position:static}.toc{display:none}.rels{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.fp-hin{padding-bottom:36px}.fp-art{border-radius:20px}.rels{grid-template-columns:1fr 1fr;gap:10px}.rc-t small{display:none}.pn{grid-template-columns:1fr 1fr}.pn a.all{grid-column:1/-1;order:3}.fp-s p{font-size:16px}}
+
+/* tours linked from this page */
+.fp-tours{border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:20px 22px;margin:26px 0}
+.fp-tours h3{margin:0;font-family:"Playfair Display",Georgia,serif;font-size:22px}
+.fp-tours p{margin:4px 0 0;font-size:15px;color:var(--muted)}
+.fp-tours p a{color:var(--green)}
+.fp-tours ul{list-style:none;margin:8px 0 0;padding:0}
+.fp-tours li{margin:0}.fp-tours li+li{border-top:1px solid var(--line)}
+.fp-tours li a{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;padding:12px 0;text-decoration:none;color:var(--ink)}
+.fp-tours li a:hover b{color:var(--green);text-decoration:underline}
+.fp-tours li small{color:var(--muted);font-size:13.5px}

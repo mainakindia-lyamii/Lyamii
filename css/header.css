@@ -244,3 +244,5 @@ a.has-cph:focus-visible{outline:3px solid var(--green,#3a7d22);outline-offset:3p
 .rv-prog span{display:block;height:100%;width:30%;border-radius:3px;background:linear-gradient(90deg,var(--green,#3a7d22),#9bd45a);transition:width .3s,transform .12s linear}
 @media(max-width:700px){.rv-nav{display:none}.rv-slide{padding-inline:2px}}
 @media(prefers-reduced-motion:reduce){.rv-slide{scroll-behavior:auto}.rv-slide .rv-card{animation:none}}
+
+html.scrolling #lg *,html.scrolling .xm-gar *,html.scrolling .xm-star,html.scrolling .phero svg *{animation-play-state:paused!important}

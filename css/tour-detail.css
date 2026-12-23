@@ -141,3 +141,23 @@ main.td>aside.book .btn.green:hover{transform:translateY(-2px)}
 }
 main.td>aside.book{top:calc(var(--td-top,64px) + 72px)}
 @media(max-width:900px){main.td>aside.book{top:auto}}
+
+/* ---- key attractions ---- */
+.attr{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.attr article{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.attr h3{margin:0;font-size:18px;line-height:1.25;letter-spacing:-.3px}
+.attr small{display:block;margin:4px 0 10px;font-size:13px;font-weight:600;color:var(--green)}
+.attr p{margin:0;font-size:15px;line-height:1.65;color:var(--muted)}
+.attr article:last-child:nth-child(odd){grid-column:1/-1}
+
+/* ---- guides and festivals that go with a tour ---- */
+.alsol{display:grid;grid-template-columns:1fr 1fr;gap:20px 34px;border-top:1px solid var(--line);padding-top:28px}
+.alsol h3{margin:0 0 6px;font-size:18px}
+.alsol ul{list-style:none;margin:0;padding:0}
+.alsol li+li{border-top:1px solid var(--line)}
+.alsol li a{display:block;padding:11px 0;text-decoration:none;color:var(--ink)}
+.alsol li b{font-size:15px;font-weight:600;line-height:1.35}
+.alsol li small{display:block;color:var(--muted);font-size:13px}
+.alsol li a:hover b,.alsol p a{color:var(--green);text-decoration:underline}
+.alsol p{grid-column:1/-1;margin:0;font-size:15px;color:var(--muted)}
+@media(max-width:700px){.attr,.alsol{grid-template-columns:1fr}.attr article{padding:18px}}

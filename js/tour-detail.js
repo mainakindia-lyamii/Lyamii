@@ -25,7 +25,7 @@
       if (k.classList && k.classList.contains("more")) { tail.push(k); return; }
       if (k.tagName === "H2") { cur = { h: k, els: [] }; groups.push(cur); } else if (cur) { cur.els.push(k); }
     });
-    var KEY = [[/overview/i, "overview", "Overview"], [/highlight/i, "highlights", "Highlights"], [/itinerar/i, "itinerary", "Itinerary"], [/included/i, "included", "Included"], [/good to know|know/i, "know", "Good to know"]];
+    var KEY = [[/overview/i, "overview", "Overview"], [/highlight/i, "highlights", "Highlights"], [/attraction/i, "attractions", "Attractions"], [/itinerar/i, "itinerary", "Itinerary"], [/included/i, "included", "Included"], [/good to know|know/i, "know", "Good to know"]];
     var secs = [];
     groups.forEach(function (g, i) {
       var t = g.h.textContent, k = KEY.filter(function (x) { return x[0].test(t); })[0] || [0, "s" + i, t.length > 24 ? t.slice(0, 22).replace(/\s+\S*$/, "") + "…" : t];
