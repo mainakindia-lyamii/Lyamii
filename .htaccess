@@ -10,6 +10,13 @@ Require all denied
 </IfModule>
 </Files>
 
+# Show the homepage as / rather than /index.html
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{THE_REQUEST} \s/+((?:[^?\s]*/)?)index\.html[?\s]
+RewriteRule (^|/)index\.html$ /%1 [R=301,L]
+</IfModule>
+
 # Turn on after SSL is active for your domain (Hostinger hPanel > SSL), then remove the leading # on the next 3 lines:
 # RewriteEngine On
 # RewriteCond %{HTTPS} off
