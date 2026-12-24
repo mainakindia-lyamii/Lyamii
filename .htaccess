@@ -19,6 +19,9 @@ RewriteCond %{HTTP:X-Forwarded-Proto} !https
 RewriteCond %{HTTPS} off
 RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [L,R=301]
 
+# The old hosting check page is gone, even if its file is still on the server
+RewriteRule ^api/health(\.php)?$ - [R=404,L]
+
 # Show the homepage as / rather than /index.html
 RewriteCond %{THE_REQUEST} \s/+((?:[^?\s]*/)?)index\.html[?\s]
 RewriteRule (^|/)index\.html$ https://%{HTTP_HOST}/%1 [R=301,L]

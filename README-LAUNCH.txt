@@ -2,6 +2,8 @@ LYAMII WEBSITE: UPLOAD AND SETUP GUIDE
 ======================================
 
 1. UPLOAD
+   - Updating an existing site? KEEP the "private" folder that is already on the server. It holds
+     your enquiries, accounts and settings. Replace everything else.
    - Unzip this folder on your computer (turn on "show hidden files" so you can see .htaccess).
    - In Hostinger hPanel open Websites > Manage > File Manager > public_html.
    - Delete the default placeholder file, then upload EVERYTHING in this folder,
@@ -11,15 +13,13 @@ LYAMII WEBSITE: UPLOAD AND SETUP GUIDE
 
 2. TURN ON HTTPS
    - hPanel > Security > SSL: activate the free SSL for your domain.
-   - Then open .htaccess in File Manager and remove the "#" at the start of the three
-     lines under "Turn on after SSL is active".
+   - Nothing else to do: .htaccess already sends every visitor to https://lyamii.in.
 
 3. SET UP ENQUIRY EMAILS (so every enquiry reaches you)
    - hPanel > Emails: create the mailbox no-reply@lyamii.in (and make sure namaste@lyamii.in exists).
    - Open private/config.php and check mail_to (where enquiries arrive) and mail_from.
-   - Test: open https://lyamii.in/api/health.php in your browser. Every line should say true.
-     Add ?send=1 to the address to email yourself a test message, and check your inbox and spam.
-   - When the test works, DELETE api/health.php.
+   - Test: send yourself an enquiry from the website. You should get two emails: the enquiry
+     (at mail_to) and the confirmation (at the address you typed). Check the spam folder too.
    - Enquiry forms email you through api/enquiry.php. If the server is unavailable the form
      opens the visitor's email app instead, so nothing is lost.
    - Newsletter sign-ups are also saved in private/subscribers.csv (download it from File Manager).
