@@ -369,7 +369,7 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInter
 function scan(){document.querySelectorAll(".c>i:not(.lz-on)").forEach(function(i){io.observe(i);});}
 new MutationObserver(scan).observe(d,{childList:true,subtree:true});document.addEventListener("DOMContentLoaded",scan);})();</script>
 <style>.ways{padding:30px 0}.ways .sh{margin-bottom:16px}.ways-g{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.ways-g a{padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);text-decoration:none;transition:border-color .2s,transform .2s}.ways-g a:hover{border-color:var(--green);transform:translateY(-2px)}.ways-g b{display:block;font-size:15.5px}.ways-g small{color:var(--muted);font-size:13px}@media(max-width:900px){.ways-g{grid-template-columns:1fr 1fr}}@media(max-width:420px){.ways-g a{padding:13px 14px}}</style>
-<style>.jh h1{margin-bottom:16px}.jh-what{margin:0 0 26px;font-size:18px;line-height:1.5;max-width:34ch;color:rgba(255,255,255,.88)}@media(max-width:700px){.jh-what{font-size:16px;margin-bottom:20px}}</style>
+<style>.jh h1{margin-bottom:16px}@media(min-width:1200px){.jh h1{font-size:68px}}.jh-what{margin:0 0 26px;font-size:18px;line-height:1.5;max-width:34ch;color:rgba(255,255,255,.88)}@media(max-width:700px){.jh-what{font-size:16px;margin-bottom:20px}}</style>
 </head>
 <body>
 <div class="top"><div class="wrap">
