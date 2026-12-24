@@ -1,7 +1,9 @@
 /* Lyamii Christmas layer. Everything here is switched on by the "xmas" class that js/christmas.js adds,
    so outside the season these rules do nothing. */
 .xm-defs{position:absolute;width:0;height:0;overflow:hidden}
-.xm-snow{position:fixed;inset:0;width:100%;height:100%;z-index:15;pointer-events:none}
+.xm-sky{position:absolute;left:0;top:0;width:100%;height:0;overflow:hidden;z-index:15;pointer-events:none;contain:layout paint}
+.xm-snow{position:absolute;left:0;top:0;pointer-events:none}
+.xm-scene>.xm-snow{z-index:5}
 
 /* ---- pine garlands and their bulbs ---- */
 .xm-gar,.xm-gar2{position:absolute;left:0;right:0;pointer-events:none;overflow:hidden}
@@ -10,9 +12,6 @@
 .xm-gar canvas:first-child,.xm-gar2 canvas:first-child{filter:drop-shadow(0 5px 6px rgba(0,0,0,.35))}
 .xm-gar canvas,.xm-gar2 canvas{position:absolute;left:0;top:0}
 .xm-gar2.on-sc{top:-12px;z-index:5}
-html.xmas #comics{position:relative}
-.xm-gar2.on-hc{top:20px;left:10px;right:10px;z-index:2}
-html.xmas #comics .hc{padding-top:62px}
 .xm-tw{will-change:opacity;animation:xmTw 3.6s ease-in-out infinite}
 .xm-tw.t1{animation-delay:-1.2s}.xm-tw.t2{animation-delay:-2.4s}
 @keyframes xmTw{0%,100%{opacity:1}50%{opacity:.3}}
@@ -37,20 +36,26 @@ html.xmas #lg .lm-crest{display:none}
 
 /* ---- settled snow ---- */
 .xm-cap{position:absolute;pointer-events:none;line-height:0;filter:drop-shadow(0 2px 2px rgba(20,40,80,.28))}
-.xm-cap.in{left:0;top:-1px;z-index:1}
 .xm-cap.on{left:11px;top:-20px;z-index:2}
-html.xmas a.has-cph>.tag{top:22px}
+
 
 /* ---- the sleigh ---- */
-.xm-fly{position:fixed;left:0;top:0;z-index:16;pointer-events:none;width:430px;will-change:transform}
+.xm-fly{position:absolute;left:0;top:0;z-index:16;pointer-events:none;width:430px;will-change:transform}
 .xm-fly svg{display:block;width:100%;height:auto;overflow:visible}
 .xm-deer{transform-box:fill-box;transform-origin:50% 60%;animation:xmTrot .5s ease-in-out infinite alternate}
 @keyframes xmTrot{from{transform:translateY(-2.5px) rotate(-3deg)}to{transform:translateY(2.5px) rotate(3deg)}}
 
-/* ---- the toy train scene above the footer ---- */
+/* ---- a gift on its parachute ---- */
+.xm-drop{position:absolute;left:0;top:0;width:58px;height:92px;transform-origin:50% 20%;will-change:transform}
+.xm-para{position:absolute;left:0;top:0;width:58px;height:58px;transform-origin:50% 95%;overflow:visible;filter:drop-shadow(0 4px 6px rgba(4,8,24,.35))}
+.xm-box{position:absolute;left:12px;bottom:0;width:34px;height:38px}
+.xm-box svg{display:block;width:100%;height:100%;overflow:visible}
+.xm-box .in{opacity:.55}
+
+/* ---- Shimla at Christmas, above the footer ---- */
 .xm-scene{position:relative;z-index:1;isolation:isolate;color:#fff;background:#101f47;font-family:"Plus Jakarta Sans",system-ui,sans-serif;clear:both}
 html.xmas .xm-scene{padding:0;margin:0}
-.xm-stage{position:relative;height:680px;overflow:hidden}
+.xm-stage{position:relative;height:790px;overflow:hidden}
 .xm-art,.xm-art canvas{position:absolute;left:0;top:0}
 .xm-msg{position:absolute;left:0;right:0;top:88px;text-align:center;padding:0 20px;transition:opacity .3s}
 .xm-msg p{margin:0}
@@ -60,24 +65,27 @@ html.xmas .xm-scene{padding:0;margin:0}
 .xm-tstar svg{display:block;width:100%;height:auto;overflow:visible}
 .xm-tstar svg>path:last-child{display:none}
 
-.xm-train{position:absolute;left:50%;width:700px;margin-left:-330px;bottom:150px}
-.xm-train.away{visibility:hidden}
-.xm-train>svg{display:block;position:relative;width:100%;height:auto;overflow:visible;pointer-events:none}
-.xm-wh{transform-box:fill-box;transform-origin:center}
-.xm-train.run .xm-rod{visibility:hidden}
-.xm-arm{transform-box:view-box;transform-origin:520px 106px;animation:xmWave .9s ease-in-out infinite alternate}
-.xm-arm{transform-box:fill-box;transform-origin:0% 100%}
-@keyframes xmWave{from{transform:rotate(-10deg)}to{transform:rotate(14deg)}}
-.xm-steam{position:absolute;left:93%;top:16%;width:0;height:0}
-.xm-steam i{will-change:transform,opacity;position:absolute;left:-13px;top:-13px;width:26px;height:26px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.85),rgba(226,232,248,.42) 45%,rgba(210,220,244,0));opacity:0;animation:xmPuff 4.2s linear infinite}
-.xm-steam i:nth-child(2){animation-delay:-.7s}.xm-steam i:nth-child(3){animation-delay:-1.4s}.xm-steam i:nth-child(4){animation-delay:-2.1s}.xm-steam i:nth-child(5){animation-delay:-2.8s}.xm-steam i:nth-child(6){animation-delay:-3.5s}
-@keyframes xmPuff{0%{opacity:0;transform:translate(0,0) scale(.5)}10%{opacity:.85}100%{opacity:0;transform:translate(-120px,-104px) scale(5)}}
+.xm-folk{position:absolute;inset:0;pointer-events:none}
+.xm-f{position:absolute}.xm-f[hidden]{display:none}
+.xm-f>svg{display:block;width:100%;height:100%;overflow:visible}
+.xm-p{transform-box:fill-box;transform-origin:50% 100%}
+.choir .xm-p{animation:xmSing 2.6s ease-in-out infinite alternate}
+.snowman .xm-p,.family .xm-p,.chai .xm-p{animation:xmBob 3.4s ease-in-out infinite alternate}
+.xm-mo{transform-box:fill-box;transform-origin:50% 50%;animation:xmMouth .62s ease-in-out infinite alternate}
+.xm-tail{transform-box:fill-box;transform-origin:100% 100%;animation:xmTail .34s ease-in-out infinite alternate}
+@keyframes xmSing{from{transform:rotate(-2.2deg)}to{transform:rotate(2.2deg)}}
+@keyframes xmBob{from{transform:none}to{transform:translateY(-.8px) rotate(1deg)}}
+@keyframes xmMouth{from{transform:scale(1,.45)}to{transform:scale(1.05,1.15)}}
+@keyframes xmTail{from{transform:rotate(-13deg)}to{transform:rotate(14deg)}}
+.xm-steam{position:absolute;left:31%;top:44%;width:0;height:0}
+.xm-steam i{will-change:transform,opacity;position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.85),rgba(226,232,248,.42) 45%,rgba(210,220,244,0));opacity:0;animation:xmPuff 4.2s linear infinite}
+.xm-steam i:nth-child(2){animation-delay:-1s}.xm-steam i:nth-child(3){animation-delay:-2.1s}.xm-steam i:nth-child(4){animation-delay:-3.1s}
+@keyframes xmPuff{0%{opacity:0;transform:translate(0,0) scale(.5)}10%{opacity:.85}100%{opacity:0;transform:translate(16px,-62px) scale(3.4)}}
 
-.xm-gifts{position:absolute;inset:0}
-.xm-gift{all:unset;box-sizing:border-box;cursor:pointer;display:block;position:absolute;bottom:36.5%;width:13.4%;aspect-ratio:100/112;-webkit-tap-highlight-color:transparent;transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
-.xm-gift:nth-child(1){left:4.3%}.xm-gift:nth-child(2){left:25.7%}.xm-gift:nth-child(3){left:47.1%}
-/* a finger-sized target that also covers the wagon the gift sits in */
-.xm-gift::after{content:"";position:absolute;left:-18%;right:-18%;top:0;bottom:-52%}
+.xm-gifts{position:absolute;inset:0;pointer-events:none}
+.xm-gift{all:unset;box-sizing:border-box;cursor:pointer;display:block;position:absolute;pointer-events:auto;aspect-ratio:100/112;filter:drop-shadow(0 5px 5px rgba(30,48,96,.4));-webkit-tap-highlight-color:transparent;transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
+/* a finger-sized target */
+.xm-gift::after{content:"";position:absolute;inset:-6px}
 .xm-gift svg{display:block;width:100%;height:100%;overflow:visible}
 .xm-gift:hover{transform:translateY(-7%) rotate(-2deg)}
 .xm-gift:focus-visible{outline:3px solid #ffd877;outline-offset:4px;border-radius:8px}
@@ -88,7 +96,7 @@ html.xmas .xm-scene{padding:0;margin:0}
 
 /* the postcard inside a gift */
 .xm-open .xm-msg{opacity:0;visibility:hidden}
-.xm-card{position:absolute;z-index:6;left:50%;top:70px;width:min(620px,calc(100% - 32px));translate:-50% 0;display:grid;grid-template-columns:47% 1fr;background:#fdf8ec;color:#2a2320;padding:12px;border-radius:4px;box-shadow:0 30px 60px -14px rgba(2,6,22,.75),0 2px 0 #e4d8bd;transform:rotate(-1.2deg);animation:xmCard .6s cubic-bezier(.2,1.2,.4,1)}
+.xm-card{position:absolute;z-index:6;left:50%;top:310px;width:min(620px,calc(100% - 32px));translate:-50% 0;display:grid;grid-template-columns:47% 1fr;background:#fdf8ec;color:#2a2320;padding:12px;border-radius:4px;box-shadow:0 30px 60px -14px rgba(2,6,22,.75),0 2px 0 #e4d8bd;transform:rotate(-1.2deg);animation:xmCard .6s cubic-bezier(.2,1.2,.4,1)}
 .xm-card[hidden]{display:none}
 @keyframes xmCard{from{opacity:0;transform:translateY(150px) scale(.35) rotate(9deg)}}
 .xm-card img{display:block;width:100%;height:100%;min-height:210px;object-fit:cover;border-radius:2px}
@@ -104,15 +112,14 @@ html.xmas .xm-scene{padding:0;margin:0}
 .xm-edge{position:absolute;left:0;top:calc(100% - 1px);line-height:0;pointer-events:none}
 .xm-idle *{animation-play-state:paused!important}
 
-@media(max-width:1100px){.xm-train{width:min(700px,76vw);margin-left:calc(min(700px,76vw) * -.47)}}
+@media(max-width:1100px){.xm-off{bottom:8px}}
 @media(max-width:760px){
  .xm-fly{width:250px}
- .xm-stage{height:690px}
+ .xm-stage{height:760px}
+ .xm-drop{scale:.82}
  .xm-msg{top:80px}
  .xm-msg .xm-s{font-size:15px}
- .xm-train{width:min(376px,98vw);margin-left:calc(min(376px,98vw) / -2)}
- .xm-steam i{width:15px;height:15px;left:-7px;top:-7px}
- .xm-card{top:62px;grid-template-columns:1fr;max-width:350px}
+ .xm-card{top:128px;grid-template-columns:1fr;max-width:350px}
  .xm-card img{min-height:0;height:150px}
  .xm-card>div{padding:14px 8px 6px}
  .xm-card h3{font-size:26px;margin-right:0}
@@ -124,4 +131,4 @@ html.xmas .xm-scene{padding:0;margin:0}
 /* paused by the visitor, or by their device's reduced-motion setting: decorations stay, movement stops */
 html.xm-still .xm-gar *,html.xm-still .xm-gar2 *,html.xm-still .xm-star,html.xm-still .xm-scene *{animation:none!important}
 @media(prefers-reduced-motion:reduce){.xm-gar *,.xm-gar2 *,.xm-star,.xm-scene *{animation:none!important;transition:none!important}}
-@media print{.xm-snow,.xm-gar,.xm-gar2,.xm-star,.xm-fly,.xm-scene,.xm-hat,.xm-cap{display:none!important}}
+@media print{.xm-sky,.xm-snow,.xm-gar,.xm-gar2,.xm-star,.xm-scene,.xm-hat,.xm-cap{display:none!important}}
