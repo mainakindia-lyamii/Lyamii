@@ -314,7 +314,7 @@ body,.top,.lmenu,.book,.blk,.pk,.ct{transition:background-color .25s,color .25s,
 <meta property="og:url" content="https://lyamii.in/">
 <meta property="og:image" content="https://lyamii.in/images/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="css/header.css?v=20261224c">
+<link rel="stylesheet" href="css/header.css?v=20261225b">
 <link rel="stylesheet" href="css/motion.css?v=20261215m">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TravelAgency", "@id": "https://lyamii.in/#organization", "name": "Lyamii", "url": "https://lyamii.in/", "logo": "https://lyamii.in/images/logo.png", "image": "https://lyamii.in/images/og-image.jpg", "description": "Private, tailor-made India tours for international travellers, with local guides and 24/7 support.", "telephone": "+91-73192-34506", "email": "namaste@lyamii.in", "areaServed": ["India", "Nepal", "Bhutan", "Sri Lanka"], "sameAs": ["https://www.instagram.com/lyamii.india", "https://www.facebook.com/share/1DMuNzoWrj/"], "contactPoint": {"@type": "ContactPoint", "telephone": "+91-73192-34506", "contactType": "customer service", "availableLanguage": ["English"], "hoursAvailable": "Mo-Su 00:00-23:59"}}, {"@type": "WebSite", "@id": "https://lyamii.in/#website", "url": "https://lyamii.in/", "name": "Lyamii", "publisher": {"@id": "https://lyamii.in/#organization"}, "inLanguage": "en"}]}</script>
 <script src="analytics.js" defer></script>
@@ -368,6 +368,8 @@ box-shadow:calc(var(--t)*.25) calc(var(--t)*.2) 0 #f4ecd8,calc(var(--t)*.5) calc
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("lz-on");io.unobserve(e.target);}});},{rootMargin:"500px 400px"});
 function scan(){document.querySelectorAll(".c>i:not(.lz-on)").forEach(function(i){io.observe(i);});}
 new MutationObserver(scan).observe(d,{childList:true,subtree:true});document.addEventListener("DOMContentLoaded",scan);})();</script>
+<style>.ways{padding:30px 0}.ways .sh{margin-bottom:16px}.ways-g{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.ways-g a{padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);text-decoration:none;transition:border-color .2s,transform .2s}.ways-g a:hover{border-color:var(--green);transform:translateY(-2px)}.ways-g b{display:block;font-size:15.5px}.ways-g small{color:var(--muted);font-size:13px}@media(max-width:900px){.ways-g{grid-template-columns:1fr 1fr}}@media(max-width:420px){.ways-g a{padding:13px 14px}}</style>
+<style>.jh h1{margin-bottom:16px}.jh-what{margin:0 0 26px;font-size:18px;line-height:1.5;max-width:34ch;color:rgba(255,255,255,.88)}@media(max-width:700px){.jh-what{font-size:16px;margin-bottom:20px}}</style>
 </head>
 <body>
 <div class="top"><div class="wrap">
@@ -388,7 +390,8 @@ new MutationObserver(scan).observe(d,{childList:true,subtree:true});document.add
    <div>
     <p class="jh-hello" id="jhHello" aria-live="polite"><b id="jhW" lang="hi">Namaste</b><small id="jhS">Hello in Hindi, across Delhi and the north</small></p>
     <h1>Timeless wonders.<span>Seamless journeys.</span></h1>
-    <ul class="jh-trust"><li><svg viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7"/></svg>Tailor-made custom itineraries</li><li><svg viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7"/></svg>Private sightseeing &amp; guide</li><li><svg viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7"/></svg>Trusted ground support</li><li><svg viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7"/></svg>All-inclusive packages</li></ul>
+    <p class="jh-what">Private, tailor-made India tours for travellers from around the world.</p>
+    <ul class="jh-trust"><li><svg viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7"/></svg>Tailor-made custom itineraries</li><li><svg viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7"/></svg>Private sightseeing &amp; guide</li><li><svg viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7"/></svg>Trusted ground support</li><li><svg viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7"/></svg>Hotels, driver and tickets included</li></ul>
     <div class="jh-cta"><a class="btn green" href="plan-my-trip">Plan my trip, free</a><a class="btn line" href="tours">Tours and prices</a></div>
    </div>
    <figure class="jh-art">
@@ -433,9 +436,10 @@ new MutationObserver(scan).observe(d,{childList:true,subtree:true});document.add
  <section id="india">
   <div class="sh"><h2>Top Routes in India</h2><a href="tours#India">View All Routes →</a></div>
   <p style="margin:-8px 0 16px;color:var(--muted);font-size:14px">Discover India through thoughtfully curated journeys.</p>
-  <div class="rail" id="rail"></div>
+  <div class="rail" id="rail"><a class="dest ph p1" href="golden-triangle" data-tour="Golden Triangle"><span class="tag">Bestseller</span><b>Golden Triangle</b><small>Delhi → Agra → Jaipur<br>5 Nights / 6 Days</small><div class="from"><span>From <b>€1,200</b></span><span class="go">→</span></div></a><a class="dest ph p2" href="royal-rajasthan" data-tour="Royal Rajasthan Explorer"><span class="tag">Rajasthan Heritage</span><b>Royal Rajasthan Explorer</b><small>Jaipur → Pushkar → Jodhpur → Jaisalmer → Udaipur<br>10 Nights / 11 Days</small><div class="from"><span>From <b>€1,800</b></span><span class="go">→</span></div></a><a class="dest ph p3" href="kerala" data-tour="Kerala Country Tour"><span class="tag">Nature Escape</span><b>Kerala Country Tour</b><small>Kochi → Munnar → Thekkady → Marari → Alleppey<br>7 Nights / 8 Days</small><div class="from"><span>From <b>€1,400</b></span><span class="go">→</span></div></a><a class="dest ph p4" href="himalayan-escape" data-tour="Himalayan Escape"><span class="tag">Mountain Escape</span><b>Himalayan Escape</b><small>Delhi → Rishikesh → Mussoorie → Shimla<br>8 Nights / 9 Days</small><div class="from"><span>From <b>€1,400</b></span><span class="go">→</span></div></a><a class="dest ph p5" href="northeast-india" data-tour="Incredible Northeast India"><span class="tag">Offbeat Adventure</span><b>Incredible Northeast India</b><small>Guwahati → Shillong → Cherrapunji → Dawki → Kaziranga<br>8 Nights / 9 Days</small><div class="from"><span>From <b>€1,600</b></span><span class="go">→</span></div></a><a class="dest ph p6" href="varanasi" data-tour="Varanasi &amp; the Spiritual Ganges"><span class="tag">Spiritual India</span><b>Varanasi &amp; the Spiritual Ganges</b><small>Delhi → Varanasi → Sarnath → Varanasi<br>5 Nights / 6 Days</small><div class="from"><span>From <b>€1,250</b></span><span class="go">→</span></div></a><a class="dest" href="tours#India" style="background:linear-gradient(160deg,#1d3a22,#4f9d2d)"><b>View all 30 routes</b><small>Explore every India journey</small><div class="from"><span></span><span class="go">→</span></div></a></div>
   
  </section>
+<!--ways--><section class="ways" aria-labelledby="ways-h"><div class="sh"><h2 id="ways-h">Find your kind of trip</h2></div><div class="ways-g"><a href="rajasthan-tours"><b>Rajasthan tours</b><small>Forts, lakes and desert</small></a><a href="south-india-tours"><b>South India tours</b><small>Temples, tea and backwaters</small></a><a href="himalaya-tours"><b>Himalaya tours</b><small>Mountains, monasteries and lakes</small></a><a href="india-honeymoon-packages"><b>India honeymoon packages</b><small>Just the two of you</small></a><a href="india-family-tours"><b>India family tours</b><small>Trips that work for every age</small></a><a href="india-tours-one-week"><b>One week in India</b><small>6 to 8 days, done properly</small></a><a href="india-tours-10-days"><b>10 days in India</b><small>9 to 11 days, one good story</small></a><a href="first-time-india-tours"><b>Your first trip to India</b><small>Where to start</small></a></div></section><!--/ways-->
  <section id="reviews" class="rv-home" hidden aria-labelledby="rv-h">
   <div class="sh"><h2 id="rv-h">Memories Beyond Borders</h2><a href="reviews">All reviews →</a></div>
   <div class="rv-sumwrap"></div>
@@ -451,7 +455,7 @@ new MutationObserver(scan).observe(d,{childList:true,subtree:true});document.add
  </script>
  <section id="asia">
   <div class="sh"><h2>Explore Asia <span>(Popular Countries)</span></h2><a href="plan-my-trip">View All Countries →</a></div>
-  <div class="countries" id="countries"></div>
+  <div class="countries" id="countries"><a class="c" href="nepal"><i class="" style="background-image:url(images/tours/card/nepal.webp?v=20261218)"></i>Nepal</a><a class="c" href="bhutan"><i class="" style="background-image:url(images/tours/card/bhutan.webp?v=20261218)"></i>Bhutan</a><a class="c" href="sri-lanka"><i class="" style="background-image:url(images/tours/card/sri-lanka.webp?v=20261218)"></i>Sri Lanka</a><a class="c" href="japan"><i class="" style="background-image:url(images/tours/card/japan.webp?v=20261218)"></i>Japan</a><a class="c" href="thailand"><i class="" style="background-image:url(images/tours/card/thailand.webp?v=20261218)"></i>Thailand</a><a class="c" href="south-korea"><i class="" style="background-image:url(images/tours/card/south-korea.webp?v=20261218)"></i>South Korea</a><a class="c" href="indonesia"><i class="" style="background-image:url(images/tours/card/indonesia.webp?v=20261218)"></i>Indonesia</a><a class="c" href="vietnam"><i class="" style="background-image:url(images/tours/card/vietnam.webp?v=20261218)"></i>Vietnam</a><a class="c" href="philippines"><i class="" style="background-image:url(images/tours/card/philippines.webp?v=20261218)"></i>Philippines</a><a class="c" href="kazakhstan"><i class="" style="background-image:url(images/tours/card/kazakhstan.webp?v=20261218)"></i>Kazakhstan</a><a class="c" href="uzbekistan"><i class="" style="background-image:url(images/tours/card/uzbekistan.webp?v=20261218)"></i>Uzbekistan</a><a class="c" href="mongolia"><i class="" style="background-image:url(images/tours/card/mongolia.webp?v=20261218)"></i>Mongolia</a><a class="c" href="laos"><i class="" style="background-image:url(images/tours/card/laos.webp?v=20261218)"></i>Laos</a><a class="c" href="uae"><i class="" style="background-image:url(images/tours/card/uae.webp?v=20261218)"></i>UAE</a><a class="c" href="malaysia-singapore"><i class="" style="background-image:url(images/tours/card/malaysia-singapore.webp?v=20261218)"></i>Malaysia &amp; Singapore</a><a class="c others" href="plan-my-trip"><i>▦</i>Others</a></div>
  </section>
  <section id="gallery">
   <div class="sh"><h2>Moments from India</h2><div class="galnav"><button type="button" id="galprev" aria-label="Scroll photos left">‹</button><button type="button" id="galnext" aria-label="Scroll photos right">›</button></div></div>
@@ -597,7 +601,7 @@ document.querySelectorAll(".car").forEach(c=>{const t=c.querySelector(".track"),
 <script src="js/motion.js?v=20261215m"></script>
 <script src="data/reviews.js?v=20261224c"></script>
 <script src="js/reviews.js?v=20261224c"></script>
-<script src="js/site.js?v=20261225a"></script>
+<script src="js/site.js?v=20261225b"></script>
 <script src="js/world-clocks.js?v=1" defer></script>
 <script src="js/home-hero.js?v=5" defer></script>
 <script src="js/translate.js?v=20261223m"></script>

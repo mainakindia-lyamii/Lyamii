@@ -1,0 +1,54 @@
+/* Tour collection pages (Rajasthan tours, 10 days in India ...). Built by tools/build-guides.py */
+.cl-hero{color:#fff;padding:128px 0 54px;background:#1b1712 50% 45%/cover no-repeat}
+.cl-hero .crumb{font-size:13px;opacity:.85;margin:0 0 22px}
+.cl-hero .crumb a{text-decoration:underline;text-underline-offset:3px}
+.cl-k{margin:0 0 6px;color:#f0c674;font-weight:600;font-size:15px}
+.cl-hero h1{margin:0;font-size:clamp(36px,5.4vw,60px);line-height:1.05;letter-spacing:-1.2px;text-wrap:balance}
+.cl-lead{max-width:62ch;margin:18px 0 24px;font-size:17px;line-height:1.65}
+.cl-cta{display:flex;flex-wrap:wrap;gap:10px}
+.cl-tr{display:flex;flex-wrap:wrap;gap:6px 22px;list-style:none;margin:20px 0 0;padding:0;font-size:14px;opacity:.92}
+.cl-tr li::before{content:"✓";margin-right:7px;color:#8fd16b}
+.cl{padding-top:14px;padding-bottom:60px}
+.cl section{margin:44px 0 0}
+.cl h2{margin:0 0 16px;font-size:clamp(23px,2.7vw,31px);letter-spacing:-.4px;line-height:1.2}
+.cl-tb{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.cl-tb table{width:100%;border-collapse:collapse;font-size:15px}
+.cl-tb th,.cl-tb td{padding:14px 18px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
+.cl-tb thead th{border-top:0;font-size:13px;color:var(--muted);font-weight:600;white-space:nowrap}
+.cl-tb tbody th a{color:var(--green);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.cl-tb tbody small{display:block;margin-top:3px;font-weight:400;color:var(--muted);font-size:13px}
+.cl-tb td{white-space:nowrap;font-variant-numeric:tabular-nums}.cl-tb td:nth-child(3){white-space:normal;min-width:150px}
+.cl-n{margin:12px 0 0;color:var(--muted);font-size:13.5px}
+.cl-pick{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;margin:0}
+.cl-pick>div{padding:16px 0;border-top:1px solid var(--line)}
+.cl-pick dt{font-weight:700}.cl-pick dd{margin:4px 0 0;color:var(--muted);line-height:1.6}
+.cl-g{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.cl-c{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--surface);transition:transform .25s,box-shadow .25s}
+.cl-c:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(0,0,0,.12)}
+.cl-c img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block}
+.cl-t{display:flex;flex-direction:column;flex:1;padding:16px 18px 18px;gap:4px}
+.cl-t b{font-size:17px}.cl-t small{color:var(--muted);font-size:13px}.cl-t span{margin-top:6px;font-size:14.5px;line-height:1.6}
+.cl-t em{margin-top:auto;padding-top:12px;font-style:normal;font-weight:700;color:var(--green)}
+.cl-two{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
+.cl-two p{margin:0;line-height:1.75}
+.cl-ask{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:28px 32px;border-radius:20px;background:var(--chip)}
+.cl-ask h2{margin:0 0 6px}.cl-ask p{margin:0;max-width:60ch;line-height:1.6}.cl-ask .btn{flex:none}
+.cl details{border-top:1px solid var(--line);padding:0}
+.cl summary{cursor:pointer;padding:16px 0;font-weight:700;font-size:16px}
+.cl details p{margin:0 0 18px;max-width:75ch;line-height:1.7;color:var(--muted)}
+.cl-more{display:grid;grid-template-columns:1fr 1fr;gap:20px 48px}
+.cl-more h2{font-size:19px;margin-bottom:8px}
+.cl-more ul{list-style:none;margin:0;padding:0}
+.cl-more a{display:block;padding:9px 0;color:var(--green);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:900px){.cl-g{grid-template-columns:1fr 1fr}.cl-ask{flex-direction:column;align-items:flex-start}}
+@media(max-width:640px){
+ .cl-hero{padding:104px 0 38px}.cl-lead{font-size:16px}
+ .cl-g,.cl-two,.cl-pick,.cl-more{grid-template-columns:1fr}
+ .cl-tb thead{display:none}.cl-tb table,.cl-tb tbody,.cl-tb tr,.cl-tb tbody th{display:block}
+ .cl-tb tr{padding:14px 16px;border-top:1px solid var(--line)}.cl-tb tr:first-child{border-top:0}
+ .cl-tb tbody th,.cl-tb td{border:0;padding:0}
+ .cl-tb td{display:flex;justify-content:space-between;gap:16px;margin-top:6px;font-size:14px;text-align:right}
+ .cl-tb td::before{color:var(--muted);text-align:left}
+ .cl-tb td:nth-child(2)::before{content:"Days"}.cl-tb td:nth-child(3)::before{content:"Best time";white-space:nowrap}.cl-tb td:nth-child(4)::before{content:"From, per person"}
+ .cl-cta .btn,.cl-ask .btn{width:100%;justify-content:center;text-align:center}
+}

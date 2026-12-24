@@ -116,6 +116,49 @@
       o.country ? "Country: " + o.country : "", o.note || ""].filter(Boolean).join("\n");
   }
 
+  /* An enquiry nobody can answer is lost: check that the contact looks like an email or a phone number. */
+  function badContact(v) {
+    v = String(v || "").trim();
+    if (v.indexOf("@") >= 0) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? "" : "That email address looks incomplete. Please check it."; }
+    var n = v.replace(/\D/g, "").length;
+    return n >= 7 && n <= 16 ? "" : "Please enter an email address, or a phone number with its country code (for example +44 7700 900123).";
+  }
+
+  /* Where this visit started, so the team knows which page or site brings enquiries. Kept only until the tab closes. */
+  var SRC = {};
+  try {
+    SRC = JSON.parse(sessionStorage.getItem("ly_src") || "null");
+    if (!SRC) {
+      var rf = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, "") : "", qs = new URLSearchParams(location.search);
+      SRC = { first_page: location.pathname, came_from: rf && rf !== location.hostname.replace(/^www\./, "") ? rf : "direct" };
+      var cp = ["utm_source", "utm_medium", "utm_campaign"].map(function (k) { return (qs.get(k) || "").slice(0, 60); }).filter(Boolean).join(" / ");
+      if (cp) { SRC.campaign = cp; }
+      sessionStorage.setItem("ly_src", JSON.stringify(SRC));
+    }
+  } catch (e) { SRC = SRC || {}; }
+
+  /* After an enquiry: say what happens next, and offer WhatsApp for a faster start. */
+  function thanks(form, o, mailed) {
+    var old = form.parentNode.querySelector(".ly-ok"); if (old) { old.remove(); }
+    var st = form.nextElementSibling; if (st && st.classList.contains("fstat")) { st.remove(); }
+    var box = document.createElement("div"), dlg = form.closest("dialog"), first = String(o.name || "").trim().split(/\s+/)[0];
+    var about = list(o.topic) || list(o.dest) || "my trip";
+    box.className = "ly-ok"; box.tabIndex = -1; box.setAttribute("role", "status");
+    box.innerHTML = '<h3></h3><p class="m"></p><ol><li>We read your message and check your dates.</li><li>Within 24 hours you get a day-by-day plan with a price.</li><li>You change what you like. You pay nothing until you are happy and decide to book.</li></ol>' +
+      '<div class="ly-ok-b"><a class="btn green" target="_blank" rel="noopener">Continue on WhatsApp</a><button type="button" class="btn">Done</button></div>';
+    box.querySelector("h3").textContent = "Thank you" + (first ? ", " + first : "") + ". We have your enquiry.";
+    var m = box.querySelector(".m");
+    m.textContent = mailed ? "We have sent a confirmation to " + o.contact + ". If you cannot see it, please look in your spam folder." : "We will reply to " + o.contact + ".";
+    box.querySelector("a").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent("Hello Lyamii! I have just sent an enquiry about " + about + ". My name is " + (o.name || "") + ".");
+    var hide = [form].concat([].filter.call(form.parentNode.children, function (n) { return dlg && n !== form && n.matches("p"); }));
+    hide.forEach(function (n) { n.classList.add("ly-hide"); });
+    function back() { box.remove(); hide.forEach(function (n) { n.classList.remove("ly-hide"); }); }
+    form.parentNode.insertBefore(box, form.nextSibling);
+    box.querySelector("button").addEventListener("click", function () { if (dlg && dlg.open) { dlg.close(); } else { back(); } });
+    if (dlg) { dlg.addEventListener("close", back, { once: true }); } else { box.style.gridColumn = "1";  box.scrollIntoView({ block: "center" }); }
+    box.focus({ preventScroll: true });
+  }
+
   function status(form, text, kind) {
     var el = form.nextElementSibling;
     if (!el || !el.classList.contains("fstat")) {
@@ -133,6 +176,11 @@
     var o = collect(f);
     if (id === "nf") { var em = f.querySelector("input[type=email]"); o.contact = em ? em.value : ""; }
 
+    if ((id === "ef" || id === "pf") && mode !== "wa") {
+      var bad = badContact(o.contact);
+      if (bad) { status(f, bad, "err"); var ci = f.querySelector("[name=contact]"); if (ci) { ci.focus(); } return; }
+    }
+
     if (mode === "wa") {
       if (window.lyTrack) { window.lyTrack("whatsapp_click", { form: TYPES[id] }); }
       window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(message(id, o)), "_blank", "noopener");
@@ -143,7 +191,7 @@
     var anim = btn && btn.classList.contains("snd") ? sndStart(btn) : null, t0 = Date.now();
     status(f, anim ? "" : "Sending\u2026");
     var hp = f.querySelector("input[name=website]");
-    var payload = Object.assign({ type: TYPES[id], page: location.pathname }, o, { website: hp ? hp.value : "" });
+    var payload = Object.assign({ type: TYPES[id], page: location.pathname }, SRC, o, { website: hp ? hp.value : "" });
 
     fetch(API + "enquiry.php", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
       .then(function (r) { return r.json().then(function (j) { return { r: r, j: j }; }); })
@@ -151,16 +199,19 @@
         if (x.j && x.j.ok) {
           if (window.lyTrack) { window.lyTrack("generate_lead", { form: TYPES[id] }); }
           var okMsg = id === "rf" ? "Thank you for your review! We\u2019ll publish it once we\u2019ve read it." : "Thank you! We have your message and will reply soon.";
-          if (anim) {
+          if (id === "ef" || id === "pf") {
+            setTimeout(function () {
+              if (anim) { sndDone(btn); }
+              setTimeout(function () { thanks(f, o, !!x.j.confirmed); f.reset(); if (anim) { sndReset(btn); } else if (btn) { btn.disabled = false; } }, anim ? 1100 : 0);
+            }, anim ? Math.max(0, 900 - (Date.now() - t0)) : 0);
+          } else if (anim) {
             setTimeout(function () {
               sndDone(btn);
               setTimeout(function () { sndThanks(btn); status(f, okMsg, "ok"); f.reset(); }, 1300);
-              if (id === "ef") { setTimeout(function () { var d = f.closest("dialog"); if (d && d.open) { d.close(); } }, 3900); }
-              setTimeout(function () { sndReset(btn); }, id === "ef" ? 4300 : 6500);
+              setTimeout(function () { sndReset(btn); }, 6500);
             }, Math.max(0, 900 - (Date.now() - t0)));
           } else {
             status(f, okMsg, "ok"); f.reset();
-            if (id === "ef") { setTimeout(function () { var d = f.closest("dialog"); if (d && d.open) { d.close(); } }, 2200); }
           }
         } else if (x.r.status === 422 || x.r.status === 429) {
           if (anim) { sndReset(btn); }

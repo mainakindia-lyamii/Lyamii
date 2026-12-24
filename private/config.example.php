@@ -6,6 +6,7 @@ return array(
     'site_url'     => 'https://lyamii.in',
     'mail_to'      => 'namaste@lyamii.in',   // where enquiries arrive
     'mail_from'    => 'namaste@lyamii.in',   // must be a mailbox on lyamii.in
+    'confirm_guest' => true,                // email guests a short confirmation after an enquiry
     'session_name' => 'lyamii_sid',
 
     // Google sign-in (optional): from console.cloud.google.com > Credentials
