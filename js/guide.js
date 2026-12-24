@@ -350,7 +350,7 @@
   })();
   function url(p) { return !p || /^(https?:|mailto:|tel:|#)/.test(p) ? p : BASE + p; }
   var inSub = /\/festivals\//.test(location.pathname);
-  var here = inSub ? "festival" : (location.pathname.split("/").pop() || "index").toLowerCase();
+  var here = inSub ? "festival" : /\/workshops\//.test(location.pathname) ? "experiences" : (location.pathname.split("/").pop() || "index").toLowerCase();
   here = here.replace(/\.html$/, "");
   var store = {
     get: function (s, k) { try { return s.getItem(k); } catch (e) { return null; } },

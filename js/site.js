@@ -40,7 +40,7 @@
   }
   var nm = cookie("lyamii_name");
   /* phones hide the header button, so the menu always carries a Sign in / My profile link */
-  var upDir = /\/festivals\//.test(location.pathname) ? "../" : ""; /* festival pages sit one folder down */
+  var upDir = /\/(festivals|workshops)\//.test(location.pathname) ? "../" : ""; /* festival pages sit one folder down */
   var nl = document.getElementById("nl");
   if (nl && !nl.querySelector("a.mlogin")) {
     var ml = document.createElement("a");
@@ -349,7 +349,7 @@ fill();new MutationObserver(fill).observe(document.body,{childList:true,subtree:
 (function(){
   function add(){
     var foot=document.querySelector("footer");if(!foot||foot.querySelector('a[href$="festivals"]'))return;
-    var up=/\/festivals\//.test(location.pathname)?"../":"";
+    var up=/\/(festivals|workshops)\//.test(location.pathname)?"../":"";
     var hs=[].slice.call(foot.querySelectorAll("h5")),h=hs.filter(function(x){return /^(travel|explore)$/i.test(x.textContent.trim())})[0];
     var ul=h&&h.nextElementSibling;if(!ul||ul.tagName!=="UL")return;
     var li=document.createElement("li"),a=document.createElement("a");a.href=up+"festivals";a.textContent="Festivals";li.appendChild(a);ul.appendChild(li);

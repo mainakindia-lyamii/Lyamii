@@ -25,6 +25,10 @@ RewriteRule (^|/)index\.html$ https://%{HTTP_HOST}/%1 [R=301,L]
 
 # Show pages without .html: /tours, not /tours.html. Old .html links are sent to the new address.
 DirectorySlash Off
+# Workshop pages moved from /experience?x=name to /workshops/name
+RewriteCond %{QUERY_STRING} (?:^|&)x=([a-z0-9-]+)
+RewriteRule ^experience(\.html)?/?$ https://%{HTTP_HOST}/workshops/%1? [R=301,L]
+RewriteRule ^(experience(\.html)?|workshops)/?$ https://%{HTTP_HOST}/experiences? [R=301,L]
 RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
 RewriteCond %{THE_REQUEST} \s/+([^?\s]+)\.html[?\s]
 RewriteRule \.html$ https://%{HTTP_HOST}/%1 [R=301,L]

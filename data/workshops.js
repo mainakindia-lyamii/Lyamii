@@ -1,4 +1,5 @@
-/* Lyamii Experiences: workshops. Add or edit items here.
+/* After editing, the pages in /workshops must be rebuilt (node tools/build-workshops.js).
+   Lyamii Experiences: workshops. Add or edit items here.
    To add a photo, put it in the images folder and add "img":"images/name.jpg". */
 window.LYAMII_WORKSHOPS=[
 {"city": "Udaipur", "title": "Miniature Painting", "icon": "🎨", "img": "images/workshop-miniature-painting.jpg?v=20261217"},
