@@ -1,6 +1,10 @@
 /* Lyamii Comics. Add or edit comics here.
    pdf: put the PDF in the "comics" folder and set e.g. pdf:"comics/ramayana.pdf". */
 window.LYAMII_COMICS=[
+{id:"wild-kingdom",title:"India's Wild Kingdom: A Journey Through India's Extraordinary Wildlife",cat:"Nature & Wildlife",lang:"English",pages:20,date:"2026-12-26",cover:"images/comic-wild-kingdom.jpg",pdf:"comics/wild-kingdom.pdf"},
+{id:"bapu",title:"Bapu: The Life and Legacy of Mahatma Gandhi",cat:"History",lang:"English",pages:11,date:"2026-12-26",cover:"images/comic-bapu.jpg",pdf:"comics/bapu.pdf"},
+{id:"rani-lakshmibai",title:"Rani: The Life and Legend of Lakshmibai of Jhansi",cat:"History",lang:"English",pages:12,date:"2026-12-26",cover:"images/comic-rani-lakshmibai.jpg",pdf:"comics/rani-lakshmibai.pdf"},
+{id:"festivals-traveller",title:"A Traveller's Book of Celebrations: Festivals of India",cat:"Culture & Festivals",lang:"English",pages:12,date:"2026-12-26",cover:"images/comic-festivals-traveller.jpg",pdf:"comics/festivals-traveller.pdf"},
 {id:"shivaji",title:"Chhatrapati Shivaji Maharaj: The Founder of Swarajya",cat:"History",lang:"English",pages:10,date:"2026-12-26",cover:"images/comic-shivaji.jpg",pdf:"comics/shivaji.pdf"},
 {id:"sardar-patel",title:"Sardar Vallabhbhai Patel: The Iron Man of India",cat:"History",lang:"English",pages:10,date:"2026-12-25",cover:"images/comic-sardar-patel.jpg",pdf:"comics/sardar-patel.pdf"},
 {id:"aryabhata",title:"Aryabhata: The Mathematician Who Mapped the Universe",cat:"History",lang:"English",pages:10,date:"2026-12-19",cover:"images/comic-aryabhata.jpg",pdf:"comics/aryabhata.pdf"},
