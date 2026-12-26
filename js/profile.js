@@ -83,7 +83,7 @@
   function accountBox() {
     var p = D.profile, u = D.user, how = [PACE[p.pace], ROOM[p.room], p.diet, p.interests.slice(0, 3).join(", ")].filter(Boolean).join(", ");
     function row(k, b, s, no) { return '<button type="button" data-do="' + k + '"><b>' + b + "</b><span" + (no ? ' translate="no"' : "") + ">" + s + "</span></button>"; }
-    return '<section class="js wrap" id="account"><header><div><h2>Your account</h2>' + (u.since ? "<p>With Lyamii since " + K.fmt(u.since, { month: "long", year: "numeric" }) + ". We never ask for passport scans or card numbers here.</p>" : "") + '</div></header><div class="ac">' +
+    return '<section class="js wrap" id="account"><header><div><h2>Your account</h2>' + (u.since ? "<p>With Lyamii since " + K.fmt(u.since, { month: "long", year: "numeric" }) + ". We never ask for passport scans or card numbers.</p>" : "") + '</div></header><div class="ac">' +
       row("home", "Home country", me ? '<img src="' + flagOf(me.c) + '" alt="" width="28" height="21">' + esc(me.n) : "Not chosen yet") + row("details", "Name and phone", esc(u.name) + (p.phone ? ", " + esc(p.phone) : ""), 1) + row("travel", "How you like to travel", how ? esc(how.charAt(0).toUpperCase() + how.slice(1)) : "Tell us once, for every trip", 1) +
       row("email", "Email", u.verified ? '<i><i translate="no">' + esc(u.email) + "</i>, confirmed</i>" : "Not confirmed yet") + row("password", "Password", u.has_password ? "Change" : u.provider === "google" ? "You sign in with Google" : u.provider === "instagram" ? "You sign in with Instagram" : "Not set") +
       '<a href="api/profile.php?action=export" download><b>Download my data</b><span>One file with everything we keep</span></a>' + row("out", "Sign out", "") + '<button type="button" data-do="delete" class="dg"><b>Delete my account</b><span></span></button></div>' +
@@ -91,7 +91,8 @@
   }
   function draw() {
     var at = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.do : "", day = me && me.c !== "IN" && clock(me.h[3]);
-    mn.innerHTML = (me || !D.user.verified ? "" : '<div class="wrap tk-w">' + ticket() + "</div>") + confirmBox() + (day ? days(me) : "") + '<section class="js wrap fl" id="passport"></section>' + savedBox() + comicsBox() + accountBox();
+    mn.innerHTML = (me || !D.user.verified ? "" : '<div class="wrap tk-w">' + ticket() + "</div>") + confirmBox() + '<section class="js wrap" id="papers"></section>' + (day ? days(me) : "") + '<section class="js wrap fl" id="passport"></section>' + savedBox() + comicsBox() + accountBox();
+    window.LyPapers.into($("#papers"), D, { home: me, trip: G.live[0] || G.up[0] || null, names: W.length ? W.map(function (w) { return w.n; }) : null });
     var pp = $("#passport"), H = "Your travel passport"; K.passport(pp, D, { title: H, link: true });
     $('.jt a[href="#day"]').hidden = !day; if (me) { $("#tkt").innerHTML = ticket(); } wireConfirm(); place(); watch(); if (at) { var b = $('[data-do="' + at + '"]', mn); if (b) { b.focus({ preventScroll: true }); } }
   }
@@ -127,7 +128,7 @@
     travel: function (b) {
       var p = D.profile;
       form("How you like to travel", '<fieldset><legend>What you love on a trip</legend><div class="ch">' + D.options.interests.map(function (i) { return '<label><input type="checkbox" name="interests" value="' + esc(i) + '"' + (p.interests.indexOf(i) > -1 ? " checked" : "") + "><span>" + esc(i) + "</span></label>"; }).join("") + "</div></fieldset><fieldset><legend>Pace</legend>" + seg("pace", [["", "Any"], ["relaxed", "Relaxed"], ["balanced", "Balanced"], ["full", "Full days"]], p.pace) + "</fieldset><fieldset><legend>Room</legend>" + seg("room", [["", "Any"], ["double", "Double"], ["twin", "Twin"], ["single", "Single"]], p.room) +
-        '</fieldset><label for="fD">Food, allergies and health</label><input id="fD" name="diet" maxlength="200" placeholder="Vegetarian, no peanuts, knee trouble on stairs" value="' + esc(p.diet) + '"><label for="fT">Anything else we should know</label><textarea id="fT" name="notes" rows="3" maxlength="800" placeholder="Celebrations, who’s coming, things you’d rather skip">' + esc(p.notes) + "</textarea>", function (f, d) {
+        '</fieldset><label for="fD">Food and comfort</label><input id="fD" name="diet" maxlength="200" placeholder="Vegetarian, no spicy food, a room on the ground floor" value="' + esc(p.diet) + '"><label for="fT">Anything else we should know</label><textarea id="fT" name="notes" rows="3" maxlength="800" placeholder="Celebrations, who’s coming, things you’d rather skip">' + esc(p.notes) + "</textarea>", function (f, d) {
         var v = { interests: [].map.call(f.querySelectorAll("[name=interests]:checked"), function (x) { return x.value; }), pace: val(f, "pace"), room: val(f, "room"), diet: f.elements.diet.value.trim(), notes: f.elements.notes.value.trim() };
         return A.post("save", v).then(function (j) { if (j.ok) { Object.assign(D.profile, v); d.close(); draw(); K.toast("Saved. We’ll use this for every trip."); } return j; });
       }, b);
@@ -144,12 +145,12 @@
       form("Change your password", pw("fO", "cur", "Current password", "current-password") + pw("fW", "nw", "New password, at least 8 characters", "new-password") + '<p class="hn">Your other devices will be signed out.</p>', function (f, d) { return A.auth("password", { current: f.elements.cur.value, password: f.elements.nw.value }).then(function (j) { if (j.ok) { return A.load(true).then(function () { d.close(); K.toast("Your password is changed"); return j; }); } return j; }); }, b, { go: "Change password" });
     },
     "delete": function (b) {
-      form("Delete your account?", '<p class="dl-p">This removes your profile, checklists, saved tours, comics shelf and notes straight away. It can’t be undone. If you’ve booked with us, we still keep the booking records the law asks for.</p><p class="dl-p"><a class="ja" href="api/profile.php?action=export" download>Download my data first</a></p>' + (D.user.has_password ? pw("fX", "p", "Your password", "current-password") : '<label for="fX">Type the word <b>delete</b></label><input id="fX" name="w" autocomplete="off" autocapitalize="off" required>'), function (f) {
+      form("Delete your account?", '<p class="dl-p">This removes your profile, travel file, checklists, saved tours, comics shelf and notes straight away. It can’t be undone. If you’ve booked with us, we still keep the booking records the law asks for.</p><p class="dl-p"><a class="ja" href="api/profile.php?action=export" download>Download my data first</a></p>' + (D.user.has_password ? pw("fX", "p", "Your password", "current-password") : '<label for="fX">Type the word <b>delete</b></label><input id="fX" name="w" autocomplete="off" autocapitalize="off" required>'), function (f) {
         return A.auth("delete", D.user.has_password ? { password: f.elements.p.value } : { word: f.elements.w.value }).then(function (j) { if (j.ok) { A.wipe(); location.href = "login?gone=1"; } return j; });
       }, b, { go: "Delete my account", bad: true });
     }
   };
-  function signOut(b) { b.disabled = true; A.signOut().then(function (ok) { if (!ok) { b.disabled = false; K.toast("We couldn’t sign you out. Check your internet and try again.", true); } }); }
+  function signOut(b) { b.disabled = true; window.LyPapers.flush().then(A.signOut).then(function (ok) { if (!ok) { b.disabled = false; K.toast("We couldn’t sign you out. Check your internet and try again.", true); } }); }
   $("#jtOut").onclick = function () { signOut(this); };
 
   function place() { var n = $(".dyn"), b = $(".dy .bar"), w = $(".dyw"); if (!n) { return; } var m = ((when() / 6e4 + offset(me.h[3])) % 1440 + 1440) % 1440; n.style.left = b.getBoundingClientRect().left - w.getBoundingClientRect().left + b.offsetWidth * m / 1440 + "px"; }
@@ -258,10 +259,18 @@
 
 
   /* ---------- tabs under the Earth ---------- */
+  function glide(a) { var w = $(".jt .wrap"); w.style.setProperty("--ux", a.offsetLeft + "px"); w.style.setProperty("--uw", a.offsetWidth + "px"); w.classList.add("gl"); if (w.scrollWidth > w.clientWidth) { w.scrollTo({ left: a.offsetLeft - 20, behavior: still ? "auto" : "smooth" }); } }
+  /* stamps land, books slide onto the shelf and the day fills in, once, when they come into view */
+  var seen = {}, live = null; function wake() {
+    if (still || !("IntersectionObserver" in window)) { return; } if (live) { live.disconnect(); }
+    live = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { seen[e.target.id] = 1; e.target.classList.remove("tf-pre"); e.target.classList.add("tf-go"); live.unobserve(e.target); } }); }, { threshold: .25 });
+    ["day", "passport", "comics"].forEach(function (i) { var s = document.getElementById(i); if (s && !seen[i]) { s.classList.add("tf-pre"); live.observe(s); } });
+  }
   var spy = null; function watch() {
+    wake();
     if (!("IntersectionObserver" in window)) { return; } if (spy) { spy.disconnect(); }
-    spy = new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) { return; } document.querySelectorAll(".jt a").forEach(function (a) { var on = a.getAttribute("href") === "#" + e.target.id; a.classList.toggle("on", on); if (on) { a.setAttribute("aria-current", "true"); } else { a.removeAttribute("aria-current"); } }); }); }, { rootMargin: "-30% 0px -62% 0px" });
-    ["day", "passport", "saved", "comics", "account"].forEach(function (i) { var s = document.getElementById(i); if (s) { spy.observe(s); } });
+    spy = new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) { return; } document.querySelectorAll(".jt a").forEach(function (a) { var on = a.getAttribute("href") === "#" + e.target.id; a.classList.toggle("on", on); if (on) { a.setAttribute("aria-current", "true"); glide(a); } else { a.removeAttribute("aria-current"); } }); }); }, { rootMargin: "-30% 0px -62% 0px" });
+    ["papers", "day", "passport", "saved", "comics", "account"].forEach(function (i) { var s = document.getElementById(i); if (s) { spy.observe(s); } });
   }
 
   /* ---------- start: colours first, then the guest's own page, then the Earth ---------- */

@@ -4,6 +4,7 @@
 define('LYAMII', 1);
 require __DIR__ . '/_bootstrap.php';
 require __DIR__ . '/_trips.php';
+require __DIR__ . '/_papers.php';
 start_session();
 
 $CHECK_ITEMS = array('passport', 'visa', 'insurance', 'flights', 'health', 'essentials');
@@ -111,11 +112,16 @@ try {
     // The one gate for trip details: no confirmed email, no trips.
     $trips = $user['verified'] ? trips_for($user['email']) : array();
 
-    if ($_SERVER['REQUEST_METHOD'] === 'GET' && in_array($action, array('get', 'export', 'ics'), true)) {
+    if ($_SERVER['REQUEST_METHOD'] === 'GET' && in_array($action, array('get', 'export', 'ics', 'papers'), true)) {
         if ($action === 'ics') {
             $t = my_trip($trips, isset($_GET['trip']) && is_string($_GET['trip']) ? $_GET['trip'] : '');
             if (!$t) { stop('Trip not found', 404); }
             send_download('text/calendar; charset=utf-8', 'lyamii-trip.ics', ics_for($t));
+        }
+        // The travel file is asked for on its own, and never before the email is confirmed.
+        if ($action === 'papers') {
+            header('Cache-Control: no-store');
+            json_out($user['verified'] ? array('ok' => true, 'papers' => (object)papers_load($pdo, $uid)) : array('ok' => true, 'locked' => true));
         }
         $since = substr((string)current(column($pdo, 'SELECT created_at FROM users WHERE id = ?', array($uid))), 0, 10);
         $mine = array(
@@ -130,8 +136,11 @@ try {
         );
         if ($action === 'export') {
             if (!rate_limit('export:' . $uid, 20, 3600)) { stop('Too many downloads. Please try again later.', 429); }
+            // A travel file that can't be opened must not keep the guest from the rest of their data.
+            try { $file = !$user['verified'] ? 'Confirm your email first, then download again to include it.' : (object)papers_load($pdo, $uid); }
+            catch (Exception $e) { error_log('Lyamii travel file: ' . $e->getMessage()); $file = 'We could not open your travel file. Please write to us.'; }
             send_download('application/json; charset=utf-8', 'my-lyamii-data.json', json_encode(
-                array('about' => 'Everything Lyamii keeps in your account, downloaded on ' . date('j F Y') . '. Your password is stored only in scrambled form and is not included.') + $mine,
+                array('about' => 'Everything Lyamii keeps in your account, downloaded on ' . date('j F Y') . '. Your password is stored only in scrambled form and is not included.') + $mine + array('travel_file' => $file),
                 JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
         }
         $sent = $user['verified'] ? array() : column($pdo, "SELECT email FROM tokens WHERE user_id = ? AND purpose = 'confirm' AND tries < 5 AND expires_at >= ? ORDER BY id DESC LIMIT 1", array($uid, time()));
@@ -166,6 +175,23 @@ try {
         }
         store_profile($pdo, $uid, $p);
         json_out(array('ok' => true));
+    }
+
+    // One part of the travel file at a time: {part, values}, or {part, erase: true}; part "all" erases everything.
+    if ($action === 'papers') {
+        if (!$user['verified']) { stop('Please confirm your email first. Then only you can open these details.', 403); }
+        $part = str_field($in, 'part', 20);
+        $all = papers_fields();
+        if (!empty($in['erase'])) {
+            if ($part === 'all') { $pdo->prepare('DELETE FROM papers WHERE user_id = ?')->execute(array($uid)); json_out(array('ok' => true)); }
+            if (!isset($all[$part])) { stop('Unknown part', 422); }
+            papers_change($pdo, $uid, function ($d) use ($part) { unset($d[$part]); return $d; });
+            json_out(array('ok' => true));
+        }
+        if (!isset($all[$part]) || !isset($in['values']) || !is_array($in['values'])) { stop('Unknown part', 422); }
+        $new = papers_clean($part, $in['values']);
+        papers_change($pdo, $uid, function ($d) use ($part, $new) { if ($new) { $d[$part] = $new; } else { unset($d[$part]); } return $d; });
+        json_out(array('ok' => true, 'values' => (object)$new));
     }
 
     if ($action === 'country') {

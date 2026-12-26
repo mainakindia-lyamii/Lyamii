@@ -88,7 +88,7 @@ function csrf_check($token) {
     return !empty($_SESSION['csrf']) && is_string($token) && hash_equals($_SESSION['csrf'], $token);
 }
 
-define('LYAMII_DB_VERSION', 2);
+define('LYAMII_DB_VERSION', 3);
 
 function private_dir() { return __DIR__ . '/../private'; }
 
@@ -142,6 +142,7 @@ function db_upgrade($p) {
                 'CREATE TABLE IF NOT EXISTS saved_tours (user_id INTEGER, tour TEXT, saved_at TEXT, PRIMARY KEY (user_id, tour))',
                 'CREATE TABLE IF NOT EXISTS comics_read (user_id INTEGER, comic TEXT, read_at TEXT, PRIMARY KEY (user_id, comic))',
                 'CREATE TABLE IF NOT EXISTS memories (user_id INTEGER, trip_id TEXT, place TEXT, note TEXT, updated_at TEXT, PRIMARY KEY (user_id, trip_id, place))',
+                'CREATE TABLE IF NOT EXISTS papers (user_id INTEGER PRIMARY KEY, data TEXT NOT NULL, updated_at TEXT)',
                 'CREATE TABLE IF NOT EXISTS settings (k TEXT PRIMARY KEY, v TEXT)',
                 'CREATE TABLE IF NOT EXISTS team_sessions (hash TEXT PRIMARY KEY, kind TEXT NOT NULL, created_at INTEGER NOT NULL, seen_at INTEGER NOT NULL, expires_at INTEGER NOT NULL)'
             ) as $q) { $p->exec($q); }

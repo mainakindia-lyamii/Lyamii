@@ -51,6 +51,11 @@ LYAMII WEBSITE: UPLOAD AND SETUP GUIDE
      first saves a copy in private/backups (the last 40 are kept).
    - Team password forgotten, or someone left the team? Use "Forgotten the team password?" on that page.
      It signs everybody out.
+   - Guests can fill in a travel file on their profile (passport, visa, flights, health, emergency contact).
+     It is stored encrypted. The key is private/details.key, which the website makes by itself.
+     NEVER delete or replace that file: without it, no saved travel file can be opened again.
+     When you download private/lyamii.sqlite as a backup, download private/details.key too, and keep the
+     two in different places. The team page does not show travel files.
    - The list of tours for the team page and profile is data/tour-list.js. After changing tours.html run
      node tools/build-tour-list.js
    - New places on the trip map: add them to js/places.js as "Name": [latitude, longitude].

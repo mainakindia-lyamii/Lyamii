@@ -207,7 +207,7 @@ try {
             if (empty($_SESSION['at']) || $_SESSION['at'] < time() - 900) { stop('For your safety, please sign out, sign in again and then delete your account.', 403); }
         }
         $pdo->beginTransaction();
-        foreach (array('profiles', 'trip_checks', 'tokens', 'saved_tours', 'comics_read', 'memories') as $t) {
+        foreach (array('profiles', 'trip_checks', 'tokens', 'saved_tours', 'comics_read', 'memories', 'papers') as $t) {
             $pdo->prepare('DELETE FROM ' . $t . ' WHERE user_id = ?')->execute(array($uid));
         }
         $pdo->prepare('DELETE FROM users WHERE id = ?')->execute(array($uid));

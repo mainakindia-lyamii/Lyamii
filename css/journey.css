@@ -197,3 +197,5 @@ dialog.dl{border:0;border-radius:20px;padding:30px;width:min(520px,calc(100vw - 
 @media print{body:has(#print){background:#fff}body:has(#print:not(:empty))>*:not(#print){display:none!important}#print{display:block;color:#000;font:11.5pt/1.5 "Plus Jakarta Sans",system-ui,sans-serif}#print h1{font-size:24pt;line-height:1.1;margin:0 0 4pt}#print h2{font-size:14pt;margin:16pt 0 4pt}#print p{margin:0 0 8pt}#print table{width:100%;border-collapse:collapse;margin-top:12pt}#print tr{break-inside:avoid}#print th,#print td{text-align:left;vertical-align:top;padding:7pt 0;border-top:.6pt solid #999;font-weight:400}#print th{width:88pt;font-weight:700}@page{margin:16mm}}
 .jn:not(.lit) .jn-nam{color:#7d4900}.jn[data-sky=dawn]:not(.lit) .jn-nam{color:#673a00}:root[data-theme="dark"] .jn .jn-nam{color:#ffc862}.jn-sun p{text-shadow:0 0 6px var(--halo),0 0 14px var(--halo)}
 .jt.wait{visibility:hidden}.jp:empty{min-height:120vh}
+/* the tab bar takes over the top edge, so the site header scrolls away */
+body .top{position:absolute}
