@@ -38,6 +38,23 @@ LYAMII WEBSITE: UPLOAD AND SETUP GUIDE
      an email address.
    - Until a provider is set up, its button shows "(coming soon)".
 
+4c. GUEST TRIPS, MY PROFILE AND THE TEAM PAGE
+   - The first visit after an update prepares the accounts database by itself. A copy of the old one is
+     saved first in private/backups. Nobody has to do anything.
+   - Guests see a trip only after they confirm their email address. Older accounts are asked once, on
+     their profile page. A trip belongs to the guest whose confirmed email is the same as the trip's email.
+   - Add and change trips at https://lyamii.in/team-desk (it isn't linked from the website).
+     First time: press "Send the code", read the code in the namaste@lyamii.in mailbox (the mail_to address
+     in private/config.php), and choose a team password of at least 12 characters.
+     No email? The same code is in private/team-code.txt for 30 minutes.
+   - The team page still uses private/trips.json, so trips typed there by hand keep working. Every change
+     first saves a copy in private/backups (the last 40 are kept).
+   - Team password forgotten, or someone left the team? Use "Forgotten the team password?" on that page.
+     It signs everybody out.
+   - The list of tours for the team page and profile is data/tour-list.js. After changing tours.html run
+     node tools/build-tour-list.js
+   - New places on the trip map: add them to js/places.js as "Name": [latitude, longitude].
+
 4b. TRANSLATION (Italian, French, Spanish, Russian, German, Chinese, Japanese, Portuguese)
    - The language button in the header translates the whole site on demand through api/translate.php.
    - Choose ONE provider and paste its key into private/config.php under 'translate':

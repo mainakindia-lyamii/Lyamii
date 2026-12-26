@@ -22,6 +22,14 @@ RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [L,R=301]
 # The old hosting check page is gone, even if its file is still on the server
 RewriteRule ^api/health(\.php)?$ - [R=404,L]
 
+# Working files of private pages are never listed or indexed by search engines
+<IfModule mod_headers.c>
+<FilesMatch "^(team-desk|my-tour|trip-pass|profile)\.html$">
+Header set X-Robots-Tag "noindex, nofollow"
+Header set X-Frame-Options "DENY"
+</FilesMatch>
+</IfModule>
+
 # Show the homepage as / rather than /index.html
 RewriteCond %{THE_REQUEST} \s/+((?:[^?\s]*/)?)index\.html[?\s]
 RewriteRule (^|/)index\.html$ https://%{HTTP_HOST}/%1 [R=301,L]
@@ -64,7 +72,7 @@ ExpiresByType font/woff2 "access plus 1 year"
 ExpiresByType application/manifest+json "access plus 0 seconds"
 ExpiresByType application/pdf "access plus 1 month"
 # Files you edit by hand (settings and content in data/): keep for only 1 hour so changes show up quickly.
-<FilesMatch "^(analytics|site-config|blogs|workshops|comics|reviews|experience-details|landmarks|team-photos)\.js$">
+<FilesMatch "^(analytics|site-config|blogs|workshops|comics|reviews|experience-details|landmarks|team-photos|tour-list)\.js$">
 ExpiresByType application/javascript "access plus 1 hour"
 ExpiresByType text/javascript "access plus 1 hour"
 </FilesMatch>

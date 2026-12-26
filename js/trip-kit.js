@@ -95,7 +95,7 @@
       var act = t ? "<div>" + (o.link ? '<a class="btn soft" href="my-tour?trip=' + encodeURIComponent(t.id) + '">Open this trip</a>' : "") + (t.status === "past" ? '<button type="button" class="btn green" data-share>Make a picture to share</button>' : "") + "</div>" : "";
       box.innerHTML = '<header><div><h2>' + (o.title || "Your travel passport") + "</h2><p>" + sub + '</p></div></header><div class="pp">' + L + R + "</div>" + (t ? '<div class="pp-n">' + nav + act + "</div>" : "");
       box.querySelectorAll("[data-pp]").forEach(function (b) { b.onclick = function () { var s = +b.dataset.pp; at += s; draw(true); var again = box.querySelector('[data-pp="' + s + '"]:not([disabled])') || box.querySelector("[data-pp]:not([disabled])"); if (again) { again.focus({ preventScroll: true }); } }; });
-      var sh = box.querySelector("[data-share]"); if (sh) { sh.onclick = function () { share(t, sh); }; }
+      var sh = box.querySelector("[data-share]"); if (sh) { sh.onclick = function () { share(t, sh, D.user); }; }
       if (move && !W.matchMedia("(prefers-reduced-motion:reduce)").matches && box.animate) { box.querySelector(".pp").animate([{ opacity: .35 }, { opacity: 1 }], { duration: 260, easing: "ease-out" }); }
     }
     outline().then(function () { draw(); }); draw();
@@ -147,7 +147,10 @@
   }
   function inIndia(p) { return p.g[0] > 5.5 && p.g[0] < 37.5 && p.g[1] > 67 && p.g[1] < 98.4; }
   function inIndiaTrip(t) { var x = tour(t.tour); if (x) { return x.c === "India"; } return onMap(t.route).length > 0; }
-  function share(t, from) {
+    /* a trip name can hold the guest's own name; the picture then uses the tour's public name */
+  function publicName(t, u) { var x = tour(t.tour), w = String(u.name || "").toLowerCase().split(/[^\p{L}]+/u).filter(function (y) { return y.length > 2; }), s = t.title.toLowerCase(); return w.some(function (y) { return s.indexOf(y) > -1; }) || /@|\d{4,}/.test(s) ? (x ? x.t : "My India journey") : t.title; }
+  function share(t, from, u) {
+    t = Object.assign({}, t, { title: publicName(t, u) });
     var d = dialog('<h2>A picture to share</h2><p class="dl-p">It shows your route and the month. No name, no booking number and no exact dates.</p><div class="dl-pic" role="status">Drawing your picture…</div><div class="dl-b"></div>', from);
     picture(t).then(function (b) {
       var u = URL.createObjectURL(b), nm = "my-india-journey.png", f = null, box = d.querySelector(".dl-pic"), bt = d.querySelector(".dl-b"); try { f = new File([b], nm, { type: "image/png" }); } catch (e) {}
