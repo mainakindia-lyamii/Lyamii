@@ -630,7 +630,8 @@
     for (i = 0; i < 46; i++) { low_.sparks.push({ x: x, y: y, vx: (Math.random() - .5) * 460, vy: -120 - Math.random() * 340, g: 430, a: Math.random() * 6, l: 1 + Math.random() * .8, c: c[i % 4] }); }
     for (i = 0; i < 26; i++) { low_.sparks.push({ x: x, y: y, vx: (Math.random() - .5) * 260, vy: -Math.random() * 260, g: 120, a: Math.random() * 6, l: 1 + Math.random(), star: 2 + Math.random() * 4 }); }
   }
-  function run() { if (!raf && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(draw); } }
+  var ready = false;   /* the page itself loads first; snow starts just after */
+  function run() { if (ready && !raf && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(draw); } }
   var rz, rw = innerWidth;
   addEventListener("resize", function () {
     if (innerWidth === rw) { return; } rw = innerWidth;   /* phones resize when the address bar hides: nothing to redraw */
@@ -639,7 +640,9 @@
   if (window.ResizeObserver) { var ro = new ResizeObserver(function () { clearTimeout(ro.t); ro.t = setTimeout(function () { size(); run(); }, 150); }); if (hero) { ro.observe(hero); } if (foot) { ro.observe(foot); } }
   document.addEventListener("visibilitychange", run);
   if (calm.addEventListener) { calm.addEventListener("change", run); }
-  size(); run();
+  size();
+  function begin() { setTimeout(function () { ready = true; run(); }, 700); }
+  if (document.readyState === "complete") { begin(); } else { addEventListener("load", begin, { once: true }); }
 
   /* ---------- Santa crosses the hero once in a while and drops gifts on little parachutes ---------- */
   function parachute(n) {

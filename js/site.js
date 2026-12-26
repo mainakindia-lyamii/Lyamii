@@ -271,7 +271,7 @@ function fill(){document.querySelectorAll("a.tc,a.dest").forEach(function(a){
  b.appendChild(m);
  a.classList.remove("ph");a.removeAttribute("style");a.classList.add("has-cph");a.insertBefore(b,a.firstChild);
  /* Set the address only once the photo is on the page, so the browser can wait until it is near the screen. */
- m.src="images/tours/card/"+s+".webp?v=20261218"})}
+ m.src="images/tours/card/"+s+".webp?v=20261226"})}
 fill();new MutationObserver(fill).observe(document.body,{childList:true,subtree:true})})();
 
 /* Content below the screen eases in once as you reach it. Nothing already visible is touched. */
