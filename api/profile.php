@@ -134,9 +134,10 @@ try {
                 array('about' => 'Everything Lyamii keeps in your account, downloaded on ' . date('j F Y') . '. Your password is stored only in scrambled form and is not included.') + $mine,
                 JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
         }
+        $sent = $user['verified'] ? array() : column($pdo, "SELECT email FROM tokens WHERE user_id = ? AND purpose = 'confirm' AND tries < 5 AND expires_at >= ? ORDER BY id DESC LIMIT 1", array($uid, time()));
         $note = isset($_SESSION['note']) ? $_SESSION['note'] : '';
         unset($_SESSION['note']);
-        json_out(array('ok' => true, 'csrf' => csrf_token(), 'note' => $note, 'uid' => substr(hash('sha256', 'lyamii-guest-' . $uid), 0, 16), 'options' => array('interests' => $INTERESTS)) + $mine);
+        json_out(array('ok' => true, 'csrf' => csrf_token(), 'note' => $note, 'code_to' => $sent ? $sent[0] : '', 'uid' => substr(hash('sha256', 'lyamii-guest-' . $uid), 0, 16), 'options' => array('interests' => $INTERESTS)) + $mine);
     }
 
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') { stop('POST only', 405); }

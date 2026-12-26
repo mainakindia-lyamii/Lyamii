@@ -515,7 +515,7 @@ const eur=n=>"€"+n.toLocaleString("en-US");
 const FLAG={"India":"🇮🇳","Nepal":"🇳🇵","Bhutan":"🇧🇹","Sri Lanka":"🇱🇰","Japan":"🇯🇵","Thailand":"🇹🇭","South Korea":"🇰🇷","Indonesia":"🇮🇩","Vietnam":"🇻🇳","Philippines":"🇵🇭","Kazakhstan":"🇰🇿","Uzbekistan":"🇺🇿","Mongolia":"🇲🇳","Laos":"🇱🇦","UAE":"🇦🇪","Malaysia &amp; Singapore":"🇲🇾"};
 const STY={cultural:["🏛️","Cultural"],adventure:["🧗","Adventure"],spiritual:["🕉️","Spiritual"],wildlife:["🐅","Wildlife"],beach:["🏝️","Beach &amp; Islands"],honeymoon:["💞","Honeymoon"],family:["👨‍👩‍👧","Family"]};
 const DUR={s:"Up to 7 days",m:"8 days",l:"9+ days"},BUD={u:"Under €1,500",m:"€1,501 – €3,000",h:"€3,001+"};
-let fav=new Set();try{fav=new Set(JSON.parse(localStorage.getItem("lyamii-saved")||"[]"))}catch(e){}
+let fav=new Set();try{const v=JSON.parse(localStorage.getItem("lyamii-saved")||"[]");if(Array.isArray(v))fav=new Set(v)}catch(e){}
 const saveFav=()=>{try{localStorage.setItem("lyamii-saved",JSON.stringify([...fav]))}catch(e){}};
 const nI=T.filter(x=>x[1]==="India").length,nA=T.length-nI;$("#nI").textContent=nI;$("#nA").textContent=nA;
 const tl=document.querySelector(".top");document.documentElement.style.setProperty("--tl-top",((tl?tl.offsetHeight:62)+6)+"px");
@@ -575,7 +575,7 @@ ch.addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(b){cc=b.
 seg.addEventListener("click",e=>{const b=e.target.closest("[data-r]");if(b){cc=b.dataset.r;show()}});
 sty.addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b)return;if(b.dataset.t==="saved"){sv=!sv}else{ft.value=b.dataset.t}show()});
 act.addEventListener("click",e=>{const b=e.target.closest("[data-x]");if(!b)return;({q(){fq.value=""},c(){cc="All"},ft(){ft.value="any"},fd(){fd.value="any"},fb(){fb.value="any"},sv(){sv=false}})[b.dataset.x]();show()});
-function heart(e){const h=e.target.closest(".hrt");if(!h)return false;e.preventDefault();e.stopPropagation();const k=h.dataset.f;if(fav.has(k))fav.delete(k);else fav.add(k);saveFav();h.classList.toggle("on",fav.has(k));h.setAttribute("aria-pressed",fav.has(k));h.classList.remove("pop");void h.offsetWidth;h.classList.add("pop");styles();if(sv)setTimeout(show,250);return true}
+function heart(e){const h=e.target.closest(".hrt");if(!h)return false;e.preventDefault();e.stopPropagation();const k=h.dataset.f;if(fav.has(k))fav.delete(k);else fav.add(k);saveFav();if(window.LyAccount)LyAccount.mark("saved",k,fav.has(k));h.classList.toggle("on",fav.has(k));h.setAttribute("aria-pressed",fav.has(k));h.classList.remove("pop");void h.offsetWidth;h.classList.add("pop");styles();if(sv)setTimeout(show,250);return true}
 tg.addEventListener("click",e=>{heart(e)},true);
 tg.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("hrt")){heart(e)}},true);
 $("#fbMore").addEventListener("click",()=>{const o=$("#fb").classList.toggle("open");$("#fbMore").setAttribute("aria-expanded",o)});
@@ -653,6 +653,8 @@ show(0);
 })();
 </script>
 <script src="js/circuit-footer.js?v=4" defer></script>
+<script src="js/account.js?v=1"></script>
+<script>if(LyAccount.signedIn())LyAccount.load().then(d=>{if(!d)return;const a=[...fav].sort().join(),b=d.saved.slice().sort().join();if(a!==b){fav=new Set(d.saved);show()}}).catch(()=>{})</script>
 <script src="js/tours-fun.js?v=2" defer></script>
 <script src="js/guide.js?v=20261225a" defer></script>
 <script src="js/christmas.js?v=20261226a" defer></script>

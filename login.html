@@ -260,7 +260,7 @@ body,.top,.lmenu,.book,.blk,.pk,.ct{transition:background-color .25s,color .25s,
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <script src="js/pwa.js?v=20261216q" defer></script>
 <link rel="stylesheet" href="css/footer.css?v=6">
-<link rel="stylesheet" href="css/login.css?v=2">
+<link rel="stylesheet" href="css/login.css?v=3">
 <link rel="stylesheet" href="css/guide.css?v=20261224b">
 <link rel="stylesheet" href="css/christmas.css?v=3">
 </head>
@@ -312,9 +312,13 @@ body,.top,.lmenu,.book,.blk,.pk,.ct{transition:background-color .25s,color .25s,
 <a class="sbtn" id="au-i" href="api/instagram.php"><svg viewBox="0 0 24 24" fill="none" stroke="#c13584" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="#c13584"/></svg> Continue with Instagram</a>
 <div class="dv"><span>or use your email</span></div>
 <div class="tb2" role="tablist"><span class="lg-pill" aria-hidden="true"></span><button type="button" id="au-t1" class="on">Sign in</button><button type="button" id="au-t2">Create account</button></div>
-<form id="au-fi"><label for="au-e1">Email</label><input id="au-e1" type="email" autocomplete="email" required><label for="au-p1">Password</label><div class="lg-pw"><input id="au-p1" type="password" autocomplete="current-password" required><button type="button" class="lg-eye" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="lg-slash" d="M4 4l16 16"/></svg></button></div><button class="btn green" type="submit">Sign in</button><p class="sm">Forgot your password? Email <a href="mailto:support@lyamii.in">support@lyamii.in</a> and we’ll help.</p></form>
+<form id="au-fi"><label for="au-e1">Email</label><input id="au-e1" type="email" autocomplete="email" required><label for="au-p1">Password</label><div class="lg-pw"><input id="au-p1" type="password" autocomplete="current-password" required><button type="button" class="lg-eye" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="lg-slash" d="M4 4l16 16"/></svg></button></div><button class="btn green" type="submit">Sign in</button><p class="sm"><button type="button" class="lg-link" id="au-fg">Forgot your password?</button></p></form>
 <form id="au-fr" hidden><label for="au-n2">Your name</label><input id="au-n2" type="text" autocomplete="name" required><label for="au-e2">Email</label><input id="au-e2" type="email" autocomplete="email" required><label for="au-p2">Password (at least 8 characters)</label><div class="lg-pw"><input id="au-p2" type="password" autocomplete="new-password" minlength="8" required><button type="button" class="lg-eye" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="lg-slash" d="M4 4l16 16"/></svg></button></div><button class="btn green" type="submit">Create account</button></form>
-<p class="sm" style="text-align:center">By continuing you agree to our <a href="terms">Terms</a> and <a href="privacy">Privacy Policy</a>.</p>
+</div>
+<form id="au-ff" hidden><p class="lg-lead">Type the email you signed up with. We’ll send you a link to choose a new password.</p><label for="au-e3">Email</label><input id="au-e3" type="email" autocomplete="email" required><button class="btn green" type="submit">Send me the link</button><p class="sm"><button type="button" class="lg-link" data-back>Back to sign in</button></p></form>
+<div id="au-sent" hidden><p class="lg-lead">If <b id="au-sent-e" translate="no"></b> has a Lyamii account, an email is on its way. The link in it works once, for one hour.</p><p class="sm">Nothing after a few minutes? Look in your spam folder, or write to <a href="mailto:support@lyamii.in">support@lyamii.in</a>.</p><p class="sm"><button type="button" class="lg-link" data-back>Back to sign in</button></p></div>
+<form id="au-fn" hidden><p class="lg-lead">Choose a new password. Your other devices will be signed out.</p><label for="au-p3">New password (at least 8 characters)</label><div class="lg-pw"><input id="au-p3" type="password" autocomplete="new-password" minlength="8" required><button type="button" class="lg-eye" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="lg-slash" d="M4 4l16 16"/></svg></button></div><button class="btn green" type="submit">Save and sign in</button></form>
+<div id="au-legal"><p class="sm" style="text-align:center">By continuing you agree to our <a href="terms">Terms</a> and <a href="privacy">Privacy Policy</a>.</p>
 </div>
 <div id="au-in" hidden><h2>Welcome, <span id="au-name"></span></h2><p class="sm" id="au-who"></p><div style="display:grid;gap:10px;margin-top:18px"><a class="btn green" href="profile" style="justify-content:center">Open my profile</a><a class="btn ghost" href="plan-my-trip" style="justify-content:center;color:var(--ink);border-color:var(--line)">Plan my trip</a><a class="btn ghost" href="tours" style="justify-content:center;color:var(--ink);border-color:var(--line)">Browse tours</a><button class="btn ghost" type="button" id="au-out-btn" style="justify-content:center;color:var(--ink);border-color:var(--line)">Log out</button></div></div>
 <div id="au-msg" role="status"></div>
@@ -343,6 +347,7 @@ body,.top,.lmenu,.book,.blk,.pk,.ct{transition:background-color .25s,color .25s,
 <div class="dbtn"><button class="btn green" type="submit" value="wa">Send on WhatsApp</button><button class="btn alt" type="submit" value="mail">Send enquiry</button></div></form><p class="rtime">Free and no obligation. We reply within 24 hours, usually the same day (India time, GMT+5:30).</p></dialog>
 <dialog id="vid"><div class="dh"><h3 id="vt">Coming soon</h3><button type="button" class="x" data-close aria-label="Close">✕</button></div><div id="vbox"><p style="font-size:14px;color:var(--muted)">Our brand video is coming soon.</p></div></dialog>
 
+<script src="js/account.js?v=1"></script>
 <script>
 const WA="917319234506",MAIL="namaste@lyamii.in",TOUR="",$=s=>document.querySelector(s),enq=$("#enq"),vid=$("#vid");
 document.addEventListener("click",e=>{
@@ -361,38 +366,36 @@ const lb=$("#lb"),lm=$("#lm"),sl=o=>{lm.hidden=!o;lb.setAttribute("aria-expanded
 lb.addEventListener("click",()=>sl(lm.hidden));
 document.addEventListener("click",e=>{if(!e.target.closest(".lang"))sl(false)});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")sl(false)});
-(function(){var el=function(i){return document.getElementById(i)},CSRF="",busy=false;
+/* a reset link carries its key after the #: read it, then take it out of the address bar */
+var RESET=(/^#reset=([0-9a-f]{64})$/.exec(location.hash)||[])[1]||"";
+(function(){var el=function(i){return document.getElementById(i)},CSRF="",busy=false,q=new URLSearchParams(location.search);
+var NEXT=/^(profile|my-tour(\?trip=[A-Za-z0-9%._-]{1,60})?)$/.test(q.get("next")||"")?q.get("next"):"profile";
 function say(t,k){var m=el("au-msg");m.className=k||"";m.textContent=t||""}
 function api(action,body){return fetch("api/auth.php?action="+action,{method:body?"POST":"GET",headers:body?{"Content-Type":"application/json"}:{},body:body?JSON.stringify(Object.assign({csrf:CSRF},body)):undefined,credentials:"same-origin"}).then(function(r){return r.json()})}
-function show(u){el("au-out").hidden=!!u;el("au-in").hidden=!u;if(u){el("au-name").textContent=u.name||"";el("au-who").textContent=u.email?u.email:"Signed in with "+(u.provider||"your account")}}
+var T={"au-out":["Sign in","Pick up where you left off."],"au-ff":["Forgot your password?","It happens to every traveller."],"au-sent":["Check your email","One more step."],"au-fn":["Choose a new password","Then you’re back in."]};
+function view(id){["au-out","au-ff","au-sent","au-fn","au-in"].forEach(function(x){el(x).hidden=x!==id});el("au-legal").hidden=id!=="au-out";var h=document.querySelector(".lg-ch");h.hidden=id==="au-in";if(T[id]){el("lgCardT").textContent=T[id][0];h.querySelector("p").textContent=T[id][1]}say("")}
+function show(u){view(u?"au-in":"au-out");if(u){el("au-name").textContent=u.name||"";el("au-who").textContent=u.email?u.email:"Signed in with "+(u.provider||"your account")}}
 function prov(p,id){var a=el(id);if(p){return}a.setAttribute("aria-disabled","true");a.removeAttribute("href");a.insertAdjacentHTML("beforeend",' <small>(coming soon)</small>')}
-var ERR={google_not_set_up:"Google sign-in isn\u2019t switched on yet.",instagram_not_set_up:"Instagram sign-in isn\u2019t switched on yet.",cancelled:"Sign-in was cancelled.",failed:"We couldn\u2019t sign you in. Please try again."};
-var q=new URLSearchParams(location.search);if(q.get("error"))say(ERR[q.get("error")]||ERR.failed,"err");
-api("me").then(function(j){if(!j||j.ok!==true)throw 0;CSRF=j.csrf;show(j.user);prov(j.providers.google,"au-g");prov(j.providers.instagram,"au-i");if(j.user&&q.get("next")==="profile"){location.replace("profile");return}if(j.user&&q.get("welcome"))say("You\u2019re signed in.","ok")}).catch(function(){say("Sign-in isn\u2019t available on this page yet. Please email us at namaste@lyamii.in.","err");["au-fi","au-fr"].forEach(function(f){Array.prototype.forEach.call(el(f).elements,function(x){x.disabled=true})});prov(false,"au-g");prov(false,"au-i")});
+var ERR={google_not_set_up:"Google sign-in isn’t switched on yet.",instagram_not_set_up:"Instagram sign-in isn’t switched on yet.",cancelled:"Sign-in was cancelled.",failed:"We couldn’t sign you in. Please try again."};
+var err=q.get("error")?ERR[q.get("error")]||ERR.failed:"";if(err)say(err,"err");
+api("me").then(function(j){if(!j||j.ok!==true)throw 0;CSRF=j.csrf;prov(j.providers.google,"au-g");prov(j.providers.instagram,"au-i");
+ if(RESET){view("au-fn");return}
+ if(j.user&&q.get("next")){location.replace(NEXT);return}
+ show(j.user);if(err)say(err,"err");else if(q.get("gone"))say("Your account and everything in it has been deleted.","ok");
+ if(!j.user&&location.hash==="#forgot")view("au-ff");
+}).catch(function(){say("Sign-in isn’t available on this page yet. Please email us at namaste@lyamii.in.","err");["au-fi","au-fr","au-ff"].forEach(function(f){Array.prototype.forEach.call(el(f).elements,function(x){x.disabled=true})});prov(false,"au-g");prov(false,"au-i")});
 function tab(n){el("au-t1").classList.toggle("on",n===1);el("au-t2").classList.toggle("on",n===2);el("au-fi").hidden=n!==1;el("au-fr").hidden=n!==2;say("")}
 el("au-t1").onclick=function(){tab(1)};el("au-t2").onclick=function(){tab(2)};
-function send(action,body,btn){if(busy)return;busy=true;btn.disabled=true;say("Please wait\u2026");api(action,body).then(function(j){if(j.ok){location.href="profile"}else{say(j.error||"Something went wrong. Please try again.","err")}}).catch(function(){say("We couldn\u2019t reach the server. Please try again.","err")}).then(function(){busy=false;btn.disabled=false})}
-el("au-fi").onsubmit=function(e){e.preventDefault();send("login",{email:el("au-e1").value,password:el("au-p1").value},e.submitter||el("au-fi").querySelector("button"))};
-el("au-fr").onsubmit=function(e){e.preventDefault();send("register",{name:el("au-n2").value,email:el("au-e2").value,password:el("au-p2").value},e.submitter||el("au-fr").querySelector("button"))};
-el("au-out-btn").onclick=function(){api("logout",{}).then(function(){location.href="login"})};
+function send(action,body,btn,done){if(busy)return;busy=true;btn.disabled=true;say("Please wait…");api(action,body).then(function(j){if(j.ok){done?done(j):location.href=NEXT}else{say(j.error||"Something went wrong. Please try again.","err");if(action==="reset"&&/expired/.test(j.error||"")){el("au-msg").insertAdjacentHTML("beforeend",' <button type="button" class="lg-link" id="au-again">Send me a new link</button>');el("au-again").onclick=function(){RESET="";view("au-ff");el("au-e3").focus()}}}}).catch(function(){say("We couldn’t reach the server. Please try again.","err")}).then(function(){busy=false;btn.disabled=false})}
+el("au-fi").onsubmit=function(e){e.preventDefault();send("login",{email:el("au-e1").value,password:el("au-p1").value},el("au-fi").querySelector("[type=submit]"))};
+el("au-fr").onsubmit=function(e){e.preventDefault();send("register",{name:el("au-n2").value,email:el("au-e2").value,password:el("au-p2").value},el("au-fr").querySelector("[type=submit]"))};
+el("au-ff").onsubmit=function(e){e.preventDefault();var m=el("au-e3").value;send("forgot",{email:m},el("au-ff").querySelector("[type=submit]"),function(){view("au-sent");el("au-sent-e").textContent=m})};
+el("au-fn").onsubmit=function(e){e.preventDefault();send("reset",{token:RESET,password:el("au-p3").value},el("au-fn").querySelector("[type=submit]"),function(){location.href="profile"})};
+el("au-fg").onclick=function(){el("au-e3").value=el("au-e1").value;view("au-ff");el("au-e3").focus()};
+document.querySelectorAll("[data-back]").forEach(function(b){b.onclick=function(){view("au-out")}});
+el("au-out-btn").onclick=function(){var b=this;b.disabled=true;LyAccount.signOut().then(function(ok){if(!ok){b.disabled=false;say("We couldn’t sign you out. Check your internet and try again.","err")}})};
+if(RESET)history.replaceState(null,"",location.pathname);
 })();
-
-(function(){const r=document.documentElement,K="lyamii-theme",tb=document.getElementById("tb"),tm=document.getElementById("tm"),tl=document.getElementById("tl");
-function mark(t){if(tl)tl.textContent=t.charAt(0).toUpperCase()+t.slice(1);tm.querySelectorAll("[data-theme]").forEach(b=>b.classList.toggle("on",b.dataset.theme===t))}
-function set(t){r.dataset.theme=t;try{localStorage.setItem(K,t)}catch(e){}mark(t)}
-function open_(o){tm.hidden=!o;tb.setAttribute("aria-expanded",o)}
-mark(r.dataset.theme||"light");
-tb.addEventListener("click",()=>open_(tm.hidden));
-tm.addEventListener("click",e=>{const b=e.target.closest("[data-theme]");if(b){set(b.dataset.theme);open_(false)}});
-document.addEventListener("click",e=>{if(!e.target.closest(".theme"))open_(false)});
-document.addEventListener("keydown",e=>{if(e.key==="Escape")open_(false)});})();
-
-document.querySelectorAll(".car").forEach(c=>{const t=c.querySelector(".track"),bt=c.querySelectorAll(".cbtn"),dt=c.parentElement.querySelectorAll(".dots i");if(!t)return;
- const can=()=>t.scrollWidth>t.clientWidth+4;
- function chk(){const o=can();bt.forEach(b=>b.style.display=o?"":"none");dt.forEach(d=>d.parentElement.style.display=o?"":"none")}
- function sync(){if(!dt.length)return;const m=t.scrollWidth-t.clientWidth,i=m>0?Math.round(t.scrollLeft/m*(dt.length-1)):0;dt.forEach((d,k)=>d.classList.toggle("on",k===i))}
- dt.forEach((d,k)=>d.addEventListener("click",()=>{const m=t.scrollWidth-t.clientWidth;t.scrollTo({left:m*k/(dt.length-1),behavior:"smooth"})}));
- t.addEventListener("scroll",sync,{passive:true});addEventListener("resize",()=>{chk();sync()});addEventListener("load",()=>{chk();sync()});chk();sync()});
 </script>
 <script src="site-config.js?v=20261215t"></script>
 <script src="js/motion.js?v=20261215m"></script>

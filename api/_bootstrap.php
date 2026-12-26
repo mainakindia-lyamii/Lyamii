@@ -73,6 +73,7 @@ function start_session() {
         'httponly' => true,
         'samesite' => 'Lax'
     ));
+    @ini_set('session.gc_maxlifetime', '14400');   // stay signed in through four quiet hours
     session_start();
 }
 
