@@ -13,6 +13,7 @@ from PIL import Image, ImageEnhance, ImageFilter
 OUT, W, PREVIEW = "images/comic-pages", 640, 5
 # Panel colour for each comic, picked by eye from its cover. Dark enough for white text.
 COLOUR = {
+    "birds-of-india": "#07413f", "swami-vivekananda": "#163a5c",
     "wild-kingdom": "#12382f", "bapu": "#5a1c12", "rani-lakshmibai": "#1f2f6b", "festivals-traveller": "#5a0f1e",
     "shivaji": "#5b2609", "sardar-patel": "#0f3f5e", "aryabhata": "#16224f", "chanakya": "#1b4552",
     "charaka": "#24401a", "sushruta": "#3b2a52", "hanuman": "#123a6e", "maa-durga": "#5c1030",
@@ -74,7 +75,16 @@ def main():
     s, a = re.subn(r'(<ul class="st-rail"[^>]*>).*?(</ul>)', lambda m: m[1] + "".join(rows) + m[2], s, flags=re.S)
     s, b = re.subn(r"\d+ illustrated comics, \d+ pages in all", f"{len(comics)} illustrated comics, {sum(c['pages'] for c in comics)} pages in all", s)
     s, d = re.subn(r"Browse all \d+ comics", f"Browse all {len(comics)} comics", s)
-    assert a == b == d == 1, (a, b, d)
+    # the first comic is also written into the page itself, so it shows before the script runs
+    c, (n, r) = comics[0], info[0]
+    name, _, rest = c["title"].partition(":")
+    s, f = re.subn(r'aria-label="[^"]*"><img src="[^"]*" alt="" width="640" height="\d+"',
+                   lambda m: f'aria-label="{e(c["title"])} comic, Cover"><img src="{OUT}/{c["id"]}-1.webp" alt="" width="640" height="{round(640 * r)}"', s)
+    s, g = re.subn(r'(<div class="st-name"[^>]*>).*?</div>',
+                   lambda m: f'{m[1]}<b>{e(name)}</b><span>{e(rest.strip())}</span><small>{e(c["cat"])}, {c["pages"]} pages</small></div>', s, flags=re.S)
+    s, h = re.subn(r'(st-read" href=")[^"]*', lambda m: m[1] + c["pdf"], s)
+    s, k = re.subn(r'<div class="st"[^>]*id="stories"[^>]*>', f'<div class="st" id="stories" style="background-color:{COLOUR.get(c["id"], "#1b2c44")}">', s)
+    assert a == b == d == f == g == h == k == 1, (a, b, d, f, g, h, k)
     open("index.html", "w", encoding="utf-8", newline="").write(s)
     print(len(comics), "comics written")
 

@@ -459,7 +459,7 @@ body,.top,.lmenu,.book,.blk,.pk,.ct{transition:background-color .25s,color .25s,
 <div class="dbtn"><button class="btn green" type="submit" value="wa">Send on WhatsApp</button><button class="btn alt" type="submit" value="mail">Send enquiry</button></div></form><p class="rtime">Free and no obligation. We reply within 24 hours, usually the same day (India time, GMT+5:30).</p></dialog>
 <dialog id="vid"><div class="dh"><h3 id="vt">Coming soon</h3><button type="button" class="x" data-close aria-label="Close">✕</button></div><div id="vbox"><p style="font-size:14px;color:var(--muted)">Our brand video is coming soon.</p></div></dialog>
 
-<script src="/data/comics.js?v=20261226b"></script>
+<script src="/data/comics.js?v=20261226c"></script>
 <script>
 const WA="917319234506",MAIL="namaste@lyamii.in",TOUR="",$=s=>document.querySelector(s),enq=$("#enq"),vid=$("#vid");
 document.addEventListener("click",e=>{
@@ -491,7 +491,7 @@ const uniq=k=>[...new Set(C.map(c=>c[k]))];
 $("#fcat").innerHTML='<option value="">All Categories</option>'+uniq("cat").map(v=>'<option>'+esc(v)+'</option>').join("");
 $("#flang").innerHTML=uniq("lang").map(v=>'<option>'+esc(v)+'</option>').join("");
 function drawC(){const q=$("#fq").value.trim().toLowerCase(),cat=$("#fcat").value,lg=$("#flang").value,so=$("#fsort").value;
- let a=C.filter(c=>(!cat||c.cat===cat)&&(!lg||c.lang===lg)&&(!q||(c.title+" "+c.cat).toLowerCase().includes(q)));
+ let a=C.filter(c=>(!cat||c.cat===cat)&&(!lg||c.lang===lg)&&(!q||(c.title+" "+c.cat+" "+c.id.replace(/-/g," ")).toLowerCase().includes(q)));
  if(so==="az")a.sort((x,y)=>x.title.localeCompare(y.title));else if(so==="pg")a.sort((x,y)=>y.pages-x.pages);else a.sort((x,y)=>y.date.localeCompare(x.date));
  const pages=Math.max(1,Math.ceil(a.length/PER));cp=Math.min(cp,pages);
  $("#cg").innerHTML=a.slice((cp-1)*PER,cp*PER).map(c=>{const r=c.pdf?'href="'+esc(c.pdf)+'" target="_blank" rel="noopener"':'href="#soon" data-soon="'+esc(c.title)+' (PDF)"',d=c.pdf?'href="'+esc(c.pdf)+'" download':'href="#soon" data-soon="'+esc(c.title)+' (PDF download)"';
