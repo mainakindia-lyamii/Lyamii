@@ -167,7 +167,7 @@
       function make(flat) { map = flat ? null : E.make(cv, { base: "", small: small }); if (!map) { map = E.flat(cv, { base: "" }); jn.classList.add("flat"); } map.size(); map.onframe = over; setRoute(r, false); drawn = still ? 1e9 : 0; light(); return map.load(); }
       function swap() { var c = cv.cloneNode(); cv.replaceWith(c); cv = c; return make(true); }
       cv.addEventListener("webglcontextlost", function (e) { e.preventDefault(); swap().then(function () { map.now(); }); });
-      return make(Q.has("flat") || navigator.connection && navigator.connection.saveData).catch(swap).then(function () { map.now(); jn.classList.add("on"); if (still) { over(); } else { run(); } });
+      return make(Q.has("flat") || K.soft() || navigator.connection && navigator.connection.saveData).catch(swap).then(function () { map.now(); jn.classList.add("on"); if (still) { over(); } else { run(); } });
     }).catch(function () { map = null; pinBox.innerHTML = ""; sunBox.hidden = true; });
     var w0 = innerWidth; addEventListener("resize", function () { if (!map) { return; } small = innerWidth < 901; map.size(); if (innerWidth !== w0) { w0 = innerWidth; frameIt(); } map.draw(); });
   }
@@ -199,11 +199,11 @@
     mn.innerHTML = BODY[ST](); if (ST === "home") { K.passport($("#passport"), D, { trip: T, title: T === G.past[0] ? "Your passport has a new stamp" : "Your travel passport" }); mn.querySelectorAll("textarea").forEach(grow); }
     if (T) { $("#print").innerHTML = printed(); }
   }
-  function message(h, s, b) { box.innerHTML = "<h1>" + h + '</h1><p class="jn-sub">' + s + '</p><div class="jn-do">' + b + "</div>"; jn.classList.add("msg", "on"); }
+  function message(h, s, b) { box.innerHTML = "<h1>" + h + '</h1><p class="jn-sub">' + s + '</p><div class="jn-do">' + b + "</div>"; jn.classList.add("msg", "on"); mn.textContent = " "; }
 
   A.load().then(function (j) {
     if (!j) { location.replace("login?next=" + encodeURIComponent("my-tour" + (Q.get("trip") ? "?trip=" + Q.get("trip") : ""))); return; }
-    D = j; G = K.trips(D); K.syncPass(D); $(".jt").hidden = false; wire();
+    D = j; G = K.trips(D); K.syncPass(D); $(".jt").classList.remove("wait"); wire();
     if (!D.user.verified) { message("Confirm your email to see your tour", "Your trip holds your dates, your route and your guide’s number, so we show it only to the person who owns the address you booked with. It takes a minute.", '<a class="btn green" href="profile#confirm">Confirm my email</a>'); return; }
     var id = Q.get("trip"); if (id) { T = D.trips.filter(function (t) { return t.id === id; })[0] || null; if (!T) { message("We can’t find that trip", "It may have a new link, or belong to another account. Your own trips are on your profile.", '<a class="btn green" href="profile">Go to my profile</a><a class="btn air" href="' + WA + '" target="_blank" rel="noopener">Ask Lyamii</a>'); return; } } else { T = G.main; }
     ST = !T ? "dream" : { live: "live", upcoming: "booked", past: "home" }[T.status]; jn.dataset.stage = ST; if (T) { document.title = T.title + " | Lyamii"; } else { IDEA = K.ideas(D, 3); }

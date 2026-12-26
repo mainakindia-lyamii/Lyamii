@@ -65,7 +65,7 @@
   function mul(a, b) { var o = new Float32Array(16), i, j, k; for (i = 0; i < 4; i++) { for (j = 0; j < 4; j++) { for (k = 0; k < 4; k++) { o[j * 4 + i] += a[k * 4 + i] * b[j * 4 + k]; } } } return o; }
 
   function Relief(cv, opt) {
-    var gl = cv.getContext("webgl2", { alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: "low-power" });
+    var gl = cv.getContext("webgl2", {  alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: "low-power" });
     if (!gl) { return null; }
     var me = { onframe: null, view: { lat: 22.5, lon: 82.5, dist: 1.75, pitch: 50, yaw: 0, sx: 0, sy: 0 } }, small = opt.small, prog = {}, tex, bake, fbo, mesh = {}, sun = [1, 0, 0], M = new Float32Array(16), W = 1, H = 1, raf = 0, ready = false, hts = null, pal = null, tw, th, px;
     function sh(t, s) { var x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) { throw new Error(gl.getShaderInfoLog(x)); } return x; }

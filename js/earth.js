@@ -78,7 +78,7 @@ void main(){
 }`;
 
   function Earth(cv, opt) {
-    var gl = opt.flat ? null : cv.getContext("webgl2", { alpha: false, antialias: false, powerPreference: "high-performance" });
+    var gl = opt.flat ? null : cv.getContext("webgl2", {  alpha: false, antialias: false, powerPreference: "high-performance" });
     var pr, U = {}, tex = {}, me = {}, W = 1, H = 1, small = opt.small, B = opt.base, ready = false, fv = 30 * R;
     var cam = me.cam = { lat: 18, lon: 40, d: 5.4, tilt: 0, head: 0, ox: 0, oy: 0 };
     me.s = { flag: 0, hd: 0, theme: 0, lift: 1, cl: 1, shade: 1, T: 0, c: [[1, 1, 1], [1, 1, 1], [1, 1, 1]], deep: [0, 0, 0], hb: [0, 1, 0, 1], fb: [0, 1, 0, 1], t: Date.now() };

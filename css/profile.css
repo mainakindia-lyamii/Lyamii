@@ -1,14 +1,14 @@
 /* My profile: Earth finds your home, and the page takes its flag's colours */
-@property --acc{syntax:"<color>";inherits:true;initial-value:#3d8120}
+@property --acc{syntax:"<color>";inherits:true;initial-value:#35731b}
 @property --band{syntax:"<color>";inherits:true;initial-value:#0f3d2c}
 @property --bt{syntax:"<color>";inherits:true;initial-value:#fff}
 @property --deep{syntax:"<color>";inherits:true;initial-value:#07110d}
 @property --s1{syntax:"<color>";inherits:true;initial-value:#4f9d2d}
 @property --s2{syntax:"<color>";inherits:true;initial-value:#4f9d2d}
 @property --s3{syntax:"<color>";inherits:true;initial-value:#4f9d2d}
-:root{--acc:var(--al,#3d8120);--band:var(--bl,#0f3d2c);--bt:var(--btl,#fff);--deep:var(--dl,#07110d);--s1:var(--f1,#4f9d2d);--s2:var(--f2,#4f9d2d);--s3:var(--f3,#4f9d2d)}
+:root{--acc:var(--al,#35731b);--band:var(--bl,#0f3d2c);--bt:var(--btl,#fff);--deep:var(--dl,#07110d);--s1:var(--f1,#4f9d2d);--s2:var(--f2,#4f9d2d);--s3:var(--f3,#4f9d2d)}
 :root[data-theme="dark"]{--acc:var(--ad,#8fd16b)}
-:root[data-theme="warm"]{--acc:color-mix(in srgb,var(--al,#3d8120) 91%,#000)}
+:root[data-theme="warm"]{--acc:color-mix(in srgb,var(--al,#35731b) 86%,#000)}
 :root.themed{transition:--acc 1.4s,--band 1.4s,--bt 1.4s,--deep 1.4s,--s1 1.4s,--s2 1.4s,--s3 1.4s}
 .eh{position:relative;isolation:isolate;overflow:hidden;color:#fff;background:#02040a;height:calc(100svh - 54px);min-height:680px;max-height:960px;touch-action:pan-y}
 .eh-st{position:absolute;inset:0;z-index:-1}.eh-st canvas,.eh-st svg{position:absolute;inset:0;width:100%;height:100%;display:block}.eh-st canvas{cursor:grab;touch-action:pan-y}.eh-st canvas:active{cursor:grabbing}.eh-st svg{pointer-events:none}
@@ -65,7 +65,7 @@
 @media(prefers-reduced-motion:reduce){:root.themed,.eh *{transition:none!important}}
 @media(min-width:901px){.eh-st svg{-webkit-mask-image:linear-gradient(90deg,transparent 40%,#000 52%);mask-image:linear-gradient(90deg,transparent 40%,#000 52%)}}
 .eh-or{text-shadow:0 1px 8px rgba(0,0,0,.7)}
-.fl{background:var(--band);color:var(--bt);box-shadow:0 0 0 100vmax var(--band);clip-path:inset(0 -100vmax);padding-bottom:76px;margin-top:76px}.js.fl header p{color:inherit;opacity:.9}.fl .pp{border-color:var(--deep);box-shadow:0 30px 60px -18px rgba(0,0,0,.55)}
+.fl{background:var(--band);color:var(--bt);box-shadow:0 0 0 100vmax var(--band);clip-path:inset(0 -100vmax);padding-bottom:76px;margin-top:76px}.js.fl header p{color:inherit}.fl .pp{border-color:var(--deep);box-shadow:0 30px 60px -18px rgba(0,0,0,.55)}
 .jp{background:color-mix(in srgb,var(--acc) 3.5%,var(--bg))}
 @media(max-width:900px){.dyw{margin-top:44px}.fl{padding-bottom:54px;margin-top:54px}.eh-st svg{-webkit-mask-image:linear-gradient(180deg,transparent 26%,#000 38%);mask-image:linear-gradient(180deg,transparent 26%,#000 38%)}}
 
@@ -85,3 +85,5 @@
 #tkt{display:block}@media(max-width:900px){#tkt{display:contents}}
 @media(max-width:900px){.sv .sv-c:first-child:nth-last-child(odd){grid-column:1/-1}}
 .ac i{font-style:normal}.dy b{position:relative;z-index:1}
+@media(max-width:374px){.eh{min-height:760px}.eh-l{gap:0 14px}.eh-l .lk{font-size:14.5px}.eh h1{font-size:34px}}
+@media(min-width:901px){.eh-c{height:100%}}

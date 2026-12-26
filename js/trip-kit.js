@@ -105,6 +105,14 @@
   function script(src) { return new Promise(function (ok, no) { var s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
   function relief() { return REL || (REL = (W.LyamiiRelief ? Promise.resolve() : script("js/india-relief.js?v=1")).then(function () { return W.LyamiiRelief; })); }
 
+  /* true on computers that would have to draw 3D without a graphics chip: far too slow, so they get the flat map (?3d forces 3D) */
+  var SOFT = null;
+  function soft() {
+    if (SOFT !== null) { return SOFT; } SOFT = true; if (/[?&]3d\b/.test(location.search)) { return (SOFT = false); }
+    try { var c = document.createElement("canvas"); c.width = c.height = 1; var g = c.getContext("webgl2"), x = g && g.getExtension("WEBGL_debug_renderer_info"), n = g ? String(g.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : g.RENDERER)) : "none"; SOFT = !g || /swiftshader|llvmpipe|softpipe|software|basic render/i.test(n); if (g && g.getExtension("WEBGL_lose_context")) { g.getExtension("WEBGL_lose_context").loseContext(); } } catch (e) {}
+    return SOFT;
+  }
+
   /* Slide and zoom the map until these places sit inside the free part of the picture.
      box is left, right, bottom, top in screen units from -1 to 1. */
   function fit(map, pts, box, o) {
@@ -126,7 +134,7 @@
     g = x.createLinearGradient(0, 0, 0, 1350); g.addColorStop(0, "#191b45"); g.addColorStop(.58, "#4d3363"); g.addColorStop(1, "#9c4f52"); x.fillStyle = g; x.fillRect(0, 0, 1080, 1350);
     var map = P.length ? relief().then(function (E) {
       var cv = document.createElement("canvas"), h = document.createElement("div"); h.style.cssText = "position:fixed;left:-3000px;top:0;width:1080px;height:1350px;visibility:hidden"; cv.style.cssText = "width:1080px;height:1350px;display:block"; h.appendChild(cv); document.body.appendChild(h);
-      var m = E.make(cv, { base: "", small: false }); if (!m) { m = E.flat(cv, { base: "" }); }
+      var m = soft() ? null : E.make(cv, { base: "", small: false }); if (!m) { m = E.flat(cv, { base: "" }); }
       m.size(); fit(m, P.length > 1 ? P.map(function (p) { return p.g; }) : [[P[0].g[0] - 5, P[0].g[1] - 5], [P[0].g[0] + 5, P[0].g[1] + 5]], [-.62, .62, -.5, .22], { pitch: 50, near: 1.0, far: 2.2 });
       m.sun(Date.UTC(2026, 11, 26, 11, 35), DUSK);
       return m.load().then(function () {
@@ -195,5 +203,5 @@
   /* shows what went wrong, and sends a guest whose session has ended back to sign in */
   function oops(j, where) { if (j && (j.status === 401 || j.error === "signed_out")) { toast("You’ve been signed out. Taking you to sign in…", true); setTimeout(function () { location.href = "login?next=" + encodeURIComponent(where || "profile"); }, 1400); return; } toast((j && j.error) || "We couldn’t reach the server. Check your internet and try again.", true); }
 
-  W.LyKit = { ideas: ideas, liked: liked, askPass: askPass, syncPass: syncPass, esc: esc, own: own, date: date, fmt: fmt, range: range, n: n, and: and, uniq: uniq, places: places, first: first, trips: trips, tour: tour, icon: icon, stamp: stamp, passport: passport, outline: outline, onMap: onMap, inIndia: inIndia, relief: relief, script: script, fit: fit, leg: leg, share: share, picture: picture, dialog: dialog, toast: toast, oops: oops, WA: "917319234506" };
+  W.LyKit = { soft: soft, ideas: ideas, liked: liked, askPass: askPass, syncPass: syncPass, esc: esc, own: own, date: date, fmt: fmt, range: range, n: n, and: and, uniq: uniq, places: places, first: first, trips: trips, tour: tour, icon: icon, stamp: stamp, passport: passport, outline: outline, onMap: onMap, inIndia: inIndia, relief: relief, script: script, fit: fit, leg: leg, share: share, picture: picture, dialog: dialog, toast: toast, oops: oops, WA: "917319234506" };
 })();

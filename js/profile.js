@@ -265,12 +265,12 @@
 
   /* ---------- start: colours first, then the guest's own page, then the Earth ---------- */
   var kept = A.get("lyamii-home", null); if (kept && kept.o && kept.k) { theme(kept); }
-  function fail() { show("load"); var w = $(".eh-w0"); w.innerHTML = "<h1>We couldn’t open your profile</h1><p class=\"eh-s\">Nothing is lost. Check your internet and try again, or write to support@lyamii.in if it keeps happening.</p><p class=\"jn-do\"><button type=\"button\" class=\"btn green\">Try again</button></p>"; $("button", w).onclick = function () { location.reload(); }; w.setAttribute("role", "alert"); }
+  function fail() { mn.textContent = " "; show("load"); var w = $(".eh-w0"); w.innerHTML = "<h1>We couldn’t open your profile</h1><p class=\"eh-s\">Nothing is lost. Check your internet and try again, or write to support@lyamii.in if it keeps happening.</p><p class=\"jn-do\"><button type=\"button\" class=\"btn green\">Try again</button></p>"; $("button", w).onclick = function () { location.reload(); }; w.setAttribute("role", "alert"); }
   function fresh() { return A.load(true).then(function (j) { if (!j) { K.oops({ status: 401 }); return; } D = j; G = K.trips(D); NAME = K.first(D.user); if (me) { greet(me); } draw(); }); }
   var world = fetch(BASE + "world.json").then(function (r) { return r.json(); });
   A.load().then(function (j) {
     if (!j) { location.replace("login?next=profile"); return; }
-    D = j; G = K.trips(D); K.syncPass(D); NAME = K.first(D.user); $(".jt").hidden = false; draw();
+    D = j; G = K.trips(D); K.syncPass(D); NAME = K.first(D.user); $(".jt").classList.remove("wait"); draw();
     if (D.note === "password_removed") { K.dialog("<h2>Your account is safer now</h2><p class=\"dl-p\">Google has confirmed this is your email. A password was set on this account before anyone had confirmed the address, so we removed it. You can sign in with Google as you just did, or choose a new password under Your account.</p>"); }
     return world.then(function (B) {
       W = B.slice().sort(function (a, b) { return a.n.localeCompare(b.n); }); W.byId = B;
@@ -281,7 +281,7 @@
   function later(f) { var g = function () { if ("requestIdleCallback" in window) { requestIdleCallback(f, { timeout: 2500 }); } else { setTimeout(f, 350); } }; if (document.readyState === "complete") { g(); } else { addEventListener("load", g); } }
   function earth() {
     var data = navigator.connection && navigator.connection.saveData;
-    K.script("js/earth.js?v=1").then(function () { return begin(Q.has("flat") || data); }).catch(function () { var c = cv.cloneNode(); cv.replaceWith(c); cv = c; return begin(true); }).catch(function () {
+    K.script("js/earth.js?v=1").then(function () { return begin(Q.has("flat") || data || K.soft()); }).catch(function () { var c = cv.cloneNode(); cv.replaceWith(c); cv = c; return begin(true); }).catch(function () {
       E = null; $(".eh-or span").textContent = "The Earth didn’t load, but you can still type your country.";
     });
     var i = new Image(); i.onload = function () { var c = document.createElement("canvas"); c.width = 2048; c.height = 1024; var x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(i, 0, 0); ids = x.getImageData(0, 0, 2048, 1024); }; i.src = BASE + "ids.png";
