@@ -294,7 +294,9 @@
     K.script("js/earth.js?v=1").then(function () { return begin(Q.has("flat") || data || K.soft()); }).catch(function () { var c = cv.cloneNode(); cv.replaceWith(c); cv = c; return begin(true); }).catch(function () {
       E = null; $(".eh-or span").textContent = "The Earth didn’t load, but you can still type your country.";
     });
-    var i = new Image(); i.onload = function () { var c = document.createElement("canvas"); c.width = 2048; c.height = 1024; var x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(i, 0, 0); ids = x.getImageData(0, 0, 2048, 1024); }; i.src = BASE + "ids.png";
+    var i = new Image(); i.onload = function () { var c = document.createElement("canvas"); c.width = 2048; c.height = 1024; var x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(i, 0, 0); ids = x.getImageData(0, 0, 2048, 1024); URL.revokeObjectURL(i.src); }; 
+    /* a PNG picture under another name: the host shrinks pictures, and then taps would find the wrong country */
+    fetch(BASE + "ids.bin").then(function (r) { if (!r.ok) { throw 0; } return r.arrayBuffer(); }).then(function (b) { i.src = URL.createObjectURL(new Blob([b], { type: "image/png" })); }).catch(function () {});
   }
   function begin(plain) {
     var e = LyamiiEarth.make(cv, { base: BASE, small: small, flat: plain });
