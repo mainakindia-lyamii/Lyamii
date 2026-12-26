@@ -59,6 +59,8 @@ LYAMII WEBSITE: UPLOAD AND SETUP GUIDE
    - Workshops: data/workshops.js
    - Blog stories: data/blogs.js
    - Comics: data/comics.js (put PDF files in the comics folder and set the pdf path)
+   - Homepage "Stories of India" 3D book: after adding a comic, run  python3 tools/build-stories.py
+     (it makes the preview pages in images/comic-pages and updates the covers row and the counts).
 
 7. AFTER LAUNCH
    - Add the site to Google Search Console and submit https://lyamii.in/sitemap.xml
