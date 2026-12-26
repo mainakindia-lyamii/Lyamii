@@ -1,6 +1,8 @@
 /* Lyamii Comics. Add or edit comics here.
    pdf: put the PDF in the "comics" folder and set e.g. pdf:"comics/ramayana.pdf". */
 window.LYAMII_COMICS=[
+{id:"shivaji",title:"Chhatrapati Shivaji Maharaj: The Founder of Swarajya",cat:"History",lang:"English",pages:10,date:"2026-12-26",cover:"images/comic-shivaji.jpg",pdf:"comics/shivaji.pdf"},
+{id:"sardar-patel",title:"Sardar Vallabhbhai Patel: The Iron Man of India",cat:"History",lang:"English",pages:10,date:"2026-12-25",cover:"images/comic-sardar-patel.jpg",pdf:"comics/sardar-patel.pdf"},
 {id:"aryabhata",title:"Aryabhata: The Mathematician Who Mapped the Universe",cat:"History",lang:"English",pages:10,date:"2026-12-19",cover:"images/comic-aryabhata.jpg",pdf:"comics/aryabhata.pdf"},
 {id:"chanakya",title:"Chanakya: The Mastermind of the Mauryan Empire",cat:"History",lang:"English",pages:10,date:"2026-12-18",cover:"images/comic-chanakya.jpg",pdf:"comics/chanakya.pdf"},
 {id:"charaka",title:"Charaka: The Father of Ayurveda",cat:"History",lang:"English",pages:10,date:"2026-12-17",cover:"images/comic-charaka.jpg",pdf:"comics/charaka.pdf"},
