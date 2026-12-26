@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>India Tour Packages: 60 Private Tours in India &amp; Asia | Lyamii</title>
 <meta name="description" content="Compare private India tours by place, length, style and budget: Golden Triangle, Rajasthan, Kerala, Ladakh, tiger safaris, plus Bali, Vietnam and Japan.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playball&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/plus-jakarta-sans-latin-400-7660bd.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css?v=1">
 <style>
 :root{--bg:#f6f7f5;--surface:#fff;--ink:#14181a;--muted:#5d6670;--line:#e3e6e2;--green:#4f9d2d;--green-d:#3d8120;--dark:#0e1210;--darktext:#fff;--chip:#eef3ea;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -271,8 +271,8 @@ body,.top,.lmenu,.book,.blk,.pk,.ct{transition:background-color .25s,color .25s,
 <meta property="og:url" content="https://lyamii.in/tours">
 <meta property="og:image" content="https://lyamii.in/images/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="css/header.css?v=20261226a">
-<link rel="stylesheet" href="css/motion.css?v=20261215m">
+<link rel="stylesheet" href="css/header.css?v=20261228a">
+<link rel="stylesheet" href="css/motion.css?v=20261228a">
 <link rel="stylesheet" href="css/tours-list.css?v=4">
 <link rel="stylesheet" href="css/tours-fun.css?v=2">
 
@@ -283,7 +283,6 @@ body,.top,.lmenu,.book,.blk,.pk,.ct{transition:background-color .25s,color .25s,
 <meta name="apple-mobile-web-app-title" content="Lyamii">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <script src="js/pwa.js?v=20261216q" defer></script>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <style>
 /* Tours hero: a 3D map that draws every route */
 .trh{--serif:'Cormorant Garamond',Georgia,serif;position:relative;background:radial-gradient(ellipse 60% 70% at 72% 55%,#1f3b28 0%,#12251a 55%,#0b170f 100%);color:#F7F2E7;padding:118px 0 0;overflow:hidden}
@@ -333,7 +332,7 @@ body,.top,.lmenu,.book,.blk,.pk,.ct{transition:background-color .25s,color .25s,
 @keyframes trpop{from{opacity:0;transform:scale(0)}}
 @keyframes trbar{to{transform:scaleX(1)}}
 @keyframes tpfade{from{opacity:0;transform:translateY(6px)}}
-@keyframes trrise{from{opacity:0;transform:translateY(14px)}}
+@keyframes trrise{from{transform:translateY(14px)}}
 .trh-rise{animation:trrise .9s cubic-bezier(.22,1,.36,1) backwards}
 @media(max-width:1100px){.trh-c{grid-template-columns:repeat(4,1fr)}.trh-c li:nth-child(5){border-left:0}.trh-c li:nth-child(n+5){border-top:1px solid rgba(247,242,231,.1)}}
 @media(max-width:900px){.trh{padding-top:110px}.trh-in{grid-template-columns:1fr;gap:6px}.trh-stage{min-height:0;padding-bottom:0}.trh-map{width:min(92%,440px);transform:rotateX(34deg) rotateZ(-8deg)}.trh-view{-webkit-mask-image:radial-gradient(ellipse 50% 46% at 50% 50%,#000 45%,transparent 100%);mask-image:radial-gradient(ellipse 50% 46% at 50% 50%,#000 45%,transparent 100%)}.trh-pass{position:relative;left:auto;bottom:auto;margin:14px auto 0;transform:none;width:100%}}
@@ -652,11 +651,11 @@ $('trC').addEventListener('click',function(e){var b=e.target.closest('button[dat
 show(0);
 })();
 </script>
-<script src="js/circuit-footer.js?v=4" defer></script>
+<script src="js/circuit-footer.js?v=5" defer></script>
 <script src="js/account.js?v=2"></script>
 <script>if(LyAccount.signedIn())LyAccount.load().then(d=>{if(!d)return;const a=[...fav].sort().join(),b=d.saved.slice().sort().join();if(a!==b){fav=new Set(d.saved);show()}}).catch(()=>{})</script>
 <script src="js/tours-fun.js?v=2" defer></script>
 <script src="js/guide.js?v=20261225a" defer></script>
-<script src="js/christmas.js?v=20261226a" defer></script>
+<script src="js/christmas.js?v=20261228a" defer></script>
 </body>
 </html>

@@ -2,8 +2,10 @@ LYAMII WEBSITE: UPLOAD AND SETUP GUIDE
 ======================================
 
 1. UPLOAD
-   - Updating an existing site? KEEP the "private" folder that is already on the server. It holds
-     your enquiries, accounts and settings. Replace everything else.
+   - This zip is a COMPLETE NEW SITE with an empty "private" folder. Use it on an empty public_html.
+   - Never extract it over a running site: Hostinger replaces whole folders, so the "private" folder there
+     (accounts, enquiries, trips, travel files, settings) would be lost. For later updates use a zip
+     without "private", or keep a copy of the "private" folder first.
    - Unzip this folder on your computer (turn on "show hidden files" so you can see .htaccess).
    - In Hostinger hPanel open Websites > Manage > File Manager > public_html.
    - Delete the default placeholder file, then upload EVERYTHING in this folder,
@@ -16,8 +18,10 @@ LYAMII WEBSITE: UPLOAD AND SETUP GUIDE
    - Nothing else to do: .htaccess already sends every visitor to https://lyamii.in.
 
 3. SET UP ENQUIRY EMAILS (so every enquiry reaches you)
-   - hPanel > Emails: create the mailbox no-reply@lyamii.in (and make sure namaste@lyamii.in exists).
-   - Open private/config.php and check mail_to (where enquiries arrive) and mail_from.
+   - hPanel > Emails: make sure the mailbox namaste@lyamii.in exists. Enquiries go there, and nothing needs
+     to be set up for that.
+   - Other settings (optional): rename private/config.example.php to config.php and fill in what you need.
+     Wherever these notes say private/config.php, that is the file.
    - Test: send yourself an enquiry from the website. You should get two emails: the enquiry
      (at mail_to) and the confirmation (at the address you typed). Check the spam folder too.
    - Enquiry forms email you through api/enquiry.php. If the server is unavailable the form
@@ -56,6 +60,8 @@ LYAMII WEBSITE: UPLOAD AND SETUP GUIDE
      NEVER delete or replace that file: without it, no saved travel file can be opened again.
      When you download private/lyamii.sqlite as a backup, download private/details.key too, and keep the
      two in different places. The team page does not show travel files.
+   - The website's fonts are in the fonts folder. The Indian ones hold only the letters used on the Languages
+     page: after adding new words in an Indian script there, run python3 tools/build-fonts.py india
    - The list of tours for the team page and profile is data/tour-list.js. After changing tours.html run
      node tools/build-tour-list.js
    - New places on the trip map: add them to js/places.js as "Name": [latitude, longitude].

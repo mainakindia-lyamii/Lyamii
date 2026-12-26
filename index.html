@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tailor-Made India Tours &amp; Private Holidays | Lyamii</title>
 <meta name="description" content="Private, tailor-made India tours with local guides, your own driver, hand-picked hotels and 24/7 WhatsApp support. Nepal, Bhutan and Sri Lanka too.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playball&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/plus-jakarta-sans-latin-400-7660bd.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css?v=1">
 <style>
 :root{--bg:#f6f7f5;--surface:#fff;--ink:#14181a;--muted:#5d6670;--line:#e3e6e2;--green:#4f9d2d;--green-d:#3d8120;--dark:#0e1210;--darktext:#fff;--chip:#eef3ea;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -66,7 +66,7 @@ section{padding:34px 0 0}
 .sh h2{margin:0;font-size:22px;letter-spacing:-.4px}
 .sh h2 span{font-weight:400;color:var(--muted);font-size:18px}
 .sh a{font-size:13px;font-weight:500;white-space:nowrap}
-.rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(240px,28vw);gap:14px;overflow-x:auto;overflow-y:hidden;padding:0 2px 10px;scrollbar-width:thin;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}.rail>.dest{scroll-snap-align:start}
+.rail{scroll-padding-inline:2px;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(240px,28vw);gap:14px;overflow-x:auto;overflow-y:hidden;padding:0 2px 10px;scrollbar-width:thin;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}.rail>.dest{scroll-snap-align:start}
 .dest{position:relative;height:240px;border-radius:14px;color:#fff;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
 .dest::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.78))}
 .dest>*{position:relative}
@@ -239,7 +239,7 @@ body,.top,.lmenu,.book,.blk,.pk,.ct{transition:background-color .25s,color .25s,
 .hs{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.6s ease}.hs.on{opacity:1}
 .hero>.hdots{position:absolute;left:50%;transform:translateX(-50%);bottom:50px;z-index:3;display:flex;gap:8px}
 .hdots button{width:10px;height:10px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.8);background:transparent;cursor:pointer}.hdots button.on{background:#fff}
-.mas{display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;padding:0 2px 12px;scroll-behavior:smooth;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#7cae63 transparent}.mas::-webkit-scrollbar{height:10px}.mas::-webkit-scrollbar-track{background:transparent}.mas::-webkit-scrollbar-thumb{background:#7cae63;border-radius:999px;border:3px solid transparent;background-clip:content-box}.mas::-webkit-scrollbar-thumb:hover{background:#4f9d2d;background-clip:content-box}.mas img{height:230px;width:100%;object-fit:cover;display:block;border-radius:12px;cursor:zoom-in;transition:transform .25s,filter .25s}.mas img:hover{filter:brightness(1.06);transform:translateY(-3px)}
+.mas{scroll-padding-inline:2px;display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;padding:0 2px 12px;scroll-behavior:smooth;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#7cae63 transparent}.mas::-webkit-scrollbar{height:10px}.mas::-webkit-scrollbar-track{background:transparent}.mas::-webkit-scrollbar-thumb{background:#7cae63;border-radius:999px;border:3px solid transparent;background-clip:content-box}.mas::-webkit-scrollbar-thumb:hover{background:#4f9d2d;background-clip:content-box}.mas img{height:230px;width:100%;object-fit:cover;display:block;border-radius:12px;cursor:zoom-in;transition:transform .25s,filter .25s}.mas img:hover{filter:brightness(1.06);transform:translateY(-3px)}
 @media(max-width:1000px){.mas figure{flex:0 0 31vw}}@media(max-width:600px){.mas figure{flex:0 0 72vw}}
 .mas figure{position:relative;margin:0 0 12px;break-inside:avoid}.mas figure img{margin:0}
 .mas figcaption{position:absolute;left:8px;bottom:8px;max-width:calc(100% - 16px);background:rgba(10,14,12,.72);color:#fff;font-size:12px;font-weight:600;padding:4px 9px;border-radius:7px;pointer-events:none}
@@ -314,8 +314,8 @@ body,.top,.lmenu,.book,.blk,.pk,.ct{transition:background-color .25s,color .25s,
 <meta property="og:url" content="https://lyamii.in/">
 <meta property="og:image" content="https://lyamii.in/images/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="css/header.css?v=20261226a">
-<link rel="stylesheet" href="css/motion.css?v=20261215m">
+<link rel="stylesheet" href="css/header.css?v=20261228a">
+<link rel="stylesheet" href="css/motion.css?v=20261228a">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TravelAgency", "@id": "https://lyamii.in/#organization", "name": "Lyamii", "url": "https://lyamii.in/", "logo": "https://lyamii.in/images/logo.png", "image": "https://lyamii.in/images/og-image.jpg", "description": "Private, tailor-made India tours for international travellers, with local guides and 24/7 support.", "telephone": "+91-73192-34506", "email": "namaste@lyamii.in", "areaServed": ["India", "Nepal", "Bhutan", "Sri Lanka"], "sameAs": ["https://www.instagram.com/lyamii.india", "https://www.facebook.com/share/1DMuNzoWrj/"], "contactPoint": {"@type": "ContactPoint", "telephone": "+91-73192-34506", "contactType": "customer service", "availableLanguage": ["English"], "hoursAvailable": "Mo-Su 00:00-23:59"}}, {"@type": "WebSite", "@id": "https://lyamii.in/#website", "url": "https://lyamii.in/", "name": "Lyamii", "publisher": {"@id": "https://lyamii.in/#organization"}, "inLanguage": "en"}]}</script>
 <script src="analytics.js" defer></script>
 <link rel="manifest" href="manifest.webmanifest">
@@ -337,7 +337,7 @@ body,.top,.lmenu,.book,.blk,.pk,.ct{transition:background-color .25s,color .25s,
 @media(max-width:600px){.galnav button{display:none}}
 </style>
 <link rel="stylesheet" href="css/stories.css?v=1">
-<link rel="stylesheet" href="css/home-hero.css?v=7">
+<link rel="stylesheet" href="css/home-hero.css?v=8">
 <link rel="stylesheet" href="css/footer.css?v=6">
 <link rel="stylesheet" href="css/guide.css?v=20261224b">
 <link rel="stylesheet" href="css/christmas.css?v=3">
@@ -583,12 +583,12 @@ document.querySelectorAll(".car").forEach(c=>{const t=c.querySelector(".track"),
 <script src="js/account.js?v=2" defer></script>
 <script src="js/site.js?v=20261227a"></script>
 <script src="js/world-clocks.js?v=1" defer></script>
-<script src="js/home-hero.js?v=5" defer></script>
+<script src="js/home-hero.js?v=20261228a" defer></script>
 <script src="js/translate.js?v=20261223m"></script>
 <script>(function(){var g=document.getElementById('gal'),a=document.getElementById('galprev'),b=document.getElementById('galnext');if(!g||!a)return;function st(){a.disabled=g.scrollLeft<4;b.disabled=g.scrollLeft+g.clientWidth>=g.scrollWidth-4}function go(d){g.scrollBy({left:d*g.clientWidth*.85,behavior:'smooth'})}a.onclick=function(){go(-1)};b.onclick=function(){go(1)};g.addEventListener('scroll',st,{passive:true});addEventListener('resize',st);g.addEventListener('contextmenu',function(e){if(e.target.tagName==='IMG')e.preventDefault()});g.addEventListener('dragstart',function(e){e.preventDefault()});st()})()</script>
 <script src="js/stories.js?v=1" defer></script>
-<script src="js/circuit-footer.js?v=4" defer></script>
+<script src="js/circuit-footer.js?v=5" defer></script>
 <script src="js/guide.js?v=20261225a" defer></script>
-<script src="js/christmas.js?v=20261226a" defer></script>
+<script src="js/christmas.js?v=20261228a" defer></script>
 </body>
 </html>

@@ -5,7 +5,12 @@
    The season switches itself on and off. Edit the two dates below (month, day) to change it.
    Preview at any time of year by adding ?xmas=on to an address, or hide it with ?xmas=off.
    To remove it completely, delete this file and css/christmas.css. */
-(function () {
+(function (dress) {
+  /* the page comes first: everything here is built once it has loaded and the browser is free */
+  var src = document.currentScript && document.currentScript.src || "";
+  function free() { window.requestIdleCallback ? requestIdleCallback(function () { dress(src); }, { timeout: 2000 }) : setTimeout(function () { dress(src); }, 300); }
+  if (document.readyState === "complete") { free(); } else { addEventListener("load", free, { once: true }); }
+})(function (SRC) {
   "use strict";
   var START = [12, 1], END = [1, 6];
 
@@ -17,7 +22,7 @@
   window.LYAMII_XMAS = 1;
 
   var de = document.documentElement, KEY = "lyamii-xmas-still";
-  var base = (document.currentScript && document.currentScript.src || "").replace(/js\/christmas\.js.*$/, "");
+  var base = SRC.replace(/js\/christmas\.js.*$/, "");
   var calm = matchMedia("(prefers-reduced-motion: reduce)");
   var paused = false;
   try { paused = localStorage.getItem(KEY) === "1"; } catch (e) {}
@@ -534,7 +539,7 @@
     label();
     /* paint shortly before it is needed, and rest while it is off screen */
     if (!window.IntersectionObserver) { compose(); return; }
-    var near = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { near.disconnect(); compose(); } }, { rootMargin: "1400px 0px" }); near.observe(sc);
+    var near = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { near.disconnect(); window.requestIdleCallback ? requestIdleCallback(compose, { timeout: 1200 }) : compose(); } }, { rootMargin: "1400px 0px" }); near.observe(sc);
     new IntersectionObserver(function (es) { sc.classList.toggle("xm-idle", !es[0].isIntersecting); }).observe(sc);
   }
   var drawn = 0;
@@ -678,4 +683,4 @@
   }
   setTimeout(fly, 2200);
   setInterval(fly, 60000);
-})();
+});

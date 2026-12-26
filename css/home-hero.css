@@ -7,7 +7,7 @@
  -webkit-mask-image:radial-gradient(80% 70% at 30% 40%,#000 0%,transparent 75%);mask-image:radial-gradient(80% 70% at 30% 40%,#000 0%,transparent 75%)}
 .jh::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-1px;height:160px;z-index:-1;background:linear-gradient(180deg,transparent,#0a0a1c)}
 .jh-grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:36px;align-items:center}
-.jh-hello{display:block;margin:0 0 14px;min-height:84px}.jh-hello b{display:block;white-space:nowrap}.jh-hello small{display:block;margin-top:6px}
+.jh-hello{display:block;margin:0 0 14px;min-height:84px}.jh-hello b{display:block;width:fit-content;white-space:nowrap}.jh-hello small{display:block;margin-top:6px}
 .jh-hello b{font-family:Playball,cursive;font-weight:400;font-size:44px;line-height:1;color:var(--acc);text-shadow:0 0 28px color-mix(in srgb,var(--acc) 45%,transparent);transition:color .8s,opacity .5s,transform .5s}
 .jh-hello small{font-size:13.5px;color:rgba(255,255,255,.7);transition:opacity .5s}
 .jh-hello.swap b{opacity:0;transform:translateY(8px)}.jh-hello.swap small{opacity:0}

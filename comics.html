@@ -7,8 +7,8 @@ if(/.\/$/.test(location.pathname)&&history.replaceState)history.replaceState(nul
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Indian History &amp; Mythology Comics, Free to Read | Lyamii</title>
 <meta name="description" content="Illustrated comics on Indian myths, history, places and culture. Read online or download.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playball&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/plus-jakarta-sans-latin-400-7660bd.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/fonts.css?v=1">
 <style>
 :root{--bg:#f6f7f5;--surface:#fff;--ink:#14181a;--muted:#5d6670;--line:#e3e6e2;--green:#4f9d2d;--green-d:#3d8120;--dark:#0e1210;--darktext:#fff;--chip:#eef3ea;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -290,8 +290,8 @@ body,.top,.lmenu,.book,.blk,.pk,.ct{transition:background-color .25s,color .25s,
 <meta property="og:image" content="https://lyamii.in/images/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <style>.cm{display:flex;flex-direction:column}.cm .cv,.cm .cv img{height:auto!important;aspect-ratio:2/3}.cm .cv{display:block}.cm .cv img{width:100%;object-fit:cover;object-position:top}.cname{display:block;font-size:13.5px;line-height:1.35;padding:8px 4px;flex:1}.cm .cb2{display:flex;flex-direction:column;gap:6px}.cm .cb2 a{justify-content:center;white-space:nowrap}</style>
-<link rel="stylesheet" href="/css/header.css?v=20261226a">
-<link rel="stylesheet" href="/css/motion.css?v=20261215m">
+<link rel="stylesheet" href="/css/header.css?v=20261228a">
+<link rel="stylesheet" href="/css/motion.css?v=20261228a">
 <style id="polish">
 /* Comic cover fallback when an image is missing */
 .cm .cv{background:linear-gradient(160deg,#1d3a2c,#0c1622)}
@@ -322,7 +322,6 @@ body,.top,.lmenu,.book,.blk,.pk,.ct{transition:background-color .25s,color .25s,
 <meta name="apple-mobile-web-app-title" content="Lyamii">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <script src="/js/pwa.js?v=20261216q" defer></script>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/comics-hero.css?v=7">
 <style>
 /* Comics hero: a comic-book page of real covers */
@@ -525,8 +524,8 @@ document.querySelectorAll(".car").forEach(c=>{const t=c.querySelector(".track"),
 <script>(function(){var g=document.querySelector('.cmx-grid'),pg=document.querySelector('.cmx-page');if(!g||!pg||matchMedia('(prefers-reduced-motion:reduce)').matches||!matchMedia('(hover:hover)').matches)return;pg.addEventListener('pointermove',function(e){var b=pg.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;g.style.setProperty('--ry',(x*8).toFixed(2)+'deg');g.style.setProperty('--rx',(-y*6).toFixed(2)+'deg')});pg.addEventListener('pointerleave',function(){g.style.setProperty('--ry','0deg');g.style.setProperty('--rx','0deg')})})()</script>
 <script src="/js/account.js?v=2"></script>
 <script src="/js/comics-hero.js?v=2" defer></script>
-<script src="/js/circuit-footer.js?v=4" defer></script>
+<script src="/js/circuit-footer.js?v=5" defer></script>
 <script src="/js/guide.js?v=20261225a" defer></script>
-<script src="/js/christmas.js?v=20261226a" defer></script>
+<script src="/js/christmas.js?v=20261228a" defer></script>
 </body>
 </html>

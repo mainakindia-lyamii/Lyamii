@@ -219,7 +219,7 @@ a.has-cph:focus-visible{outline:3px solid var(--green,#3a7d22);outline-offset:3p
 
 /* ===== Homepage reviews: compact side-sliding strip ===== */
 .rv-slidewrap{position:relative}
-.rv-slide{display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:10px 4px 16px;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;
+.rv-slide{scroll-padding-inline:4px;display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:10px 4px 16px;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;
  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 26px,#000 calc(100% - 26px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 26px,#000 calc(100% - 26px),transparent 100%)}
 .rv-slide::-webkit-scrollbar{display:none}
 .rv-slide:focus-visible{outline:2px solid var(--green,#3a7d22);outline-offset:2px;border-radius:12px}
