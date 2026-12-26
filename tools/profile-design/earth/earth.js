@@ -126,10 +126,10 @@ void main(){
         var f = mk(), fx = f.getContext("2d"), g = mk(), gx = g.getContext("2d"), all = new Path2D(), G = [];
         s.p.forEach(function (ring) {
           var pt = new Path2D(), bx = [1e9, 1e9, -1e9, -1e9]; ring.forEach(function (p, i) { var c = P(p); if (i) { pt.lineTo(c[0], c[1]); } else { pt.moveTo(c[0], c[1]); } bx = [Math.min(bx[0], c[0]), Math.min(bx[1], c[1]), Math.max(bx[2], c[0]), Math.max(bx[3], c[1])]; }); pt.closePath(); all.addPath(pt);
-          var gap = Math.max(cw, ch) * .05, hit = G.filter(function (o) { return bx[0] < o.b[2] + gap && bx[2] > o.b[0] - gap && bx[1] < o.b[3] + gap && bx[3] > o.b[1] - gap; });
+          var gap = Math.max(px, py) * q * .05, hit = G.filter(function (o) { return bx[0] < o.b[2] + gap && bx[2] > o.b[0] - gap && bx[1] < o.b[3] + gap && bx[3] > o.b[1] - gap; });
           var o = { b: bx, p: [pt] }; hit.forEach(function (z) { o.b = [Math.min(o.b[0], z.b[0]), Math.min(o.b[1], z.b[1]), Math.max(o.b[2], z.b[2]), Math.max(o.b[3], z.b[3])]; o.p = o.p.concat(z.p); G.splice(G.indexOf(z), 1); }); G.push(o);
         });
-        var land = s.p.reduce(function (t, r2) { var v = 0; for (var i = 1; i < r2.length; i++) { var m = P(r2[i - 1]), n2 = P(r2[i]); v += m[0] * n2[1] - n2[0] * m[1]; } return t + Math.abs(v) / 2; }, 0), isles = land / (cw * ch) < .075; me.isles = isles;
+        var land = Math.max.apply(null, s.p.map(function (r2) { var v = 0; for (var i = 1; i < r2.length; i++) { var m = P(r2[i - 1]), n2 = P(r2[i]); v += m[0] * n2[1] - n2[0] * m[1]; } return Math.abs(v) / 2; })), isles = land / (cw * ch) < .006; me.isles = isles; me.off = info.h[1] < s.m[1] - .3 || info.h[1] > s.m[3] + .3 || info.h[2] < s.m[0] - .3 || info.h[2] > s.m[2] + .3;
         if (isles) { fx.save(); fx.lineJoin = fx.lineCap = "round"; fx.lineWidth = Math.max(cw, ch) * .11; fx.stroke(all); fx.fill(all); fx.globalCompositeOperation = "source-in"; if (cw / ch > 1.334) { fx.drawImage(r[1], 0, (ch - cw * .75) / 2, cw, cw * .75); } else { fx.drawImage(r[1], (cw - ch * 1.3334) / 2, 0, ch * 1.3334, ch); } fx.restore(); }
         else { G.forEach(function (o) {
           fx.save(); var c = new Path2D(); o.p.forEach(function (p) { c.addPath(p); }); fx.clip(c); var bw = o.b[2] - o.b[0], bh = o.b[3] - o.b[1], a = 4 / 3, w2 = Math.max(bw, bh * a / 1.7), h2 = Math.max(bh, w2 / a / 1.35); w2 = Math.max(w2, h2 * a / 1.7);

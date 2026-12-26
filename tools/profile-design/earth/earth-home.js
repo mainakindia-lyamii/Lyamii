@@ -77,7 +77,7 @@
   function E3(k) { return k < 0 ? 0 : k > 1 ? 1 : k * k * k * (k * (k * 6 - 15) + 10); }
   var SPIN = small ? { lat: 14, d: 4.5, tilt: 0, ox: 0, oy: -.47 } : { lat: 16, d: 3.95, tilt: 0, ox: .42, oy: -.03 };
   function homeCam(w) {
-    var la = w.v[0], lo = w.v[1], ext = w.v[2]; if (E.isles && E.box) { var b = E.box; la = (b[2] + b[3]) / 2; lo = (b[0] + b[1]) / 2; ext = Math.max(b[3] - b[2], (b[1] - b[0]) * Math.cos(la * R)) * .9; }
+    var la = w.v[0], lo = w.v[1], ext = w.v[2]; if ((E.isles || E.off) && E.box) { var b = E.box; la = (b[2] + b[3]) / 2; lo = (b[0] + b[1]) / 2; ext = Math.max(b[3] - b[2], (b[1] - b[0]) * Math.cos(la * R)) * .9; }
     var x = Math.max(ext * R, .012), d = Math.max(.095, Math.min(3.2, x / ((small ? innerWidth / eh.offsetHeight * .66 : .37) * .5359 * 1.0))), tl = d < .9 ? 42 : d < 1.6 ? 32 : 14;
     return { lat: la, lon: lo, d: d, tilt: tl, ox: small ? 0 : .36, oy: small ? -.05 : -.09 };
   }
