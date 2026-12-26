@@ -407,3 +407,11 @@ fill();new MutationObserver(fill).observe(document.body,{childList:true,subtree:
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",add);else add();
 })();
+
+/* Footer link to the Languages page, added to every page. */
+(function () {
+  var f = document.querySelector('footer .ft-grid a[href$="festivals"]'), ul = f && f.closest("ul");
+  if (!ul || ul.querySelector('a[href$="languages"]')) { return; }
+  var li = document.createElement("li"), a = document.createElement("a");
+  a.href = "/languages"; a.textContent = "Languages of India"; li.appendChild(a); ul.appendChild(li);
+})();
