@@ -15,6 +15,7 @@ body{min-height:100vh;display:flex;align-items:center;justify-content:center;pad
 h1{font-size:28px;line-height:1.2;margin-bottom:10px;font-weight:700}
 p{color:rgba(255,255,255,.78)}
 .btn{display:inline-block;margin:24px 0 8px;min-height:48px;padding:12px 28px;border:0;border-radius:12px;background:#3a7d22;color:#fff;font:600 16px system-ui,sans-serif;cursor:pointer}
+[hidden]{display:none!important}
 .saved{margin-top:28px;text-align:left;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:18px 20px}
 .saved h2{font-size:15px;margin-bottom:8px;color:#8fd16b;font-weight:600}
 .saved ul{list-style:none}
@@ -31,6 +32,7 @@ p{color:rgba(255,255,255,.78)}
   <h1>You're offline</h1>
   <p>This page needs an internet connection. Pages you have already opened still work without one.</p>
   <button class="btn" type="button" onclick="location.reload()">Try again</button>
+  <a class="btn" id="pass" href="/trip-pass" style="text-decoration:none" hidden>Open my trip pass</a>
   <div class="saved" id="saved" hidden>
     <h2>Available offline</h2>
     <ul id="list"></ul>
@@ -39,13 +41,14 @@ p{color:rgba(255,255,255,.78)}
 </main>
 <script>
 (function () {
+  try { if (localStorage.getItem("lyamii-pass")) { document.getElementById("pass").hidden = false; } } catch (e) {}
   if (!window.caches) { return; }
   caches.open("lyamii-pages").then(function (c) { return c.keys(); }).then(function (keys) {
     var list = document.getElementById("list"), n = 0;
     keys.forEach(function (r) {
       var path = new URL(r.url).pathname;
       path = path.replace(/\.html$/, "");
-      if (path === "/offline" || path === "/login" || n >= 12) { return; }
+      if (path === "/offline" || path === "/login" || path === "/profile" || path === "/my-tour" || path === "/team-desk" || path === "/trip-pass" || n >= 12) { return; }
       var name = path === "/" || path === "/index" ? "Home" : path.replace(/^\//, "").replace(/\.html$/, "").replace(/-/g, " ");
       name = name.charAt(0).toUpperCase() + name.slice(1);
       var li = document.createElement("li"), a = document.createElement("a");

@@ -1,6 +1,6 @@
 /* Lyamii service worker: makes the site installable and keeps pages you have opened available offline.
    After changing this file, raise VERSION by one so every visitor gets the new version. */
-var VERSION = "v80";
+var VERSION = "v81";
 var CORE = "lyamii-core-" + VERSION;
 var PAGES = "lyamii-pages";
 var ASSETS = "lyamii-assets-" + VERSION;
@@ -12,6 +12,7 @@ LIMITS[IMAGES] = 120;
 /* Saved during install, so the offline page always works. */
 var CORE_FILES = [
   "/offline",
+  "/trip-pass",
   "/images/logo.png",
   "/images/icons/icon-192.png",
   "/manifest.webmanifest"
@@ -22,7 +23,7 @@ self.addEventListener("install", function (e) {
 });
 
 self.addEventListener("activate", function (e) {
-  var keep = [CORE, PAGES, ASSETS, IMAGES];
+  var keep = [CORE, PAGES, ASSETS, IMAGES, "lyamii-pass"];
   e.waitUntil(caches.keys().then(function (keys) {
     return Promise.all(keys.map(function (k) { if (k.indexOf("lyamii-") === 0 && keep.indexOf(k) < 0) { return caches.delete(k); } }));
   }).then(function () { return self.clients.claim(); }));

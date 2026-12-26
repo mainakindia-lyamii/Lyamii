@@ -159,6 +159,26 @@
     }).catch(function () { d.querySelector(".dl-pic").textContent = "The picture didn’t draw this time. Please close this and try again."; });
   }
 
+  /* trip ideas, those that match what the guest loves first, without places already travelled */
+  var IDEA = [["golden-triangle", ["Heritage", "Food", "Photography"]], ["kerala", ["Beaches", "Wellness", "Food", "Mountains"]], ["ladakh", ["Mountains", "Photography", "Spiritual"]], ["varanasi", ["Spiritual", "Heritage", "Photography"]], ["royal-rajasthan", ["Heritage", "Festivals", "Crafts", "Photography"]], ["rishikesh-yoga-retreat", ["Wellness", "Spiritual", "Mountains"]], ["central-india-wildlife", ["Wildlife", "Heritage", "Photography"]], ["goa", ["Beaches", "Food", "Festivals"]], ["odisha-temples-crafts", ["Crafts", "Heritage", "Spiritual"]], ["gujarat-kutch-gir", ["Crafts", "Wildlife", "Festivals"]]];
+  function liked(D, id) { var x = IDEA.filter(function (i) { return i[0] === id; })[0]; return x ? x[1].filter(function (y) { return D.profile.interests.indexOf(y) > -1; }) : []; }
+  function ideas(D, k) { var been = D.trips.map(function (t) { return t.tour.replace(/\.html$/, ""); }); return IDEA.filter(function (x) { return been.indexOf(x[0]) < 0; }).map(function (x, i) { return [x[0], liked(D, x[0]).length * 100 - i]; }).sort(function (a, b) { return b[1] - a[1]; }).slice(0, k).map(function (x) { return x[0]; }); }
+
+  /* ---------- trip pass: one trip kept on this device, only if the guest says yes ---------- */
+  var A = W.LyAccount;
+  function packed(t, D) { return { id: t.id, uid: D.uid, name: first(D.user), title: t.title, start: t.start, end: t.end, nights: t.nights, travellers: t.travellers, note: t.note, guide: t.guide, days: t.days, route: t.route, saved: Date.now() }; }
+  /* keeps a saved pass up to date, and removes it when the trip is gone, long over, or somebody else's */
+  function syncPass(D) { var p = A.get(A.keys.pass, null); if (!p) { return; } var t = D.trips.filter(function (x) { return x.id === p.id; })[0]; if (!t || p.uid !== D.uid || date(t.end, 30) < new Date()) { A.set(A.keys.pass, null); return; } A.set(A.keys.pass, packed(t, D)); }
+  function askPass(t, D, from, ok) {
+    var d = dialog('<h2>Save your trip pass on this device?</h2><p class="dl-p">It keeps your daily plan, your guide’s name and number, and emergency contacts here, so they open with no signal.</p><p class="dl-p">Anyone who can unlock this device could read it. It’s wiped when you sign out, and 30 days after your trip. Don’t save it on a shared computer.</p><div class="dl-b"><button type="button" class="btn green">Save on this device</button><button type="button" class="btn soft">Not now</button></div>', from), b = d.querySelectorAll(".dl-b button");
+    b[1].onclick = function () { d.close(); };
+    b[0].onclick = function () {
+      b[0].disabled = true; A.set(A.keys.pass, packed(t, D)); if (!A.get(A.keys.pass, null)) { b[0].disabled = false; toast("This browser doesn’t let us save. Private windows often block it.", true); return; }
+      var kept = "caches" in W && "serviceWorker" in navigator ? navigator.serviceWorker.ready.then(function () { return caches.open("lyamii-pass"); }).then(function (c) { return c.add(new Request("/trip-pass", { cache: "reload" })); }).then(function () { return true; }) : Promise.resolve(false);
+      Promise.race([kept, new Promise(function (r) { setTimeout(function () { r(false); }, 8000); })]).catch(function () { return false; }).then(function (y) { d.close(); if (ok) { ok(); } toast(y ? "Saved. It’s at lyamii.in/trip-pass, even without internet." : "Saved, but this browser may still need internet to open it.", !y); });
+    };
+  }
+
   /* ---------- small things ---------- */
   function dialog(html, from) {
     var d = document.createElement("dialog"); d.className = "dl"; d.innerHTML = '<button type="button" class="dl-x" aria-label="Close">✕</button>' + html; document.body.appendChild(d);
@@ -166,11 +186,11 @@
     d.querySelector(".dl-x").onclick = function () { d.close(); };
     d.addEventListener("pointerdown", function (e) { d._o = e.target === d; }); d.addEventListener("click", function (e) { if (e.target === d && d._o) { d.close(); } });
     d.addEventListener("close", function () { setTimeout(function () { d.remove(); }, 0); if (from && from.isConnected) { from.focus({ preventScroll: true }); } });
-    d.showModal(); return d;
+    d.showModal(); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } return d;
   }
   var tt = 0; function toast(m, bad) { var t = document.getElementById("pfToast"); if (!t) { return; } t.textContent = m; t.className = "px-toast show" + (bad ? " err" : ""); clearTimeout(tt); tt = setTimeout(function () { t.className = "px-toast"; }, bad ? 6000 : 3200); }
   /* shows what went wrong, and sends a guest whose session has ended back to sign in */
   function oops(j, where) { if (j && (j.status === 401 || j.error === "signed_out")) { toast("You’ve been signed out. Taking you to sign in…", true); setTimeout(function () { location.href = "login?next=" + encodeURIComponent(where || "profile"); }, 1400); return; } toast((j && j.error) || "We couldn’t reach the server. Check your internet and try again.", true); }
 
-  W.LyKit = { esc: esc, own: own, date: date, fmt: fmt, range: range, n: n, and: and, uniq: uniq, places: places, first: first, trips: trips, tour: tour, icon: icon, stamp: stamp, passport: passport, outline: outline, onMap: onMap, inIndia: inIndia, relief: relief, script: script, fit: fit, leg: leg, share: share, picture: picture, dialog: dialog, toast: toast, oops: oops, WA: "917319234506" };
+  W.LyKit = { ideas: ideas, liked: liked, askPass: askPass, syncPass: syncPass, esc: esc, own: own, date: date, fmt: fmt, range: range, n: n, and: and, uniq: uniq, places: places, first: first, trips: trips, tour: tour, icon: icon, stamp: stamp, passport: passport, outline: outline, onMap: onMap, inIndia: inIndia, relief: relief, script: script, fit: fit, leg: leg, share: share, picture: picture, dialog: dialog, toast: toast, oops: oops, WA: "917319234506" };
 })();

@@ -66,14 +66,12 @@
     };
     var g = $("[data-again]", f), o = $("[data-other]", f); if (g) { g.onclick = function () { sendTo(D.code_to); }; } if (o) { o.onclick = function () { D.code_to = ""; draw(); $("#cfE").focus(); }; }
   }
-  var IDEA = [["golden-triangle", ["Heritage", "Food", "Photography"]], ["kerala", ["Beaches", "Wellness", "Food", "Mountains"]], ["ladakh", ["Mountains", "Photography", "Spiritual"]], ["varanasi", ["Spiritual", "Heritage", "Photography"]], ["royal-rajasthan", ["Heritage", "Festivals", "Crafts", "Photography"]], ["rishikesh-yoga-retreat", ["Wellness", "Spiritual", "Mountains"]], ["central-india-wildlife", ["Wildlife", "Heritage", "Photography"]], ["goa", ["Beaches", "Food", "Festivals"]], ["odisha-temples-crafts", ["Crafts", "Heritage", "Spiritual"]], ["gujarat-kutch-gir", ["Crafts", "Wildlife", "Festivals"]]];
-  function ideas(k) { var L = D.profile.interests, been = D.trips.map(function (t) { return t.tour.replace(/\.html$/, ""); }); return IDEA.filter(function (x) { return been.indexOf(x[0]) < 0; }).map(function (x, i) { return [x[0], x[1].filter(function (y) { return L.indexOf(y) > -1; }).length * 100 - i]; }).sort(function (a, b) { return b[1] - a[1]; }).slice(0, k).map(function (x) { return x[0]; }); }
   function card(id, kept) {
     var t = K.tour(id), nm = t ? t.t : id.replace(/-/g, " ").replace(/^\w/, function (c) { return c.toUpperCase(); }), pl = t ? (t.d ? K.n(t.d, "day") + ", " : "") + (t.r.length > 2 ? t.r[0] + " to " + t.r[t.r.length - 1] : t.r.join(" and ")) : "";
     return '<div class="sv-c"><a href="' + esc(id) + '"><figure><img src="images/tours/card/' + esc(id) + '.webp" alt="" width="640" height="480" loading="lazy"></figure><h3>' + esc(nm) + "</h3><p>" + esc(pl) + "</p></a>" + '<button type="button" class="ht' + (kept ? " on" : "") + '" data-heart="' + esc(id) + '" aria-pressed="' + kept + '" aria-label="' + (kept ? "Remove " : "Save ") + esc(nm) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.500-4.600-7.500-10A4.300 4.300 0 0 1 12 7.300 4.300 4.300 0 0 1 19.500 10c0 5.400-7.500 10-7.500 10Z"/></svg></button></div>';
   }
   function savedBox() {
-    var s = D.saved, ok = s.filter(function (x) { return /^[a-z0-9-]+$/.test(x); }), id = ideas(3), has = ok.length > 0;
+    var s = D.saved, ok = s.filter(function (x) { return /^[a-z0-9-]+$/.test(x); }), id = K.ideas(D, 3), has = ok.length > 0;
     return '<section class="js wrap" id="saved"><header><div><h2>' + (has ? "Tours you’ve saved" : "Tours you might like") + "</h2><p>" + (has ? "They stay with your account, on every device." : D.profile.interests.length ? "Picked for what you love: " + esc(K.and(D.profile.interests).toLowerCase()) + ". Tap a heart to keep one." : "Tap a heart to keep one here, on every device.") + '</p></div><a class="ja" href="tours">Browse all tours</a></header><div class="sv">' + (has ? ok : id).map(function (x) { return card(x, has); }).join("") + "</div></section>";
   }
   function comicsBox() {
@@ -272,7 +270,7 @@
   var world = fetch(BASE + "world.json").then(function (r) { return r.json(); });
   A.load().then(function (j) {
     if (!j) { location.replace("login?next=profile"); return; }
-    D = j; G = K.trips(D); NAME = K.first(D.user); $(".jt").hidden = false; draw();
+    D = j; G = K.trips(D); K.syncPass(D); NAME = K.first(D.user); $(".jt").hidden = false; draw();
     if (D.note === "password_removed") { K.dialog("<h2>Your account is safer now</h2><p class=\"dl-p\">Google has confirmed this is your email. A password was set on this account before anyone had confirmed the address, so we removed it. You can sign in with Google as you just did, or choose a new password under Your account.</p>"); }
     return world.then(function (B) {
       W = B.slice().sort(function (a, b) { return a.n.localeCompare(b.n); }); W.byId = B;
