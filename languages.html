@@ -289,7 +289,7 @@ body,.top,.lmenu,.book,.blk,.pk,.ct{transition:background-color .25s,color .25s,
 <meta property="og:image" content="https://lyamii.in/images/og-image.jpg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&amp;family=Anek+Devanagari:wght@400..800&amp;family=Anek+Bangla:wght@400..800&amp;family=Anek+Telugu:wght@400..800&amp;family=Anek+Tamil:wght@400..800&amp;family=Anek+Gujarati:wght@400..800&amp;family=Anek+Kannada:wght@400..800&amp;family=Anek+Odia:wght@400..800&amp;family=Anek+Malayalam:wght@400..800&amp;family=Anek+Gurmukhi:wght@400..800&amp;family=Noto+Nastaliq+Urdu:wght@400..700&amp;family=Noto+Sans+Meetei+Mayek:wght@400..700&amp;family=Noto+Sans+Ol+Chiki:wght@400..700&amp;family=Noto+Serif+Tibetan:wght@400..700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/languages.css?v=20261226a">
+<link rel="stylesheet" href="css/languages.css?v=20261226b">
 </head>
 <body>
 <div class="top"><div class="wrap">
@@ -304,13 +304,15 @@ body,.top,.lmenu,.book,.blk,.pk,.ct{transition:background-color .25s,color .25s,
    <a class="btn green sm" href="login.html">Login</a>
   </nav>
  </div></div>
-<header class="lgh"><div class="lgh-bg" id="scene" aria-hidden="true"></div><div class="wrap">
- <div class="lgh-t"><nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / Languages</nav>
-  <h1>Say hello in twelve Indian languages.</h1>
-  <p>Learn the 24 sentences travellers need most, with how to say each one. Stuck for words? Fill your screen with the sentence and hold it up.</p>
-  <div class="cta"><a class="btn gold" id="learn" href="#phrasebook">Learn Hindi phrases</a><a class="btn ghost" href="#languages">Languages of India</a></div></div>
- <div class="stn"><div class="stn-b" id="board"><span class="stn-1 ntv" lang="hi" translate="no">नमस्ते</span><span class="stn-2 ntv" lang="ur" dir="rtl" translate="no" aria-hidden="true">نمستے</span><span class="stn-3" translate="no">Namaste</span>
-  <div class="stn-f"><span id="bname">Hindi</span><span id="bnum">528 million native speakers</span></div></div></div>
+<header class="lgh" id="lgh"><canvas aria-hidden="true"></canvas><div class="wrap">
+ <div class="lgh-h"><nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / Languages</nav>
+  <h1>India, in its own words.</h1></div>
+ <div class="lgh-m" id="lgmap" role="img" aria-label="Map of India drawn with letters, each region in the script of a language spoken there. Use the language buttons below to choose one."><span class="lm-tag" translate="no" hidden></span></div>
+ <div class="lgh-t">
+  <p>“Every two miles the water changes, every eight the speech,” says an old Hindi proverb. Tap the map to pick a language, then learn the 24 sentences you’ll need there.</p>
+  <div class="lgh-r" id="lgread" aria-live="polite"></div>
+  <div class="cta"><a class="btn ink" id="learn" href="#phrasebook">Learn Hindi phrases</a><a class="btn edge" href="#languages">See all the languages</a></div>
+  <small>Regions are approximate. Most places in India speak several languages.</small></div>
 </div></header>
 <main class="wrap" style="padding-bottom:10px">
 <div>
@@ -393,8 +395,9 @@ document.querySelectorAll(".car").forEach(c=>{const t=c.querySelector(".track"),
  t.addEventListener("scroll",sync,{passive:true});addEventListener("resize",()=>{chk();sync()});addEventListener("load",()=>{chk();sync()});chk();sync()});
 </script>
 <script src="site-config.js?v=20261215b"></script>
-<script src="data/languages.js?v=20261226a"></script>
-<script src="js/languages.js?v=20261226a"></script>
+<script src="data/languages.js?v=20261226b"></script>
+<script src="js/language-map.js?v=20261226b"></script>
+<script src="js/languages.js?v=20261226b"></script>
 <script src="js/motion.js?v=20261215m"></script>
 <script src="js/site.js?v=20261215m"></script>
 <script src="js/translate.js?v=20261215b"></script>

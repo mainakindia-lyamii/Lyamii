@@ -2,8 +2,8 @@
 
    LYAMII_PHRASES   the 24 sentences in English, grouped by situation. "k" links each one to its translations.
    LYAMII_TONGUES   the 12 phrasebook languages. Each phrase is [how it is written, how to say it].
-                    glyph  letter on the language picker        board  second line on the station board
-                    img    photo behind the board               tour   page the side card links to
+                    glyph  letter on the language picker
+                    img    photo in the side card               tour   page the side card links to
    LYAMII_LANGLIST  the list of languages spoken in India. "r" is where it appears in the region filter.
    Speaker numbers are mother-tongue figures from the 2011 Census of India, rounded. */
 
@@ -22,7 +22,7 @@ window.LYAMII_PHRASES=[
 ];
 
 window.LYAMII_TONGUES=[
-{id:"hindi",en:"Hindi",own:"हिन्दी",code:"hi",glyph:"अ",board:"نمستے",boardLang:"ur",speakers:"528 million",where:"Delhi, Agra, Jaipur, Varanasi",
+{id:"hindi",en:"Hindi",own:"हिन्दी",code:"hi",glyph:"अ",speakers:"528 million",where:"Delhi, Agra, Jaipur, Varanasi",
  img:"images/tours/varanasi.jpg",alt:"Boats and ghats on the Ganges at sunrise in Varanasi",tour:"golden-triangle-varanasi.html",tourName:"Golden Triangle with Varanasi",
  tip:"Add “ji” after a name to be polite, as in “Rahul ji”. When you ask a woman how she is, say “kaisi” in place of “kaise”.",
  p:{hello:["नमस्ते","Namaste"],how:["आप कैसे हैं?","Aap kaise hain?"],thanks:["धन्यवाद","Dhanyavaad"],yes:["जी हाँ","Ji haan"],no:["जी नहीं","Ji nahin"],sorry:["माफ़ कीजिए","Maaf keejiye"],name:["मेरा नाम … है","Mera naam … hai"],lost:["मुझे समझ नहीं आया","Mujhe samajh nahin aaya"],
@@ -30,7 +30,7 @@ window.LYAMII_TONGUES=[
  water:["एक बोतल पानी दीजिए","Ek botal paani deejiye"],spicy:["मिर्च कम डालिए","Mirch kam daaliye"],veg:["मैं शाकाहारी हूँ","Main shaakaahaari hoon"],good:["खाना बहुत अच्छा है","Khaana bahut achchha hai"],bill:["बिल दे दीजिए","Bill de deejiye"],
  price:["यह कितने का है?","Yeh kitne ka hai?"],dear:["थोड़ा कम कीजिए","Thoda kam keejiye"],dont:["नहीं चाहिए","Nahin chaahiye"],
  help:["मेरी मदद कीजिए","Meri madad keejiye"],doctor:["मुझे डॉक्टर चाहिए","Mujhe doctor chaahiye"],toilet:["टॉयलेट कहाँ है?","Toilet kahaan hai?"],police:["पुलिस को बुलाइए","Police ko bulaaiye"]}},
-{id:"bengali",en:"Bengali",own:"বাংলা",code:"bn",glyph:"অ",board:"नोमोश्कार",speakers:"97 million",where:"Kolkata, the Sundarbans, Tripura",
+{id:"bengali",en:"Bengali",own:"বাংলা",code:"bn",glyph:"অ",speakers:"97 million",where:"Kolkata, the Sundarbans, Tripura",
  img:"images/tours/kolkata-sundarbans.jpg",alt:"A traveller photographing a tiger from a boat in the Sundarbans",tour:"kolkata-sundarbans.html",tourName:"Kolkata and the Sundarbans",
  tip:"To catch someone’s attention, call a man “dada” (older brother) and a woman “didi” (older sister). It works in taxis and at tea stalls alike.",
  p:{hello:["নমস্কার","Nomoshkar"],how:["আপনি কেমন আছেন?","Apni kemon achhen?"],thanks:["ধন্যবাদ","Dhonnobad"],yes:["হ্যাঁ","Hyan"],no:["না","Na"],sorry:["মাফ করবেন","Maaf korben"],name:["আমার নাম …","Amar naam …"],lost:["আমি বুঝতে পারিনি","Ami bujhte parini"],
@@ -38,7 +38,7 @@ window.LYAMII_TONGUES=[
  water:["এক বোতল জল দিন","Ek botol jol din"],spicy:["ঝাল কম দেবেন","Jhaal kom deben"],veg:["আমি নিরামিষ খাই","Ami niramish khai"],good:["খাবারটা খুব ভালো","Khabarta khub bhalo"],bill:["বিলটা দিন","Bill-ta din"],
  price:["এটার দাম কত?","Etar daam koto?"],dear:["একটু কম করুন","Ektu kom korun"],dont:["লাগবে না","Lagbe na"],
  help:["আমাকে সাহায্য করুন","Amake shahajjo korun"],doctor:["আমার ডাক্তার দরকার","Amar daktar dorkar"],toilet:["টয়লেট কোথায়?","Toilet kothay?"],police:["পুলিশ ডাকুন","Pulish dakun"]}},
-{id:"marathi",en:"Marathi",own:"मराठी",code:"mr",glyph:"ळ",board:"",speakers:"83 million",where:"Mumbai, Pune, Aurangabad",
+{id:"marathi",en:"Marathi",own:"मराठी",code:"mr",glyph:"ळ",speakers:"83 million",where:"Mumbai, Pune, Aurangabad",
  img:"images/tours/mumbai-ajanta-ellora.jpg",alt:"The rock-cut Kailasa temple at Ellora",tour:"mumbai-ajanta-ellora.html",tourName:"Mumbai, Ajanta and Ellora",
  tip:"“Dada” for a man and “tai” for a woman are friendly ways to address someone you don’t know.",
  p:{hello:["नमस्कार","Namaskaar"],how:["तुम्ही कसे आहात?","Tumhi kase aahaat?"],thanks:["धन्यवाद","Dhanyavaad"],yes:["हो","Ho"],no:["नाही","Naahi"],sorry:["माफ करा","Maaf kara"],name:["माझे नाव … आहे","Maajhe naav … aahe"],lost:["मला समजले नाही","Mala samajle naahi"],
@@ -46,7 +46,7 @@ window.LYAMII_TONGUES=[
  water:["एक बाटली पाणी द्या","Ek baatli paani dya"],spicy:["तिखट कमी करा","Tikhat kami kara"],veg:["मी शाकाहारी आहे","Mi shaakaahaari aahe"],good:["जेवण खूप छान आहे","Jevan khoop chhaan aahe"],bill:["बिल द्या","Bill dya"],
  price:["हे कितीला आहे?","He kitila aahe?"],dear:["थोडे कमी करा","Thode kami kara"],dont:["नको","Nako"],
  help:["मला मदत करा","Mala madat kara"],doctor:["मला डॉक्टर पाहिजे","Mala doctor paahije"],toilet:["टॉयलेट कुठे आहे?","Toilet kuthe aahe?"],police:["पोलिसांना बोलवा","Polisaanna bolva"]}},
-{id:"telugu",en:"Telugu",own:"తెలుగు",code:"te",glyph:"అ",board:"नमस्कारम्",speakers:"81 million",where:"Hyderabad, Tirupati, Visakhapatnam",
+{id:"telugu",en:"Telugu",own:"తెలుగు",code:"te",glyph:"అ",speakers:"81 million",where:"Hyderabad, Tirupati, Visakhapatnam",
  img:"images/tours/hyderabad-telangana.jpg",alt:"The Charminar in Hyderabad at sunset",tour:"hyderabad-telangana.html",tourName:"Hyderabad and Telangana",
  tip:"“Andi” on the end of a sentence makes it polite. You’ll see it in most of the requests on this page.",
  p:{hello:["నమస్కారం","Namaskaaram"],how:["మీరు ఎలా ఉన్నారు?","Meeru ela unnaaru?"],thanks:["ధన్యవాదాలు","Dhanyavaadaalu"],yes:["అవును","Avunu"],no:["కాదు","Kaadu"],sorry:["క్షమించండి","Kshaminchandi"],name:["నా పేరు …","Naa peru …"],lost:["నాకు అర్థం కాలేదు","Naaku artham kaaledu"],
@@ -54,7 +54,7 @@ window.LYAMII_TONGUES=[
  water:["ఒక వాటర్ బాటిల్ ఇవ్వండి","Oka water bottle ivvandi"],spicy:["కారం తక్కువ వేయండి","Kaaram takkuva veyandi"],veg:["నేను శాకాహారిని","Nenu shaakaahaarini"],good:["భోజనం చాలా బాగుంది","Bhojanam chaala baagundi"],bill:["బిల్లు ఇవ్వండి","Billu ivvandi"],
  price:["ఇది ఎంత?","Idi entha?"],dear:["కొంచెం తగ్గించండి","Konchem tagginchandi"],dont:["వద్దు","Vaddu"],
  help:["నాకు సహాయం చేయండి","Naaku sahaayam cheyandi"],doctor:["నాకు డాక్టర్ కావాలి","Naaku doctor kaavaali"],toilet:["టాయిలెట్ ఎక్కడ ఉంది?","Toilet ekkada undi?"],police:["పోలీసులను పిలవండి","Poleesulanu pilavandi"]}},
-{id:"tamil",en:"Tamil",own:"தமிழ்",code:"ta",glyph:"அ",board:"वणक्कम",speakers:"69 million",where:"Chennai, Madurai, Puducherry",
+{id:"tamil",en:"Tamil",own:"தமிழ்",code:"ta",glyph:"அ",speakers:"69 million",where:"Chennai, Madurai, Puducherry",
  img:"images/tours/south-india-temples.jpg",alt:"A carved temple tower in Tamil Nadu at dusk",tour:"south-india-temples.html",tourName:"South India temples",
  tip:"Hindi isn’t widely used here, so try Tamil first and English second. Drivers and shopkeepers warm to “anna”, older brother.",
  p:{hello:["வணக்கம்","Vanakkam"],how:["நீங்கள் எப்படி இருக்கிறீர்கள்?","Neengal eppadi irukkireergal?"],thanks:["நன்றி","Nandri"],yes:["ஆமாம்","Aamaam"],no:["இல்லை","Illai"],sorry:["மன்னிக்கவும்","Mannikkavum"],name:["என் பெயர் …","En peyar …"],lost:["எனக்குப் புரியவில்லை","Enakku puriyavillai"],
@@ -62,7 +62,7 @@ window.LYAMII_TONGUES=[
  water:["ஒரு பாட்டில் தண்ணீர் கொடுங்கள்","Oru bottle thanneer kodungal"],spicy:["காரம் குறைவாகப் போடுங்கள்","Kaaram kuraivaaga podungal"],veg:["நான் சைவம்","Naan saivam"],good:["சாப்பாடு மிகவும் நன்றாக இருக்கிறது","Saappaadu migavum nandraaga irukkiradhu"],bill:["பில் கொடுங்கள்","Bill kodungal"],
  price:["இது என்ன விலை?","Idhu enna vilai?"],dear:["கொஞ்சம் குறைத்துக் கொள்ளுங்கள்","Konjam kuraithu kollungal"],dont:["வேண்டாம்","Vendaam"],
  help:["எனக்கு உதவி செய்யுங்கள்","Enakku udhavi seiyungal"],doctor:["எனக்கு டாக்டர் வேண்டும்","Enakku doctor vendum"],toilet:["கழிப்பறை எங்கே இருக்கிறது?","Kazhipparai enge irukkiradhu?"],police:["போலீஸைக் கூப்பிடுங்கள்","Police-ai koopidungal"]}},
-{id:"gujarati",en:"Gujarati",own:"ગુજરાતી",code:"gu",glyph:"અ",board:"नमस्ते",speakers:"55 million",where:"Ahmedabad, Kutch, Gir",
+{id:"gujarati",en:"Gujarati",own:"ગુજરાતી",code:"gu",glyph:"અ",speakers:"55 million",where:"Ahmedabad, Kutch, Gir",
  img:"images/tours/gujarat-kutch-gir.jpg",alt:"An Asiatic lion resting in Gir",tour:"gujarat-kutch-gir.html",tourName:"Gujarat: Kutch and Gir",
  tip:"“Kem chho?” works as a hello by itself. The classic answer is “Majaa ma”, which means “I’m great”.",
  p:{hello:["નમસ્તે","Namaste"],how:["તમે કેમ છો?","Tame kem chho?"],thanks:["આભાર","Aabhaar"],yes:["હા","Haa"],no:["ના","Naa"],sorry:["માફ કરશો","Maaf karsho"],name:["મારું નામ … છે","Maarun naam … chhe"],lost:["મને સમજાયું નહીં","Mane samjaayun nahin"],
@@ -70,7 +70,7 @@ window.LYAMII_TONGUES=[
  water:["પાણીની એક બોટલ આપો","Paani-ni ek bottle aapo"],spicy:["તીખું ઓછું કરજો","Teekhun ochhun karjo"],veg:["હું શાકાહારી છું","Hun shaakaahaari chhun"],good:["જમવાનું બહુ સરસ છે","Jamvaanun bahu saras chhe"],bill:["બિલ આપો","Bill aapo"],
  price:["આ કેટલાનું છે?","Aa ketlaanun chhe?"],dear:["થોડું ઓછું કરો","Thodun ochhun karo"],dont:["નથી જોઈતું","Nathi joitun"],
  help:["મને મદદ કરો","Mane madad karo"],doctor:["મને ડૉક્ટરની જરૂર છે","Mane doctor-ni jaroor chhe"],toilet:["ટોઇલેટ ક્યાં છે?","Toilet kyaan chhe?"],police:["પોલીસને બોલાવો","Police-ne bolaavo"]}},
-{id:"urdu",en:"Urdu",own:"اردو",code:"ur",rtl:1,glyph:"ع",board:"आदाब",speakers:"51 million",where:"Kashmir, Lucknow, old Hyderabad",
+{id:"urdu",en:"Urdu",own:"اردو",code:"ur",rtl:1,glyph:"ع",speakers:"51 million",where:"Kashmir, Lucknow, old Hyderabad",
  img:"images/tours/kashmir.jpg",alt:"A shikara boat on Dal Lake below snowy mountains",tour:"kashmir.html",tourName:"Kashmir",
  tip:"“Aadaab” suits everyone. You’ll also hear “Assalaamu alaikum”, and the reply is “Wa alaikum assalaam”.",
  p:{hello:["آداب","Aadaab"],how:["آپ کیسے ہیں؟","Aap kaise hain?"],thanks:["شکریہ","Shukriya"],yes:["جی ہاں","Ji haan"],no:["جی نہیں","Ji nahin"],sorry:["معاف کیجیے","Maaf keejiye"],name:["میرا نام … ہے","Mera naam … hai"],lost:["مجھے سمجھ نہیں آیا","Mujhe samajh nahin aaya"],
@@ -78,7 +78,7 @@ window.LYAMII_TONGUES=[
  water:["ایک بوتل پانی دیجیے","Ek botal paani deejiye"],spicy:["مرچ کم ڈالیے","Mirch kam daaliye"],veg:["میں سبزی خور ہوں","Main sabzi-khor hoon"],good:["کھانا بہت لذیذ ہے","Khaana bahut lazeez hai"],bill:["بل دے دیجیے","Bill de deejiye"],
  price:["یہ کتنے کا ہے؟","Yeh kitne ka hai?"],dear:["تھوڑا کم کیجیے","Thoda kam keejiye"],dont:["نہیں چاہیے","Nahin chaahiye"],
  help:["میری مدد کیجیے","Meri madad keejiye"],doctor:["مجھے ڈاکٹر چاہیے","Mujhe doctor chaahiye"],toilet:["ٹوائلٹ کہاں ہے؟","Toilet kahaan hai?"],police:["پولیس کو بلائیے","Police ko bulaaiye"]}},
-{id:"kannada",en:"Kannada",own:"ಕನ್ನಡ",code:"kn",glyph:"ಅ",board:"नमस्कार",speakers:"44 million",where:"Bengaluru, Mysuru, Hampi",
+{id:"kannada",en:"Kannada",own:"ಕನ್ನಡ",code:"kn",glyph:"ಅ",speakers:"44 million",where:"Bengaluru, Mysuru, Hampi",
  img:"images/tours/karnataka.jpg",alt:"The stone chariot at Hampi at sunset",tour:"karnataka.html",tourName:"Karnataka",
  tip:"Squeezing into a full bus? Say “Swalpa adjust maadi”, please adjust a little. It’s Bengaluru’s favourite sentence.",
  p:{hello:["ನಮಸ್ಕಾರ","Namaskaara"],how:["ನೀವು ಹೇಗಿದ್ದೀರಾ?","Neevu hegiddeera?"],thanks:["ಧನ್ಯವಾದ","Dhanyavaada"],yes:["ಹೌದು","Haudu"],no:["ಇಲ್ಲ","Illa"],sorry:["ಕ್ಷಮಿಸಿ","Kshamisi"],name:["ನನ್ನ ಹೆಸರು …","Nanna hesaru …"],lost:["ನನಗೆ ಅರ್ಥವಾಗಲಿಲ್ಲ","Nanage arthavaagalilla"],
@@ -86,7 +86,7 @@ window.LYAMII_TONGUES=[
  water:["ಒಂದು ಬಾಟಲ್ ನೀರು ಕೊಡಿ","Ondu bottle neeru kodi"],spicy:["ಖಾರ ಕಡಿಮೆ ಹಾಕಿ","Khaara kadime haaki"],veg:["ನಾನು ಸಸ್ಯಾಹಾರಿ","Naanu sasyaahaari"],good:["ಊಟ ತುಂಬಾ ಚೆನ್ನಾಗಿದೆ","Oota tumbaa chennaagide"],bill:["ಬಿಲ್ ಕೊಡಿ","Bill kodi"],
  price:["ಇದು ಎಷ್ಟು?","Idu eshtu?"],dear:["ಸ್ವಲ್ಪ ಕಡಿಮೆ ಮಾಡಿ","Swalpa kadime maadi"],dont:["ಬೇಡ","Beda"],
  help:["ನನಗೆ ಸಹಾಯ ಮಾಡಿ","Nanage sahaaya maadi"],doctor:["ನನಗೆ ಡಾಕ್ಟರ್ ಬೇಕು","Nanage doctor beku"],toilet:["ಟಾಯ್ಲೆಟ್ ಎಲ್ಲಿದೆ?","Toilet ellide?"],police:["ಪೊಲೀಸರನ್ನು ಕರೆಯಿರಿ","Poleesarannu kareyiri"]}},
-{id:"odia",en:"Odia",own:"ଓଡ଼ିଆ",code:"or",glyph:"ଅ",board:"नमस्कार",speakers:"38 million",where:"Bhubaneswar, Puri, Konark",
+{id:"odia",en:"Odia",own:"ଓଡ଼ିଆ",code:"or",glyph:"ଅ",speakers:"38 million",where:"Bhubaneswar, Puri, Konark",
  img:"images/tours/odisha-temples-crafts.jpg",alt:"A carved stone wheel at the Konark sun temple",tour:"odisha-temples-crafts.html",tourName:"Odisha temples and crafts",
  tip:"In and around Puri, “Jai Jagannath” is a hello, a goodbye and a blessing.",
  p:{hello:["ନମସ୍କାର","Namaskaara"],how:["ଆପଣ କେମିତି ଅଛନ୍ତି?","Aapana kemiti achhanti?"],thanks:["ଧନ୍ୟବାଦ","Dhanyabaada"],yes:["ହଁ","Han"],no:["ନା","Naa"],sorry:["କ୍ଷମା କରିବେ","Kshyamaa karibe"],name:["ମୋ ନାଁ …","Mo naan …"],lost:["ମୁଁ ବୁଝିପାରିଲି ନାହିଁ","Mun bujhipaarili naahin"],
@@ -94,7 +94,7 @@ window.LYAMII_TONGUES=[
  water:["ଗୋଟେ ପାଣି ବୋତଲ ଦିଅନ୍ତୁ","Gote paani botala diantu"],spicy:["ରାଗ କମ୍ କରିବେ","Raaga kam karibe"],veg:["ମୁଁ ନିରାମିଷ ଖାଏ","Mun niraamisha khaae"],good:["ଖାଇବା ବହୁତ ଭଲ ହୋଇଛି","Khaaibaa bahuta bhala hoichhi"],bill:["ବିଲ୍ ଦିଅନ୍ତୁ","Bill diantu"],
  price:["ଏହାର ଦାମ କେତେ?","Ehaara daama kete?"],dear:["ଟିକେ କମ୍ କରନ୍ତୁ","Tike kam karantu"],dont:["ଦରକାର ନାହିଁ","Darakaara naahin"],
  help:["ମୋତେ ସାହାଯ୍ୟ କରନ୍ତୁ","Mote saahaajya karantu"],doctor:["ମୋର ଡାକ୍ତର ଦରକାର","Mora daaktara darakaara"],toilet:["ଟଏଲେଟ୍ କେଉଁଠି?","Toilet keunthi?"],police:["ପୋଲିସ ଡାକନ୍ତୁ","Polisa daakantu"]}},
-{id:"malayalam",en:"Malayalam",own:"മലയാളം",code:"ml",glyph:"അ",board:"नमस्कारम्",speakers:"35 million",where:"Kochi, Alleppey, Munnar",
+{id:"malayalam",en:"Malayalam",own:"മലയാളം",code:"ml",glyph:"അ",speakers:"35 million",where:"Kochi, Alleppey, Munnar",
  img:"images/tours/kerala.jpg",alt:"A houseboat on the Kerala backwaters",tour:"kerala.html",tourName:"Kerala",
  tip:"Call an older man “chetta” and an older woman “chechi”. If you hear “sheri”, it means OK.",
  p:{hello:["നമസ്കാരം","Namaskaaram"],how:["സുഖമാണോ?","Sukhamaano?"],thanks:["നന്ദി","Nanni"],yes:["അതെ","Athe"],no:["ഇല്ല","Illa"],sorry:["ക്ഷമിക്കണം","Kshamikkanam"],name:["എന്റെ പേര് …","Ente peru …"],lost:["എനിക്ക് മനസ്സിലായില്ല","Enikku manassilaayilla"],
@@ -102,7 +102,7 @@ window.LYAMII_TONGUES=[
  water:["ഒരു കുപ്പി വെള്ളം തരൂ","Oru kuppi vellam tharoo"],spicy:["എരിവ് കുറച്ച് മതി","Erivu kurachu mathi"],veg:["ഞാൻ വെജിറ്റേറിയൻ ആണ്","Njaan vegetarian aanu"],good:["ഭക്ഷണം വളരെ നല്ലതാണ്","Bhakshanam valare nallathaanu"],bill:["ബിൽ തരൂ","Bill tharoo"],
  price:["ഇതിന് എത്രയാണ്?","Ithinu ethrayaanu?"],dear:["കുറച്ച് കുറയ്ക്കാമോ?","Kurachu kuraykkaamo?"],dont:["വേണ്ട","Venda"],
  help:["എന്നെ സഹായിക്കൂ","Enne sahaayikkoo"],doctor:["എനിക്ക് ഡോക്ടറെ കാണണം","Enikku doctore kaananam"],toilet:["ടോയ്‌ലറ്റ് എവിടെയാണ്?","Toilet evideyaanu?"],police:["പോലീസിനെ വിളിക്കൂ","Police-ine vilikkoo"]}},
-{id:"punjabi",en:"Punjabi",own:"ਪੰਜਾਬੀ",code:"pa",glyph:"ਅ",board:"सत श्री अकाल",speakers:"33 million",where:"Amritsar, Ludhiana, Chandigarh",
+{id:"punjabi",en:"Punjabi",own:"ਪੰਜਾਬੀ",code:"pa",glyph:"ਅ",speakers:"33 million",where:"Amritsar, Ludhiana, Chandigarh",
  img:"images/tours/amritsar-dharamshala.jpg",alt:"The Golden Temple reflected in its pool in Amritsar",tour:"amritsar-dharamshala.html",tourName:"Amritsar and Dharamshala",
  tip:"Say “Sat sri akaal” with your palms together. A “ji” after yes, no or a name is never one too many.",
  p:{hello:["ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ","Sat sri akaal"],how:["ਤੁਸੀਂ ਕਿਵੇਂ ਹੋ?","Tusin kiven ho?"],thanks:["ਧੰਨਵਾਦ","Dhannvaad"],yes:["ਹਾਂ ਜੀ","Haan ji"],no:["ਨਹੀਂ ਜੀ","Nahin ji"],sorry:["ਮਾਫ਼ ਕਰਨਾ","Maaf karna"],name:["ਮੇਰਾ ਨਾਂ … ਹੈ","Mera naan … hai"],lost:["ਮੈਨੂੰ ਸਮਝ ਨਹੀਂ ਆਈ","Mainu samajh nahin aayi"],
@@ -110,7 +110,7 @@ window.LYAMII_TONGUES=[
  water:["ਇੱਕ ਬੋਤਲ ਪਾਣੀ ਦਿਓ","Ikk botal paani deo"],spicy:["ਮਿਰਚ ਘੱਟ ਪਾਇਓ","Mirch ghatt paaiyo"],veg:["ਮੈਂ ਸ਼ਾਕਾਹਾਰੀ ਹਾਂ","Main shaakaahaari haan"],good:["ਖਾਣਾ ਬਹੁਤ ਸੁਆਦ ਹੈ","Khaana bahut suaad hai"],bill:["ਬਿੱਲ ਦੇ ਦਿਓ","Bill de deo"],
  price:["ਇਹ ਕਿੰਨੇ ਦਾ ਹੈ?","Eh kinne da hai?"],dear:["ਥੋੜ੍ਹਾ ਘੱਟ ਕਰੋ","Thorha ghatt karo"],dont:["ਨਹੀਂ ਚਾਹੀਦਾ","Nahin chaahida"],
  help:["ਮੇਰੀ ਮਦਦ ਕਰੋ","Meri madad karo"],doctor:["ਮੈਨੂੰ ਡਾਕਟਰ ਚਾਹੀਦਾ ਹੈ","Mainu daaktar chaahida hai"],toilet:["ਟਾਇਲਟ ਕਿੱਥੇ ਹੈ?","Toilet kitthe hai?"],police:["ਪੁਲਿਸ ਨੂੰ ਬੁਲਾਓ","Pulis nu bulaao"]}},
-{id:"assamese",en:"Assamese",own:"অসমীয়া",code:"as",glyph:"ৰ",board:"नमस्कार",speakers:"15 million",where:"Guwahati, Kaziranga, Majuli",
+{id:"assamese",en:"Assamese",own:"অসমীয়া",code:"as",glyph:"ৰ",speakers:"15 million",where:"Guwahati, Kaziranga, Majuli",
  img:"images/tours/northeast-india.jpg",alt:"A hillside home above a misty green valley in Northeast India",tour:"northeast-india.html",tourName:"Northeast India",
  tip:"The “kh” in “khohai” is a soft, breathy sound, like the end of the Scottish “loch”. Few other Indian languages have it.",
  p:{hello:["নমস্কাৰ","Nomoskar"],how:["আপুনি কেনে আছে?","Apuni kene aase?"],thanks:["ধন্যবাদ","Dhonyobaad"],yes:["হয়","Hoi"],no:["নহয়","Nohoi"],sorry:["ক্ষমা কৰিব","Khyoma koribo"],name:["মোৰ নাম …","Mur naam …"],lost:["মই বুজি পোৱা নাই","Moi buji puwa nai"],
