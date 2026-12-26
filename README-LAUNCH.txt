@@ -57,6 +57,7 @@ LYAMII WEBSITE: UPLOAD AND SETUP GUIDE
    - Workshops: data/workshops.js
    - Blog stories: data/blogs.js
    - Comics: data/comics.js (put PDF files in the comics folder and set the pdf path)
+   - Languages page (phrases and language list): data/languages.js
 
 7. AFTER LAUNCH
    - Add the site to Google Search Console and submit https://lyamii.in/sitemap.xml
