@@ -136,9 +136,7 @@ try {
             $e = strtolower(str_field($t, 'email', 160));
             $emails[$e] = 'none';
             $c = trip_clean($t);
-            $list[] = array('key' => trip_key($t), 'email' => $e, 'good' => (bool)$c && $e !== '', 'trip' => $c ? $c : array(
-                'id' => str_field($t, 'id', 40), 'title' => str_field($t, 'title', 120), 'start' => str_field($t, 'start', 10), 'end' => str_field($t, 'end', 10),
-                'tour' => '', 'route' => array(), 'days' => array(), 'guide' => array('name' => '', 'phone' => ''), 'travellers' => 1, 'payment' => '', 'note' => '', 'status' => 'broken'));
+            $list[] = array('key' => trip_key($t), 'email' => $e, 'good' => (bool)$c && $e !== '', 'trip' => $c ? $c : trip_raw($t));
         }
         $st = db()->prepare('SELECT email_verified_at FROM users WHERE email = ?');
         foreach ($emails as $e => $x) { $st->execute(array($e)); $row = $st->fetch(PDO::FETCH_ASSOC); if ($row) { $emails[$e] = empty($row['email_verified_at']) ? 'unconfirmed' : 'confirmed'; } }

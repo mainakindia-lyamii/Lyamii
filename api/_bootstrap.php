@@ -115,7 +115,15 @@ function db_upgrade($p) {
             $dir = private_dir() . '/backups';
             if (!is_dir($dir) && !@mkdir($dir, 0750, true)) { throw new Exception('backup folder'); }
             $copy = $dir . '/lyamii-before-update-' . date('Y-m-d-His') . '.sqlite';
-            $p->exec('VACUUM INTO ' . $p->quote($copy));
+            try { $p->exec('VACUUM INTO ' . $p->quote($copy)); }
+            catch (Exception $e) {   // SQLite before 3.27 cannot do that: copy the file while nobody can write
+                @unlink($copy);
+                $p->exec('PRAGMA wal_checkpoint(TRUNCATE)');
+                $p->exec('BEGIN IMMEDIATE');
+                $done = copy(private_dir() . '/lyamii.sqlite', $copy);
+                $p->exec('ROLLBACK');
+                if (!$done) { throw new Exception('backup copy'); }
+            }
             if (!is_file($copy) || filesize($copy) < 1) { throw new Exception('backup copy'); }
             $test = new PDO('sqlite:' . $copy);
             if ((int)$test->query('SELECT COUNT(*) FROM users')->fetchColumn() !== (int)$p->query('SELECT COUNT(*) FROM users')->fetchColumn()) { throw new Exception('backup check'); }

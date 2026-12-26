@@ -40,6 +40,7 @@
 
   /* ---------- the page under the Earth ---------- */
   function days(w) {
+    if (!clock(w.h[3])) { return ""; }   /* an older phone that does not know this time zone */
     var a = 330, b = offset(w.h[3]), N = 96, now = ((when() / 6e4 + b) % 1440 + 1440) % 1440, d0 = when() - now * 6e4, both = [];
     function bar(g, off) { var o = ""; for (var i = 0; i < N; i++) { var s = sunVec(d0 + (i + .5) * 9e5), v = vec(g[0], g[1]), e = Math.asin(s[0] * v[0] + s[1] * v[1] + s[2] * v[2]) / R, k = Math.max(0, Math.min(1, (e + 9) / 20)), m = Math.exp(-Math.pow((e + 1) / 6, 2)), C = [[22, 30, 58], [134, 190, 224], [240, 150, 92]], c = [0, 1, 2].map(function (j) { var x = C[0][j] + (C[1][j] - C[0][j]) * k; return Math.round(x + (C[2][j] - x) * m * .8); }); o += '<rect x="' + i + '" width="1.06" height="10" fill="rgb(' + c + ')"/>'; } return '<div class="bar"><svg viewBox="0 0 96 10" preserveAspectRatio="none">' + o + "</svg></div>"; }
     for (var m = 0; m < 1440; m += 15) { var i = (m - b + a + 2880) % 1440; if (m >= 480 && m <= 1320 && i >= 540 && i <= 1260) { both.push(m); } }
@@ -89,7 +90,7 @@
       '<p class="hp">Need a person? <a class="ja" href="https://wa.me/' + K.WA + '" target="_blank" rel="noopener">WhatsApp us</a> or write to <a class="ja" href="mailto:support@lyamii.in">support@lyamii.in</a>.</p></section>';
   }
   function draw() {
-    var at = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.do : "", day = me && me.c !== "IN";
+    var at = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.do : "", day = me && me.c !== "IN" && clock(me.h[3]);
     mn.innerHTML = (me || !D.user.verified ? "" : '<div class="wrap tk-w">' + ticket() + "</div>") + confirmBox() + (day ? days(me) : "") + '<section class="js wrap fl" id="passport"></section>' + savedBox() + comicsBox() + accountBox();
     var pp = $("#passport"), H = "Your travel passport"; K.passport(pp, D, { title: H, link: true });
     $('.jt a[href="#day"]').hidden = !day; if (me) { $("#tkt").innerHTML = ticket(); } wireConfirm(); place(); watch(); if (at) { var b = $('[data-do="' + at + '"]', mn); if (b) { b.focus({ preventScroll: true }); } }

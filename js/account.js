@@ -6,9 +6,11 @@
   function get(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v === null ? d : v; } catch (e) { return d; } }
   function set(k, v) { try { if (v === null) { localStorage.removeItem(k); } else { localStorage.setItem(k, JSON.stringify(v)); } } catch (e) {} }
   function list(k) { var v = get(k, []); return Array.isArray(v) ? v.filter(function (x) { return typeof x === "string"; }) : []; }
+  /* the shop once used the same name for its own saved items: move those out of the way first */
+  (function () { var o = get(K.saved, null); if (o && !Array.isArray(o)) { if (!get("lyamii-shop-saved", null)) { set("lyamii-shop-saved", o); } set(K.saved, null); } })();
   function signedIn() { return /(?:^|; )lyamii_name=[^;]/.test(document.cookie); }
   function send(url, body) {
-    return fetch(url, { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.assign({ csrf: CSRF }, body)) })
+    return fetch(url, { method: "POST", keepalive: true, credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.assign({ csrf: CSRF }, body)) })
       .then(function (r) { return r.json().then(function (j) { j.status = r.status; return j; }, function () { return { ok: false, status: r.status }; }); });
   }
   /* everything personal on this device */

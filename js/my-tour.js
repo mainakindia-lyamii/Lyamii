@@ -93,7 +93,7 @@
   /* ---------- the map ---------- */
   function setRoute(r, animate) {
     route = K.onMap(r); P = []; pinBox.innerHTML = ""; var seen = {}, now = ST === "live" ? key((T.days.filter(function (d) { return d.day === T.day_now; })[0] || {}).place) : "";
-    upto = 1e9; if (now) { route.forEach(function (p, i) { if (upto === 1e9 && key(p.n) === now) { upto = i; } }); }
+    upto = 1e9; if (now) { var nth = 0, was = ""; T.days.forEach(function (d) { var k = key(d.place) || was; if (d.day <= T.day_now && k === now && was !== now) { nth++; } if (d.day <= T.day_now) { was = k; } }); route.forEach(function (p, i) { if (key(p.n) === now && nth > 0) { upto = i; nth--; } }); }   /* a round trip visits a city twice: today is the visit the plan has reached */
     route.forEach(function (p, i) {
       var k = key(p.n); if (seen[k]) { return; } seen[k] = 1; var e = document.createElement(T ? "button" : "span"), here = k === now, nt = T && ST === "booked" && !small && route.length < 7 ? T.days.filter(function (d) { return key(d.place) === k && d.day <= T.nights; }).length : 0;
       if (T) { e.type = "button"; e.setAttribute("aria-label", p.n + (here ? ", you’re here" : "") + ". Open the plan"); e.onclick = function () { open(p.n, e); }; }
@@ -141,6 +141,7 @@
   function close() { var a = $(".jn-day"); if (!a) { return; } a._from.classList.remove("on"); var had = a.contains(document.activeElement); a.remove(); if (had && a._from.isConnected) { a._from.focus({ preventScroll: true }); } }
 
   /* ---------- daylight in India, now or wherever the sun is dragged ---------- */
+  var sunT = 0;
   function light() {
     var E = window.LyamiiRelief, now = Date.now(), base = Math.floor((now + 198e5) / 864e5) * 864e5 - 198e5, mins = (now - base) / 6e4, moved = false, F = T && ST === "live" && upto < 1e9 ? route[upto] : route[0], g = F ? F.g : [28.61, 77.21], nm = F ? F.n : "Delhi";
     var rng = $("input", sunBox), sb = $("b", sunBox), ss = $("span", sunBox), nb = $("button", sunBox), sv = $("svg", sunBox), els = [], rise = 0, dusk = 0, m, SW; sunBox.hidden = false; SW = Math.round(sv.getBoundingClientRect().width) || 292; sv.setAttribute("viewBox", small ? "0 8 " + SW + " 46" : "0 0 " + SW + " 66");
@@ -156,7 +157,7 @@
       sb.innerHTML = clock(v) + " in " + own(nm); ss.textContent = v < rise || v > dusk ? "Sunrise " + clock(rise) : "Sunset " + clock(dusk); rng.setAttribute("aria-valuetext", clock(v) + " in " + nm + ", " + sky); nb.hidden = ss.hidden = false; nb.hidden = !moved; ss.hidden = moved;
     }
     rng.value = mins; rng.oninput = function () { moved = true; set(+rng.value); }; nb.onclick = function () { moved = false; mins = (Date.now() - base) / 6e4 % 1440; rng.value = mins; set(mins); rng.focus(); };
-    set(mins); setInterval(function () { if (!moved && !document.hidden) { mins = (Date.now() - base) / 6e4 % 1440; rng.value = mins; set(mins); } }, 60000);
+    set(mins); clearInterval(sunT); sunT = setInterval(function () { if (!moved && !document.hidden) { mins = (Date.now() - base) / 6e4 % 1440; rng.value = mins; set(mins); } }, 60000);
     new MutationObserver(function () { set(+rng.value); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   }
   /* until the map arrives the sky already follows India's clock */

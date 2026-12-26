@@ -50,6 +50,7 @@ function send_confirm_code($uid, $name, $email) {
         . "We ask because your trips are shown to whoever owns this address, and nobody else.\n\n"
         . "Did you not create a Lyamii account? Then please ignore this email, and never give the code to anyone. Lyamii will never ask you for it.\n\n"
         . "Warm regards,\nThe Lyamii team\n" . base_url() . "\n");
+    if (!$sent) { db()->prepare("DELETE FROM tokens WHERE user_id = ? AND purpose = 'confirm'")->execute(array($uid)); }   // never say a code is on its way when it is not
     return $sent ? 'sent' : 'failed';
 }
 

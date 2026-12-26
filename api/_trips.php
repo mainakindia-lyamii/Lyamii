@@ -29,6 +29,19 @@ function trips_read() {
 // One trip, cleaned, with its status worked out in India time. Null when something needed is missing.
 function trip_clean($t) {
     if (!is_array($t) || str_field($t, 'id', 40) === '') { return null; }
+    return trip_fields($t);
+}
+
+// For the team page: everything a trip with a missing number or date does hold, so that repairing it loses nothing.
+function trip_raw($t) {
+    $c = trip_fields(array('start' => '2000-01-01', 'end' => '2000-01-01') + $t);
+    $c['start'] = valid_date(str_field($t, 'start', 10)) ? str_field($t, 'start', 10) : '';
+    $c['end'] = valid_date(str_field($t, 'end', 10)) ? str_field($t, 'end', 10) : '';
+    $c['status'] = 'broken';
+    return $c;
+}
+
+function trip_fields($t) {
     $start = str_field($t, 'start', 10); $end = str_field($t, 'end', 10);
     if (!valid_date($start) || !valid_date($end)) { return null; }
     $tz = new DateTimeZone('Asia/Kolkata');

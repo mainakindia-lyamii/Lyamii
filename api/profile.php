@@ -85,7 +85,7 @@ function ics_for($t) {
             . 'DTEND;VALUE=DATE:' . date('Ymd', strtotime($e[2] . ' +1 day')) . "\r\n"
             . ics_line('SUMMARY:' . ics_text($e[3]))
             . ($e[4] !== '' ? ics_line('DESCRIPTION:' . ics_text($e[4])) : '')
-            . (!empty($e[5]) ? ics_line('LOCATION:' . ics_text($e[5] . ', India')) : '')
+            . (!empty($e[5]) ? ics_line('LOCATION:' . ics_text($e[5])) : '')
             . "TRANSP:TRANSPARENT\r\nEND:VEVENT\r\n";
     }
     return $o . "END:VCALENDAR\r\n";
