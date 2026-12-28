@@ -1,0 +1,89 @@
+/* All-tours page: small playful touches below the hero. Nothing here touches the hero banner (header#trh). */
+.tlx{position:relative}
+.fx-doodles{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:visible}
+.fx-doodles svg{position:absolute;fill:none;stroke:var(--acc,#4f9d2d);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.38;animation:fxFloat var(--d,11s) ease-in-out infinite alternate}
+.fx-doodles .cl{stroke:#7aa6d8;opacity:.45}.fx-doodles .bl{stroke:#e0457b}.fx-doodles .cp{stroke:#f4a523}
+@keyframes fxFloat{from{transform:translate(0,0) rotate(var(--r0,-4deg))}to{transform:translate(var(--dx,10px),var(--dy,-22px)) rotate(var(--r1,5deg))}}
+.tlx>*:not(.fx-doodles){position:relative;z-index:1}
+.tlx>.fb-top{position:sticky;z-index:9}
+@media(max-width:1330px){.fx-doodles{display:none}}
+
+/* ---- typewriter search + wiggling glass ---- */
+.fb-search svg{transform-origin:40% 40%}
+.fb-search input:focus~svg,.fb-search:focus-within svg{animation:fxWiggle .7s ease}
+@keyframes fxWiggle{25%{transform:rotate(-18deg) scale(1.15)}60%{transform:rotate(12deg) scale(1.1)}}
+
+/* ---- plane progress rail on the sticky bar ---- */
+.fb-top{--fp:0}
+.fx-rail{position:absolute;left:22px;right:22px;bottom:-1px;height:0;pointer-events:none;border-top:2px dashed color-mix(in srgb,var(--acc,#4f9d2d) 40%,transparent)}
+.fx-rail::before{content:"";position:absolute;left:0;top:-2px;height:2px;width:calc(var(--fp) * 100%);background:linear-gradient(90deg,var(--acc),var(--acc2,#9bd45a));border-radius:2px;transition:width .12s linear}
+.fx-rail i{position:absolute;top:-13px;left:calc(var(--fp) * 100%);width:24px;height:24px;margin-left:-12px;transition:left .12s linear;filter:drop-shadow(0 4px 4px rgba(10,40,20,.35))}
+.fx-rail svg{width:100%;height:100%;fill:var(--acc);stroke:#fff;stroke-width:1.4;stroke-linejoin:round;rotate:8deg;animation:fxBank 2.6s ease-in-out infinite alternate}
+@keyframes fxBank{from{rotate:2deg;translate:0 1px}to{rotate:14deg;translate:0 -2px}}
+
+/* ---- results count + little suitcase ---- */
+.fx-case{display:inline-block;font-size:26px;margin-right:6px;transform-origin:50% 0;animation:fxSwing 3.2s ease-in-out infinite;filter:drop-shadow(0 6px 6px rgba(0,0,0,.18))}
+@keyframes fxSwing{0%,100%{rotate:-9deg}50%{rotate:9deg}}
+.tlx .meta #cnt b.bump{animation:fxBump .6s cubic-bezier(.3,1.8,.5,1)}
+@keyframes fxBump{35%{transform:scale(1.35) rotate(-4deg)}}
+
+/* ---- pills, switch, view toggle ---- */
+.fb-styles button .e,.tlx .chip .e{display:inline-block;transition:transform .3s cubic-bezier(.3,1.8,.5,1)}
+.fb-styles button:hover .e{animation:fxHop .6s ease}
+@keyframes fxHop{30%{transform:translateY(-6px) rotate(-12deg) scale(1.2)}60%{transform:translateY(0) rotate(8deg)}}
+.fb-styles .hs.has em{animation:fxBeat 1.3s ease-in-out infinite}
+@keyframes fxBeat{0%,60%,100%{transform:scale(1)}20%{transform:scale(1.35)}40%{transform:scale(1.1)}}
+.fb-seg{--sx:0px;--sw:0px}
+.fb-seg .fb-ind{position:absolute;z-index:0;top:4px;bottom:4px;left:0;width:var(--sw);translate:var(--sx) 0;border-radius:11px;background:linear-gradient(135deg,var(--acc),#2f7d1c);box-shadow:0 10px 16px -10px var(--acc);transition:translate .5s cubic-bezier(.3,1.35,.5,1),width .5s cubic-bezier(.3,1.35,.5,1)}
+.fb-seg.fx button.on{background:none;box-shadow:none}
+.fb-view{transition:rotate .5s cubic-bezier(.3,1.8,.5,1),border-color .25s,color .25s}.fb-view:active{rotate:90deg}
+.fb-more:hover svg{animation:fxSlide .7s ease}
+@keyframes fxSlide{30%{transform:translateX(-3px)}60%{transform:translateX(3px)}}
+
+/* sparkles and mini hearts */
+.fx-b{position:fixed;z-index:60;pointer-events:none;font-size:var(--s,14px);line-height:1;left:0;top:0;translate:-50% -50%;animation:fxBurst var(--t,.8s) cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes fxBurst{from{transform:translate(0,0) scale(.3) rotate(0);opacity:1}70%{opacity:1}to{transform:translate(var(--x),var(--y)) scale(1) rotate(var(--rot,40deg));opacity:0}}
+
+/* ---- section headers get a small pet ---- */
+.fx-pet{flex:none;order:2;font-size:30px;line-height:1;margin-left:2px;transform-origin:50% 90%;filter:drop-shadow(0 8px 6px rgba(0,0,0,.18));animation:fxSway 2.8s ease-in-out infinite alternate;user-select:none}
+.fx-pet.air{animation:fxBalloon 4.4s ease-in-out infinite alternate}
+@keyframes fxSway{from{rotate:-8deg;translate:0 0}to{rotate:8deg;translate:3px -2px}}
+@keyframes fxBalloon{from{translate:0 4px;rotate:-6deg}to{translate:6px -8px;rotate:6deg}}
+
+/* ---- cards: cute hover ---- */
+.tgrid a.tc .vb{transition:transform .3s cubic-bezier(.3,1.8,.5,1),box-shadow .3s}
+.tgrid a.tc:hover .vb{animation:fxWag .9s ease-in-out infinite}
+@keyframes fxWag{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+.tgrid a.tc:hover>.tag{animation:fxTilt .6s ease}
+@keyframes fxTilt{30%{rotate:-6deg}65%{rotate:4deg}}
+.tgrid a.tc:hover .pf b{display:inline-block;animation:fxPrice .5s cubic-bezier(.3,1.8,.5,1)}
+@keyframes fxPrice{40%{transform:scale(1.18) translateY(-2px)}}
+.tgrid a.tc .fx-jet{position:absolute;z-index:3;left:-34px;top:58%;width:28px;height:28px;pointer-events:none;opacity:0}
+.tgrid a.tc .fx-jet svg{width:100%;height:100%;fill:#fff;stroke:rgba(10,40,20,.5);stroke-width:1.2;stroke-linejoin:round;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
+.tgrid a.tc:hover .fx-jet{animation:fxJet 1.3s cubic-bezier(.4,0,.2,1)}
+@keyframes fxJet{0%{opacity:0;transform:translate(0,10px) rotate(-6deg)}15%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translate(330px,-62px) rotate(-14deg)}}
+.tgrid.list a.tc .fx-jet{display:none}
+
+/* ---- why cards + CTA ---- */
+.tl-why li i{animation:fxBob 3.4s ease-in-out infinite alternate;animation-delay:calc(var(--k,0) * .35s)}
+@keyframes fxBob{from{translate:0 0}to{translate:0 -6px}}
+.tl-why li:hover i{animation:fxHop .7s ease}
+.tl-why li::after{content:"✦";position:absolute;right:20px;top:18px;color:var(--acc);font-size:14px;animation:fxTwinkle 2.4s ease-in-out infinite;animation-delay:calc(var(--k,0) * .5s)}
+@keyframes fxTwinkle{0%,100%{opacity:.15;scale:.6}50%{opacity:1;scale:1.25}}
+.fx-wave{display:inline-block;margin-left:8px;transform-origin:70% 80%;animation:fxHello 2.4s ease-in-out infinite}
+@keyframes fxHello{0%,60%,100%{rotate:0}10%,30%{rotate:16deg}20%,40%{rotate:-8deg}50%{rotate:14deg}}
+.tlx .cta2 .fx-flyer{position:absolute;z-index:-1;left:-40px;top:22%;width:34px;height:34px;opacity:.9;animation:fxFly 9s linear infinite}
+.tlx .cta2 .fx-flyer svg{width:100%;height:100%;fill:#ffe7a8;stroke:#f4a523;stroke-width:1.2;stroke-linejoin:round}
+@keyframes fxFly{0%{transform:translate(0,40px) rotate(12deg);opacity:0}8%{opacity:.9}50%{transform:translate(55vw,-30px) rotate(-6deg)}92%{opacity:.9}100%{transform:translate(110vw,30px) rotate(10deg);opacity:0}}
+.tlx .cta2 .btn.green{animation:fxPulse 2.8s ease-in-out infinite}
+@keyframes fxPulse{0%,100%{box-shadow:0 0 0 0 rgba(155,212,90,.5)}60%{box-shadow:0 0 0 14px rgba(155,212,90,0)}}
+
+/* ---- empty state ---- */
+.tlx .none .fx-sad{display:block;font-size:40px;margin-bottom:6px;animation:fxSwing 2.6s ease-in-out infinite}
+
+@media(prefers-reduced-motion:reduce){
+ .fx-doodles svg,.fx-case,.fx-pet,.fx-rail svg,.tl-why li i,.tl-why li::after,.fx-wave,.tlx .cta2 .fx-flyer,.tlx .cta2 .btn.green,.fx-b,.tgrid a.tc:hover .fx-jet,.tgrid a.tc:hover .vb,.fb-styles .hs.has em{animation:none!important}
+ .fx-doodles{opacity:.6}.tlx .cta2 .fx-flyer{display:none}
+}
+
+.fx-cw{display:flex;align-items:center;gap:4px}

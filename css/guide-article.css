@@ -1,0 +1,26 @@
+/* Lyamii field guides: extras on top of story.css */
+.glance{margin:30px 0 8px;border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:18px 20px;position:relative;overflow:hidden}
+.glance::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(var(--green),#d39a2b)}
+.glance h3{margin:0 0 12px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.glance dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 22px;margin:0}
+.glance dt{font-size:12px;font-weight:700;color:var(--green);margin-bottom:2px}
+.glance dd{margin:0;font-size:15px;line-height:1.45}
+.gchk{margin-top:46px;border:2px dashed var(--line);border-radius:18px;padding:22px 22px 18px;background:var(--surface)}
+.gchk h2{margin-top:0}
+.gchk>p{font-size:14px;color:var(--muted);margin:-8px 0 14px}
+.gchk ul{list-style:none;margin:0;padding:0}
+.gchk li{border-bottom:1px solid var(--line)}
+.gchk li:last-child{border-bottom:0}
+.gchk label{display:flex;gap:12px;align-items:flex-start;padding:11px 2px;cursor:pointer;font-size:15.5px;line-height:1.5}
+.gchk input{appearance:none;-webkit-appearance:none;flex:0 0 22px;height:22px;margin:0;border:2px solid var(--green);border-radius:7px;display:grid;place-content:center;cursor:pointer;transition:background .2s}
+.gchk input::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px) scale(0);transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
+.gchk input:checked{background:var(--green)}
+.gchk input:checked::after{transform:rotate(45deg) translate(-1px,-1px) scale(1)}
+.gchk input:checked+span{text-decoration:line-through;color:var(--muted)}
+.gchk input:focus-visible{outline:3px solid #d39a2b;outline-offset:2px}
+.gchk-n{font-size:13px;font-weight:700;color:var(--green);margin:12px 0 0!important}
+.gprint{margin-top:12px;font:inherit;font-size:13px;font-weight:600;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:8px 16px;cursor:pointer}
+.gprint:hover{border-color:var(--green);color:var(--green)}
+.cta .btn.gask{background:transparent;border:1.5px solid var(--green);color:var(--green);cursor:pointer;font:inherit;font-weight:700}
+@media (max-width:600px){.glance dl{grid-template-columns:1fr}}
+@media print{.top,.ft,.float,#lg,.prog,.cta,.next,.gprint,.toc{display:none!important}.sthero{background:none;color:#000;padding:0}.gchk{border-color:#999}}

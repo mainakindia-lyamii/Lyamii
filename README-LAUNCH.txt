@@ -2,26 +2,32 @@ LYAMII WEBSITE: UPLOAD AND SETUP GUIDE
 ======================================
 
 1. UPLOAD
+   - This zip is a COMPLETE NEW SITE with an empty "private" folder. Use it on an empty public_html.
+   - Never extract it over a running site: Hostinger replaces whole folders, so the "private" folder there
+     (accounts, enquiries, trips, travel files, settings) would be lost. For later updates use a zip
+     without "private", or keep a copy of the "private" folder first.
    - Unzip this folder on your computer (turn on "show hidden files" so you can see .htaccess).
    - In Hostinger hPanel open Websites > Manage > File Manager > public_html.
    - Delete the default placeholder file, then upload EVERYTHING in this folder,
      including the hidden .htaccess file and the folders: api, private, images, data, comics, js.
    - Open your domain. index.html is the homepage.
+   - Addresses show without .html (lyamii.in/tours). The hidden .htaccess file does this, so always upload it with the pages.
 
 2. TURN ON HTTPS
    - hPanel > Security > SSL: activate the free SSL for your domain.
-   - Then open .htaccess in File Manager and remove the "#" at the start of the three
-     lines under "Turn on after SSL is active".
+   - Nothing else to do: .htaccess already sends every visitor to https://lyamii.in.
 
 3. SET UP ENQUIRY EMAILS (so every enquiry reaches you)
-   - hPanel > Emails: create the mailbox no-reply@lyamii.in (and make sure namaste@lyamii.in exists).
-   - Open private/config.php and check mail_to (where enquiries arrive) and mail_from.
-   - Test: open https://lyamii.in/api/health.php in your browser. Every line should say true.
-     Add ?send=1 to the address to email yourself a test message, and check your inbox and spam.
-   - When the test works, DELETE api/health.php.
+   - hPanel > Emails: make sure the mailbox namaste@lyamii.in exists. Enquiries go there, and nothing needs
+     to be set up for that.
+   - Other settings (optional): rename private/config.example.php to config.php and fill in what you need.
+     Wherever these notes say private/config.php, that is the file.
+   - Test: send yourself an enquiry from the website. You should get two emails: the enquiry
+     (at mail_to) and the confirmation (at the address you typed). Check the spam folder too.
    - Enquiry forms email you through api/enquiry.php. If the server is unavailable the form
      opens the visitor's email app instead, so nothing is lost.
    - Newsletter sign-ups are also saved in private/subscribers.csv (download it from File Manager).
+   - Every enquiry is also saved in private/enquiries.csv. Check it weekly against your inbox.
 
 4. SIGN-IN (login.html)
    - Email and password accounts work as soon as the files are uploaded.
@@ -35,6 +41,30 @@ LYAMII WEBSITE: UPLOAD AND SETUP GUIDE
      and Meta may need to review your app before the public can use it. Instagram does not share
      an email address.
    - Until a provider is set up, its button shows "(coming soon)".
+
+4c. GUEST TRIPS, MY PROFILE AND THE TEAM PAGE
+   - The first visit after an update prepares the accounts database by itself. A copy of the old one is
+     saved first in private/backups. Nobody has to do anything.
+   - Guests see a trip only after they confirm their email address. Older accounts are asked once, on
+     their profile page. A trip belongs to the guest whose confirmed email is the same as the trip's email.
+   - Add and change trips at https://lyamii.in/team-desk (it isn't linked from the website).
+     First time: press "Send the code", read the code in the namaste@lyamii.in mailbox (the mail_to address
+     in private/config.php), and choose a team password of at least 12 characters.
+     No email? The same code is in private/team-code.txt for 30 minutes.
+   - The team page still uses private/trips.json, so trips typed there by hand keep working. Every change
+     first saves a copy in private/backups (the last 40 are kept).
+   - Team password forgotten, or someone left the team? Use "Forgotten the team password?" on that page.
+     It signs everybody out.
+   - Guests can fill in a travel file on their profile (passport, visa, flights, health, emergency contact).
+     It is stored encrypted. The key is private/details.key, which the website makes by itself.
+     NEVER delete or replace that file: without it, no saved travel file can be opened again.
+     When you download private/lyamii.sqlite as a backup, download private/details.key too, and keep the
+     two in different places. The team page does not show travel files.
+   - The website's fonts are in the fonts folder. The Indian ones hold only the letters used on the Languages
+     page: after adding new words in an Indian script there, run python3 tools/build-fonts.py india
+   - The list of tours for the team page and profile is data/tour-list.js. After changing tours.html run
+     node tools/build-tour-list.js
+   - New places on the trip map: add them to js/places.js as "Name": [latitude, longitude].
 
 4b. TRANSLATION (Italian, French, Spanish, Russian, German, Chinese, Japanese, Portuguese)
    - The language button in the header translates the whole site on demand through api/translate.php.
@@ -57,7 +87,14 @@ LYAMII WEBSITE: UPLOAD AND SETUP GUIDE
    - Workshops: data/workshops.js
    - Blog stories: data/blogs.js
    - Comics: data/comics.js (put PDF files in the comics folder and set the pdf path)
+   - Homepage "Stories of India" 3D book: after adding a comic, run  python3 tools/build-stories.py
+     (it makes the preview pages in images/comic-pages and updates the covers row and the counts).
 
 7. AFTER LAUNCH
    - Add the site to Google Search Console and submit https://lyamii.in/sitemap.xml
    - Keep private/ and api/ exactly as uploaded. The private folder is blocked from the web.
+
+8. CHRISTMAS DECORATIONS
+   - Files: css/christmas.css and js/christmas.js. They show by themselves from 1 December to 6 January.
+   - Change the dates at the top of js/christmas.js. Add ?xmas=on or ?xmas=off to any address to preview.
+   - If you edit either file, change its ?v= number in the pages so browsers fetch the new copy.

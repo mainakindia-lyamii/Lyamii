@@ -25,7 +25,10 @@ $labels = array(
     'plan'       => 'Plan my trip',
     'notify'     => 'Notify me',
     'newsletter' => 'Newsletter signup',
-    'contact'    => 'Contact'
+    'review'     => 'Guest review (check before publishing)',
+    'contact'    => 'Contact',
+    'partner'    => 'Partnership enquiry (DMC)',
+    'order'      => 'Shop order request'
 );
 $type = isset($in['type']) ? clean_line($in['type'], 30) : 'enquiry';
 if (!isset($labels[$type])) { $type = 'enquiry'; }
@@ -40,6 +43,15 @@ if ($type === 'newsletter') {
 } else {
     if ($name === '' || $contact === '') {
         json_out(array('ok' => false, 'error' => 'Please add your name and an email or phone number.'), 422);
+    }
+}
+
+// An enquiry we cannot answer is a lost guest: ask again if the contact is neither an email nor a phone number.
+if ($type === 'enquiry' || $type === 'plan') {
+    $digits = strlen(preg_replace('/\D/', '', $contact));
+    $okMail = filter_var($contact, FILTER_VALIDATE_EMAIL) !== false;
+    if (!$okMail && (strpos($contact, '@') !== false || $digits < 7)) {
+        json_out(array('ok' => false, 'error' => 'Please check your email address or phone number, so we can reply to you.'), 422);
     }
 }
 
@@ -71,7 +83,25 @@ if ($type === 'newsletter') {
     }
 }
 
-$from = (string)cfg('mail_from', 'no-reply@lyamii.in');
+// Keep a copy of every other message too: a server can accept an email that later lands in spam or is lost.
+// If the email itself fails, the visitor is still sent to their own email app, as before.
+// Download private/enquiries.csv from the Hostinger File Manager. The web cannot open it.
+if ($type !== 'newsletter') {
+    $fh = @fopen(__DIR__ . '/../private/enquiries.csv', 'a');
+    if ($fh) {
+        $row = array(date('c'), $labels[$type], $name, $contact, implode(' | ', $lines));
+        foreach ($row as $i => $cell) {
+            if (preg_match('/^[=+\-@\t\r]/', $cell)) { $row[$i] = "'" . $cell; }
+        }
+        if (flock($fh, LOCK_EX)) {
+            fputcsv($fh, $row);
+            flock($fh, LOCK_UN);
+        }
+        fclose($fh);
+    }
+}
+
+$from = (string)cfg('mail_from', 'namaste@lyamii.in');
 $to   = (string)cfg('mail_to', 'namaste@lyamii.in');
 
 $subject = '[Lyamii] ' . $labels[$type] . ($name !== '' ? ': ' . $name : ': ' . $contact);
@@ -99,4 +129,30 @@ if (!$sent) { $sent = @mail($to, $encodedSubject, $body, implode("\r\n", $header
 if (!$sent && !$saved) {
     json_out(array('ok' => false, 'error' => 'We could not send your message. Please email us or use WhatsApp.'), 500);
 }
-json_out(array('ok' => true));
+
+// Tell the guest we have their enquiry. Fixed text only (nothing they typed except a plain name), and at most
+// two a day to one address, so the form cannot be used to send messages to strangers.
+// To switch it off, add 'confirm_guest' => false to private/config.php.
+$confirmed = false;
+if ($sent && ($type === 'enquiry' || $type === 'plan') && cfg('confirm_guest', true)
+    && filter_var($contact, FILTER_VALIDATE_EMAIL) && rate_limit('confirm:' . strtolower($contact), 2, 86400)) {
+    $first = preg_split('/\s+/', $name);
+    $first = preg_match("/^[\\p{L}\\p{M}'\x{2019}-]{1,30}$/u", $first[0]) ? $first[0] : '';
+    $text = 'Dear ' . ($first !== '' ? $first : 'traveller') . ",\n\n"
+        . "Thank you for writing to Lyamii. Your enquiry has reached us, and a person in our team will read it.\n\n"
+        . "What happens next\n"
+        . "1. We check your dates and wishes.\n"
+        . "2. Within 24 hours we send you a day-by-day plan with a price.\n"
+        . "3. You change whatever you like. There is nothing to pay until you are happy and decide to book.\n\n"
+        . "Want a quicker start, or forgot to mention something?\n"
+        . "Reply to this email, or message us on WhatsApp: https://wa.me/917319234506\n\n"
+        . "Useful while you wait\n"
+        . 'When to go: ' . base_url() . "/best-time-to-visit-india\n"
+        . 'India e-Visa, step by step: ' . base_url() . "/india-e-visa-guide\n\n"
+        . "Warm regards,\nThe Lyamii team\n" . base_url() . "\n+91 73192 34506\n\n"
+        . "You received this because someone entered this address in the enquiry form on our website. If it was not you, please ignore it.\n";
+    $h = array('From: Lyamii <' . $from . '>', 'Reply-To: ' . $to, 'MIME-Version: 1.0', 'Content-Type: text/plain; charset=UTF-8',
+        'Content-Transfer-Encoding: 8bit', 'Auto-Submitted: auto-replied', 'X-Auto-Response-Suppress: All');
+    $confirmed = @mail($contact, 'We have your enquiry - Lyamii', $text, implode("\r\n", $h), '-f' . $from);
+}
+json_out(array('ok' => true, 'confirmed' => $confirmed));

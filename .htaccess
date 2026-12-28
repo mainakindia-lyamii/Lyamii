@@ -10,19 +10,85 @@ Require all denied
 </IfModule>
 </Files>
 
-# Turn on after SSL is active for your domain (Hostinger hPanel > SSL), then remove the leading # on the next 3 lines:
-# RewriteEngine On
-# RewriteCond %{HTTPS} off
-# RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [L,R=301]
+# Always use the secure https://lyamii.in address (SSL must be active in Hostinger hPanel > Security > SSL).
+# To switch this off in an emergency, put a # at the start of each line from RewriteEngine to the last RewriteRule.
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^www\.lyamii\.in$ [NC]
+RewriteRule ^(.*)$ https://lyamii.in/$1 [L,R=301]
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [L,R=301]
+
+# The old hosting check page is gone, even if its file is still on the server
+RewriteRule ^api/health(\.php)?$ - [R=404,L]
+
+# Working files of private pages are never listed or indexed by search engines
+<IfModule mod_headers.c>
+<FilesMatch "^(team-desk|my-tour|trip-pass|profile)\.html$">
+Header set X-Robots-Tag "noindex, nofollow"
+Header set X-Frame-Options "DENY"
+</FilesMatch>
+</IfModule>
+
+# Show the homepage as / rather than /index.html
+RewriteCond %{THE_REQUEST} \s/+((?:[^?\s]*/)?)index\.html[?\s]
+RewriteRule (^|/)index\.html$ https://%{HTTP_HOST}/%1 [R=301,L]
+
+# Show pages without .html: /tours, not /tours.html. Old .html links are sent to the new address.
+DirectorySlash Off
+# Workshop pages moved from /experience?x=name to /workshops/name
+RewriteCond %{QUERY_STRING} (?:^|&)x=([a-z0-9-]+)
+RewriteRule ^experience(\.html)?/?$ https://%{HTTP_HOST}/workshops/%1? [R=301,L]
+RewriteRule ^(experience(\.html)?|workshops)/?$ https://%{HTTP_HOST}/experiences? [R=301,L]
+RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+RewriteCond %{THE_REQUEST} \s/+([^?\s]+)\.html[?\s]
+RewriteRule \.html$ https://%{HTTP_HOST}/%1 [R=301,L]
+# /tours/ becomes /tours (not for real folders such as /festivals/, which open the page directly)
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^([A-Za-z0-9/_-]+)/$ https://%{HTTP_HOST}/$1 [R=301,L]
+# /tours opens the file tours.html behind the scenes
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^([A-Za-z0-9/_-]+?)/?$ $1.html [L]
 
 <IfModule mod_deflate.c>
-AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml
+AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript application/json image/svg+xml application/xml text/xml application/manifest+json text/plain
 </IfModule>
 <IfModule mod_expires.c>
 ExpiresActive On
 ExpiresByType image/jpeg "access plus 1 month"
 ExpiresByType image/png "access plus 1 month"
-ExpiresByType text/css "access plus 10 minutes"
-ExpiresByType application/javascript "access plus 10 minutes"
+# CSS and JS links carry a ?v= version, so browsers can keep them for a year.
+# Change the ?v= value in the pages whenever you edit a CSS or JS file.
+ExpiresByType text/css "access plus 1 year"
+ExpiresByType application/javascript "access plus 1 year"
+ExpiresByType text/javascript "access plus 1 year"
+ExpiresByType image/x-icon "access plus 1 month"
+ExpiresByType image/webp "access plus 1 month"
+ExpiresByType image/svg+xml "access plus 1 month"
+ExpiresByType image/gif "access plus 1 month"
+ExpiresByType video/mp4 "access plus 1 month"
+ExpiresByType font/woff2 "access plus 1 year"
+ExpiresByType application/manifest+json "access plus 0 seconds"
+ExpiresByType application/pdf "access plus 1 month"
+# Files you edit by hand (settings and content in data/): keep for only 1 hour so changes show up quickly.
+<FilesMatch "^(analytics|site-config|blogs|workshops|comics|reviews|experience-details|landmarks|team-photos|tour-list)\.js$">
+ExpiresByType application/javascript "access plus 1 hour"
+ExpiresByType text/javascript "access plus 1 hour"
+</FilesMatch>
 ExpiresByType text/html "access plus 10 minutes"
 </IfModule>
+
+# App (PWA) files: browsers must always check for a newer version.
+AddType application/manifest+json .webmanifest
+AddType font/woff2 .woff2
+<FilesMatch "^(sw\.js|manifest\.webmanifest)$">
+<IfModule mod_expires.c>
+ExpiresByType application/javascript "access plus 0 seconds"
+ExpiresByType text/javascript "access plus 0 seconds"
+ExpiresByType application/manifest+json "access plus 0 seconds"
+</IfModule>
+<IfModule mod_headers.c>
+Header set Cache-Control "no-cache"
+</IfModule>
+</FilesMatch>
