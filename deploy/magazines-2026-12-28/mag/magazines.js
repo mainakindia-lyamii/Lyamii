@@ -6,12 +6,12 @@
   function h(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function pic(m, n, s) { return "/mag/pages/" + m.id + "/" + n + (s ? "-s" : "") + ".webp"; }
   function by(id) { return M.filter(function (m) { return m.id === id; })[0]; }
-  function named(m, n) { var x = m.inside.filter(function (i) { return i[0] === n; })[0]; return n === 1 ? "Cover" : x ? x[1] : ""; }
+  function named(m, n) { var x = m.inside.filter(function (i) { return i[0] <= n; }).pop(); return n === 1 ? "Cover" : x ? x[1] : ""; }
 
   /* ---------- the pile ---------- */
-  var lean = [0, 18, 5, 26, 10, 0, 22];
+  var lean = [0, 16, 6, 22, 10, 26, 4];
   pile.innerHTML = M.map(function (m, i) {
-    return '<article class="mz" style="--ink-c:' + m.ink + ";--sh:" + lean[i % 7] + "px;--th:" + (50 + m.pages * 1.6) + 'px"><h3 style="margin:0;font-size:inherit;font-weight:inherit"><button type="button" class="mz-s" aria-expanded="false" aria-controls="mz' + i + '"><b>' + h(m.title) + "</b><span>" + m.pages + " pages</span><i aria-hidden=\"true\"></i></button></h3>" +
+    return '<article class="mz" style="--ink-c:' + m.ink + ";--sh:" + lean[i % 7] + "px;--th:" + (48 + m.pages * .85) + 'px"><h3 style="margin:0;font-size:inherit;font-weight:inherit"><button type="button" class="mz-s" aria-expanded="false" aria-controls="mz' + i + '"><b>' + h(m.title) + (m.kind === "Temples" ? "<em>" + h(m.sub) + "</em>" : "") + "</b><span>" + m.pages + " pages</span><i aria-hidden=\"true\"></i></button></h3>" +
       '<div class="mz-b" id="mz' + i + '"><div><div class="mz-o"><button type="button" class="mz-c" data-read="' + m.id + '" data-n="1" aria-label="Read ' + h(m.title) + '"><img class="un" alt="" width="512" height="724" loading="lazy" decoding="async" src="' + pic(m, 2, 1) + '"><span><img class="ov" alt="" width="512" height="724" loading="lazy" decoding="async" src="' + pic(m, 1, 1) + '"></span></button>' +
       '<div class="mz-t"><p>' + h(m.about) + '</p><div class="mz-a"><a class="btn g" href="#' + m.id + '" data-read="' + m.id + '" data-n="1">Read it now</a><a href="' + m.pdf + '" download>Download PDF</a><a href="' + m.trip[1] + '">' + h(m.trip[0]) + "</a></div>" +
       '<ol class="mz-l">' + m.inside.map(function (x) { return '<li><a href="#' + m.id + "/" + x[0] + '" data-read="' + m.id + '" data-n="' + x[0] + '"><b>' + x[0] + "</b>" + h(x[1]) + "</a></li>"; }).join("") + "</ol></div></div></div></div></article>";
@@ -49,7 +49,7 @@
   function near() { [at + 1, at + 2, at - 2, at - 3].forEach(function (n) { if (n >= 1 && n <= m.pages) { new Image().src = pic(m, n); } }); }
   function shiftFor(a) { return one ? "" : a === 1 ? "translateX(-25%)" : a > m.pages ? "translateX(25%)" : ""; }
   function text() {
-    var a = one ? at : at - 1, t = at === 1 ? "Cover" : one ? named(m, at) : at > m.pages ? named(m, a) : named(m, a) + " / " + named(m, at);
+    var a = one ? at : at - 1, t = at === 1 ? "Cover" : one ? named(m, at) : at > m.pages ? named(m, a) : named(m, a) + (named(m, at) === named(m, a) ? "" : " / " + named(m, at));
     q(".rd-n span").textContent = t; slide.max = m.pages; slide.value = Math.min(at, m.pages); slide.setAttribute("aria-valuetext", (at === 1 ? "Cover" : "Page " + Math.min(at, m.pages) + " of " + m.pages));
     q('[data-a=prev]').disabled = at === 1; q('[data-a=next]').disabled = at >= m.pages;
     try { history.replaceState(null, "", "#" + m.id + (at > 1 ? "/" + (one ? at : at - 1) : "")); } catch (e) { /* file preview */ }

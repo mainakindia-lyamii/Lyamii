@@ -8,8 +8,10 @@
   var calm = matchMedia("(prefers-reduced-motion: reduce)").matches, small = innerWidth < 760, hover = matchMedia("(hover:hover)").matches;
   /* pages on the paper: covers first, then a spread from each magazine in turn */
   var L = [], want = small ? 12 : 18, step = [1, 5, 3, 9, 7, 4, 10, 8, 6, 2, 11, 12];
-  for (var a = 0; a < step.length && L.length < want; a++) { for (var b = 0; b < M.length && L.length < want; b++) { if (step[a] <= M[b].pages) { L.push([M[b], step[a]]); } } }
-  function titleOf(p) { var i = p[0].inside.filter(function (x) { return x[0] === p[1]; })[0]; return p[1] === 1 ? p[0].title + ", the cover" : i[1].split(":")[0] + ", in " + p[0].title; }
+  /* mix the pile, so that magazines of one series do not follow each other */
+  M = M.map(function (m, i) { var h = Math.ceil(M.length / 2); return M[i % 2 ? h + (i >> 1) : i >> 1]; });
+  for (var a = 0; a < step.length && L.length < want; a++) { for (var b = 0; b < M.length && L.length < want; b++) { var pg = (M[b].show || step)[a]; if (pg && pg <= M[b].pages) { L.push([M[b], pg]); } } }
+  function titleOf(p) { var i = p[0].inside.filter(function (x) { return x[0] <= p[1]; }).pop(); return p[1] === 1 ? p[0].title + ", the cover" : i[1].split(":")[0] + ", in " + p[0].title; }
   function src(p) { return "/mag/pages/" + p[0].id + "/" + p[1] + "-s.webp"; }
 
   var gl = cv.getContext("webgl2", { antialias: true, alpha: true, premultipliedAlpha: true });
