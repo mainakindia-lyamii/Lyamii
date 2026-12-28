@@ -173,10 +173,13 @@
     if (hover && e.pointerType === "mouse") { lp = h; cv.style.cursor = h ? "" : "default"; wake(); }
   });
   function up(e) {
-    if (!dr || e.pointerId !== dr.id) { return; } var d = dr; dr = null; cv.classList.remove("drag");
+    if (!dr || e.pointerId !== dr.id) { return; } var d = dr; dr = null; tapped = null; cv.classList.remove("drag");
     if (d.moved) { vel = Math.max(-2.5, Math.min(2.5, d.v)); wake(); return; }
-    if (e.type === "pointerup") { var p = pageAt(d.s); if (window.LYAMII_READ) { window.LYAMII_READ(p[0].id, p[1]); } }
+    tapped = e.type === "pointerup" ? pageAt(d.s) : null;
   }
+  /* open on the click, not on lifting the finger: otherwise a phone sends the same tap on to the reader, which zooms */
+  var tapped = null;
+  cv.addEventListener("click", function () { var p = tapped; tapped = null; if (p && window.LYAMII_READ) { window.LYAMII_READ(p[0].id, p[1]); } });
   cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
   cv.addEventListener("pointerleave", function () { if (!dr) { lp = null; wake(); } });
   function label() { stopB.textContent = run ? "Stop the press" : "Start the press"; }
