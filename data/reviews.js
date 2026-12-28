@@ -9,7 +9,7 @@
    //   name: "Anna M.",                 // first name and initial is enough
    //   country: "Germany",              // shown with a flag
    //   cc: "DE",                        // two-letter country code for the flag
-   //   trip: "Golden Triangle",         // tour or trip name
+   //   trip: "The Classic Golden Triangle",         // tour or trip name
    //   tripUrl: "golden-triangle", // optional link to the tour page
    //   date: "2026-11",                 // year-month of travel
    //   rating: 5,                       // 1 to 5 stars

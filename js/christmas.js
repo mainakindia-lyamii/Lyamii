@@ -495,7 +495,7 @@
   var foot = $("footer.ft") || $("footer"), sc, art, treeStar;
   /* what is inside each gift */
   var INSIDE = [
-    ["himalayan-escape", "Shimla under snow, with houses stacked up the hillside", "A white Christmas in Shimla", "The toy train really does climb to Shimla, through more than a hundred tunnels. In a good winter there is snow at the top.", "See the Himalayan Escape", "himalayan-escape"],
+    ["himalayan-escape", "Shimla under snow, with houses stacked up the hillside", "A white Christmas in Shimla", "The toy train really does climb to Shimla, through more than a hundred tunnels. In a good winter there is snow at the top.", "See the Himalayan Foothills: Rishikesh to Shimla", "himalayan-escape"],
     ["kashmir", "Wooden houseboats on Dal Lake below snowy mountains", "A houseboat on Dal Lake", "Spend a winter night on a carved wooden houseboat in Srinagar, then go up to the snow at Gulmarg.", "See the Kashmir tour", "kashmir"],
     ["goa", "Palm trees along a beach in Goa", "Christmas by the sea in Goa", "Paper stars hang outside the houses, churches fill for midnight mass, and the beach is warm on Christmas morning.", "See the Goa tour", "goa"]
   ];
