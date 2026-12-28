@@ -1,0 +1,117 @@
+import re,subprocess,json,html,os,sys
+S='site/';V='1'
+os.makedirs('base',exist_ok=True)
+def get(u,n):
+    r=subprocess.run(['curl','-s','-f','https://lyamii.in/'+u+'?x=%d'%os.getpid()],capture_output=True);assert r.returncode==0 and len(r.stdout)>500,u
+    open('base/'+n,'wb').write(r.stdout);return r.stdout.decode()
+if '--keep' in sys.argv: rd=lambda u,n:open('base/'+n,encoding='utf8',newline='').read()
+else: rd=get
+home,comics,blogs=rd('','index.html'),rd('comics','comics.html'),rd('blogs','blogs.html');cfg,smap,stj=rd('site-config.js','site-config.js'),rd('sitemap.xml','sitemap.xml'),rd('js/stories.js','stories.js')
+cdata,bdata=rd('data/comics.js','comics.js'),rd('data/blogs.js','blogs.js')
+J=json.loads(subprocess.run(['node','-e','global.window={};const f=require("fs");for(const x of ["base/comics.js","base/blogs.js","site/mag/issues.js"])eval(f.readFileSync(x,"utf8"));console.log(JSON.stringify(window))'],capture_output=True,text=True,check=True).stdout)
+M=J['LYAMII_MAGAZINES'];ids={m['id'] for m in M};C=[c for c in J['LYAMII_COMICS'] if c['id'] not in ids];B=J['LYAMII_BLOGS'];nm,nc,nb=len(M),len(C),len(B);np=sum(m['pages'] for m in M)
+word=lambda n:['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'][n] if n<13 else str(n)
+print('magazines',nm,'pages',np,'comics',nc,'blogs',nb)
+def sub(s,a,b,n=1):
+    assert s.count(a)==n,(s.count(a),a[:90]);return s.replace(a,b)
+def foot(s): return re.subn(r'<li><a href="(/?)comics">Blogs &amp; Comics</a></li>',r'<li><a href="\1magazines">Magazines</a></li><li><a href="\1comics">Comics</a></li><li><a href="\1blogs">Blogs</a></li>',s)
+def f1(s):
+    s,n=foot(s);assert n==1,n;return s
+CSS='<link rel="stylesheet" href="/mag/magazines.css?v=%s">\n'%V
+door=lambda lead:f'''<div class="dr">
+<a class="dc" href="/comics"><span class="dr-t"><b>Comics</b><small>{nc} legends in panels</small></span><span class="dr-c" aria-hidden="true"><i><img src="/images/comic-pages/hanuman-1.webp" alt="" width="640" height="960" loading="lazy" decoding="async"></i><i><img src="/images/comic-pages/rani-lakshmibai-1.webp" alt="" width="640" height="906" loading="lazy" decoding="async"></i><i><img src="/images/comic-pages/chanakya-1.webp" alt="" width="640" height="960" loading="lazy" decoding="async"></i></span></a>
+<a class="db" href="/blogs"><svg class="dr-s" viewBox="0 0 220 170" aria-hidden="true"><path pathLength="1" d="M8 158h204"/><path pathLength="1" d="M58 158V104h104v54M94 158v-28q0-16 16-22q16 6 16 22v28"/><path pathLength="1" d="M84 104q-14-34 26-62q40 28 26 62M110 42V30M110 30a3.500 3.500 0 1 0 0-7a3.500 3.500 0 1 0 0 7M110 23v-6"/><path pathLength="1" d="M66 158v-18q0-8 8-11q8 3 8 11v18M138 158v-18q0-8 8-11q8 3 8 11v18"/><path pathLength="1" d="M26 158V70h12v88M23 70h18M26 70q0-12 6-15q6 3 6 15M182 158V70h12v88M179 70h18M182 70q0-12 6-15q6 3 6 15"/><path pathLength="1" d="M62 104q0-14 9-18q9 4 9 18M140 104q0-14 9-18q9 4 9 18"/></svg><span class="dr-t"><b>Blogs</b><small>{nb} stories and guides</small></span></a>
+</div>'''
+# ---------- home ----------
+h=home;a=h.index('<section id="comics">');z=h.index('</section>',a)+10;m0=M[0]
+P=lambda m:f'{m["title"]}: {m["sub"]}'
+e=lambda t:html.escape(t,quote=True)
+CH={'birds-of-india':'Nature and wildlife','wild-kingdom':'Nature and wildlife','festivals-traveller':'Culture and festivals'}
+old=dict(re.findall(r'data-id="([^"]*)"[^>]*?data-k="([^"]*)"',home))
+rail=''.join(f'<li><a href="/magazines#{m["id"]}" data-id="{m["id"]}" data-t="{e(P(m))}" data-c="{e(m.get("kind") or CH.get(m["id"],""))}" data-p="{m["pages"]}" data-n="{min(9,m["pages"]//2*2-1)}" data-r="1.4142" data-k="{old.get(m["id"],m["ink"])}"><img src="/mag/pages/{m["id"]}/1-s.webp" alt="{e(P(m))}" width="512" height="724" loading="lazy" decoding="async" draggable="false"></a></li>' for m in M)
+sec=h[a:z];pager=re.search(r'<div class="st-pager">.*?</div>',sec,re.S).group(0);k0=old.get(m0['id'],m0['ink'])
+new=f'''<section id="comics"><div class="st" id="stories" style="background-color:{k0}">
+<canvas class="st-cv" aria-hidden="true"></canvas>
+<div class="st-intro"><h2>Stories of India</h2>
+<p>Our magazines take you to India’s birds, big cats and festivals before your flight does. {word(nm).capitalize()} issues, {np} pages, free to read.</p></div>
+<div class="st-book" role="img" aria-label="{e(P(m0))}, Cover"><img src="/mag/pages/{m0['id']}/1-s.webp" alt="" width="512" height="724" loading="lazy" decoding="async" draggable="false"></div>
+{pager}
+<div class="st-now"><div class="st-name" aria-live="polite"><b>{e(m0['title'])}</b><span>{e(m0['sub'])}</span><small>{e(CH[m0['id']])}, {m0['pages']} pages</small></div>
+<div class="st-go"><a class="btn gold2 st-read" href="/magazines#{m0['id']}">Read it now</a><a class="st-all" href="/magazines">See all magazines</a></div></div>
+<div class="st-foot"><ul class="st-rail" aria-label="Choose a magazine">{rail}</ul>
+{door('')}</div>
+</div></section>'''
+h=h[:a]+new+h[z:]
+h=re.sub(r'(<link rel="stylesheet" href="css/stories\.css[^>]*>\n)',lambda m:m[1]+CSS.replace('magazines.css','stories.css') if 0 else m[1]+CSS,h,count=1);assert CSS in h
+h,n=re.subn(r'<script src="js/stories\.js\?v=\d+" defer></script>','<script src="/mag/stories.js?v=%s" defer></script>'%V,h);assert n==1
+h=f1(h);open(S+'index.html','w',newline='').write(h)
+j=stj
+j=sub(j,'DIR = "images/comic-pages/"','DIR = "/mag/pages/"');j=sub(j,'return DIR + it.id + "-" + n + ".webp"','return DIR + it.id + "/" + n + "-s.webp"')
+j=sub(j,'". Read on in the PDF"','". Read on inside"');j=sub(j,'book.t + " comic, " + s','book.t + ", " + s');j=sub(j,'"Read " + it.t + " (free PDF, opens in a new tab)"','"Read " + it.t')
+j=sub(j,'/* Homepage: Stories of India. Draws a real 3D comic','/* Homepage: Stories of India, showing the magazines (made from js/stories.js). Draws a real 3D magazine')
+open(S+'mag/stories.js','w').write(j)
+# ---------- comics ----------
+c=comics;c=sub(c,'<div class="tabs2"><a class="on" href="/comics">Comics</a><a href="/blogs">Blogs</a></div>','<div class="tabs2"><a href="/magazines">Magazines</a><a class="on" href="/comics" aria-current="page">Comics</a><a href="/blogs">Blogs</a></div>')
+c,n=re.subn(r'(<script src="/data/comics\.js[^>]*></script>)',r'<script src="/mag/issues.js?v=%s"></script>\n\1\n<script>/* magazines have their own page */(function(){var m=(window.LYAMII_MAGAZINES||[]).map(function(x){return x.id});window.LYAMII_COMICS=(window.LYAMII_COMICS||[]).filter(function(c){return m.indexOf(c.id)<0})})();</script>'%V,c);assert n==1
+c=sub(c,'<a class="btn cmh-ghost" href="/blogs">Read our blogs</a>','<a class="btn cmh-ghost" href="/magazines">See our magazines</a>')
+c=f1(c);open(S+'comics.html','w',newline='').write(c)
+# ---------- blogs ----------
+b=blogs;t=re.search(r'<div class="(?:tabs2|jtabs)">.*?</div>|<nav class="[^"]*tabs2[^>]*>.*?</nav>',b[b.index('<body'):],re.S)
+assert t,'no tabs in blogs: '+str([x for x in re.findall(r'.{200}>Comics</a>.{100}',b,re.S)])
+o=t.group(0);print('blog tabs',o[:900])
+mt=re.search(r'<a [^>]*href="/?comics"[^>]*>.*?</a>',o,re.S).group(0)
+mm=re.sub(r'href="(/?)comics"',r'href="\1magazines"',mt).replace('Comics','Magazines');mm=re.sub(r'<svg.*?</svg>',lambda s:re.sub(r'(<svg[^>]*>).*(</svg>)',r'\1<path d="M6 3h11l2 2v16H6z"/><path d="M6 3v18M10 8h5M10 12h5"/>\2',s.group(0),flags=re.S),mm,flags=re.S)
+b=sub(b,o,o.replace(mt,mm+mt));b=f1(b);open(S+'blogs.html','w',newline='').write(b)
+# ---------- magazines page, on the current comics page shell ----------
+g=comics;i=g.index('<header class="cmh">');k=g.index('</main>',i)+7
+T='Free Magazines About India: Birds, Wildlife, Festivals | Lyamii';De=f'Read Lyamii’s illustrated magazines about India online, free: birds, tigers and wild places, and a year of festivals with 2027 dates. {np} pages.'
+fall=''.join(f'<h3><a href="{m["pdf"]}">{e(P(m))}</a></h3><p>{e(m["about"])}</p><ul>'+''.join(f'<li>Page {n}: {e(t)}</li>' for n,t in m['inside'])+'</ul>' for m in M)
+body=f'''<header class="pr" id="press" data-nomotion>
+<canvas aria-hidden="true"></canvas>
+<div class="wrap">
+ <nav class="pr-crumb" aria-label="Breadcrumb"><a href="/">Home</a> / Magazines</nav>
+ <h1>Magazines, hot off the press</h1>
+ <div class="pr-l"><p>India’s birds, wild places and festivals in {word(nm)} illustrated magazines. Drag the paper to run the press, and tap a page to read it.</p>
+ <div class="pr-b"><a class="btn" href="#magazines">See the magazines</a><button type="button" class="btn o" id="pressStop">Stop the press</button></div></div>
+</div>
+<p class="pr-now" id="pressNow" aria-hidden="true"></p>
+</header>
+<main data-nomotion>
+<section class="wrap pl" id="magazines"><div class="pl-h"><h2>Pick one off the pile</h2><p>Every page is here to read, at full size, free. Take the PDF with you for the flight.</p></div>
+<div id="pile">{fall}</div></section>
+<section class="wrap nx"><h2>More stories of India</h2>
+{door('')}</section>
+</main>'''
+g=g[:i]+body+g[k:]
+g=re.sub('<title>.*?</title>','<title>'+e(T)+'</title>',g,flags=re.S);g=re.sub(r'(<meta name="description" content=")[^"]*',lambda m:m[1]+De,g)
+g=re.sub(r'(<meta (?:property|name)="(?:og|twitter):title" content=")[^"]*',lambda m:m[1]+e(T),g);g=re.sub(r'(<meta (?:property|name)="(?:og|twitter):description" content=")[^"]*',lambda m:m[1]+De,g)
+g=g.replace('https://lyamii.in/comics"','https://lyamii.in/magazines"')
+ld={"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://lyamii.in/magazines","url":"https://lyamii.in/magazines","name":T,"description":De,"isPartOf":{"@type":"WebSite","@id":"https://lyamii.in/#website","name":"Lyamii","url":"https://lyamii.in/"},"hasPart":[{"@type":"PublicationIssue","name":P(m),"numberOfPages":m['pages'],"inLanguage":"en","isAccessibleForFree":True,"image":f"https://lyamii.in/mag/pages/{m['id']}/1.webp","url":f"https://lyamii.in/magazines#{m['id']}"} for m in M]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://lyamii.in/"},{"@type":"ListItem","position":2,"name":"Magazines","item":"https://lyamii.in/magazines"}]}]}
+g,n=re.subn(r'<script type="application/ld\+json">.*?</script>',lambda _:'<script type="application/ld+json">'+json.dumps(ld,ensure_ascii=False)+'</script>',g,flags=re.S);assert n==1
+# drop what only the comics page needs
+q=g.index('/* Comics 3D');q0=g.rindex('<style>',0,q);q1=g.index('</style>',q)+9;g=g[:q0]+g[q1:]
+g=re.sub(r'<link rel="stylesheet" href="/css/comics-hero\.css[^>]*>\n?','',g)
+g=re.sub(r'<script src="/data/comics\.js[^>]*></script>\n','',g);g=re.sub(r'<script src="/js/comics-hero\.js[^>]*></script>\n?','',g)
+g=re.sub(r"<script>document\.querySelectorAll\('\.cmx-fam.*?</script>\n?",'',g,flags=re.S);g=re.sub(r"<script>\(function\(\)\{var g=document\.querySelector\('\.cmx-grid'\).*?</script>\n?",'',g,flags=re.S)
+x=g.index('const C=window.LYAMII_COMICS');y=g.index('(function(){const r=document.documentElement',x);g=g[:x]+g[y:]
+g=sub(g,'</head>',CSS+'</head>')
+g=sub(g,'<script src="/js/guide.js','@@');g=g.replace('@@','<script src="/mag/issues.js?v=%s"></script>\n<script src="/mag/magazines.js?v=%s"></script>\n<script src="/mag/press.js?v=%s"></script>\n<script src="/js/guide.js'%(V,V,V))
+g=f1(g);print('left over:',re.findall(r'[^\n]{0,60}(?:cmh|LYAMII_COMICS|comics-hero)[^\n]{0,60}',g)[:8])
+open(S+'magazines.html','w',newline='').write(g)
+# ---------- shared footer line for the other pages, sitemap ----------
+if 'Magazines, Comics and Blogs' not in cfg:
+    cfg=cfg.rstrip('\n')+'''
+
+/* Footer: Magazines, Comics and Blogs as three separate links on every page. */
+(function () {
+  var a = [].filter.call(document.querySelectorAll("footer a"), function (x) { return /^blogs\\s*&\\s*comics$/i.test(x.textContent.trim()); })[0], li = a && a.closest("li");
+  if (!li) { return; }
+  [["/magazines", "Magazines"], ["/comics", "Comics"], ["/blogs", "Blogs"]].forEach(function (p) {
+    var n = document.createElement("li"), k = document.createElement("a"); k.href = p[0]; k.textContent = p[1]; n.appendChild(k); li.parentNode.insertBefore(n, li);
+  });
+  li.remove();
+})();
+'''
+open(S+'site-config.js','w',newline='').write(cfg)
+if '/magazines<' not in smap: smap=smap.replace('</urlset>','<url><loc>https://lyamii.in/magazines</loc><lastmod>2026-12-28</lastmod></url>\n</urlset>')
+open(S+'sitemap.xml','w',newline='').write(smap)
