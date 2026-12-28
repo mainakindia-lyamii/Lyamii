@@ -59,7 +59,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <script src="js/pwa.js?v=20261216q" defer></script>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("lyamii-theme")||"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
-<link rel="stylesheet" href="css/header.css?v=20261228a">
+<link rel="stylesheet" href="css/header.css?v=20261228n">
 <style>
 /* About us: one horizon line from the Himalaya to the Kerala coast instead of a photo */
 .ab{background:#F3EAD3;color:var(--ink);padding:128px 0 0;overflow:hidden;--ink:#16201a;--muted:#5d6670;--deep:#1c3524;--deep-t:#1c3524;--gold-t:#85601C;--line:#dfd5bd;--cream:#F7F2E7;--cream2:#EFE7D4;--card:#fff}
@@ -82,8 +82,6 @@
 @media(prefers-reduced-motion:reduce){.ab-land svg{animation:none}}
 </style>
 <link rel="stylesheet" href="css/footer.css?v=6">
-<link rel="stylesheet" href="css/guide.css?v=20261224b">
-<link rel="stylesheet" href="css/christmas.css?v=3">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "AboutPage", "@id": "https://lyamii.in/about", "url": "https://lyamii.in/about", "name": "About Lyamii: Your India Travel Company", "description": "Lyamii designs private journeys across India for international travellers, with local people, clear planning and support all the way.", "isPartOf": {"@type": "WebSite", "@id": "https://lyamii.in/#website", "name": "Lyamii", "url": "https://lyamii.in/"}, "about": {"@type": "TravelAgency", "@id": "https://lyamii.in/#organization", "name": "Lyamii", "url": "https://lyamii.in/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://lyamii.in/"}, {"@type": "ListItem", "position": 2, "name": "About Us", "item": "https://lyamii.in/about"}]}]}</script>
 </head>
 <body><div class="home-shell"><div class="top"><div class="wrap">
@@ -95,7 +93,7 @@
 <div class="lang"><button aria-expanded="false" aria-haspopup="true" class="btn lang-b sm" id="lb" type="button">🌐 <span id="ll">EN</span> ▾</button>
 <div class="lmenu" hidden="" id="lm" translate="no"><p>Language</p><button data-lang="en" type="button">English</button><button data-lang="it" type="button">Italiano</button><button data-lang="fr" type="button">Français</button><button data-lang="es" type="button">Español</button><button data-lang="ru" type="button">Русский</button><button data-lang="de" type="button">Deutsch</button><button data-lang="zh" type="button">中文</button><button data-lang="ja" type="button">日本語</button><button data-lang="pt" type="button">Português</button></div></div>
 <div class="lang theme"><button aria-expanded="false" aria-haspopup="true" aria-label="Colour tone" class="btn lang-b sm" id="tb" type="button"><svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" style="vertical-align:-3px" viewbox="0 0 24 24" width="16"><circle cx="12" cy="12" r="9"></circle><path d="M12 3v18"></path><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"></path></svg> <span id="tl">Light</span></button><div class="lmenu" hidden="" id="tm"><p>Colour tone</p><button data-theme="light" type="button">Light</button><button data-theme="warm" type="button">Warm</button><button data-theme="dark" type="button">Dark</button></div></div>
-<a class="btn green sm" href="login">Login</a>
+<a class="btn green sm" href="login">Sign in</a>
 </nav>
 </div></div></div>
 
@@ -147,7 +145,7 @@
 
 <section>
 <div class="wrap split">
-<div class="photo rv"><img alt="Lyamii written in the snow below Machapuchare in the Annapurna Himalaya" src="images/about-lyamii-snow.jpg" width="1600" height="900" loading="lazy" decoding="async"/></div>
+<div class="photo rv"><img alt="Lyamii written in the snow below Machapuchare in the Annapurna Himalaya" src="images/wide/about-lyamii-snow.webp" width="1600" height="900" loading="lazy" decoding="async"/></div>
 <div>
 <div class="eyebrow rv">Why we exist</div>
 <h2 class="rv" style="margin:12px 0 0">One country, <em>infinite</em> ways to see it</h2>
@@ -293,7 +291,7 @@
 <label for="eno">Anything else?</label><textarea id="eno" name="note" rows="3" placeholder="Interests, pace, special occasions…"></textarea>
 <div class="dbtn"><button class="btn green" type="submit" value="wa">Send on WhatsApp</button><button class="btn alt" type="submit" value="mail">Send enquiry</button></div></form><p class="rtime">Free and no obligation. We reply within 24 hours, usually the same day (India time, GMT+5:30).</p></dialog>
 <dialog id="vid"><div class="dh"><h3 id="vt">Coming soon</h3><button type="button" class="x" data-close aria-label="Close">✕</button></div><div id="vbox"><p style="font-size:14px;color:var(--muted)">Our brand video is coming soon.</p></div></dialog>
-<a class="float" href="https://wa.me/917319234506" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">✆</a>
+<a class="float" href="https://wa.me/917319234506" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><i class="wai" aria-hidden="true"></i></a>
 </div>
 <script>
 const WA="917319234506",MAIL="namaste@lyamii.in",TOUR="",$=s=>document.querySelector(s),enq=$("#enq"),vid=$("#vid");
@@ -332,9 +330,7 @@ document.querySelectorAll(".car").forEach(c=>{const t=c.querySelector(".track"),
  t.addEventListener("scroll",sync,{passive:true});addEventListener("resize",()=>{chk();sync()});addEventListener("load",()=>{chk();sync()});chk();sync()});
 </script>
 <script>window.LYAMII_MOTION=true;</script>
-<script src="site-config.js?v=20261215t"></script><script src="js/site.js?v=20261227a"></script><script src="js/translate.js?v=20261223m"></script>
+<script src="site-config.js?v=20261215t"></script><script src="js/site.js?v=20261228n"></script><script src="js/translate.js?v=20261223m"></script>
 <script src="js/circuit-footer.js?v=5" defer></script>
-<script src="js/guide.js?v=20261225a" defer></script>
-<script src="js/christmas.js?v=20261228a" defer></script>
 </body>
 </html>

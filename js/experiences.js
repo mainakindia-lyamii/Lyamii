@@ -70,7 +70,7 @@
     var w = L[state.spot], d = w._d, f = w._f, tp = esc("Workshop: " + w.city + ", " + w.title);
     box.style.setProperty("--fc", f.c);
     box.innerHTML =
-      '<figure class="xs-ph"><img src="' + esc(w.img || "") + '" alt="' + esc(w.title + " in " + w.city) + '"><figcaption><span>' + (state.spot + 1 < 10 ? "0" : "") + (state.spot + 1) + "</span> / " + L.length + "</figcaption>" + heart(w) + "</figure>" +
+      '<figure class="xs-ph"><img src="' + esc(WIDE(w.img)) + '" data-o="' + esc(w.img || "") + '"' + THERR + ' alt="' + esc(w.title + " in " + w.city) + '"><figcaption><span>' + (state.spot + 1 < 10 ? "0" : "") + (state.spot + 1) + "</span> / " + L.length + "</figcaption>" + heart(w) + "</figure>" +
       '<div class="xs-tx"><p class="xs-fam"><i></i>' + esc(f.label) + "</p><h3>" + esc(w.title) + '</h3><p class="xs-loc">' + PIN + esc(place(w)) + "</p>" +
       '<p class="xs-lead">' + esc(d.intro || "") + "</p>" +
       (d.story ? '<p class="xs-story">' + esc(d.story) + "</p>" : "") +
@@ -84,6 +84,8 @@
   }
 
   function TH(u){var m=/^images\/([^\/?]+)\.(jpe?g|png|webp)(\?.*)?$/i.exec(u||"");return m?"images/thumb/"+m[1]+".webp":(u||"")}
+  /* the big photo: a 960px WebP copy, or the original if there is none */
+  function WIDE(u) { return String(u || "").replace(/^images\/((?:workshop|experience)-[\w-]+)\.jpg/, "images/wide/$1.webp"); }
   var THERR=' onerror="if(this.dataset.f)return;this.dataset.f=1;this.src=this.dataset.o"';
   function cards(L) {
     var pages = Math.max(1, Math.ceil(L.length / PER)); state.page = Math.min(state.page, pages);

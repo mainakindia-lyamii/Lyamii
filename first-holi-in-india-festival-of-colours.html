@@ -156,7 +156,7 @@ dialog input,dialog textarea{width:100%;border:1px solid var(--line);background:
 .float{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:52px;height:52px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;font-weight:800;box-shadow:0 6px 18px rgba(0,0,0,.3);z-index:9}
 @media(max-width:900px){.hero-grid,.two,.custom,.fg{grid-template-columns:1fr}nav .links{display:none}.rev{grid-template-columns:44px 1fr}.rev .th{display:none}.gal{grid-template-columns:repeat(2,1fr)}}
 
-.phero{position:relative;color:#fff;padding:120px 0 34px;background:linear-gradient(180deg,rgba(8,12,10,.45),rgba(8,12,10,.78)),url(images/hero-banner.jpg) 50% 55%/cover no-repeat,#2b2218}
+.phero{position:relative;color:#fff;padding:120px 0 34px;background:linear-gradient(180deg,rgba(8,12,10,.45),rgba(8,12,10,.78)),url(images/wide/hero-banner.webp) 50% 55%/cover no-repeat,#2b2218}
 .crumb{font-size:13px;opacity:.9;margin-bottom:14px}.crumb a:hover{text-decoration:underline}
 .pill{display:inline-block;background:var(--green);font-size:12px;font-weight:700;border-radius:999px;padding:4px 12px;margin-bottom:10px}
 .phero h1{font-size:clamp(34px,5vw,54px);line-height:1.1;margin:0;letter-spacing:-1px}
@@ -194,7 +194,7 @@ details p{padding:0 16px 14px;margin:0}
 .xh::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#1a0e07 36%,rgba(26,14,7,.55) 58%,rgba(26,14,7,0) 85%)}
 .ch{background:#0c1622;padding:118px 0 60px}.ch .xim{position:absolute;right:0;top:0;bottom:0;width:min(66%,960px);background:url(images/c-hero.jpg) center/cover}
 .ch::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0c1622 34%,rgba(12,22,34,.55) 58%,rgba(12,22,34,0) 85%)}
-.bh{background:#2a1a0c url(images/b7.jpg) center 55%/cover;padding:112px 0 44px;text-align:center}
+.bh{background:#2a1a0c url(images/wide/b7.webp) center 55%/cover;padding:112px 0 44px;text-align:center}
 .bh::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,10,4,.55),rgba(20,10,4,.35) 60%,rgba(20,10,4,.6))}
 .xh .wrap,.ch .wrap,.bh .wrap{position:relative;z-index:2}
 .xh h1,.ch h1{font-family:"Playfair Display",Georgia,serif;font-size:clamp(32px,5vw,52px);line-height:1.1;margin:10px 0 12px;max-width:560px}
@@ -279,8 +279,8 @@ body,.top,.lmenu,.book,.blk,.pk,.ct{transition:background-color .25s,color .25s,
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <meta name="theme-color" content="#0e1210">
 <meta property="og:site_name" content="Lyamii">
-<link rel="stylesheet" href="css/header.css?v=20261228a">
-<link rel="stylesheet" href="css/motion.css?v=20261228a">
+<link rel="stylesheet" href="css/header.css?v=20261228n">
+<link rel="stylesheet" href="css/motion.css?v=20261228n">
 <meta name="description" content="A thoughtful introduction to Holi for international visitors, including cultural context, respectful participation, clothing and safety tips. An illustrative story.">
 <link rel="canonical" href="https://lyamii.in/first-holi-in-india-festival-of-colours">
 <meta property="og:type" content="article">
@@ -299,8 +299,6 @@ body,.top,.lmenu,.book,.blk,.pk,.ct{transition:background-color .25s,color .25s,
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <script src="js/pwa.js?v=20261216q" defer></script>
 <link rel="stylesheet" href="css/footer.css?v=6">
-<link rel="stylesheet" href="css/guide.css?v=20261224b">
-<link rel="stylesheet" href="css/christmas.css?v=3">
 </head>
 <body>
 <div class="top"><div class="wrap">
@@ -312,7 +310,7 @@ body,.top,.lmenu,.book,.blk,.pk,.ct{transition:background-color .25s,color .25s,
    <div class="lang"><button type="button" class="btn lang-b sm" id="lb" aria-haspopup="true" aria-expanded="false">🌐 <span id="ll">EN</span> ▾</button>
     <div class="lmenu" id="lm" hidden translate="no"><p>Language</p><button type="button" data-lang="en">English</button><button type="button" data-lang="it">Italiano</button><button type="button" data-lang="fr">Français</button><button type="button" data-lang="es">Español</button><button type="button" data-lang="ru">Русский</button><button type="button" data-lang="de">Deutsch</button><button type="button" data-lang="zh">中文</button><button type="button" data-lang="ja">日本語</button><button type="button" data-lang="pt">Português</button></div></div>
    <div class="lang theme"><button type="button" class="btn lang-b sm" id="tb" aria-haspopup="true" aria-expanded="false" aria-label="Colour tone"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg> <span id="tl">Light</span></button><div class="lmenu" id="tm" hidden><p>Colour tone</p><button type="button" data-theme="light">Light</button><button type="button" data-theme="warm">Warm</button><button type="button" data-theme="dark">Dark</button></div></div>
-   <a class="btn green sm" href="login">Login</a>
+   <a class="btn green sm" href="login">Sign in</a>
   </nav>
  </div></div>
 <header class="sthero c-festival"><div class="wrap"><nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="blogs">Blogs</a> / Festivals</nav><p class="issue">The Lyamii Journal · No. 8</p><h1>My First Holi: More Than a Festival of Colours</h1><p class="dek">Understanding the celebration before joining the crowd</p><p class="byline"><b>Lyamii Journal</b> · 4 min read</p><p class="flag">A traveller’s-eye story by the Lyamii team</p></div></header>
@@ -331,7 +329,7 @@ body,.top,.lmenu,.book,.blk,.pk,.ct{transition:background-color .25s,color .25s,
  <div class="ft-bot"><div class="copy">© 2026 Lyamii. All rights reserved.</div><div class="ft-legal"><a href="terms">Terms &amp; Conditions</a><a href="privacy">Privacy Policy</a><a href="booking-policy">Booking Policy</a></div></div>
 </div></footer>
 <script>(function(){var e=document.querySelectorAll("[data-ist]");if(!e.length||!window.Intl)return;function t(){var s=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Kolkata",hour:"2-digit",minute:"2-digit"}).format(new Date());e.forEach(function(x){x.textContent=x.getAttribute("data-ist").replace("{t}",s)})}t();setInterval(t,30000)})();</script>
-<a class="float" href="https://wa.me/917319234506" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">✆</a>
+<a class="float" href="https://wa.me/917319234506" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><i class="wai" aria-hidden="true"></i></a>
 <dialog id="enq"><div class="dh"><h3>Plan my journey</h3><button type="button" class="x" data-close aria-label="Close">✕</button></div>
 <p style="margin:0;font-size:13px;color:var(--muted)">Tell us a little and we’ll reply with a tailored itinerary.</p>
 <form id="ef"><label for="etopic">Tour or destination</label><input id="etopic" name="topic" placeholder="e.g. Kerala Backwaters">
@@ -384,11 +382,9 @@ document.querySelectorAll(".car").forEach(c=>{const t=c.querySelector(".track"),
  t.addEventListener("scroll",sync,{passive:true});addEventListener("resize",()=>{chk();sync()});addEventListener("load",()=>{chk();sync()});chk();sync()});
 </script>
 <script src="site-config.js?v=20261215t"></script>
-<script src="js/motion.js?v=20261215m"></script>
-<script src="js/site.js?v=20261227a"></script>
+<script src="js/motion.js?v=20261228n"></script>
+<script src="js/site.js?v=20261228n"></script>
 <script src="js/translate.js?v=20261223m"></script>
 <script src="js/circuit-footer.js?v=5" defer></script>
-<script src="js/guide.js?v=20261225a" defer></script>
-<script src="js/christmas.js?v=20261228a" defer></script>
 </body>
 </html>

@@ -121,3 +121,8 @@
 @media(max-width:480px){.tl-why ul{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.tgrid.tl-go a.tc,.fb-active button,.tlx .cta2::before{animation:none}}
 .fb-more i[hidden],.tlx .meta button[hidden]{display:none!important}
+/* phones: the rest of a long list opens on request */
+.tg-more{grid-column:1/-1;min-height:52px;border:1.5px solid var(--acc);border-radius:14px;background:transparent;color:var(--acc);font:600 15.5px/1.2 inherit;font-family:inherit;cursor:pointer}
+.tg-more:active{background:var(--chip)}
+/* the tilted hero map must not make the page scroll sideways */
+.trh{overflow:clip}

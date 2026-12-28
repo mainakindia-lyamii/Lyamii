@@ -261,10 +261,10 @@
 
 /* Tour cards: 4:3 photo slot. Put the photo in images/tours/<page-name>.jpg and it appears by itself. */
 (function(){var S="golden-triangle royal-rajasthan kerala himalayan-escape northeast-india varanasi kashmir goa andaman ladakh south-india-temples buddhist-india central-india-wildlife darjeeling-sikkim karnataka nepal bhutan sri-lanka japan thailand south-korea indonesia vietnam philippines kazakhstan uzbekistan mongolia laos uae malaysia-singapore golden-triangle-ranthambore golden-triangle-varanasi mumbai-ajanta-ellora amritsar-dharamshala rishikesh-yoga-retreat kerala-ayurveda-wellness grand-south-india spiti-valley gujarat-kutch-gir madhya-pradesh-heritage odisha-temples-crafts kolkata-sundarbans hampi-goa hyderabad-telangana rajasthan-honeymoon".split(" "),X=["jpg","jpeg","png","webp","JPG"];
-function fill(){document.querySelectorAll("a.tc,a.dest").forEach(function(a){
+function fill(root){[].slice.call(root.querySelectorAll("a.tc,a.dest")).concat(root.matches&&root.matches("a.tc,a.dest")?[root]:[]).forEach(function(a){
  if(a.querySelector(".cph"))return;
  var s=(a.getAttribute("href")||"").split(/[?#]/)[0].replace(/\.html$/,"");if(S.indexOf(s)<0)return;
- var b=document.createElement("span"),m=new Image(),i=-1;b.className="cph";b.textContent="Photo";
+ var b=document.createElement("span"),m=new Image(),i=-1;b.className="cph";
  m.alt=(a.querySelector("h3,b")||a).textContent+" tour";m.loading="lazy";m.decoding="async";m.onload=function(){m.className="ok"};
  /* Small, fast card photo first (images/tours/card/<page>.webp); the full-size photo is the fallback. */
  m.onerror=function(){if(++i<X.length)m.src="images/tours/"+s+"."+X[i]+"?v=20261218";else m.remove()};
@@ -272,7 +272,7 @@ function fill(){document.querySelectorAll("a.tc,a.dest").forEach(function(a){
  a.classList.remove("ph");a.removeAttribute("style");a.classList.add("has-cph");a.insertBefore(b,a.firstChild);
  /* Set the address only once the photo is on the page, so the browser can wait until it is near the screen. */
  m.src="images/tours/card/"+s+".webp?v=20261226"})}
-fill();new MutationObserver(fill).observe(document.body,{childList:true,subtree:true})})();
+fill(document);new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1&&n.tagName!=="IMG")fill(n)})})}).observe(document.body,{childList:true,subtree:true})})();
 
 /* Content below the screen eases in once as you reach it. Nothing already visible is touched. */
 (function () {
@@ -359,11 +359,21 @@ fill();new MutationObserver(fill).observe(document.body,{childList:true,subtree:
   if (book) { book.parentNode.insertBefore(picker(), book.nextSibling); }
   var copy = document.querySelector("footer .copy");
   if (copy) { var d = document.createElement("div"); d.className = "cur-foot"; d.appendChild(picker()); d.appendChild(note()); copy.parentNode.insertBefore(d, copy); }
-  walk(document.body);
-  var busy = false;
-  new MutationObserver(function () {
-    if (busy) { return; } busy = true;
-    requestAnimationFrame(function () { walk(document.body); busy = false; });
+  /* Prices are written in euros, so there is nothing to do until another currency is chosen. After that,
+     only newly added content is converted, not the whole page again. */
+  if (cur !== "EUR") { walk(document.body); }
+  var added = [], busy = false;
+  new MutationObserver(function (ms) {
+    if (cur === "EUR") { return; }
+    ms.forEach(function (m) { m.addedNodes.forEach(function (n) { added.push(n); }); });
+    if (busy || !added.length) { return; } busy = true;
+    requestAnimationFrame(function () {
+      var list = added; added = []; busy = false;
+      list.forEach(function (n) {
+        if (!n.isConnected) { return; }
+        if (n.nodeType === 1) { walk(n); } else if (n.nodeType === 3 && n.parentNode) { walk(n.parentNode); }
+      });
+    });
   }).observe(document.body, { childList: true, subtree: true });
 })();
 
@@ -414,4 +424,94 @@ fill();new MutationObserver(fill).observe(document.body,{childList:true,subtree:
   if (!ul || ul.querySelector('a[href$="languages"]')) { return; }
   var li = document.createElement("li"), a = document.createElement("a");
   a.href = "/languages"; a.textContent = "Languages of India"; li.appendChild(a); ul.appendChild(li);
+})();
+
+/* Faster page changes.
+   A page starts downloading when a visitor points at its link, touches it, or rests on its tour card,
+   so it is usually ready by the time they tap. Nothing is fetched early on slow or data-saving connections. */
+(function () {
+  var c = navigator.connection || {}, root = document.documentElement;
+  var skip = /^\/(api|private)\/|^\/(login|profile|my-tour|trip-pass|team-desk)(\.html)?$|\.(pdf|jpe?g|png|webp|zip)$/i;
+  var asked = {}, cards = 0;
+
+  function target(a) {
+    if (!a || !a.href || a.target === "_blank" || a.hasAttribute("download") || a.hasAttribute("data-enq") || a.hasAttribute("data-soon") || a.hasAttribute("data-video")) { return null; }
+    var u; try { u = new URL(a.href, location.href); } catch (e) { return null; }
+    if (u.origin !== location.origin || skip.test(u.pathname) || u.pathname + u.search === location.pathname + location.search) { return null; }
+    return u;
+  }
+  function early(a) {
+    var u = target(a), k = u && u.pathname + u.search;
+    if (!u || asked[k]) { return; }
+    asked[k] = 1;
+    try { fetch(k, { credentials: "same-origin", headers: { Accept: "text/html" }, priority: "low" }).catch(function () { delete asked[k]; }); } catch (e) {}
+  }
+
+  if (!c.saveData && !/2g/.test(c.effectiveType || "") && window.fetch) {
+    var wait = 0;
+    document.addEventListener("pointerover", function (e) {
+      if (e.pointerType !== "mouse" || !e.target.closest) { return; }
+      var a = e.target.closest("a[href]"); clearTimeout(wait);
+      if (a) { wait = setTimeout(function () { early(a); }, 70); }
+    }, { passive: true });
+    document.addEventListener("touchstart", function (e) { early(e.target.closest && e.target.closest("a[href]")); }, { passive: true });
+    document.addEventListener("focusin", function (e) { early(e.target.closest && e.target.closest("a[href]")); });
+
+    /* phones have no pointer to follow: a card somebody pauses on is fetched, up to six on a page */
+    if (matchMedia("(hover: none)").matches && window.IntersectionObserver) {
+      addEventListener("load", function () {
+        var io = new IntersectionObserver(function (es) {
+          es.forEach(function (e) {
+            var a = e.target; clearTimeout(a.__ly);
+            if (e.isIntersecting) { a.__ly = setTimeout(function () { io.unobserve(a); if (cards < 6) { cards++; early(a); } }, 900); }
+          });
+        }, { threshold: 0.75 });
+        document.querySelectorAll("a.tc, a.dest, a.cl-c").forEach(function (a) { io.observe(a); });
+      });
+    }
+
+    /* Chrome and Edge can also draw the next page while the finger is still going down */
+    if (window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports("speculationrules")) {
+      var r = document.createElement("script"); r.type = "speculationrules";
+      r.textContent = JSON.stringify({ prerender: [{ eagerness: "conservative", where: { and: [
+        { href_matches: "/*" },
+        { not: { href_matches: ["/api/*", "/private/*", "/login*", "/profile*", "/my-tour*", "/trip-pass*", "/team-desk*", "/magazines*", "/*.pdf"] } },
+        { not: { selector_matches: "[target=_blank],[data-enq],[data-soon],[data-video],[download]" } }
+      ] } }] });
+      document.head.appendChild(r);
+    }
+  }
+
+  /* If the next page takes a moment, a line at the top shows that the tap was noticed. */
+  var bar = 0;
+  document.addEventListener("click", function (e) {
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) { return; }
+    if (!target(e.target.closest && e.target.closest("a[href]"))) { return; }
+    clearTimeout(bar); bar = setTimeout(function () { root.classList.add("ly-going"); }, 180);
+    setTimeout(function () { root.classList.remove("ly-going"); }, 12000);
+  });
+  addEventListener("pagehide", function () { clearTimeout(bar); root.classList.remove("ly-going"); });
+  addEventListener("pageshow", function () { clearTimeout(bar); root.classList.remove("ly-going"); });
+})();
+
+/* Extras that must never hold up a page: Mayu the guide and the Christmas decorations.
+   They load once the page is ready. After editing one of these files, change its number here. */
+(function () {
+  var V = { guideJs: "20261228n", guideCss: "20261228n", xmasJs: "20261228n", xmasCss: "20261228n" };
+  var src = (document.currentScript && document.currentScript.src) || "", base = src.replace(/js\/site\.js.*$/, "") || "/";
+  var here = (location.pathname.split("/").pop() || "").replace(/\.html$/, "");
+  function add(name, vj, vc) {
+    var l = document.createElement("link"), done = false;
+    l.rel = "stylesheet"; l.href = base + "css/" + name + ".css?v=" + vc;
+    function go() { if (done) { return; } done = true; var s = document.createElement("script"); s.src = base + "js/" + name + ".js?v=" + vj; document.body.appendChild(s); }
+    l.onload = go; l.onerror = go; document.head.appendChild(l);
+  }
+  function start() {
+    if (["my-tour", "profile"].indexOf(here) < 0) { add("guide", V.guideJs, V.guideCss); }
+    /* christmas.js holds the exact dates. Outside November to January it is not even downloaded. */
+    var m = new Date().getMonth();
+    if (["my-tour", "profile"].indexOf(here) < 0 && (m === 10 || m === 11 || m === 0 || /[?&]xmas=on/.test(location.search))) { add("christmas", V.xmasJs, V.xmasCss); }
+  }
+  function soon() { window.requestIdleCallback ? requestIdleCallback(start, { timeout: 2500 }) : setTimeout(start, 400); }
+  if (document.readyState === "complete") { soon(); } else { addEventListener("load", soon, { once: true }); }
 })();

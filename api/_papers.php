@@ -40,11 +40,18 @@ function papers_key($pdo) {
     if (!is_file($file)) {
         // Never make a second key while details locked with the first one exist.
         if ((int)$pdo->query('SELECT COUNT(*) FROM papers')->fetchColumn() > 0) { throw new Exception('details.key is missing from the private folder'); }
-        $tmp = $file . '.' . bin2hex(random_bytes(6));
-        if (@file_put_contents($tmp, bin2hex(random_bytes(32))) !== 64) { @unlink($tmp); throw new Exception('details.key could not be written'); }
-        @chmod($tmp, 0600);
-        if (!@link($tmp, $file) && !is_file($file)) { rename($tmp, $file); }   // whoever comes first wins
-        @unlink($tmp);
+        // One visitor at a time makes the key. (link() is switched off on many shared hosts, so it is not used here.)
+        $gate = @fopen($file . '.lock', 'c');
+        if (!$gate || !flock($gate, LOCK_EX)) { throw new Exception('details.key could not be written'); }
+        clearstatcache();
+        if (!is_file($file)) {
+            $tmp = $file . '.new';
+            if (@file_put_contents($tmp, bin2hex(random_bytes(32))) !== 64) { @unlink($tmp); throw new Exception('details.key could not be written'); }
+            @chmod($tmp, 0600);
+            if (!@rename($tmp, $file)) { @unlink($tmp); throw new Exception('details.key could not be written'); }
+        }
+        flock($gate, LOCK_UN);
+        fclose($gate);
         clearstatcache();
     }
     $k = trim((string)file_get_contents($file));

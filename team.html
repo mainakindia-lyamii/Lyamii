@@ -36,7 +36,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <script src="js/pwa.js?v=20261216q" defer></script>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("lyamii-theme")||"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
-<link rel="stylesheet" href="css/header.css?v=20261228a">
+<link rel="stylesheet" href="css/header.css?v=20261228n">
 <style>
 /* Our team: opening with the ground-team map instead of a photo */
 .tm{background:var(--deep2);color:#F7F2E7;padding:150px 0 110px;position:relative;overflow:hidden}
@@ -71,8 +71,6 @@
 @media(prefers-reduced-motion:reduce){.tm .tm-in,.tm .tm-c{animation:none}}
 </style>
 <link rel="stylesheet" href="css/footer.css?v=6">
-<link rel="stylesheet" href="css/guide.css?v=20261224b">
-<link rel="stylesheet" href="css/christmas.css?v=3">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://lyamii.in/team", "url": "https://lyamii.in/team", "name": "Our Team: The People Behind Your India Trip | Lyamii", "description": "Meet the Lyamii team: the founder, the people who run operations, the engineers, and the ground-support teams who make every journey in India personal.", "isPartOf": {"@type": "WebSite", "@id": "https://lyamii.in/#website", "name": "Lyamii", "url": "https://lyamii.in/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://lyamii.in/"}, {"@type": "ListItem", "position": 2, "name": "Our Team", "item": "https://lyamii.in/team"}]}]}</script>
 </head>
 <body><div class="home-shell"><div class="top"><div class="wrap">
@@ -84,7 +82,7 @@
 <div class="lang"><button aria-expanded="false" aria-haspopup="true" class="btn lang-b sm" id="lb" type="button">🌐 <span id="ll">EN</span> ▾</button>
 <div class="lmenu" hidden="" id="lm" translate="no"><p>Language</p><button data-lang="en" type="button">English</button><button data-lang="it" type="button">Italiano</button><button data-lang="fr" type="button">Français</button><button data-lang="es" type="button">Español</button><button data-lang="ru" type="button">Русский</button><button data-lang="de" type="button">Deutsch</button><button data-lang="zh" type="button">中文</button><button data-lang="ja" type="button">日本語</button><button data-lang="pt" type="button">Português</button></div></div>
 <div class="lang theme"><button aria-expanded="false" aria-haspopup="true" aria-label="Colour tone" class="btn lang-b sm" id="tb" type="button"><svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" style="vertical-align:-3px" viewbox="0 0 24 24" width="16"><circle cx="12" cy="12" r="9"></circle><path d="M12 3v18"></path><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"></path></svg> <span id="tl">Light</span></button><div class="lmenu" hidden="" id="tm"><p>Colour tone</p><button data-theme="light" type="button">Light</button><button data-theme="warm" type="button">Warm</button><button data-theme="dark" type="button">Dark</button></div></div>
-<a class="btn green sm" href="login">Login</a>
+<a class="btn green sm" href="login">Sign in</a>
 </nav>
 </div></div></div>
 
@@ -215,7 +213,7 @@
 <label for="eno">Anything else?</label><textarea id="eno" name="note" rows="3" placeholder="Interests, pace, special occasions…"></textarea>
 <div class="dbtn"><button class="btn green" type="submit" value="wa">Send on WhatsApp</button><button class="btn alt" type="submit" value="mail">Send enquiry</button></div></form><p class="rtime">Free and no obligation. We reply within 24 hours, usually the same day (India time, GMT+5:30).</p></dialog>
 <dialog id="vid"><div class="dh"><h3 id="vt">Coming soon</h3><button type="button" class="x" data-close aria-label="Close">✕</button></div><div id="vbox"><p style="font-size:14px;color:var(--muted)">Our brand video is coming soon.</p></div></dialog>
-<a class="float" href="https://wa.me/917319234506" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">✆</a>
+<a class="float" href="https://wa.me/917319234506" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><i class="wai" aria-hidden="true"></i></a>
 </div>
 <script>
 const WA="917319234506",MAIL="namaste@lyamii.in",TOUR="",$=s=>document.querySelector(s),enq=$("#enq"),vid=$("#vid");
@@ -254,11 +252,9 @@ document.querySelectorAll(".car").forEach(c=>{const t=c.querySelector(".track"),
  t.addEventListener("scroll",sync,{passive:true});addEventListener("resize",()=>{chk();sync()});addEventListener("load",()=>{chk();sync()});chk();sync()});
 </script>
 <script>window.LYAMII_MOTION=true;</script>
-<script src="site-config.js?v=20261215t"></script><script src="js/site.js?v=20261227a"></script><script src="js/translate.js?v=20261223m"></script>
+<script src="site-config.js?v=20261215t"></script><script src="js/site.js?v=20261228n"></script><script src="js/translate.js?v=20261223m"></script>
 <script src="js/circuit-footer.js?v=5" defer></script>
 <script src="data/team-photos.js?v=1"></script>
 <script>(function(){var P=window.LYAMII_TEAM_PHOTOS||[];document.querySelectorAll("img[data-tp]").forEach(function(i){if(P.indexOf(i.dataset.tp)>-1)i.src="images/team/"+i.dataset.tp+".jpg";else i.remove()})})();</script>
-<script src="js/guide.js?v=20261225a" defer></script>
-<script src="js/christmas.js?v=20261228a" defer></script>
 </body>
 </html>

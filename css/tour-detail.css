@@ -164,3 +164,4 @@ main.td>aside.book{top:calc(var(--td-top,64px) + 72px)}
 
 /* On phones Mayu stands above the price bar, so the price stays readable. */
 @media(max-width:900px){body.td-has-cta #lg{bottom:calc(var(--lg-y) + 74px + env(safe-area-inset-bottom,0px))}body.td-has-cta .lg-bubble{margin-bottom:74px}}
+main.td>aside.book .pr small{letter-spacing:0}

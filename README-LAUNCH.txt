@@ -97,4 +97,15 @@ LYAMII WEBSITE: UPLOAD AND SETUP GUIDE
 8. CHRISTMAS DECORATIONS
    - Files: css/christmas.css and js/christmas.js. They show by themselves from 1 December to 6 January.
    - Change the dates at the top of js/christmas.js. Add ?xmas=on or ?xmas=off to any address to preview.
-   - If you edit either file, change its ?v= number in the pages so browsers fetch the new copy.
+   - The pages do not link these two files any more: js/site.js loads them after the page is ready, and only from
+     November to January (or with ?xmas=on). If you edit either file, change its number in the V list in js/site.js,
+     then change the ?v= number of js/site.js in the pages.
+   - Mayu the peacock (css/guide.css and js/guide.js) is loaded the same way and has its number in the same list.
+
+9. TOUR PHOTOS AND NAMES
+   - Each tour photo exists twice: images/tours/NAME.jpg (full size) and images/tours/w/NAME.webp (960 pixels wide,
+     used on the tour page). When you replace a photo, replace both. If the small one is missing, the page uses the full one.
+   - images/wide holds the smaller WebP copies used as wide backgrounds and on the workshop pages.
+   - A tour's name appears in several places: tours.html, index.html, data/tour-list.js, the tour's own page and
+     the pages that recommend it. Change all of them together. The web address of a tour never has to change.
+   - Extra search words for a tour (for example "taj mahal") are in the ALSO list in tours.html.

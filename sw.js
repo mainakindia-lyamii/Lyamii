@@ -1,6 +1,6 @@
 /* Lyamii service worker: makes the site installable and keeps pages you have opened available offline.
    After changing this file, raise VERSION by one so every visitor gets the new version. */
-var VERSION = "v83";
+var VERSION = "v84";
 var CORE = "lyamii-core-" + VERSION;
 var PAGES = "lyamii-pages";
 var ASSETS = "lyamii-assets-" + VERSION;
@@ -26,6 +26,9 @@ self.addEventListener("activate", function (e) {
   var keep = [CORE, PAGES, ASSETS, IMAGES, "lyamii-pass"];
   e.waitUntil(caches.keys().then(function (keys) {
     return Promise.all(keys.map(function (k) { if (k.indexOf("lyamii-") === 0 && keep.indexOf(k) < 0) { return caches.delete(k); } }));
+  }).then(function () {
+    /* ask for the page while this worker is still starting, instead of afterwards */
+    return self.registration.navigationPreload ? self.registration.navigationPreload.enable().catch(function () {}) : null;
   }).then(function () { return self.clients.claim(); }));
 });
 
@@ -55,13 +58,22 @@ self.addEventListener("fetch", function (e) {
   if (/\.pdf$/i.test(p)) { return; }                                  /* comics are large: never stored */
   if (p === "/sw.js") { return; }
 
-  /* Pages: always try the internet first, so visitors see the latest version. Offline: the saved copy. */
+  /* Pages: the internet first, so visitors see the latest version. Offline: the saved copy.
+     On a very slow connection a page seen before is shown from its saved copy after four seconds. */
   if (req.mode === "navigate" || (req.headers.get("accept") || "").indexOf("text/html") > -1) {
+    var net = Promise.resolve(req.mode === "navigate" ? e.preloadResponse : null).then(function (early) { return early || fetch(req); }).then(function (res) {
+      save(PAGES, new Request(url.origin + p), res);
+      return res;
+    });
+    var late = new Promise(function (ok) {
+      if (req.mode !== "navigate") { return; }
+      setTimeout(function () {
+        caches.open(PAGES).then(function (c) { return c.match(new Request(url.origin + p)); }).then(function (hit) { if (hit) { ok(hit); } });
+      }, 4000);
+    });
+    e.waitUntil(net.catch(function () {}));
     e.respondWith(
-      fetch(req).then(function (res) {
-        save(PAGES, new Request(url.origin + p), res);
-        return res;
-      }).catch(function () {
+      Promise.race([net, late]).catch(function () {
         return caches.match(new Request(url.origin + p), { ignoreSearch: true }).then(function (hit) {
           if (hit) { return hit; }
           if (p === "/" ) { return caches.match(new Request(url.origin + "/")).then(function (h) { return h || caches.match("/offline"); }); }

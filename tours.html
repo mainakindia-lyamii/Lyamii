@@ -157,7 +157,7 @@ dialog input,dialog textarea{width:100%;border:1px solid var(--line);background:
 .float{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:52px;height:52px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;font-weight:800;box-shadow:0 6px 18px rgba(0,0,0,.3);z-index:9}
 @media(max-width:900px){.hero-grid,.two,.custom,.fg{grid-template-columns:1fr}nav .links{display:none}.rev{grid-template-columns:44px 1fr}.rev .th{display:none}.gal{grid-template-columns:repeat(2,1fr)}}
 
-.phero{position:relative;color:#fff;padding:120px 0 34px;background:linear-gradient(180deg,rgba(8,12,10,.45),rgba(8,12,10,.78)),url(images/hero-banner.jpg) 50% 55%/cover no-repeat,#2b2218}
+.phero{position:relative;color:#fff;padding:120px 0 34px;background:linear-gradient(180deg,rgba(8,12,10,.45),rgba(8,12,10,.78)),url(images/wide/hero-banner.webp) 50% 55%/cover no-repeat,#2b2218}
 .crumb{font-size:13px;opacity:.9;margin-bottom:14px}.crumb a:hover{text-decoration:underline}
 .pill{display:inline-block;background:var(--green);font-size:12px;font-weight:700;border-radius:999px;padding:4px 12px;margin-bottom:10px}
 .phero h1{font-size:clamp(34px,5vw,54px);line-height:1.1;margin:0;letter-spacing:-1px}
@@ -271,9 +271,9 @@ body,.top,.lmenu,.book,.blk,.pk,.ct{transition:background-color .25s,color .25s,
 <meta property="og:url" content="https://lyamii.in/tours">
 <meta property="og:image" content="https://lyamii.in/images/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="css/header.css?v=20261228a">
-<link rel="stylesheet" href="css/motion.css?v=20261228a">
-<link rel="stylesheet" href="css/tours-list.css?v=4">
+<link rel="stylesheet" href="css/header.css?v=20261228n">
+<link rel="stylesheet" href="css/motion.css?v=20261228n">
+<link rel="stylesheet" href="css/tours-list.css?v=20261228n">
 <link rel="stylesheet" href="css/tours-fun.css?v=2">
 
 <script src="analytics.js" defer></script>
@@ -336,12 +336,11 @@ body,.top,.lmenu,.book,.blk,.pk,.ct{transition:background-color .25s,color .25s,
 .trh-rise{animation:trrise .9s cubic-bezier(.22,1,.36,1) backwards}
 @media(max-width:1100px){.trh-c{grid-template-columns:repeat(4,1fr)}.trh-c li:nth-child(5){border-left:0}.trh-c li:nth-child(n+5){border-top:1px solid rgba(247,242,231,.1)}}
 @media(max-width:900px){.trh{padding-top:110px}.trh-in{grid-template-columns:1fr;gap:6px}.trh-stage{min-height:0;padding-bottom:0}.trh-map{width:min(92%,440px);transform:rotateX(34deg) rotateZ(-8deg)}.trh-view{-webkit-mask-image:radial-gradient(ellipse 50% 46% at 50% 50%,#000 45%,transparent 100%);mask-image:radial-gradient(ellipse 50% 46% at 50% 50%,#000 45%,transparent 100%)}.trh-pass{position:relative;left:auto;bottom:auto;margin:14px auto 0;transform:none;width:100%}}
-@media(max-width:520px){.trh-c{grid-template-columns:repeat(2,1fr)}.trh-c li:nth-child(odd){border-left:0}.trh-c li:nth-child(n+3){border-top:1px solid rgba(247,242,231,.1)}.tp-stub{width:104px}}
+@media(max-width:700px){.trh-c{display:flex;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}.trh-c::-webkit-scrollbar{display:none}.trh-c li,.trh-c li:nth-child(n){flex:0 0 auto;min-width:128px;border-top:0;border-left:1px solid rgba(247,242,231,.1);scroll-snap-align:start}}
+@media(max-width:520px){.tp-stub{width:104px}}
 @media(prefers-reduced-motion:reduce){.trh-map{transition:none!important}.trh-map,.trh-rise,#trOn .rt,#trOn .st,.tp-fade{animation:none!important}#trOn .rt{stroke-dashoffset:0}.trh-map{transition:none}}
 </style>
 <link rel="stylesheet" href="css/footer.css?v=6">
-<link rel="stylesheet" href="css/guide.css?v=20261224b">
-<link rel="stylesheet" href="css/christmas.css?v=3">
 <style>.alltours{padding:34px 24px 60px}.alltours h2{font-size:clamp(22px,2.6vw,30px);margin:0 0 18px}.at-g{display:grid;gap:26px 34px;grid-template-columns:2fr 1fr 1fr}.at-p{margin:18px 0 0;font-size:15px;line-height:1.9;color:var(--muted)}.at-p a{color:var(--green)}.at-g h3{margin:0 0 8px;font-size:15px}.at-g ul{list-style:none;margin:0;padding:0}.at-g>div:first-child ul{columns:2;column-gap:34px}.at-g li{break-inside:avoid}.at-g a{display:block;padding:7px 0;font-size:14.5px;color:var(--muted);text-decoration:none}.at-g a:hover{color:var(--green);text-decoration:underline}@media(max-width:760px){.at-g{grid-template-columns:1fr}}@media(max-width:420px){.at-g>div:first-child ul{columns:1}}</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "@id": "https://lyamii.in/tours", "url": "https://lyamii.in/tours", "name": "India Tour Packages: 60 Private Tours in India & Asia | Lyamii", "description": "Compare private India tours by place, length, style and budget: Golden Triangle, Rajasthan, Kerala, Ladakh, tiger safaris, plus Bali, Vietnam and Japan.", "isPartOf": {"@type": "WebSite", "@id": "https://lyamii.in/#website", "name": "Lyamii", "url": "https://lyamii.in/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://lyamii.in/"}, {"@type": "ListItem", "position": 2, "name": "Tours", "item": "https://lyamii.in/tours"}]}]}</script>
 <style>.ways{padding:30px 0}.ways .sh{margin-bottom:16px}.ways-g{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.ways-g a{padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);text-decoration:none;transition:border-color .2s,transform .2s}.ways-g a:hover{border-color:var(--green);transform:translateY(-2px)}.ways-g b{display:block;font-size:15.5px}.ways-g small{color:var(--muted);font-size:13px}@media(max-width:900px){.ways-g{grid-template-columns:1fr 1fr}}@media(max-width:420px){.ways-g a{padding:13px 14px}}</style>
@@ -356,7 +355,7 @@ body,.top,.lmenu,.book,.blk,.pk,.ct{transition:background-color .25s,color .25s,
    <div class="lang"><button type="button" class="btn lang-b sm" id="lb" aria-haspopup="true" aria-expanded="false">🌐 <span id="ll">EN</span> ▾</button>
     <div class="lmenu" id="lm" hidden translate="no"><p>Language</p><button type="button" data-lang="en">English</button><button type="button" data-lang="it">Italiano</button><button type="button" data-lang="fr">Français</button><button type="button" data-lang="es">Español</button><button type="button" data-lang="ru">Русский</button><button type="button" data-lang="de">Deutsch</button><button type="button" data-lang="zh">中文</button><button type="button" data-lang="ja">日本語</button><button type="button" data-lang="pt">Português</button></div></div>
    <div class="lang theme"><button type="button" class="btn lang-b sm" id="tb" aria-haspopup="true" aria-expanded="false" aria-label="Colour tone"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg> <span id="tl">Light</span></button><div class="lmenu" id="tm" hidden><p>Colour tone</p><button type="button" data-theme="light">Light</button><button type="button" data-theme="warm">Warm</button><button type="button" data-theme="dark">Dark</button></div></div>
-   <a class="btn green sm" href="login">Login</a>
+   <a class="btn green sm" href="login">Sign in</a>
   </nav>
  </div></div>
 <header class="trh" id="trh">
@@ -400,7 +399,7 @@ body,.top,.lmenu,.book,.blk,.pk,.ct{transition:background-color .25s,color .25s,
  <div class="frow">
   <div hidden><label for="ft">Travel type</label><select id="ft"><option value="any">Any</option><option value="cultural">Cultural</option><option value="adventure">Adventure</option><option value="spiritual">Spiritual</option><option value="wildlife">Wildlife</option><option value="beach">Beach &amp; Islands</option><option value="honeymoon">Honeymoon</option><option value="family">Family</option></select></div>
   <div><label for="fd">Duration</label><select id="fd"><option value="any">Any duration</option><option value="s">Up to 7 days</option><option value="m">8 days</option><option value="l">9+ days</option></select></div>
-  <div><label for="fb2">Budget (per person)</label><select id="fb2"><option value="any">Any budget</option><option value="u">Under €1,500</option><option value="m">€1,501 – €3,000</option><option value="h">€3,001+</option></select></div>
+  <div><label for="fb2">Budget (per person)</label><select id="fb2"><option value="any">Any budget</option><option value="u">Up to €1,500</option><option value="m">€1,501 – €3,000</option><option value="h">€3,001+</option></select></div>
   <div><label for="fs">Sort by</label><select id="fs"><option value="rec">Recommended</option><option value="pl">Price: low to high</option><option value="ph">Price: high to low</option><option value="dur">Duration</option></select></div>
  </div>
  <div class="fb-row"><b>Destination</b><div class="chips" id="chips"></div></div>
@@ -414,7 +413,7 @@ body,.top,.lmenu,.book,.blk,.pk,.ct{transition:background-color .25s,color .25s,
 <li><i><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.4-3.1 7.7-8 9-4.9-1.3-8-4.6-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></i><b>Clear pricing</b><span>Tickets, hotels and transfers spelled out. No surprises.</span></li>
 <li><i><svg viewBox="0 0 24 24"><path d="M5 13a7 7 0 0 1 14 0"/><rect x="3.5" y="12.5" width="4" height="6" rx="1.5"/><rect x="16.5" y="12.5" width="4" height="6" rx="1.5"/><path d="M19 18.5c0 1.7-1.6 2.5-4 2.5"/></svg></i><b>24/7 support</b><span>Someone to call on the ground, any hour of the trip.</span></li></ul></section>
 <p class="tl-note">All prices are indicative starting prices per person, based on two travellers sharing a double room. Prices include standard accommodation and planned land arrangements, subject to the final package inclusions. Flights, personal expenses and optional activities may be additional. All itineraries are customizable according to travel dates, accommodation preferences and traveller requirements.</p>
-<div class="cta2"><div><h3>Can’t find your perfect trip?</h3><p>Tell us your dates, interests and budget and we’ll design it for you.</p></div><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn green" type="button" data-enq>Plan my trip</button><a class="btn wa2" href="https://wa.me/917319234506" target="_blank" rel="noopener">✆ Chat on WhatsApp</a></div></div>
+<div class="cta2"><div><h3>Can’t find your perfect trip?</h3><p>Tell us your dates, interests and budget and we’ll design it for you.</p></div><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn green" type="button" data-enq>Plan my trip</button><a class="btn wa2" href="https://wa.me/917319234506" target="_blank" rel="noopener"><i class="wai" aria-hidden="true"></i>Chat on WhatsApp</a></div></div>
 <!--ways--><section class="ways" aria-labelledby="ways-h"><div class="sh"><h2 id="ways-h">Find your kind of trip</h2></div><div class="ways-g"><a href="rajasthan-tours"><b>Rajasthan tours</b><small>Forts, lakes and desert</small></a><a href="south-india-tours"><b>South India tours</b><small>Temples, tea and backwaters</small></a><a href="himalaya-tours"><b>Himalaya tours</b><small>Mountains, monasteries and lakes</small></a><a href="india-honeymoon-packages"><b>India honeymoon packages</b><small>Just the two of you</small></a><a href="india-family-tours"><b>India family tours</b><small>Trips that work for every age</small></a><a href="india-tours-one-week"><b>One week in India</b><small>6 to 8 days, done properly</small></a><a href="india-tours-10-days"><b>10 days in India</b><small>9 to 11 days, one good story</small></a><a href="first-time-india-tours"><b>Your first trip to India</b><small>Where to start</small></a></div></section><!--/ways-->
 <section class="wrap alltours" aria-labelledby="alltours-h"><h2 id="alltours-h">Every tour, A to Z</h2><div class="at-g"><div><h3>India</h3><ul><li><a href="andaman">Andaman: Island-Hopping &amp; White Sands</a></li><li><a href="buddhist-india">Buddhist India: The Path of the Buddha</a></li><li><a href="central-india-wildlife">Tiger Country: Kanha &amp; Bandhavgarh</a></li><li><a href="darjeeling-sikkim">Darjeeling &amp; Sikkim: Toy Trains &amp; Tea</a></li><li><a href="goa">Goa: Latin Quarter to Palolem Beach</a></li><li><a href="amritsar-dharamshala">Golden Temple &amp; Tibetan Dharamshala</a></li><li><a href="golden-triangle">The Classic Golden Triangle</a></li><li><a href="golden-triangle-varanasi">Golden Triangle &amp; Sacred Varanasi</a></li><li><a href="golden-triangle-ranthambore">Golden Triangle &amp; Ranthambore Tigers</a></li><li><a href="grand-south-india">Grand South India: Temples to Backwaters</a></li><li><a href="gujarat-kutch-gir">Gujarat: White Desert &amp; Asiatic Lions</a></li><li><a href="hampi-goa">Hampi to Goa: Ruins, Then the Sea</a></li><li><a href="madhya-pradesh-heritage">Madhya Pradesh: Temples, Forts &amp; Stupas</a></li><li><a href="himalayan-escape">Himalayan Foothills: Rishikesh to Shimla</a></li><li><a href="hyderabad-telangana">Hyderabad: Biryani, Bazaars &amp; Forts</a></li><li><a href="northeast-india">Northeast India: Root Bridges &amp; Rhinos</a></li><li><a href="karnataka">Karnataka: Palaces, Coffee &amp; Lost Cities</a></li><li><a href="kashmir">Kashmir: Dal Lake &amp; Mountain Meadows</a></li><li><a href="kerala-ayurveda-wellness">Kerala: Ayurveda &amp; Slow Backwaters</a></li><li><a href="kerala">Kerala: Tea Hills to Backwaters</a></li><li><a href="kolkata-sundarbans">Kolkata &amp; the Sundarbans Mangroves</a></li><li><a href="ladakh">Ladakh: Monasteries &amp; High Passes</a></li><li><a href="mumbai-ajanta-ellora">Mumbai to the Ajanta &amp; Ellora Caves</a></li><li><a href="odisha-temples-crafts">Odisha: Sun Temple &amp; Craft Villages</a></li><li><a href="rishikesh-yoga-retreat">Rishikesh: Yoga Beside the Ganges</a></li><li><a href="royal-rajasthan">Rajasthan: Desert Forts &amp; Lake Palaces</a></li><li><a href="south-india-temples">South India: The Great Temple Trail</a></li><li><a href="spiti-valley">Spiti Valley: The High Himalayan Road</a></li><li><a href="rajasthan-honeymoon">Rajasthan for Two: Udaipur to Jaipur</a></li><li><a href="varanasi">Varanasi: Sunrise on the Ganges</a></li></ul></div><div><h3>Wildlife safaris</h3><ul><li><a href="bandhavgarh">Bandhavgarh National Park Safari</a></li><li><a href="bhitarkanika">Bhitarkanika National Park Safari</a></li><li><a href="gir">Gir National Park Safari</a></li><li><a href="hemis">Hemis National Park Snow Leopard Expedition</a></li><li><a href="jawai">Jawai Leopard Hills Safari</a></li><li><a href="jim-corbett">Jim Corbett National Park Safari</a></li><li><a href="kaziranga">Kaziranga National Park Safari</a></li><li><a href="keoladeo">Keoladeo National Park Birding Safari</a></li><li><a href="manas">Manas National Park Safari</a></li><li><a href="nagarhole-kabini">Nagarhole National Park and Kabini Safari</a></li><li><a href="periyar">Periyar Tiger Reserve Safari</a></li><li><a href="ranthambore">Ranthambore National Park Safari</a></li><li><a href="satpura">Satpura National Park Safari</a></li><li><a href="sundarbans">Sundarbans National Park Safari</a></li><li><a href="tadoba">Tadoba-Andhari Tiger Reserve Safari</a></li></ul></div><div><h3>Rest of Asia</h3><ul><li><a href="indonesia">Bali: Rice Terraces &amp; Island Cliffs</a></li><li><a href="bhutan">Bhutan: Dzongs &amp; the Tiger’s Nest</a></li><li><a href="japan">Japan: Neon Tokyo to Old Kyoto</a></li><li><a href="kazakhstan">Kazakhstan: Canyons &amp; Mountain Lakes</a></li><li><a href="laos">Laos: Luang Prabang &amp; the Mekong</a></li><li><a href="malaysia-singapore">Malaysia &amp; Singapore: Hawkers &amp; Highlands</a></li><li><a href="mongolia">Mongolia: Steppe, Gers &amp; the Gobi</a></li><li><a href="nepal">Nepal: Temples, Lakes &amp; Jungle</a></li><li><a href="philippines">Philippines: Palawan Lagoons &amp; Cebu</a></li><li><a href="south-korea">South Korea: Seoul to Busan</a></li><li><a href="sri-lanka">Sri Lanka: Sigiriya, Tea &amp; Galle Fort</a></li><li><a href="thailand">Thailand: Temples, Hills & Beaches</a></li><li><a href="uae">UAE: Dubai, the Desert &amp; Abu Dhabi</a></li><li><a href="uzbekistan">Uzbekistan: Silk Road Cities</a></li><li><a href="vietnam">Vietnam: Hanoi, Ha Long Bay &amp; Hoi An</a></li></ul></div></div><p class="at-p"><b>Before you travel:</b> <a href="india-e-visa-guide">e-Visa</a>, <a href="best-time-to-visit-india">Best time to go</a>, <a href="what-to-pack-and-wear-in-india">What to pack</a>, <a href="money-in-india-guide">Money</a>, <a href="staying-healthy-in-india">Health</a>, <a href="india-sim-card-and-internet-guide">SIM cards and Wi-Fi</a>, <a href="india-train-travel-guide">Trains</a>, <a href="getting-around-indian-cities">City transport</a>, <a href="women-travelling-in-india-guide">Women travelling</a>, <a href="himalaya-permits-and-altitude-guide">Permits and altitude</a>.</p><p class="at-p"><b>Travelling in style:</b> <a href="royal">Lyamii Royal</a> and <a href="plus">Lyamii Plus</a>, our private palace journeys.</p></section>
 </main>
@@ -433,7 +432,7 @@ body,.top,.lmenu,.book,.blk,.pk,.ct{transition:background-color .25s,color .25s,
  <div class="ft-bot"><div class="copy">© 2026 Lyamii. All rights reserved.</div><div class="ft-legal"><a href="terms">Terms &amp; Conditions</a><a href="privacy">Privacy Policy</a><a href="booking-policy">Booking Policy</a></div></div>
 </div></footer>
 <script>(function(){var e=document.querySelectorAll("[data-ist]");if(!e.length||!window.Intl)return;function t(){var s=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Kolkata",hour:"2-digit",minute:"2-digit"}).format(new Date());e.forEach(function(x){x.textContent=x.getAttribute("data-ist").replace("{t}",s)})}t();setInterval(t,30000)})();</script>
-<a class="float" href="https://wa.me/917319234506" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">✆</a>
+<a class="float" href="https://wa.me/917319234506" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><i class="wai" aria-hidden="true"></i></a>
 <dialog id="enq"><div class="dh"><h3>Plan my journey</h3><button type="button" class="x" data-close aria-label="Close">✕</button></div>
 <p style="margin:0;font-size:13px;color:var(--muted)">Tell us a little and we’ll reply with a tailored itinerary.</p>
 <form id="ef"><label for="etopic">Tour or destination</label><input id="etopic" name="topic" placeholder="e.g. Kerala Backwaters">
@@ -513,7 +512,7 @@ const fq=$("#fq"),ft=$("#ft"),fd=$("#fd"),fb=$("#fb2"),fs=$("#fs"),tg=$("#tg"),c
 const eur=n=>"€"+n.toLocaleString("en-US");
 const FLAG={"India":"🇮🇳","Nepal":"🇳🇵","Bhutan":"🇧🇹","Sri Lanka":"🇱🇰","Japan":"🇯🇵","Thailand":"🇹🇭","South Korea":"🇰🇷","Indonesia":"🇮🇩","Vietnam":"🇻🇳","Philippines":"🇵🇭","Kazakhstan":"🇰🇿","Uzbekistan":"🇺🇿","Mongolia":"🇲🇳","Laos":"🇱🇦","UAE":"🇦🇪","Malaysia &amp; Singapore":"🇲🇾"};
 const STY={cultural:["🏛️","Cultural"],adventure:["🧗","Adventure"],spiritual:["🕉️","Spiritual"],wildlife:["🐅","Wildlife"],beach:["🏝️","Beach &amp; Islands"],honeymoon:["💞","Honeymoon"],family:["👨‍👩‍👧","Family"]};
-const DUR={s:"Up to 7 days",m:"8 days",l:"9+ days"},BUD={u:"Under €1,500",m:"€1,501 – €3,000",h:"€3,001+"};
+const DUR={s:"Up to 7 days",m:"8 days",l:"9+ days"},BUD={u:"Up to €1,500",m:"€1,501 – €3,000",h:"€3,001+"};
 let fav=new Set();try{const v=JSON.parse(localStorage.getItem("lyamii-saved")||"[]");if(Array.isArray(v))fav=new Set(v)}catch(e){}
 const saveFav=()=>{try{localStorage.setItem("lyamii-saved",JSON.stringify([...fav]))}catch(e){}};
 const nI=T.filter(x=>x[1]==="India").length,nA=T.length-nI;$("#nI").textContent=nI;$("#nA").textContent=nA;
@@ -546,13 +545,28 @@ function tags(){
  const n=t.length-(cc!=="All"&&0?0:0);$("#clr").hidden=!t.length;
  const f=$("#nF");f.hidden=![fd.value,fb.value,ft.value].some(v=>v!=="any");f.textContent=[fd.value,fb.value,ft.value].filter(v=>v!=="any").length;
 }
+/* Phones get the first few tours and a button for the rest, so the page is not endless. */
+const small=matchMedia("(max-width:700px)");let opened=[];try{opened=JSON.parse(sessionStorage.getItem("lyamii-more")||"[]")}catch(e){}
+function some(l,key,n){if(!small.matches||opened.includes(key)||l.length<=n+2)return l.map(tcard).join("");
+ return l.slice(0,n).map(tcard).join("")+'<button type="button" class="tg-more" data-more="'+key+'">Show all '+l.length+(key==="India"?" India tours":key==="Asia"?" tours beyond India":" tours")+'</button>'}
+/* The address remembers the filters, so Back returns to the same list and a filtered list can be shared. */
+const KEYS={q:fq,style:ft,days:fd,budget:fb,sort:fs};
+function remember(){const p=new URLSearchParams();if(cc!=="All")p.set("where",cc.replace(/&amp;/g,"&"));for(const k in KEYS){const v=KEYS[k].value.trim();if(v&&v!=="any"&&v!=="rec")p.set(k,v)}if(sv)p.set("saved","1");
+ const s=p.toString();try{history.replaceState(history.state,"",location.pathname+(s?"?"+s:""))}catch(e){}}
+function recall(){const p=new URLSearchParams(location.search);for(const k in KEYS){const v=p.get(k);if(!v)continue;const el=KEYS[k];if(el.tagName!=="SELECT"||[...el.options].some(o=>o.value===v))el.value=v}
+ const w=(p.get("where")||"").toLowerCase(),c=cs.concat("Asia").find(x=>x.replace(/&amp;/g,"&").toLowerCase()===w);if(c)cc=c;if(p.get("saved"))sv=true}
+/* Extra search words, for places and themes a tour covers but does not name. */
+const ALSO={"golden-triangle":"taj mahal family rajasthan","kerala":"family relaxation","northeast-india":"meghalaya assam","varanasi":"ganga","goa":"family tropical","andaman":"tropical honeymoon islands","ladakh":"himalaya himalayas","south-india-temples":"tamil nadu","central-india-wildlife":"safari madhya pradesh","golden-triangle-ranthambore":"safari family taj mahal rajasthan","golden-triangle-varanasi":"taj mahal ganga","royal-rajasthan":"desert camel","himalayan-escape":"himalaya himalayas","spiti-valley":"himalaya himalayas","amritsar-dharamshala":"himalaya himalayas family punjab","kashmir":"himalaya himalayas","grand-south-india":"kerala tamil nadu","kolkata-sundarbans":"west bengal","mumbai-ajanta-ellora":"maharashtra","hampi-goa":"karnataka","darjeeling-sikkim":"himalaya himalayas"};
+const NOT=new Set(["the","and","in","to","of","a","tour","tours","trip"]);
+let touched=false;
 function show(){
+ if(touched)remember();
  const q=fq.value.trim().toLowerCase();
- let a=T.filter(x=>{const hay=(x[0]+" "+x[1]+" "+x[2]+" "+x[7]).toLowerCase().replace(/&amp;/g,"&");
-  if(q&&!q.split(/\s+/).every(w=>hay.includes(w)))return false;
+ let a=T.filter(x=>{const hay=(x[0]+" "+x[1]+" "+x[2]+" "+x[7]+" "+x[8]+" "+x[11].replace(/-/g," ")+" "+(ALSO[x[11]]||"")).toLowerCase().replace(/&amp;/g,"&");
+  if(q){const W=hay.split(/[^\p{L}\p{N}]+/u);if(!q.split(/[^\p{L}\p{N}]+/u).filter(w=>w&&!NOT.has(w)).every(w=>{const k=w.length>4?w.replace(/s$/,""):w;return W.some(h=>h.startsWith(k))}))return false;}
   if(cc==="Asia"){if(x[1]==="India")return false}else if(cc!=="All"&&x[1]!==cc)return false;
   if(sv&&!fav.has(x[11]))return false;
-  if(ft.value!=="any"&&x[7]!==ft.value)return false;
+  if(ft.value!=="any"&&x[7]!==ft.value&&!(ft.value==="family"&&/family/.test(ALSO[x[11]]||"")))return false;
   if(fd.value==="s"&&x[4]>7)return false;if(fd.value==="m"&&x[4]!==8)return false;if(fd.value==="l"&&x[4]<9)return false;
   if(fb.value!=="any"&&!x[5])return false;if(fb.value==="u"&&x[5]>1500)return false;if(fb.value==="m"&&(x[5]<1501||x[5]>3000))return false;if(fb.value==="h"&&x[5]<3001)return false;
   return true});
@@ -562,8 +576,8 @@ function show(){
  let out="";
  if(!a.length){out=sv&&!fav.size?'<div class="none"><span class="fx-sad">🧳</span>You haven’t saved any tours yet. Tap the ♥ on a tour to keep it here.</div>':'<div class="none"><span class="fx-sad">🧳</span>No tours match your filters. <a href="#" data-enq>Tell us what you’re after</a> and we’ll build it, or clear the filters.</div>'}
  else if(plain){const I=a.filter(x=>x[1]==="India"),A=a.filter(x=>x[1]!=="India");
-  out=head("01","Across India","Heritage, wildlife, mountains, coast and kitchens, from the Himalaya to the backwaters.",I.length)+I.map(tcard).join("")+(A.length?head("02","Beyond India, across Asia","Neighbouring kingdoms, Silk Road cities and island escapes, planned by the same team.",A.length)+A.map(tcard).join(""):"")}
- else out=a.map(tcard).join("");
+  out=head("01","Across India","Heritage, wildlife, mountains, coast and kitchens, from the Himalaya to the backwaters.",I.length)+some(I,"India",8)+(A.length?head("02","Beyond India, across Asia","Neighbouring kingdoms, Silk Road cities and island escapes, planned by the same team.",A.length)+some(A,"Asia",6):"")}
+ else out=some(a,"list",12);
  tg.innerHTML=out;
  [...tg.querySelectorAll("a.tc")].forEach((el,i)=>el.style.setProperty("--i",Math.min(i,14)));
  tg.classList.remove("tl-go");void tg.offsetWidth;tg.classList.add("tl-go");
@@ -579,8 +593,15 @@ tg.addEventListener("click",e=>{heart(e)},true);
 tg.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("hrt")){heart(e)}},true);
 $("#fbMore").addEventListener("click",()=>{const o=$("#fb").classList.toggle("open");$("#fbMore").setAttribute("aria-expanded",o)});
 [fq,fd,fb,fs].forEach(el=>el.addEventListener("input",show));$("#clr").addEventListener("click",reset);
-const hh=decodeURIComponent(location.hash.slice(1)).toLowerCase(),m=cs.find(c=>c.toLowerCase()===hh);if(m)cc=m;
-show();if(cs.length<3)ch.style.display="none";
+recall();
+function fromHash(){let h="";try{h=decodeURIComponent(location.hash.slice(1)).toLowerCase()}catch(e){}const m=cs.concat("Asia").find(c=>c.replace(/&amp;/g,"&").toLowerCase()===h);if(m)cc=m;return m}
+fromHash();show();touched=true;
+/* arriving from a search: go straight to the results (Back keeps the old position) */
+{const n=performance.getEntriesByType("navigation")[0];if(/[?&](q=[^&]|(style|days|budget)=(?!any))/.test(location.search)&&(!n||n.type==="navigate")){remember();requestAnimationFrame(()=>document.getElementById("tlx").scrollIntoView({behavior:"instant"}))}}
+addEventListener("hashchange",()=>{if(fromHash()){show();document.getElementById("fb").scrollIntoView()}});
+tg.addEventListener("click",e=>{const b=e.target.closest("[data-more]");if(!b)return;const k=b.dataset.more,at=[...tg.querySelectorAll("a.tc,[data-more]")].indexOf(b);opened.push(k);try{sessionStorage.setItem("lyamii-more",JSON.stringify(opened))}catch(x){}
+ const y=scrollY;tg.style.minHeight=tg.offsetHeight+"px";show();tg.style.minHeight="";scrollTo({top:y,behavior:"instant"});const f=tg.querySelectorAll("a.tc")[at];if(f)f.focus({preventScroll:true})});
+if(cs.length<3)ch.style.display="none";
 
 (function(){const r=document.documentElement,K="lyamii-theme",tb=document.getElementById("tb"),tm=document.getElementById("tm"),tl=document.getElementById("tl");
 function mark(t){if(tl)tl.textContent=t.charAt(0).toUpperCase()+t.slice(1);tm.querySelectorAll("[data-theme]").forEach(b=>b.classList.toggle("on",b.dataset.theme===t))}
@@ -600,8 +621,8 @@ document.querySelectorAll(".car").forEach(c=>{const t=c.querySelector(".track"),
  t.addEventListener("scroll",sync,{passive:true});addEventListener("resize",()=>{chk();sync()});addEventListener("load",()=>{chk();sync()});chk();sync()});
 </script>
 <script src="site-config.js?v=20261215t"></script>
-<script src="js/motion.js?v=20261215m"></script>
-<script src="js/site.js?v=20261227a"></script>
+<script src="js/motion.js?v=20261228n"></script>
+<script src="js/site.js?v=20261228n"></script>
 <script src="js/translate.js?v=20261223m"></script>
 <script>
 (function(){
@@ -655,7 +676,5 @@ show(0);
 <script src="js/account.js?v=2"></script>
 <script>if(LyAccount.signedIn())LyAccount.load().then(d=>{if(!d)return;const a=[...fav].sort().join(),b=d.saved.slice().sort().join();if(a!==b){fav=new Set(d.saved);show()}}).catch(()=>{})</script>
 <script src="js/tours-fun.js?v=2" defer></script>
-<script src="js/guide.js?v=20261225a" defer></script>
-<script src="js/christmas.js?v=20261228a" defer></script>
 </body>
 </html>
