@@ -27,14 +27,14 @@ h=home;a=h.index('<section id="comics">');z=h.index('</section>',a)+10;m0=M[0]
 P=lambda m:f'{m["title"]}: {m["sub"]}'
 old_ink={}
 e=lambda t:html.escape(t,quote=True)
-CH={**{m['id']:'Temples' for m in M},'birds-of-india':'Nature and wildlife','wild-kingdom':'Nature and wildlife','festivals-traveller':'Culture and festivals'}
+CH={**{m['id']:m.get('kind') for m in M},'wild-kingdom':'Nature and wildlife','festivals-traveller':'Culture and festivals'}
 old=dict(re.findall(r'data-id="([^"]*)"[^>]*?data-k="([^"]*)"',home))
-rail=''.join(f'<li><a href="/magazines#{m["id"]}" data-id="{m["id"]}" data-t="{e(P(m))}" data-c="{e(m.get("kind") or CH.get(m["id"],""))}" data-p="{m["pages"]}" data-n="{min(9,m["pages"]//2*2-1)}" data-r="1.4142" data-k="{old.get(m["id"],m["ink"])}"><img src="/mag/pages/{m["id"]}/1-s.webp" alt="{e(P(m))}" width="512" height="724" loading="lazy" decoding="async" draggable="false"></a></li>' for m in M)
+rail=''.join(f'<li><a href="/magazines#{m["id"]}" data-id="{m["id"]}" data-t="{e(P(m))}" data-c="{e(m.get("kind") or CH.get(m["id"],""))}" data-p="{m["pages"]}" data-n="{min(9,m["pages"]//2*2-1)}" data-r="1.4142" data-k="{old.get(m["id"],m["ink"])}"><img src="/mag/pages/{m["id"]}/1-s.webp" alt="{e(P(m))}" width="512" height="724" loading="lazy" decoding="async" draggable="false"></a></li>' for m in M[:8])
 sec=h[a:z];pager=re.search(r'<div class="st-pager">.*?</div>',sec,re.S).group(0);k0=old.get(m0['id'],m0['ink'])
 new=f'''<section id="comics"><div class="st" id="stories" style="background-color:{k0}">
 <canvas class="st-cv" aria-hidden="true"></canvas>
 <div class="st-intro"><h2>Stories of India</h2>
-<p>Our magazines take you to India’s temples, wild places and festivals before your flight does. {word(nm).capitalize()} issues, {np} pages, free to read.</p></div>
+<p>Our magazines take you to India’s forts, temples, wild places and festivals before your flight does. {word(nm).capitalize()} issues, {np} pages, free to read.</p></div>
 <div class="st-book" role="img" aria-label="{e(P(m0))}, Cover"><img src="/mag/pages/{m0['id']}/1-s.webp" alt="" width="512" height="724" loading="lazy" decoding="async" draggable="false"></div>
 {pager}
 <div class="st-now"><div class="st-name" aria-live="polite"><b>{e(m0['title'])}</b><span>{e(m0['sub'])}</span><small>{e(CH[m0['id']])}, {m0['pages']} pages</small></div>
@@ -65,14 +65,14 @@ mm=re.sub(r'href="(/?)comics"',r'href="\1magazines"',mt).replace('Comics','Magaz
 b=sub(b,o,o.replace(mt,mm+mt));b=f1(b);open(S+'blogs.html','w',newline='').write(b)
 # ---------- magazines page, on the current comics page shell ----------
 g=comics;i=g.index('<header class="cmh">');k=g.index('</main>',i)+7
-T='Free Magazines About India: Temples, Wildlife, Festivals | Lyamii';De=f'Read Lyamii’s magazines about India online, free: 60 temples with opening hours, birds, tigers and a year of festivals. {np} pages.'
+T='Free Magazines About India: Forts, Temples, Wildlife | Lyamii';De=f'Read Lyamii’s magazines about India online, free: all 45 UNESCO sites, 60 temples, 36 forts, birds, tigers and festivals. {np} pages.'
 fall=''.join(f'<h3><a href="{m["pdf"]}">{e(P(m))}</a></h3><p>{e(m["about"])}</p><ul>'+''.join(f'<li>Page {n}: {e(t)}</li>' for n,t in m['inside'])+'</ul>' for m in M)
 body=f'''<header class="pr" id="press" data-nomotion>
 <canvas aria-hidden="true"></canvas>
 <div class="wrap">
  <nav class="pr-crumb" aria-label="Breadcrumb"><a href="/">Home</a> / Magazines</nav>
  <h1>Magazines, hot off the press</h1>
- <div class="pr-l"><p>India’s temples, birds, wild places and festivals in {word(nm)} magazines. Drag the paper to run the press, and tap a page to read it.</p>
+ <div class="pr-l"><p>India’s forts, temples, wildlife and festivals in {word(nm)} magazines. Drag the paper to run the press, and tap a page to read it.</p>
  <div class="pr-b"><a class="btn" href="#magazines">See the magazines</a><button type="button" class="btn o" id="pressStop">Stop the press</button></div></div>
 </div>
 <p class="pr-now" id="pressNow" aria-hidden="true"></p>

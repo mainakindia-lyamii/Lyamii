@@ -14,12 +14,14 @@
     return '<article class="mz" style="--ink-c:' + m.ink + ";--sh:" + lean[i % 7] + "px;--th:" + (48 + m.pages * .85) + 'px"><h3 style="margin:0;font-size:inherit;font-weight:inherit"><button type="button" class="mz-s" aria-expanded="false" aria-controls="mz' + i + '"><b>' + h(m.title) + (m.kind === "Temples" ? "<em>" + h(m.sub) + "</em>" : "") + "</b><span>" + m.pages + " pages</span><i aria-hidden=\"true\"></i></button></h3>" +
       '<div class="mz-b" id="mz' + i + '"><div><div class="mz-o"><button type="button" class="mz-c" data-read="' + m.id + '" data-n="1" aria-label="Read ' + h(m.title) + '"><img class="un" alt="" width="512" height="724" loading="lazy" decoding="async" src="' + pic(m, 2, 1) + '"><span><img class="ov" alt="" width="512" height="724" loading="lazy" decoding="async" src="' + pic(m, 1, 1) + '"></span></button>' +
       '<div class="mz-t"><p>' + h(m.about) + '</p><div class="mz-a"><a class="btn g" href="#' + m.id + '" data-read="' + m.id + '" data-n="1">Read it now</a><a href="' + m.pdf + '" download>Download PDF</a><a href="' + m.trip[1] + '">' + h(m.trip[0]) + "</a></div>" +
-      '<ol class="mz-l">' + m.inside.map(function (x) { return '<li><a href="#' + m.id + "/" + x[0] + '" data-read="' + m.id + '" data-n="' + x[0] + '"><b>' + x[0] + "</b>" + h(x[1]) + "</a></li>"; }).join("") + "</ol></div></div></div></div></article>";
+      '<ol class="mz-l' + (m.inside.length > 14 ? " cut" : "") + (m.inside.length > 26 ? " long" : "") + '">' + m.inside.map(function (x) { return '<li><a href="#' + m.id + "/" + x[0] + '" data-read="' + m.id + '" data-n="' + x[0] + '"><b>' + x[0] + "</b>" + h(x[1]) + "</a></li>"; }).join("") + "</ol>" + (m.inside.length > 14 ? '<button type="button" class="mz-m">Show all ' + m.inside.length + " entries</button>" : "") + "</div></div></div></div></article>";
   }).join("");
   var art = [].slice.call(pile.children);
   function open(i, only) { art.forEach(function (a, k) { var on = k === i && (only || !a.classList.contains("on")); a.classList.toggle("on", on); a.querySelector(".mz-s").setAttribute("aria-expanded", on); }); }
   open(0, true);
-  pile.addEventListener("click", function (e) { var b = e.target.closest(".mz-s"); if (!b) { return; }
+  pile.addEventListener("click", function (e) {
+    var more = e.target.closest(".mz-m"); if (more) { var l = more.previousElementSibling, k = [].filter.call(l.children, function (x) { return x.offsetParent; }).length; l.classList.remove("cut"); more.remove(); l.children[k].firstChild.focus({ preventScroll: true }); return; }
+    var b = e.target.closest(".mz-s"); if (!b) { return; }
     /* the one above closes as this one opens, so hold the clicked title still on the screen */
     var y = b.getBoundingClientRect().top, t0 = performance.now(); open(art.indexOf(b.closest(".mz")));
     (function hold() { var d = b.getBoundingClientRect().top - y; if (Math.abs(d) > 1) { scrollBy({ top: d, behavior: "instant" }); } if (performance.now() - t0 < 620) { requestAnimationFrame(hold); } })();
