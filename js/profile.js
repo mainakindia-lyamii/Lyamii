@@ -180,7 +180,7 @@
     var in_ = INSIDE[k] !== undefined && document.getElementById(k); if (in_) { in_.scrollIntoView({ behavior: still || !jump ? "auto" : "smooth", block: k === "confirm" ? "center" : "start" }); if (k === "confirm") { var i = $("input", in_); if (i) { i.focus({ preventScroll: true }); } } return; }
     if (k) { top_(); }
   }
-  function top_() { var y = shell.getBoundingClientRect().top; if (Math.abs(y) > 2) { scrollTo({ top: scrollY + y, behavior: still || y < 0 ? "auto" : "smooth" }); } }
+  function top_() { var y = shell.getBoundingClientRect().top; if (Math.abs(y) > 2) { scrollTo({ top: scrollY + y, behavior: still || y < 0 ? "instant" : "smooth" }); } }
   document.addEventListener("click", function (e) {
     var a = e.target.closest('a[href^="#"]'), k = a && a.getAttribute("href").slice(1); if (!D || !a || e.metaKey || e.ctrlKey || (VIEW.indexOf(k) < 0 && INSIDE[k] === undefined)) { return; }
     e.preventDefault(); if (location.hash !== "#" + k) { history.pushState(null, "", "#" + k); } route(true); if (!rail.contains(a)) { var h = $("#v-" + view + " h2"); if (h && k !== "confirm") { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
