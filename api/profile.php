@@ -8,6 +8,8 @@ require __DIR__ . '/_papers.php';
 start_session();
 
 $CHECK_ITEMS = array('passport', 'visa', 'insurance', 'flights', 'health', 'essentials');
+// What a guest can tick off in the suitcase on the Upcoming tour page (DRAW in js/upcoming.js has the same names).
+$PACK_ITEMS = array('k-cotton', 'k-jumper', 'k-down', 'k-rain', 'k-scarf', 'k-hat', 'k-slip', 'k-boots', 'k-sun', 'k-bottle', 'k-plug', 'k-bino', 'k-bug', 'k-med', 'k-bank', 'k-swim');
 $INTERESTS = array('Heritage', 'Food', 'Wildlife', 'Spiritual', 'Crafts', 'Festivals', 'Mountains', 'Beaches', 'Wellness', 'Photography');
 $PACES = array('', 'relaxed', 'balanced', 'full');
 $ROOMS = array('', 'double', 'twin', 'single');
@@ -206,7 +208,7 @@ try {
 
     if ($action === 'check') {
         $item = str_field($in, 'item', 20);
-        if (!in_array($item, $CHECK_ITEMS, true)) { stop('Unknown item', 422); }
+        if (!in_array($item, $CHECK_ITEMS, true) && !in_array($item, $PACK_ITEMS, true)) { stop('Unknown item', 422); }
         $t = my_trip($trips, str_field($in, 'trip', 40));
         if (!$t || $t['status'] === 'past') { stop('Trip not found', 404); }
         $pdo->prepare('INSERT OR REPLACE INTO trip_checks (user_id, trip_id, item, done) VALUES (?, ?, ?, ?)')

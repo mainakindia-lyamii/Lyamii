@@ -185,6 +185,7 @@
     into: function (el, data, o) { box = el; D = data; O = o; T = o.live[0] || null; wire(); if (!T && !o.up) { box.innerHTML = o.empty; } },
     /* called each time the page is opened from the menu */
     open: function () { if (!box || !(O.live.length || O.up)) { return; } if (box.firstChild) { if (S) { lines(); tint(); slideTo($("#lvT" + sel)); } return; } load().then(function () { if (box.firstChild) { return; } paint(); spread(); }); },
-    flush: keep
+    flush: keep,
+    tongue: tongue
   };
 })();

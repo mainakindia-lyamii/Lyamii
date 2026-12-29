@@ -136,7 +136,7 @@
     if (live) { for (var i = 1; i <= total; i++) { bar += "<i" + (i < t.day_now ? ' class="d"' : i === t.day_now ? ' class="n"' : "") + "></i>"; } bar = '<div class="tp-b" aria-hidden="true">' + bar + "</div>"; }
     return '<article class="tp ' + t.status + '">' + sight(t) + '<div class="tp-m"><p class="tp-k">' + (live ? (x && x.c !== "India" ? "On your trip now" : "In India now") : K.range(t)) + '</p><h3 translate="no">' + esc(t.title) + "</h3>" +
       (d ? '<p class="tp-d">Today' + (d.place ? ' in <b translate="no">' + esc(d.place) + "</b>" : "") + ': <span translate="no">' + esc(d.title || d.plan) + "</span></p>" : live ? '<p class="tp-d">' + K.range(t) + "</p>" : "") + bar + (P.length ? '<ol class="tp-r" translate="no">' + P.slice(0, 6).map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("") + (P.length > 6 ? "<li>+" + (P.length - 6) + "</li>" : "") + "</ol>" : "") +
-      '<p class="tp-o"><a class="btn ' + (past ? "soft" : "green") + '" href="' + (live && G.live[0] === t ? "#live" : "my-tour?trip=" + encodeURIComponent(t.id)) + '">' + (live ? "Open today’s plan" : past ? "Look back at this tour" : "Open this tour") + "</a>" + (live && t.guide.phone ? '<a class="ja" href="tel:' + esc(t.guide.phone.replace(/[^0-9+]/g, "")) + '">Call ' + (t.guide.name ? K.own(t.guide.name.split(" ")[0]) : "your guide") + "</a>" : "") + "</p></div>" + '<div class="tp-s">' + end + "</div></article>";
+      '<p class="tp-o"><a class="btn ' + (past ? "soft" : "green") + '" href="' + (live && G.live[0] === t ? "#live" : G.up[0] === t ? "#upcoming" : "my-tour?trip=" + encodeURIComponent(t.id)) + '">' + (live ? "Open today’s plan" : past ? "Look back at this tour" : "Open this tour") + "</a>" + (live && t.guide.phone ? '<a class="ja" href="tel:' + esc(t.guide.phone.replace(/[^0-9+]/g, "")) + '">Call ' + (t.guide.name ? K.own(t.guide.name.split(" ")[0]) : "your guide") + "</a>" : "") + "</p></div>" + '<div class="tp-s">' + end + "</div></article>";
   }
   function none(h, p, a) { return '<div class="tp-0"><h3>' + h + "</h3><p>" + p + "</p>" + (a || "") + "</div>"; }
   function head(h, p) { return '<header class="pf-h"><h2 tabindex="-1">' + h + "</h2><p>" + p + "</p></header>"; }
@@ -171,7 +171,7 @@
   function show_(v, move) {
     var was = view; view = v; [].forEach.call(mn.querySelectorAll(".pf-p"), function (p) { p.hidden = p.dataset.p !== v; });
     [].forEach.call(rail.querySelectorAll("[data-v]"), function (a) { var on = a.dataset.v === v; a.classList.toggle("on", on); if (on) { a.setAttribute("aria-current", "page"); } else { a.removeAttribute("aria-current"); } });
-    rail.classList.toggle("in-tours", /tours|live|upcoming|previous/.test(v)); slide(); place(); if (v === "live") { window.LyLive.open(); } wake(); var p = $("#v-" + v);
+    rail.classList.toggle("in-tours", /tours|live|upcoming|previous/.test(v)); slide(); place(); if (v === "live") { window.LyLive.open(); } if (v === "upcoming") { window.LyUp.open(); } wake(); var p = $("#v-" + v);
     if (move && was !== v && p && !still && p.animate) { p.animate([{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }], { duration: 320, easing: "cubic-bezier(.2,.7,.2,1)" }); }
   }
   /* an address such as profile#upcoming opens that page; #papers and #day are parts of My details */
@@ -191,11 +191,12 @@
     if (sDirty) { styleFlush(); } /* half-typed answers survive a redraw */
     var at = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.do : "", day = me && me.c !== "IN" && clock(me.h[3]);
     mn.innerHTML = confirmBox() + pane("details", head("My details", "What we use to plan your trips and look after you on the way.") + '<div class="pf-d">' + contact() + style() + '</div><section class="js wrap" id="papers"></section>' + (day ? days(me) : "")) + pane("tours", toursPane()) +
-      pane("live", '<div id="lvBox"></div>') + pane("upcoming", head(G.up.length > 1 ? "Upcoming tours" : "Upcoming tour", "What’s next, and how long to wait.") + group("upcoming", G.up)) + pane("previous", head("Previous tours", "Where you’ve been with us.") + group("previous", G.past)) +
+      pane("live", '<div id="lvBox"></div>') + pane("upcoming", '<div id="upBox"></div>') + pane("previous", head("Previous tours", "Where you’ve been with us.") + group("previous", G.past)) +
       pane("saved", savedBox()) + pane("passport", '<section class="js wrap fl" id="passport"></section>') + pane("comics", comicsBox()) + pane("account", accountBox());
     window.LyPapers.into($("#papers"), D, { home: me, trip: G.live[0] || G.up[0] || null, names: W.length ? W.map(function (w) { return w.n; }) : null });
     K.passport($("#passport"), D, { title: "Your travel passport", link: true });
     window.LyLive.into($("#lvBox"), D, { live: G.live, up: G.up[0] || null, home: me, clock: clock, when: when, empty: head("Live tour", "Your companion for every day on the road.") + empty("live") });
+    window.LyUp.into($("#upBox"), D, { up: G.up, home: me, lock: D.user.verified ? "" : head("Upcoming tour", "What’s next, and how long to wait.") + LOCK(), plain: head("Upcoming tour", "What’s next, and how long to wait.") + group("upcoming", G.up) });
     if (me) { $("#tkt").innerHTML = ticket(); } who(); wireConfirm(); show_(view); if (at) { var b = $('[data-do="' + at + '"]', mn); if (b) { b.focus({ preventScroll: true }); } }
   }
   function part(id, html) { var o = document.getElementById(id); if (o) { o.outerHTML = html; wake(); } }

@@ -26,7 +26,8 @@
 
   /* ---------- the pieces of the page ---------- */
   var CH = [["passport", "Passport valid 6 months after your trip", "Check the date, and that two pages are blank."], ["visa", "Visa approved", 'Most guests apply online. <a href="before-you-go#visa">See how</a>'], ["insurance", "Travel insurance bought", "Medical care and cancellations."], ["flights", "Flight details sent to us", 'So your driver is there when you land. <a href="' + WA + '" target="_blank" rel="noopener">Send them</a>'], ["health", "Food and health needs shared", 'Allergies, diet, mobility. <a href="profile#account">Add them</a>'], ["essentials", "Read our Essentials guide", 'Money, SIM cards, scams to avoid. <a href="before-you-go">Open it</a>']];
-  function done() { return D.checks[T.id] || []; }
+  /* packing ticks from the Upcoming tour page are kept in the same list */
+  function done() { return (D.checks[T.id] || []).filter(function (x) { return !/^k-/.test(x); }); }
   function count(n) { return n === CH.length ? "All done. See you soon." : n + " of " + CH.length + " done"; }
   function checks() { var d = done(); return '<div class="jk" id="checks"><h3>Before you fly</h3><p aria-live="polite">' + count(d.length) + "</p><ul>" + CH.map(function (c) { return '<li><label><input type="checkbox" value="' + c[0] + '"' + (d.indexOf(c[0]) > -1 ? " checked" : "") + "><span><b>" + c[1] + "</b><small>" + c[2] + "</small></span></label></li>"; }).join("") + "</ul></div>"; }
   function tools(two) {
