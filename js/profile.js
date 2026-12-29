@@ -1,4 +1,4 @@
-/* My profile. The Earth asks where home is, flies there, and the page takes that flag's colours.
+/* My profile. The Earth asks where home is, flies there and drapes that country in its flag.
    Everything works before the Earth has loaded, and without it. */
 (function () {
   "use strict";
@@ -30,10 +30,10 @@
   /* ---------- the ticket to the tour: it changes with where the guest is in the journey ---------- */
   function ticket() {
     var t = G.main, x, big = "", under = "";
-    if (!D.user.verified) { return '<a class="tk one" href="#confirm"><span><small>One step to your trips</small><b>Confirm your email address</b><u>' + (D.code_to ? "Type the code we sent" : "Do it now") + "</u></span></a>"; }
-    if (G.stage === "live") { var d = t.days.filter(function (y) { return y.day === t.day_now; })[0]; x = ["You’re in India now", d && d.title ? d.title : t.title, d && d.place ? "Today in " + d.place : K.range(t), "Open today’s plan"]; big = t.day_now; under = "of " + K.n(t.nights + 1, "day"); if (K.tour(t.tour) && K.tour(t.tour).c !== "India") { x[0] = "On your trip now"; } }
-    else if (G.stage === "booked") { x = ["Your upcoming tour", t.title, K.range(t), "Open my tour"]; big = Math.max(1, t.days_to_go); under = big === 1 ? "day to go" : "days to go"; }
-    else if (G.stage === "home") { x = ["Welcome home", t.title, K.range(t), "Look back at this trip"]; big = t.nights + 1; under = "days together"; }
+    if (!D.user.verified) { return '<a class="tk one" href="#confirm"><span><small>Your trips are one step away</small><b>Confirm your email address</b><u>' + (D.code_to ? "Type the code we sent" : "Send me a code") + "</u></span></a>"; }
+    if (G.stage === "live") { var d = t.days.filter(function (y) { return y.day === t.day_now; })[0]; x = ["You’re in India now", d && d.title ? d.title : t.title, d && d.place ? "Today in " + d.place : K.range(t), "See today’s plan"]; big = t.day_now; under = "of " + K.n(t.nights + 1, "day"); if (K.tour(t.tour) && K.tour(t.tour).c !== "India") { x[0] = "On your trip now"; } }
+    else if (G.stage === "booked") { x = ["Next up", t.title, K.range(t), "See what’s coming"]; big = Math.max(1, t.days_to_go); under = big === 1 ? "day to go" : "days to go"; }
+    else if (G.stage === "home") { x = ["Welcome home", t.title, K.range(t), "Travel it again"]; big = t.nights + 1; under = "days together"; }
     else { return '<a class="tk one" href="my-tour"><span><small>Your first journey</small><b>Where in India would you like to wake up?</b><u>Explore on the map</u></span></a>'; }
     return '<a class="tk" href="my-tour?trip=' + encodeURIComponent(t.id) + '"><span><small>' + x[0] + '</small><b translate="no">' + esc(x[1]) + '</b><small translate="no">' + esc(x[2]) + "</small><u>" + x[3] + "</u></span><em><b>" + big + "</b>" + under + "</em></a>";
   }
@@ -46,15 +46,15 @@
     for (var m = 0; m < 1440; m += 15) { var i = (m - b + a + 2880) % 1440; if (m >= 480 && m <= 1320 && i >= 540 && i <= 1260) { both.push(m); } }
     var dif = a - b, dt = Math.abs(dif), txt = dif === 0 ? "Your clock and India’s are the same." : "India is " + (dt / 60 | 0 ? (dt / 60 | 0) + (dt % 60 ? dt % 60 === 30 ? "½" : "" : "") : "") + (dt / 60 | 0 ? (dt === 60 ? " hour" : " hours") : "") + (dt % 60 && dt % 60 !== 30 ? " " + dt % 60 + " minutes" : dt < 60 ? dt + " minutes" : "") + (dif > 0 ? " ahead of you." : " behind you.");
     var run = both.length ? both[0] : null, end = both.length ? both[both.length - 1] : 0; for (var z = 1; z < both.length; z++) { if (both[z] - both[z - 1] > 15) { end = both[z - 1]; break; } }
-    return '<section class="js wrap" id="day"><header><div><h2>Your day and India’s day</h2></div></header><div class="dyw"><div class="dy"><b>' + esc(w.n) + "<small>" + clock(w.h[3]) + "</small></b>" + bar([w.h[1], w.h[2]], b) + '<b>India<small>' + clock("Asia/Kolkata") + "</small></b>" + bar(DEL, a) + '<div class="hr">' + [0, 6, 12, 18, 24].map(function (h) { return '<span style="left:' + h / .24 + '%">' + (h % 24 ? hm(h * 60) : "midnight") + "</span>"; }).join("") + '</div></div><i class="dyn" data-t="Now"></i></div><p class="dy-t">' + txt + (run !== null ? " A good time to talk to us is <b>" + hm(run) + " to " + hm(end) + "</b>, your time." : " Send us a message any time and we’ll answer in our morning.") + "</p></section>";
+    return '<section class="js wrap" id="day"><header><div><h2>When your day meets India’s</h2></div></header><div class="dyw"><div class="dy"><b>' + esc(w.n) + "<small>" + clock(w.h[3]) + "</small></b>" + bar([w.h[1], w.h[2]], b) + '<b>India<small>' + clock("Asia/Kolkata") + "</small></b>" + bar(DEL, a) + '<div class="hr">' + [0, 6, 12, 18, 24].map(function (h) { return '<span style="left:' + h / .24 + '%">' + (h % 24 ? hm(h * 60) : "midnight") + "</span>"; }).join("") + '</div></div><i class="dyn" data-t="Now"></i></div><p class="dy-t">' + txt + (run !== null ? " We’re both awake from <b>" + hm(run) + " to " + hm(end) + "</b>, your time, so that’s a good moment to call." : " Write whenever you like and we’ll answer in our morning.") + "</p></section>";
   }
 
   function confirmBox() {
     if (D.user.verified) { return ""; }
     var to = D.code_to || "", has = D.user.email || "";
-    return '<section class="js wrap eml" id="confirm"><div><h2>' + (has || to ? "Confirm your email" : "Add your email") + "</h2><p>Your trips hold your dates, your route and your guide’s number, so we show them only to the person who owns the address you booked with.</p></div>" +
-      '<form novalidate>' + (to ? '<p>We’ve sent a six-digit code to <b translate="no">' + esc(to) + '</b>. It can take a minute, and it may land in spam.</p><label for="cfC">Six-digit code</label><div class="cf-r"><input id="cfC" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="000000" required><button class="btn green" type="submit">Confirm</button></div><p class="cf-l"><button type="button" class="lk" data-again>Send a new code</button><button type="button" class="lk" data-other>Use another email</button></p>'
-        : '<label for="cfE">' + (has ? "Your email" : "The email you book your trips with") + '</label><div class="cf-r"><input id="cfE" name="email" type="email" autocomplete="email" value="' + esc(has) + '" required><button class="btn green" type="submit">Send me a code</button></div>') +
+    return '<section class="js wrap eml" id="confirm"><div><h2>' + (has || to ? "Confirm your email" : "Add your email") + "</h2><p>Your trips carry your dates, your route and your guide’s number. A short code makes sure nobody but you sees them.</p></div>" +
+      '<form novalidate>' + (to ? '<p>We’ve sent a six-digit code to <b translate="no">' + esc(to) + '</b>. Give it a minute, and check your spam folder too.</p><label for="cfC">Six-digit code</label><div class="cf-r"><input id="cfC" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="000000" required><button class="btn green" type="submit">Confirm</button></div><p class="cf-l"><button type="button" class="lk" data-again>Send a new code</button><button type="button" class="lk" data-other>Use another email</button></p>'
+        : '<label for="cfE">' + (has ? "Your email" : "Which email do you book with?") + '</label><div class="cf-r"><input id="cfE" name="email" type="email" autocomplete="email" value="' + esc(has) + '" required><button class="btn green" type="submit">Send me a code</button></div>') +
       '<p class="fm" role="alert" hidden></p></form></section>';
   }
   function wireConfirm() {
@@ -63,7 +63,7 @@
     function sendTo(e) { busy(true); m.hidden = true; return A.auth("send_code", { email: e }).then(function (j) { if (!j.ok) { bad(j); return; } if (j.verified) { fresh(); return; } D.code_to = j.email; draw(); $("#cfC").focus(); K.toast("Code sent"); }, bad); }
     f.onsubmit = function (e) {
       e.preventDefault(); if (f.email) { if (!f.email.value.trim()) { bad({ error: "Please type your email address." }); f.email.focus(); return; } sendTo(f.email.value); return; }
-      busy(true); m.hidden = true; A.auth("confirm", { code: f.code.value }).then(function (j) { if (!j.ok) { bad(j); f.code.focus(); f.code.select(); return; } K.toast("Thank you. Your email is confirmed."); return fresh().then(function () { var t = $(".tk"); if (t) { scrollTo({ top: 0, behavior: still ? "auto" : "smooth" }); } }); }).catch(bad);
+      busy(true); m.hidden = true; A.auth("confirm", { code: f.code.value }).then(function (j) { if (!j.ok) { bad(j); f.code.focus(); f.code.select(); return; } K.toast("Thank you, that’s you confirmed."); return fresh().then(function () { var t = $(".tk"); if (t) { scrollTo({ top: 0, behavior: still ? "auto" : "smooth" }); } }); }).catch(bad);
     };
     var g = $("[data-again]", f), o = $("[data-other]", f); if (g) { g.onclick = function () { sendTo(D.code_to); }; } if (o) { o.onclick = function () { D.code_to = ""; draw(); $("#cfE").focus(); }; }
   }
@@ -73,33 +73,33 @@
   }
   function savedBox() {
     var s = D.saved, ok = s.filter(function (x) { return /^[a-z0-9-]+$/.test(x); }), id = K.ideas(D, 3), has = ok.length > 0;
-    return '<section class="js wrap" id="saved"><header><div><h2>' + (has ? "Tours you’ve saved" : "Tours you might like") + "</h2><p>" + (has ? "They stay with your account, on every device." : D.profile.interests.length ? "Picked for what you love: " + esc(K.and(D.profile.interests).toLowerCase()) + ". Tap a heart to keep one." : "Tap a heart to keep one here, on every device.") + '</p></div><a class="ja" href="tours">Browse all tours</a></header><div class="sv">' + (has ? ok : id).map(function (x) { return card(x, has); }).join("") + "</div></section>";
+    return '<section class="js wrap" id="saved"><header><div><h2>' + (has ? "Tours you couldn’t let go of" : "You might like these") + "</h2><p>" + (has ? "They wait here, on every device you use." : D.profile.interests.length ? "Because you love " + esc(K.and(D.profile.interests).toLowerCase()) + ". Tap a heart to keep one." : "Tap a heart and it waits for you here.") + '</p></div><a class="ja" href="tours">Browse all tours</a></header><div class="sv">' + (has ? ok : id).map(function (x) { return card(x, has); }).join("") + "</div></section>";
   }
   function comicsBox() {
     var C = (window.LYAMII_COMICS || []).filter(function (c) { return c.pdf; }), rd = D.comics, k = C.filter(function (c) { return rd.indexOf(c.id) > -1; }).length; if (!C.length) { return ""; }
-    return '<section class="js wrap" id="comics"><header><div><h2>Your comics shelf</h2><p>Short illustrated stories from India’s past, free to read.</p></div><a class="ja" href="comics">All ' + C.length + ' comics</a></header><div class="sf">' + C.map(function (c) { var r = rd.indexOf(c.id) > -1; return '<a href="' + esc(c.pdf) + '" target="_blank" rel="noopener" data-c="' + esc(c.id) + '"' + (r ? ' class="rd"' : "") + '><img src="images/comic-thumb/' + esc(c.id) + '.webp" data-f="' + esc(c.cover) + '" width="300" height="424" loading="lazy" alt="' + esc(c.title) + (r ? ", opened" : "") + '"></a>'; }).join("") + '</div><p class="sf-t">' + (k ? k + " of " + C.length + " opened. A ribbon marks them." : "A ribbon marks each one you open.") + "</p></section>";
+    return '<section class="js wrap" id="comics"><header><div><h2>Your comics shelf</h2><p>India’s past in pictures. Each one lasts about a cup of chai, and they’re free.</p></div><a class="ja" href="comics">All ' + C.length + ' comics</a></header><div class="sf">' + C.map(function (c) { var r = rd.indexOf(c.id) > -1; return '<a href="' + esc(c.pdf) + '" target="_blank" rel="noopener" data-c="' + esc(c.id) + '"' + (r ? ' class="rd"' : "") + '><img src="images/comic-thumb/' + esc(c.id) + '.webp" data-f="' + esc(c.cover) + '" width="300" height="424" loading="lazy" alt="' + esc(c.title) + (r ? ", opened" : "") + '"></a>'; }).join("") + '</div><p class="sf-t">' + (k ? k + " of " + C.length + " opened. A ribbon marks them." : "A ribbon marks each one you open.") + "</p></section>";
   }
   function accountBox() {
     var u = D.user;
     function row(k, b, s) { return '<button type="button" data-do="' + k + '"><b>' + b + "</b><span>" + s + "</span></button>"; }
-    return '<section class="js wrap" id="account"><header><div><h2>Account</h2><p>How you sign in, and what we keep. We never ask for passport scans or card numbers.</p></div></header><div class="ac">' +
+    return '<section class="js wrap" id="account"><header><div><h2>Account</h2><p>How you sign in, and what we hold for you. We’ll never ask for a passport scan or a card number.</p></div></header><div class="ac">' +
       row("password", "Password", u.has_password ? "Change" : u.provider === "google" ? "You sign in with Google" : u.provider === "instagram" ? "You sign in with Instagram" : "Not set") +
-      '<a href="api/profile.php?action=export" download><b>Download my data</b><span>One file with everything we keep</span></a>' + row("out", "Sign out", "") + '<button type="button" data-do="delete" class="dg"><b>Delete my account</b><span></span></button></div>' +
-      '<p class="hp">Need a person? <a class="ja" href="https://wa.me/' + K.WA + '" target="_blank" rel="noopener">WhatsApp us</a> or write to <a class="ja" href="mailto:support@lyamii.in">support@lyamii.in</a>.</p></section>';
+      '<a href="api/profile.php?action=export" download><b>Download my data</b><span>Everything we hold about you, in one file</span></a>' + row("out", "Sign out", "") + '<button type="button" data-do="delete" class="dg"><b>Delete my account</b><span></span></button></div>' +
+      '<p class="hp">Rather talk to someone? <a class="ja" href="https://wa.me/' + K.WA + '" target="_blank" rel="noopener">WhatsApp us</a> or write to <a class="ja" href="mailto:support@lyamii.in">support@lyamii.in</a>.</p></section>';
   }
 
   /* ---------- My details: contact and travel style, changed in place ---------- */
   function contact() {
     var p = D.profile, u = D.user;
     function row(k, t, v, b) { return '<div data-r="' + k + '"><dt>' + t + "</dt><dd>" + v + '</dd><button type="button" class="lk" data-do="' + k + '" aria-label="' + b + " " + t.toLowerCase() + '">' + b + "</button></div>"; }
-    return '<section class="pf-c" id="contact-me"><i class="rb" aria-hidden="true"><i></i><i></i><i></i></i><h3>Contact</h3><dl>' + row("name", "Name", K.own(u.name), "Edit") + row("phone", "Phone or WhatsApp", p.phone ? K.own(p.phone) : "<u>So your planner and driver can reach you</u>", p.phone ? "Edit" : "Add") +
+    return '<section class="pf-c" id="contact-me"><i class="rb" aria-hidden="true"><i></i><i></i><i></i></i><h3>Contact</h3><dl>' + row("name", "Name", K.own(u.name), "Edit") + row("phone", "Phone or WhatsApp", p.phone ? K.own(p.phone) : "<u>So your planner and driver can find you</u>", p.phone ? "Edit" : "Add") +
       row("email", "Email", (u.email ? K.own(u.email) : "") + (u.verified ? "<small>Confirmed</small>" : "<small class=\"no\">Not confirmed yet</small>"), u.verified ? "Change" : "Confirm") + row("home", "Home country", me ? '<img src="' + flagOf(me.c) + '" alt="" width="28" height="21">' + esc(me.n) : "<u>Not chosen yet</u>", me ? "Change" : "Choose") + "</dl></section>";
   }
   function style() {
     var p = D.profile;
-    return '<section class="pf-s" id="style-me"><h3>How you like to travel</h3><p class="pf-ss">Your planner starts from this for every trip. <span class="pf-ok" role="status"></span></p><form class="df" novalidate><fieldset><legend>What you love on a trip</legend><div class="ch">' + D.options.interests.map(function (i) { return '<label><input type="checkbox" name="interests" value="' + esc(i) + '"' + (p.interests.indexOf(i) > -1 ? " checked" : "") + "><span>" + esc(i) + "</span></label>"; }).join("") +
-      '</div></fieldset><div class="pf-2"><fieldset><legend>Pace</legend>' + seg("pace", [["", "Any"], ["relaxed", "Relaxed"], ["balanced", "Balanced"], ["full", "Full days"]], p.pace) + "</fieldset><fieldset><legend>Room</legend>" + seg("room", [["", "Any"], ["double", "Double"], ["twin", "Twin"], ["single", "Single"]], p.room) +
-      '</fieldset><div><label for="fD">Food and comfort</label><textarea id="fD" name="diet" rows="2" maxlength="200" placeholder="Vegetarian, no spicy food, a room on the ground floor">' + esc(p.diet) + '</textarea></div><div><label for="fT">Anything else we should know</label><textarea id="fT" name="notes" rows="2" maxlength="800" placeholder="Celebrations, who’s coming, things you’d rather skip">' + esc(p.notes) + "</textarea></div></div></form></section>";
+    return '<section class="pf-s" id="style-me"><h3>How do you like to travel?</h3><p class="pf-ss">Tell us once. Your planner starts here every time. <span class="pf-ok" role="status"></span></p><form class="df" novalidate><fieldset><legend>What would you cross the world for?</legend><div class="ch">' + D.options.interests.map(function (i) { return '<label><input type="checkbox" name="interests" value="' + esc(i) + '"' + (p.interests.indexOf(i) > -1 ? " checked" : "") + "><span>" + esc(i) + "</span></label>"; }).join("") +
+      '</div></fieldset><div class="pf-2"><fieldset><legend>How full should a day be?</legend>' + seg("pace", [["", "Any"], ["relaxed", "Slow"], ["balanced", "Balanced"], ["full", "Full"]], p.pace) + "</fieldset><fieldset><legend>Which room suits you?</legend>" + seg("room", [["", "Any"], ["double", "Double"], ["twin", "Twin"], ["single", "Single"]], p.room) +
+      '</fieldset><div><label for="fD">What should every kitchen and hotel know?</label><textarea id="fD" name="diet" rows="2" maxlength="200" placeholder="Vegetarian, no spicy food, a room on the ground floor">' + esc(p.diet) + '</textarea></div><div><label for="fT">What else should we know about you?</label><textarea id="fT" name="notes" rows="2" maxlength="800" placeholder="A birthday on the way, who’s coming, what you’d rather skip">' + esc(p.notes) + "</textarea></div></div></form></section>";
   }
   var sTimer = 0, sDirty = false, sChain = Promise.resolve();
   function sSay(t, bad) { var o = $(".pf-ok"); if (o) { o.textContent = t; o.classList.toggle("bad", !!bad); } }
@@ -136,21 +136,21 @@
     if (live) { for (var i = 1; i <= total; i++) { bar += "<i" + (i < t.day_now ? ' class="d"' : i === t.day_now ? ' class="n"' : "") + "></i>"; } bar = '<div class="tp-b" aria-hidden="true">' + bar + "</div>"; }
     return '<article class="tp ' + t.status + '">' + sight(t) + '<div class="tp-m"><p class="tp-k">' + (live ? (x && x.c !== "India" ? "On your trip now" : "In India now") : K.range(t)) + '</p><h3 translate="no">' + esc(t.title) + "</h3>" +
       (d ? '<p class="tp-d">Today' + (d.place ? ' in <b translate="no">' + esc(d.place) + "</b>" : "") + ': <span translate="no">' + esc(d.title || d.plan) + "</span></p>" : live ? '<p class="tp-d">' + K.range(t) + "</p>" : "") + bar + (P.length ? '<ol class="tp-r" translate="no">' + P.slice(0, 6).map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("") + (P.length > 6 ? "<li>+" + (P.length - 6) + "</li>" : "") + "</ol>" : "") +
-      '<p class="tp-o"><a class="btn ' + (past ? "soft" : "green") + '" href="' + (live && G.live[0] === t ? "#live" : G.up[0] === t ? "#upcoming" : past ? "#previous" : "my-tour?trip=" + encodeURIComponent(t.id)) + '">' + (live ? "Open today’s plan" : past ? "Look back at this tour" : "Open this tour") + "</a>" + (live && t.guide.phone ? '<a class="ja" href="tel:' + esc(t.guide.phone.replace(/[^0-9+]/g, "")) + '">Call ' + (t.guide.name ? K.own(t.guide.name.split(" ")[0]) : "your guide") + "</a>" : "") + "</p></div>" + '<div class="tp-s">' + end + "</div></article>";
+      '<p class="tp-o"><a class="btn ' + (past ? "soft" : "green") + '" href="' + (live && G.live[0] === t ? "#live" : G.up[0] === t ? "#upcoming" : past ? "#previous" : "my-tour?trip=" + encodeURIComponent(t.id)) + '">' + (live ? "See today’s plan" : past ? "Look back at this tour" : "Open this tour") + "</a>" + (live && t.guide.phone ? '<a class="ja" href="tel:' + esc(t.guide.phone.replace(/[^0-9+]/g, "")) + '">Call ' + (t.guide.name ? K.own(t.guide.name.split(" ")[0]) : "your guide") + "</a>" : "") + "</p></div>" + '<div class="tp-s">' + end + "</div></article>";
   }
   function none(h, p, a) { return '<div class="tp-0"><h3>' + h + "</h3><p>" + p + "</p>" + (a || "") + "</div>"; }
   function head(h, p) { return '<header class="pf-h"><h2 tabindex="-1">' + h + "</h2><p>" + p + "</p></header>"; }
-  var LOCK = function () { return none("Your tours are waiting here", "They appear as soon as you confirm your email in the box above."); };
+  var LOCK = function () { return none("Your tours are waiting here", "Confirm your email in the box above and they’ll open up."); };
   function empty(k) {
     if (!D.user.verified) { return LOCK(); } var u = G.up[0];
-    if (k === "live") { return u ? none("No tour today", '<span translate="no">' + esc(u.title) + "</span> starts " + (u.days_to_go > 1 ? "in " + K.n(u.days_to_go, "day") : "tomorrow") + ". On that day this page turns into your daily plan.", '<a class="btn soft" href="#upcoming">See your upcoming tour</a>') : none("No tour today", "While you’re travelling with us, this page shows the plan for the day and your guide’s number."); }
-    if (k === "upcoming") { return none("Nothing booked yet", "Pick a place on the map, or tell us what you have in mind and we’ll plan it with you.", '<a class="btn green" href="my-tour">Explore on the map</a><a class="ja" href="tours">Browse all tours</a>'); }
-    return none("Your first stamp goes here", "Every tour you finish with Lyamii is kept on this page.");
+    if (k === "live") { return u ? none("No tour today", '<span translate="no">' + esc(u.title) + "</span> starts " + (u.days_to_go > 1 ? "in " + K.n(u.days_to_go, "day") : "tomorrow") + ". On that day this page turns into your daily plan.", '<a class="btn soft" href="#upcoming">See your upcoming tour</a>') : none("No tour today", "Once you’re on the road, you’ll find the day’s plan and your guide’s number here."); }
+    if (k === "upcoming") { return none("Nothing booked yet, so dream a little", "Point at a place on the map, or tell us the trip you have in your head. We’ll take it from there.", '<a class="btn green" href="my-tour">Explore on the map</a><a class="ja" href="tours">Browse all tours</a>'); }
+    return none("Your first stamp goes here", "Every tour you finish with us earns a page.");
   }
   function group(k, L) { return L.length ? '<div class="tp-l">' + L.map(trip).join("") + "</div>" : empty(k); }
   function toursPane() {
-    var c = [G.live.length ? G.live.length + " on now" : "", G.up.length ? G.up.length + " coming up" : "", G.past.length ? G.past.length + " behind you" : ""].filter(Boolean), t = K.and(c), h = head("All tours", t ? t + "." : "Every journey with Lyamii, in one place.");
-    if (!D.user.verified) { return h + LOCK() + (G.past.length ? '<section class="tp-g"><h3 class="tp-h">Tours you added</h3>' + group("previous", G.past) + "</section>" : ""); } if (!c.length) { return h + empty("upcoming"); }
+    var c = [G.live.length ? G.live.length + " on now" : "", G.up.length ? G.up.length + " coming up" : "", G.past.length ? G.past.length + " behind you" : ""].filter(Boolean), t = K.and(c), h = head("All tours", t ? t + "." : "Everywhere we’ve been together, and everywhere we’re going.");
+    if (!D.user.verified) { return h + LOCK() + (G.past.length ? '<section class="tp-g"><h3 class="tp-h">Tours you put here yourself</h3>' + group("previous", G.past) + "</section>" : ""); } if (!c.length) { return h + empty("upcoming"); }
     return h + [["live", "Live tour", G.live], ["upcoming", G.up.length > 1 ? "Upcoming tours" : "Upcoming tour", G.up], ["previous", "Previous tours", G.past]].map(function (x) { return x[2].length ? '<section class="tp-g"><h3 class="tp-h">' + x[1] + "</h3>" + group(x[0], x[2]) + "</section>" : ""; }).join("");
   }
   function pane(id, html) { return '<div class="pf-p" id="v-' + id + '" data-p="' + id + '"' + (id === view ? "" : " hidden") + ">" + html + "</div>"; }
@@ -190,13 +190,13 @@
   function draw() {
     if (sDirty) { styleFlush(); } /* half-typed answers survive a redraw */
     var at = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.do : "", day = me && me.c !== "IN" && clock(me.h[3]);
-    mn.innerHTML = confirmBox() + pane("details", head("My details", "What we use to plan your trips and look after you on the way.") + '<div class="pf-d">' + contact() + style() + '</div><section class="js wrap" id="papers"></section>' + (day ? days(me) : "")) + pane("tours", toursPane()) +
+    mn.innerHTML = confirmBox() + pane("details", head("My details", "The things we’d ask you anyway. Fill them in once and every trip starts from here.") + '<div class="pf-d">' + contact() + style() + '</div><section class="js wrap" id="papers"></section>' + (day ? days(me) : "")) + pane("tours", toursPane()) +
       pane("live", '<div id="lvBox"></div>') + pane("upcoming", '<div id="upBox"></div>') + pane("previous", '<div id="psBox"></div>') +
       pane("saved", savedBox()) + pane("passport", '<section class="js wrap fl" id="passport"></section>') + pane("comics", comicsBox()) + pane("account", accountBox());
     window.LyPapers.into($("#papers"), D, { home: me, trip: G.live[0] || G.up[0] || null, names: W.length ? W.map(function (w) { return w.n; }) : null });
     K.passport($("#passport"), D, { title: "Your travel passport", link: true });
-    window.LyLive.into($("#lvBox"), D, { live: G.live, up: G.up[0] || null, home: me, clock: clock, when: when, empty: head("Live tour", "Your companion for every day on the road.") + empty("live") });
-    window.LyUp.into($("#upBox"), D, { up: G.up, home: me, lock: D.user.verified ? "" : head("Upcoming tour", "What’s next, and how long to wait.") + LOCK(), plain: head("Upcoming tour", "What’s next, and how long to wait.") + group("upcoming", G.up) });
+    window.LyLive.into($("#lvBox"), D, { live: G.live, up: G.up[0] || null, home: me, clock: clock, when: when, empty: head("Live tour", "What’s happening today, and who to call.") + empty("live") });
+    window.LyUp.into($("#upBox"), D, { up: G.up, home: me, lock: D.user.verified ? "" : head("Upcoming tour", "Where you’re going, and what to do before you leave.") + LOCK(), plain: head("Upcoming tour", "Where you’re going, and what to do before you leave.") + group("upcoming", G.up) });
     window.LyPast.into($("#psBox"), D, { past: G.past, live: G.live[0] || null, up: G.up[0] || null, wait: !D.user.verified, changed: tripsChanged });
     if (me) { $("#tkt").innerHTML = ticket(); } who(); wireConfirm(); show_(view); if (at) { var b = $('[data-do="' + at + '"]', mn); if (b) { b.focus({ preventScroll: true }); } }
   }
@@ -230,7 +230,7 @@
     phone: function () { edit("phone", "Phone or WhatsApp, with the country code", 'name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="+49 151 2345 6789"', D.profile.phone, function (v) { D.profile.phone = v.replace(/[^0-9+() -]/g, ""); }); },
     email: function (b) {
       if (!D.user.verified) { var c = $("#confirm"); c.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "center" }); $("input", c).focus({ preventScroll: true }); return; }
-      K.dialog('<h2>Your email</h2><p class="dl-p"><b translate="no">' + esc(D.user.email) + '</b> is confirmed. Your trips are matched to this address.</p><p class="dl-p">Need to change it? Write to us from this address at <a class="ja" href="mailto:support@lyamii.in">support@lyamii.in</a>, and we’ll move your trips too.</p>', b);
+      K.dialog('<h2>Your email</h2><p class="dl-p"><b translate="no">' + esc(D.user.email) + '</b> is confirmed. It’s how we match your trips to you.</p><p class="dl-p">Want a different one? Write to us from this address at <a class="ja" href="mailto:support@lyamii.in">support@lyamii.in</a>, and we’ll move your trips too.</p>', b);
     },
     password: function (b) {
       if (!D.user.has_password) {
@@ -249,10 +249,6 @@
   $("#jtOut").onclick = function () { signOut(this); };
 
   function place() { var n = $(".dyn"), b = $(".dy .bar"), w = $(".dyw"); if (!n) { return; } var m = ((when() / 6e4 + offset(me.h[3])) % 1440 + 1440) % 1440; n.style.left = b.getBoundingClientRect().left - w.getBoundingClientRect().left + b.offsetWidth * m / 1440 + "px"; }
-  function theme(w) {
-    var r = document.documentElement, s = r.style; r.classList.toggle("themed", !still); if (!w) { ["--al", "--ad", "--bl", "--btl", "--dl", "--f1", "--f2", "--f3"].forEach(function (k) { s.removeProperty(k); }); return; }
-    var o = w.o.length > 2 ? w.o : w.o.length > 1 ? [w.o[0], w.o[1], w.o[0]] : [w.o[0], w.o[0], w.o[0]]; [["al", w.a], ["ad", w.k], ["bl", w.b], ["btl", w.t], ["dl", w.d], ["f1", o[0]], ["f2", o[1]], ["f3", o[2]]].forEach(function (x) { s.setProperty("--" + x[0], x[1]); });
-  }
 
 
   /* ---------- the camera ---------- */
@@ -311,20 +307,19 @@
     if (E.near && me.r) { c.drawImage(E.near, X(me.v[1]) - (me.r[1] - me.r[0]) / 2 * k * side, Y(me.r[3]), (me.r[1] - me.r[0]) * k * side, (me.r[3] - me.r[2]) * side); } c.filter = "none";
     var bx = (b[1] - b[0]) * k * side; c.shadowColor = "rgba(0,0,0,.55)"; c.shadowBlur = 40 * d; c.shadowOffsetY = 12 * d; c.drawImage(E.cloth, cx + (b[0] - me.v[1]) * k * side, Y(b[3]), bx, (b[3] - b[2]) * side);
   }
-  function show(a) { eh.dataset.at = a; ask.inert = a !== "ask"; hom.inert = a === "ask" || a === "load"; hom.classList.toggle("way", a === "way"); $("#way").textContent = a === "way" ? "Back home" : "See my way to India"; }
+  function show(a) { eh.dataset.at = a; ask.inert = a !== "ask"; hom.inert = a === "ask" || a === "load"; hom.classList.toggle("way", a === "way"); $("#way").textContent = a === "way" ? "Back home" : "Show me the way to India"; }
   function greet(w) {
     hom.querySelector("h1").innerHTML = esc(hello(w.c)) + ", " + K.own(NAME); pA.textContent = w.h[0];
-    $(".eh-s", hom).textContent = w.c === "IN" ? "Home is India, the best place to start." : w.h[0] + " to Delhi is " + Math.round(km([w.h[1], w.h[2]], DEL)).toLocaleString("en-GB") + " km, as the crow flies.";
+    $(".eh-s", hom).textContent = w.c === "IN" ? "Home is India. You’re already there." : w.h[0] + " to Delhi: " + Math.round(km([w.h[1], w.h[2]], DEL)).toLocaleString("en-GB") + " km, if you were a crow.";
     clocks(); $("#tkt").innerHTML = ticket(); var hb = $(".hm"); hb.hidden = false; hb.innerHTML = '<img src="' + flagOf(w.c) + '" alt="" width="28" height="21"><span>' + esc(w.n) + "</span>"; hb.setAttribute("aria-label", "Home country: " + w.n + ". Change"); hb.onclick = change;
   }
   function clocks() { if (!me) { return; } $(".ck").innerHTML = '<div><dt><img src="' + flagOf(me.c) + '" alt="" width="24" height="18">' + esc(me.h[0]) + "</dt><dd>" + clock(me.h[3]) + "</dd></div>" + (me.c === "IN" ? "" : '<div><dt><img src="' + flagOf("IN") + '" alt="" width="24" height="18">India</dt><dd>' + clock("Asia/Kolkata") + "</dd></div>"); }
   setInterval(function () { clocks(); }, 20000);
-  function keep(w) { A.set("lyamii-home", { a: w.a, b: w.b, t: w.t, d: w.d, k: w.k, o: w.o }); }
-  function settle(w, quiet) { me = w; theme(w); keep(w); show("home"); greet(w); draw(); say.textContent = quiet ? "" : "Home is set to " + w.n; if (!quiet) { var h = hom.querySelector("h1"); h.tabIndex = -1; h.focus({ preventScroll: true }); } $("#way").hidden = w.c === "IN" || !E || E.flat; }
+  function settle(w, quiet) { me = w; show("home"); greet(w); draw(); say.textContent = quiet ? "" : "Home is set to " + w.n; if (!quiet) { var h = hom.querySelector("h1"); h.tabIndex = -1; h.focus({ preventScroll: true }); } $("#way").hidden = w.c === "IN" || !E || E.flat; }
   function homeLook(c) { return { flag: 1, hd: 1, theme: 1, cl: c.d < .16 ? 0 : c.d < .25 ? .12 : c.d < .5 ? .6 : .85 }; }
-  /* the guest picks a country: fly there, then colour the page */
+  /* the guest picks a country: fly there, then greet them */
   function pick(w) {
-    close(); inp.blur(); say.textContent = "Flying to " + w.n; svg.innerHTML = ""; ask.inert = true; var had = me; me = null; $(".eh-or span").textContent = "Or turn the Earth and tap it.";
+    close(); inp.blur(); say.textContent = "Flying to " + w.n; svg.innerHTML = ""; ask.inert = true; var had = me; me = null; $(".eh-or span").textContent = "Or spin the Earth and tap it.";
     A.post("country", { code: w.c, name: w.n }).then(function (j) { if (!j.ok) { K.oops(j); } else { D.profile.country = w.n; D.profile.country_code = w.c; } }, function () { K.oops(); });
     if (!E) { settle(w); return; }
     S.flag = had ? 0 : S.flag; E.dress(w.c, w).then(function () { if (E.flat) { settle(w); flat(); return; } me = w; pA.textContent = w.h[0]; var c = homeCam(w); go(c, 4300, "fly", homeLook(c)); if (still) { settle(w); } else { setTimeout(function () { settle(w); }, 2700); } }).catch(function () { settle(w); });
@@ -340,7 +335,7 @@
   function close() { ul.hidden = true; inp.setAttribute("aria-expanded", "false"); inp.removeAttribute("aria-activedescendant"); at = -1; }
   function list() {
     var q = clean(inp.value.trim()); hits = W.filter(function (w) { return !q || w.z.some(function (x) { return x.indexOf(q) === 0; }); }).concat(q ? W.filter(function (w) { return !w.z.some(function (x) { return x.indexOf(q) === 0; }) && w.z.some(function (x) { return x.indexOf(" " + q) > 0; }); }) : []).slice(0, q ? 8 : 300); at = q && hits.length ? 0 : -1;
-    ul.innerHTML = hits.length ? hits.map(function (w, i) { return '<li role="option" id="o' + i + '" aria-selected="' + (i === at) + '"><img loading="lazy" src="' + flagOf(w.c) + '" alt="">' + esc(w.n) + (w.own && w.own !== w.n ? "<small>" + esc(w.own) + "</small>" : "<small></small>") + "</li>"; }).join("") : '<li class="no">No country found. Check the spelling, or turn the Earth and tap it.</li>'; ul.hidden = false; inp.setAttribute("aria-expanded", "true"); mark();
+    ul.innerHTML = hits.length ? hits.map(function (w, i) { return '<li role="option" id="o' + i + '" aria-selected="' + (i === at) + '"><img loading="lazy" src="' + flagOf(w.c) + '" alt="">' + esc(w.n) + (w.own && w.own !== w.n ? "<small>" + esc(w.own) + "</small>" : "<small></small>") + "</li>"; }).join("") : '<li class="no">We can’t find that one. Check the spelling, or spin the Earth and tap it.</li>'; ul.hidden = false; inp.setAttribute("aria-expanded", "true"); mark();
   }
   function mark() { [].forEach.call(ul.children, function (l, i) { l.setAttribute("aria-selected", i === at); }); if (at >= 0) { inp.setAttribute("aria-activedescendant", "o" + at); ul.children[at].scrollIntoView({ block: "nearest" }); } else { inp.removeAttribute("aria-activedescendant"); } }
   inp.addEventListener("input", list); inp.addEventListener("click", function () { if (ul.hidden) { list(); } });
@@ -360,9 +355,9 @@
     ["day", "passport", "comics"].forEach(function (i) { var s = document.getElementById(i); if (s && !seen[i]) { s.classList.add("tf-pre"); live.observe(s); } });
   }
 
-  /* ---------- start: colours first, then the guest's own page, then the Earth ---------- */
-  var kept = A.get("lyamii-home", null); if (kept && kept.o && kept.k) { theme(kept); }
-  function fail() { mn.textContent = " "; show("load"); var w = $(".eh-w0"); w.innerHTML = "<h1>We couldn’t open your profile</h1><p class=\"eh-s\">Nothing is lost. Check your internet and try again, or write to support@lyamii.in if it keeps happening.</p><p class=\"jn-do\"><button type=\"button\" class=\"btn green\">Try again</button></p>"; $("button", w).onclick = function () { location.reload(); }; w.setAttribute("role", "alert"); }
+  /* ---------- start: the guest's own page, then the Earth ---------- */
+  try { localStorage.removeItem("lyamii-home"); } catch (e) {}   /* older versions kept the flag's colours here */
+  function fail() { mn.textContent = " "; show("load"); var w = $(".eh-w0"); w.innerHTML = "<h1>We couldn’t open your profile</h1><p class=\"eh-s\">Nothing is lost. Check your internet and try once more, or write to support@lyamii.in if it keeps happening.</p><p class=\"jn-do\"><button type=\"button\" class=\"btn green\">Try again</button></p>"; $("button", w).onclick = function () { location.reload(); }; w.setAttribute("role", "alert"); }
   function fresh() { return A.load(true).then(function (j) { if (!j) { K.oops({ status: 401 }); return; } D = j; G = K.trips(D); NAME = K.first(D.user); if (me) { greet(me); } draw(); }); }
   var world = fetch(BASE + "world.json").then(function (r) { return r.json(); });
   A.load().then(function (j) {
@@ -373,13 +368,13 @@
     return world.then(function (B) {
       W = B.slice().sort(function (a, b) { return a.n.localeCompare(b.n); }); W.byId = B;
       W.forEach(function (w) { w.g = [w.f[0], w.f[1], w.s]; try { w.own = new Intl.DisplayNames([lang(w.c)], { type: "region" }).of(w.c); } catch (e) {} w.z = [w.n, w.own || "", w.c === "US" ? "usa" : ""].concat((ALSO[w.c] || "").split(" ")).filter(Boolean).map(clean); });
-      var w = known(); if (w) { if (!D.profile.country_code) { A.post("country", { code: w.c, name: w.n }).catch(function () {}); D.profile.country_code = w.c; } settle(w, true); } else { theme(null); show("ask"); }
+      var w = known(); if (w) { if (!D.profile.country_code) { A.post("country", { code: w.c, name: w.n }).catch(function () {}); D.profile.country_code = w.c; } settle(w, true); } else { show("ask"); }
     }).catch(function () { show("ask"); $(".eh-or span").textContent = "The list of countries didn’t load. Please refresh to try again."; }).then(function () { if (location.hash.length > 1) { route(false); } later(earth); });
   }, fail);
   function later(f) { var g = function () { if ("requestIdleCallback" in window) { requestIdleCallback(f, { timeout: 2500 }); } else { setTimeout(f, 350); } }; if (document.readyState === "complete") { g(); } else { addEventListener("load", g); } }
   function earth() {
     var data = navigator.connection && navigator.connection.saveData;
-    K.script("js/earth.js?v=1").then(function () { return begin(Q.has("flat") || data || K.soft()); }).catch(function () { var c = cv.cloneNode(); cv.replaceWith(c); cv = c; return begin(true); }).catch(function () {
+    K.script("js/earth.js?v=2").then(function () { return begin(Q.has("flat") || data || K.soft()); }).catch(function () { var c = cv.cloneNode(); cv.replaceWith(c); cv = c; return begin(true); }).catch(function () {
       E = null; $(".eh-or span").textContent = "The Earth didn’t load, but you can still type your country.";
     });
     var i = new Image(); i.onload = function () { var c = document.createElement("canvas"); c.width = 2048; c.height = 1024; var x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(i, 0, 0); ids = x.getImageData(0, 0, 2048, 1024); }; i.src = BASE + "ids.png";

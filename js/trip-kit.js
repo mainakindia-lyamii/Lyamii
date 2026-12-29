@@ -52,7 +52,7 @@
   var RULE = [[/golden triangle|agra|taj/, "taj"], [/safari|tiger|kanha|bandhavgarh|ranthambore|kaziranga|wildlife|corbett|pench/, "paw"], [/kerala|backwater|alleppey|kochi|sundarban|varanasi|ganges|kumarakom/, "boat"], [/ladakh|leh|sikkim|darjeeling|himalay|kashmir|srinagar|manali|shimla|spiti|nepal|bhutan|rishikesh|dharamshala/, "hills"], [/goa|andaman|beach|bali|lanka/, "palm"], [/rajasthan|jaipur|jodhpur|udaipur|jaisalmer|gujarat|bhuj|gwalior/, "fort"], [/temple|madurai|tamil|hampi|konark|puri|khajuraho|thanjavur|odisha|karnataka/, "temple"]];
   function motif(t) { var s = (t.title + " " + t.route.join(" ")).toLowerCase(), i; for (i = 0; i < RULE.length; i++) { if (RULE[i][0].test(s)) { return RULE[i][1]; } } return "lotus"; }
   function short(t) { var s = t.title.split(/\s+(?:&|and|with|[-–])\s+|[:,(]/)[0].trim(); if (!s || s.length > 16) { s = (t.route[0] && t.route[0].length <= 16) ? t.route[0] : "India"; } return s; }
-  var INK = ["#a8321f", "#1d5c8f", "#2b7148", "#6a3d9a", "#8a4b12"], TILT = [-11, 7, -6, 10, -8], uid = 0;
+  var INK = ["#0b6571", "#1d5c8f", "#2b7148", "#6a3d9a", "#8a4b12"], TILT = [-11, 7, -6, 10, -8], uid = 0;
   function hash(s) { var h = 0, i; for (i = 0; i < s.length; i++) { h = (h * 31 + s.charCodeAt(i)) >>> 0; } return h; }
   function stamp(t, size, style) {
     var h = hash(t.id), c = INK[h % 5], round = (h >> 3) % 3 !== 1, id = "st" + ++uid, top = esc(short(t).toUpperCase()), bot = esc(fmt(t.end, { month: "long", year: "numeric" }).toUpperCase());

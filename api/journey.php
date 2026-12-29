@@ -150,7 +150,8 @@ try {
             @chmod($files[$n], 0640);
             if (!$n) { $size = array($w, $h); }
         }
-        $row = array('id' => $id, 'place' => $place, 'caption' => '', 'w' => $size[0], 'h' => $size[1]);
+        $front = $place !== '' && !empty($in['front']);   // chosen as this stop's picture on the map
+        $row = array('id' => $id, 'place' => $place, 'caption' => '', 'w' => $size[0], 'h' => $size[1], 'front' => $front);
         $full = '';
         $pdo->exec('BEGIN IMMEDIATE');   // two uploads at once cannot both take the last space
         try {
@@ -158,7 +159,10 @@ try {
             if ((int)$n['t'] >= PHOTOS_PER_TRIP) { $full = 'This tour already has ' . PHOTOS_PER_TRIP . ' photos. Remove one to add another.'; }
             elseif ((int)$n['a'] >= PHOTOS_PER_GUEST) { $full = 'Your account is full at ' . PHOTOS_PER_GUEST . ' photos. Remove some to add more.'; }
             elseif (!$user['verified'] && (int)$n['a'] >= PHOTOS_UNCONFIRMED) { $full = 'Confirm your email to add more than ' . PHOTOS_UNCONFIRMED . ' photos.'; }
-            else { $pdo->prepare('INSERT INTO trip_photos (id, user_id, trip_id, place, caption, w, h, bytes, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)')->execute(array($id, $uid, $t['id'], $place, '', $size[0], $size[1], filesize($files[0]) + filesize($files[1]), date('c'))); }
+            else {
+                if ($front) { $pdo->prepare('UPDATE trip_photos SET front = 0 WHERE user_id = ? AND trip_id = ? AND place = ?')->execute(array($uid, $t['id'], $place)); }
+                $pdo->prepare('INSERT INTO trip_photos (id, user_id, trip_id, place, caption, w, h, bytes, created_at, front) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')->execute(array($id, $uid, $t['id'], $place, '', $size[0], $size[1], filesize($files[0]) + filesize($files[1]), date('c'), $front ? 1 : 0));
+            }
             $pdo->exec('COMMIT');
         } catch (Exception $e) { $pdo->exec('ROLLBACK'); photo_unlink($uid, array($id)); throw $e; }
         if ($full !== '') { photo_unlink($uid, array($id)); stop($full, 422, array('full' => true)); }
@@ -177,7 +181,9 @@ try {
         $t = pick_trip($trips, $p['trip_id']);
         $place = str_field($in, 'place', 80);
         if (!$t || ($place !== '' && !in_array($place, tour_places($t), true))) { $place = ''; }
-        $pdo->prepare('UPDATE trip_photos SET caption = ?, place = ? WHERE id = ? AND user_id = ?')->execute(array(str_field($in, 'caption', 200), $place, $id, $uid));
+        $front = $place !== '' && !empty($in['front']) ? 1 : 0;
+        if ($front) { $pdo->prepare('UPDATE trip_photos SET front = 0 WHERE user_id = ? AND trip_id = ? AND place = ?')->execute(array($uid, $p['trip_id'], $place)); }
+        $pdo->prepare('UPDATE trip_photos SET caption = ?, place = ?, front = ? WHERE id = ? AND user_id = ?')->execute(array(str_field($in, 'caption', 200), $place, $front, $id, $uid));
         json_out(array('ok' => true));
     }
 

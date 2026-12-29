@@ -34,11 +34,11 @@ function guest_trips($pdo, $user) {
 function photos_dir($uid) { return private_dir() . '/photos/' . (int)$uid; }
 
 function photos_load($pdo, $uid, $trip = null) {
-    $st = $pdo->prepare('SELECT id, trip_id, place, caption, w, h FROM trip_photos WHERE user_id = ?' . ($trip === null ? '' : ' AND trip_id = ?') . ' ORDER BY created_at, rowid');
+    $st = $pdo->prepare('SELECT id, trip_id, place, caption, w, h, front FROM trip_photos WHERE user_id = ?' . ($trip === null ? '' : ' AND trip_id = ?') . ' ORDER BY created_at, rowid');
     $st->execute($trip === null ? array($uid) : array($uid, $trip));
     $out = array();
     foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $p) {
-        $out[$p['trip_id']][] = array('id' => $p['id'], 'place' => $p['place'], 'caption' => $p['caption'], 'w' => (int)$p['w'], 'h' => (int)$p['h']);
+        $out[$p['trip_id']][] = array('id' => $p['id'], 'place' => $p['place'], 'caption' => $p['caption'], 'w' => (int)$p['w'], 'h' => (int)$p['h'], 'front' => (bool)$p['front']);
     }
     return $trip === null ? $out : (isset($out[$trip]) ? $out[$trip] : array());
 }

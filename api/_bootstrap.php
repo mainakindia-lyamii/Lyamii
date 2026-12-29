@@ -88,7 +88,7 @@ function csrf_check($token) {
     return !empty($_SESSION['csrf']) && is_string($token) && hash_equals($_SESSION['csrf'], $token);
 }
 
-define('LYAMII_DB_VERSION', 4);
+define('LYAMII_DB_VERSION', 5);
 
 function private_dir() { return __DIR__ . '/../private'; }
 
@@ -158,6 +158,9 @@ function db_upgrade($p) {
             $cols = array();
             foreach ($p->query('PRAGMA table_info(profiles)')->fetchAll(PDO::FETCH_ASSOC) as $c) { $cols[] = $c['name']; }
             if (!in_array('country_code', $cols, true)) { $p->exec('ALTER TABLE profiles ADD COLUMN country_code TEXT'); }
+            $cols = array();
+            foreach ($p->query('PRAGMA table_info(trip_photos)')->fetchAll(PDO::FETCH_ASSOC) as $c) { $cols[] = $c['name']; }
+            if (!in_array('front', $cols, true)) { $p->exec('ALTER TABLE trip_photos ADD COLUMN front INTEGER NOT NULL DEFAULT 0'); }   // the one shown on the map for its stop
             // Google has already proved these addresses. Accounts that also have a password confirm once.
             $p->exec("UPDATE users SET email_verified_at = created_at WHERE provider = 'google' AND email IS NOT NULL AND pass_hash IS NULL AND email_verified_at IS NULL");
             $p->exec('PRAGMA user_version = ' . LYAMII_DB_VERSION);

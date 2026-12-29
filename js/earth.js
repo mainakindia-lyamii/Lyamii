@@ -137,7 +137,7 @@ void main(){
         }); }
         gx.globalCompositeOperation = "lighter"; gx.filter = "blur(" + Math.round(Math.max(cw, ch) * .034) + "px)"; gx.fillStyle = gx.strokeStyle = "#0f0"; gx.lineJoin = gx.lineCap = "round"; if (isles) { gx.lineWidth = Math.max(cw, ch) * .11; gx.stroke(all); } gx.fill(all); gx.filter = "none"; gx.strokeStyle = "#f00"; gx.lineJoin = "round"; gx.lineWidth = Math.max(1.6, Math.max(cw, ch) / 420); gx.stroke(all);
         me.cloth = f; me.near = r[2]; me.box = [x0, x0 + w / k, y1 - h, y1]; if (!gl) { return; } put("F", 3, f); put("G", 4, g); if (r[2]) { put("H", 2, r[2], true); } me.s.hb = info.r || [0, 1, 0, 1]; me.s.hasHd = !!r[2]; me.s.fb = [x0, x0 + w / k, y1 - h, y1];
-        var rgb = function (x) { return [1, 3, 5].map(function (i) { return parseInt(x.slice(i, i + 2), 16) / 255; }); }; me.s.c = info.g.map(rgb); me.s.deep = rgb(info.d).map(function (v) { return Math.pow(v, 2.2); });
+        var rgb = function (x) { return [1, 3, 5].map(function (i) { return parseInt(x.slice(i, i + 2), 16) / 255; }); }; me.s.c = ["#0b6571", "#2c97a3", "#3f6fc4"].map(rgb); me.s.deep = rgb("#062b33").map(function (v) { return Math.pow(v, 2.2); });
       });
     };
     me.basis = basis; me.fov = fv;
