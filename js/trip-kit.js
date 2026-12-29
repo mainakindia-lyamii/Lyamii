@@ -8,6 +8,7 @@
   function date(s, plus) { var p = String(s).split("-"); return new Date(+p[0], +p[1] - 1, +p[2] + (plus || 0)); }
   function fmt(s, o, plus) { return date(s, plus).toLocaleDateString("en-GB", o || { day: "numeric", month: "long", year: "numeric" }); }
   function range(t) {
+    if (t.rough) { return fmt(t.start, { month: "long", year: "numeric" }); }   /* a tour the guest added from memory: only the month is known */
     var a = date(t.start), b = date(t.end), y = a.getFullYear() === b.getFullYear(), m = y && a.getMonth() === b.getMonth();
     if (t.start === t.end) { return fmt(t.start); }
     return fmt(t.start, m ? { day: "numeric" } : y ? { day: "numeric", month: "long" } : undefined) + " to " + fmt(t.end);

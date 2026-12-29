@@ -2,6 +2,8 @@
 // Accounts: who am I, register, sign in, sign out, confirm email, forgotten password, change password, delete account.
 define('LYAMII', 1);
 require __DIR__ . '/_bootstrap.php';
+require __DIR__ . '/_trips.php';
+require __DIR__ . '/_journeys.php';
 start_session();
 
 $action = isset($_GET['action']) ? (string)$_GET['action'] : 'me';
@@ -207,11 +209,12 @@ try {
             if (empty($_SESSION['at']) || $_SESSION['at'] < time() - 900) { stop('For your safety, please sign out, sign in again and then delete your account.', 403); }
         }
         $pdo->beginTransaction();
-        foreach (array('profiles', 'trip_checks', 'tokens', 'saved_tours', 'comics_read', 'memories', 'papers') as $t) {
+        foreach (array('profiles', 'trip_checks', 'tokens', 'saved_tours', 'comics_read', 'memories', 'papers', 'own_tours', 'trip_photos', 'trip_shares') as $t) {
             $pdo->prepare('DELETE FROM ' . $t . ' WHERE user_id = ?')->execute(array($uid));
         }
         $pdo->prepare('DELETE FROM users WHERE id = ?')->execute(array($uid));
         $pdo->commit();
+        photos_wipe($uid);
         $_SESSION = array();
         session_destroy();
         clear_name_cookie();

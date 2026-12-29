@@ -88,7 +88,7 @@ function csrf_check($token) {
     return !empty($_SESSION['csrf']) && is_string($token) && hash_equals($_SESSION['csrf'], $token);
 }
 
-define('LYAMII_DB_VERSION', 3);
+define('LYAMII_DB_VERSION', 4);
 
 function private_dir() { return __DIR__ . '/../private'; }
 
@@ -144,7 +144,12 @@ function db_upgrade($p) {
                 'CREATE TABLE IF NOT EXISTS memories (user_id INTEGER, trip_id TEXT, place TEXT, note TEXT, updated_at TEXT, PRIMARY KEY (user_id, trip_id, place))',
                 'CREATE TABLE IF NOT EXISTS papers (user_id INTEGER PRIMARY KEY, data TEXT NOT NULL, updated_at TEXT)',
                 'CREATE TABLE IF NOT EXISTS settings (k TEXT PRIMARY KEY, v TEXT)',
-                'CREATE TABLE IF NOT EXISTS team_sessions (hash TEXT PRIMARY KEY, kind TEXT NOT NULL, created_at INTEGER NOT NULL, seen_at INTEGER NOT NULL, expires_at INTEGER NOT NULL)'
+                'CREATE TABLE IF NOT EXISTS team_sessions (hash TEXT PRIMARY KEY, kind TEXT NOT NULL, created_at INTEGER NOT NULL, seen_at INTEGER NOT NULL, expires_at INTEGER NOT NULL)',
+                'CREATE TABLE IF NOT EXISTS own_tours (id TEXT PRIMARY KEY, user_id INTEGER NOT NULL, data TEXT NOT NULL, created_at TEXT, updated_at TEXT)',
+                'CREATE INDEX IF NOT EXISTS idx_own_tours ON own_tours(user_id)',
+                'CREATE TABLE IF NOT EXISTS trip_photos (id TEXT PRIMARY KEY, user_id INTEGER NOT NULL, trip_id TEXT NOT NULL, place TEXT NOT NULL, caption TEXT NOT NULL, w INTEGER, h INTEGER, bytes INTEGER, created_at TEXT)',
+                'CREATE INDEX IF NOT EXISTS idx_trip_photos ON trip_photos(user_id, trip_id)',
+                'CREATE TABLE IF NOT EXISTS trip_shares (token TEXT PRIMARY KEY, user_id INTEGER NOT NULL, trip_id TEXT NOT NULL, notes INTEGER NOT NULL DEFAULT 1, lyamii INTEGER NOT NULL DEFAULT 0, created_at TEXT, UNIQUE (user_id, trip_id))'
             ) as $q) { $p->exec($q); }
             $cols = array();
             foreach ($p->query('PRAGMA table_info(users)')->fetchAll(PDO::FETCH_ASSOC) as $c) { $cols[] = $c['name']; }

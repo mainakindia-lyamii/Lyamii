@@ -72,6 +72,7 @@
     }).then(function (j) { if (j.ok) { go(); return true; } return false; }, function () { return false; });
   }
   window.LyAccount = {
+    send: send, csrf: function () { return CSRF; },
     keys: K, get: get, set: set, list: list, signedIn: signedIn, load: load, mark: mark, wipe: wipe, signOut: signOut,
     post: function (action, body) { return send(API + "?action=" + action, body || {}); },
     auth: function (action, body) { return send("api/auth.php?action=" + action, body || {}); }

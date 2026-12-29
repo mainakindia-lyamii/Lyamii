@@ -150,13 +150,13 @@
   function group(k, L) { return L.length ? '<div class="tp-l">' + L.map(trip).join("") + "</div>" : empty(k); }
   function toursPane() {
     var c = [G.live.length ? G.live.length + " on now" : "", G.up.length ? G.up.length + " coming up" : "", G.past.length ? G.past.length + " behind you" : ""].filter(Boolean), t = K.and(c), h = head("All tours", t ? t + "." : "Every journey with Lyamii, in one place.");
-    if (!D.user.verified) { return h + LOCK(); } if (!c.length) { return h + empty("upcoming"); }
+    if (!D.user.verified) { return h + LOCK() + (G.past.length ? '<section class="tp-g"><h3 class="tp-h">Tours you added</h3>' + group("previous", G.past) + "</section>" : ""); } if (!c.length) { return h + empty("upcoming"); }
     return h + [["live", "Live tour", G.live], ["upcoming", G.up.length > 1 ? "Upcoming tours" : "Upcoming tour", G.up], ["previous", "Previous tours", G.past]].map(function (x) { return x[2].length ? '<section class="tp-g"><h3 class="tp-h">' + x[1] + "</h3>" + group(x[0], x[2]) + "</section>" : ""; }).join("");
   }
   function pane(id, html) { return '<div class="pf-p" id="v-' + id + '" data-p="' + id + '"' + (id === view ? "" : " hidden") + ">" + html + "</div>"; }
 
   /* ---------- the menu on the left ---------- */
-  var VIEW = ["details", "tours", "live", "upcoming", "previous", "saved", "passport", "comics", "account"], INSIDE = { papers: "details", day: "details", confirm: "" }, view = "details", rail = $(".pf-r"), shell = $("#pf"), files = null;
+  var VIEW = ["details", "tours", "live", "upcoming", "previous", "saved", "passport", "comics", "account"], INSIDE = { papers: "details", day: "details", confirm: "", add: "previous" }, view = "details", rail = $(".pf-r"), shell = $("#pf"), files = null;
   function who() {
     var u = D.user, w = String(u.name || "").trim().split(/\s+/).filter(Boolean); $(".pf-av").textContent = ((w[0] || "L").charAt(0) + (w.length > 1 ? w[w.length - 1].charAt(0) : "")).toUpperCase(); $(".pf-me b").textContent = u.name; $(".pf-me small").textContent = u.since ? "Guest since " + K.fmt(u.since, { month: "long", year: "numeric" }) : "Lyamii guest";
     var l = G.live[0], n = G.up[0]; $("#mLive").textContent = l ? "Day " + l.day_now : ""; $("#mUp").textContent = n ? (n.days_to_go > 1 ? n.days_to_go + " days" : "Tomorrow") : ""; $("#mPast").textContent = G.past.length || ""; $("#mAll").textContent = D.trips.length || "";
@@ -168,15 +168,15 @@
     var a = $('[data-v="' + view + '"]', rail), g = $(".pf-g"), n = $(".pf-n"); if (!a) { return; } var A0 = a.getBoundingClientRect(), N = n.getBoundingClientRect(); g.style.cssText = "width:" + A0.width + "px;height:" + A0.height + "px;transform:translate(" + (A0.left - N.left + n.scrollLeft) + "px," + (A0.top - N.top) + "px)";
     if (n.scrollWidth > n.clientWidth) { n.scrollTo({ left: n.scrollLeft + A0.left - N.left - 20, behavior: still ? "auto" : "smooth" }); }
   }
-  function show_(v, move) {
+  function show_(v, move) { var cf = document.getElementById("confirm"); if (cf) { if (arguments[0] === "previous") { document.getElementById("v-previous").after(cf); } else { mn.prepend(cf); } }   /* on Previous tours a guest can start at once, so this box waits below */
     var was = view; view = v; [].forEach.call(mn.querySelectorAll(".pf-p"), function (p) { p.hidden = p.dataset.p !== v; });
     [].forEach.call(rail.querySelectorAll("[data-v]"), function (a) { var on = a.dataset.v === v; a.classList.toggle("on", on); if (on) { a.setAttribute("aria-current", "page"); } else { a.removeAttribute("aria-current"); } });
-    rail.classList.toggle("in-tours", /tours|live|upcoming|previous/.test(v)); slide(); place(); if (v === "live") { window.LyLive.open(); } if (v === "upcoming") { window.LyUp.open(); } if (v === "previous") { window.LyPast.open(); } else { window.LyPast.flush(); } wake(); var p = $("#v-" + v);
+    rail.classList.toggle("in-tours", /tours|live|upcoming|previous/.test(v)); slide(); place(); if (v === "live") { window.LyLive.open(); } if (v === "upcoming") { window.LyUp.open(); } if (v === "previous") { window.LyPast.open(); } else { window.LyPast.rest(); } wake(); var p = $("#v-" + v);
     if (move && was !== v && p && !still && p.animate) { p.animate([{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }], { duration: 320, easing: "cubic-bezier(.2,.7,.2,1)" }); }
   }
   /* an address such as profile#upcoming opens that page; #papers and #day are parts of My details */
   function route(jump) {
-    var k = location.hash.slice(1), v = VIEW.indexOf(k) > -1 ? k : INSIDE[k] !== undefined ? INSIDE[k] || view : k ? "" : "details"; if (!v) { return; } show_(v, jump);
+    var k = location.hash.slice(1), v = VIEW.indexOf(k) > -1 ? k : INSIDE[k] !== undefined ? INSIDE[k] || view : k ? "" : "details"; if (!v) { return; } show_(v, jump); if (k === "add") { history.replaceState(null, "", "#previous"); window.LyPast.add(); }
     var in_ = INSIDE[k] !== undefined && document.getElementById(k); if (in_) { in_.scrollIntoView({ behavior: still || !jump ? "auto" : "smooth", block: k === "confirm" ? "center" : "start" }); if (k === "confirm") { var i = $("input", in_); if (i) { i.focus({ preventScroll: true }); } } return; }
     if (k) { top_(); }
   }
@@ -197,9 +197,11 @@
     K.passport($("#passport"), D, { title: "Your travel passport", link: true });
     window.LyLive.into($("#lvBox"), D, { live: G.live, up: G.up[0] || null, home: me, clock: clock, when: when, empty: head("Live tour", "Your companion for every day on the road.") + empty("live") });
     window.LyUp.into($("#upBox"), D, { up: G.up, home: me, lock: D.user.verified ? "" : head("Upcoming tour", "What’s next, and how long to wait.") + LOCK(), plain: head("Upcoming tour", "What’s next, and how long to wait.") + group("upcoming", G.up) });
-    window.LyPast.into($("#psBox"), D, { past: G.past, live: G.live[0] || null, up: G.up[0] || null, lock: D.user.verified ? "" : head("Previous tours", "Where you’ve been with us.") + LOCK() });
+    window.LyPast.into($("#psBox"), D, { past: G.past, live: G.live[0] || null, up: G.up[0] || null, wait: !D.user.verified, changed: tripsChanged });
     if (me) { $("#tkt").innerHTML = ticket(); } who(); wireConfirm(); show_(view); if (at) { var b = $('[data-do="' + at + '"]', mn); if (b) { b.focus({ preventScroll: true }); } }
   }
+  /* a tour was added, changed or removed on the Previous tours page */
+  function tripsChanged() { G = K.trips(D); who(); $("#v-tours").innerHTML = toursPane(); K.passport($("#passport"), D, { title: "Your travel passport", link: true }); return G.past; }
   function part(id, html) { var o = document.getElementById(id); if (o) { o.outerHTML = html; wake(); } }
   mn.addEventListener("error", function (e) { var i = e.target; if (i.tagName === "IMG") { if (i.dataset.f) { i.src = i.dataset.f; delete i.dataset.f; } else { i.style.visibility = "hidden"; } } }, true);
   mn.addEventListener("click", function (e) {
@@ -238,7 +240,7 @@
       form("Change your password", pw("fO", "cur", "Current password", "current-password") + pw("fW", "nw", "New password, at least 8 characters", "new-password") + '<p class="hn">Your other devices will be signed out.</p>', function (f, d) { return A.auth("password", { current: f.elements.cur.value, password: f.elements.nw.value }).then(function (j) { if (j.ok) { return A.load(true).then(function () { d.close(); K.toast("Your password is changed"); return j; }); } return j; }); }, b, { go: "Change password" });
     },
     "delete": function (b) {
-      form("Delete your account?", '<p class="dl-p">This removes your profile, travel file, checklists, saved tours, comics shelf and notes straight away. It can’t be undone. If you’ve booked with us, we still keep the booking records the law asks for.</p><p class="dl-p"><a class="ja" href="api/profile.php?action=export" download>Download my data first</a></p>' + (D.user.has_password ? pw("fX", "p", "Your password", "current-password") : '<label for="fX">Type the word <b>delete</b></label><input id="fX" name="w" autocomplete="off" autocapitalize="off" required>'), function (f) {
+      form("Delete your account?", '<p class="dl-p">This removes your profile, travel file, checklists, saved tours, tours and photos you added, comics shelf and notes straight away. It can’t be undone. If you’ve booked with us, we still keep the booking records the law asks for.</p><p class="dl-p"><a class="ja" href="api/profile.php?action=export" download>Download my data first</a></p>' + (D.user.has_password ? pw("fX", "p", "Your password", "current-password") : '<label for="fX">Type the word <b>delete</b></label><input id="fX" name="w" autocomplete="off" autocapitalize="off" required>'), function (f) {
         return A.auth("delete", D.user.has_password ? { password: f.elements.p.value } : { word: f.elements.w.value }).then(function (j) { if (j.ok) { A.wipe(); location.href = "login?gone=1"; } return j; });
       }, b, { go: "Delete my account", bad: true });
     }
@@ -364,7 +366,8 @@
   function fresh() { return A.load(true).then(function (j) { if (!j) { K.oops({ status: 401 }); return; } D = j; G = K.trips(D); NAME = K.first(D.user); if (me) { greet(me); } draw(); }); }
   var world = fetch(BASE + "world.json").then(function (r) { return r.json(); });
   A.load().then(function (j) {
-    if (!j) { location.replace("login?next=profile"); return; }
+    if (!j) { var h = location.hash.slice(1); location.replace("login?next=" + encodeURIComponent("profile" + (VIEW.indexOf(h) > -1 || INSIDE[h] !== undefined ? "#" + h : ""))); return; }
+    try { var nx = sessionStorage.getItem("lyamii-next"); sessionStorage.removeItem("lyamii-next"); if (nx && !location.hash) { history.replaceState(null, "", "#" + nx); } } catch (e) {}   /* back from Google sign-in */
     D = j; G = K.trips(D); K.syncPass(D); NAME = K.first(D.user); rail.classList.remove("wait"); draw();
     if (D.note === "password_removed") { K.dialog("<h2>Your account is safer now</h2><p class=\"dl-p\">Google has confirmed this is your email. A password was set on this account before anyone had confirmed the address, so we removed it. You can sign in with Google as you just did, or choose a new password under Account.</p>"); }
     return world.then(function (B) {

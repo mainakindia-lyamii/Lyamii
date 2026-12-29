@@ -38,7 +38,7 @@
   function guide() { return T.guide && T.guide.name ? '<p class="jm"><b>Your guide</b>' + own(T.guide.name) + (T.guide.phone ? '<br><a class="ja" translate="no" href="' + tel(T.guide.phone) + '">' + esc(T.guide.phone) + "</a>" : "") + "</p>" : ""; }
   function tel(p) { return "tel:" + String(p).replace(/[^\d+]/g, ""); }
   function head(t, s) { return '<header><div><h2>' + t + "</h2>" + (s ? "<p>" + s + "</p>" : "") + "</div></header>"; }
-  function noplan() { return '<p class="jn-e">We’re still writing your day-by-day plan. It appears here as soon as it’s ready. <a class="ja" href="' + wa("Hello Lyamii, I’d like to talk about the plan for " + T.title + ".") + '" target="_blank" rel="noopener">Talk to us about it</a></p>'; }
+  function noplan() { if (T.own) { return '<p class="jn-e"><a class="ja" href="profile#previous">Add photos and your story</a></p>'; } return '<p class="jn-e">We’re still writing your day-by-day plan. It appears here as soon as it’s ready. <a class="ja" href="' + wa("Hello Lyamii, I’d like to talk about the plan for " + T.title + ".") + '" target="_blank" rel="noopener">Talk to us about it</a></p>'; }
   function others() {
     var o = D.trips.filter(function (t) { return t !== T; }); if (!o.length) { return ""; }
     return '<section class="js wrap">' + head("Your other trips") + '<div class="ac">' + o.map(function (t) { return '<a href="my-tour?trip=' + encodeURIComponent(t.id) + '"><b translate="no">' + esc(t.title) + "</b><span>" + K.range(t) + (t.status === "past" ? ", travelled" : t.status === "live" ? ", happening now" : "") + "</span></a>"; }).join("") + "</div></section>";

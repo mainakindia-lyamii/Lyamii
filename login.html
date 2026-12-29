@@ -367,7 +367,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")sl(false)});
 /* a reset link carries its key after the #: read it, then take it out of the address bar */
 var RESET=(/^#reset=([0-9a-f]{64})$/.exec(location.hash)||[])[1]||"";
 (function(){var el=function(i){return document.getElementById(i)},CSRF="",busy=false,q=new URLSearchParams(location.search);
-var NEXT=/^(profile|my-tour(\?trip=[A-Za-z0-9%._-]{1,60})?)$/.test(q.get("next")||"")?q.get("next"):"profile";
+var NEXT=/^(profile(#[a-z]{1,12})?|my-tour(\?trip=[A-Za-z0-9%._-]{1,60})?)$/.test(q.get("next")||"")?q.get("next"):"profile";
 function say(t,k){var m=el("au-msg");m.className=k||"";m.textContent=t||""}
 function api(action,body){return fetch("api/auth.php?action="+action,{method:body?"POST":"GET",headers:body?{"Content-Type":"application/json"}:{},body:body?JSON.stringify(Object.assign({csrf:CSRF},body)):undefined,credentials:"same-origin"}).then(function(r){return r.json()})}
 var T={"au-out":["Sign in","Pick up where you left off."],"au-ff":["Forgot your password?","It happens to every traveller."],"au-sent":["Check your email","One more step."],"au-fn":["Choose a new password","Then you’re back in."]};
@@ -382,7 +382,9 @@ api("me").then(function(j){if(!j||j.ok!==true)throw 0;CSRF=j.csrf;prov(j.provide
  show(j.user);if(err)say(err,"err");else if(q.get("gone"))say("Your account and everything in it has been deleted.","ok");
  if(!j.user&&location.hash==="#forgot")view("au-ff");
 }).catch(function(){say("Sign-in isn’t available on this page yet. Please email us at namaste@lyamii.in.","err");["au-fi","au-fr","au-ff"].forEach(function(f){Array.prototype.forEach.call(el(f).elements,function(x){x.disabled=true})});prov(false,"au-g");prov(false,"au-i")});
-function tab(n){el("au-t1").classList.toggle("on",n===1);el("au-t2").classList.toggle("on",n===2);el("au-fi").hidden=n!==1;el("au-fr").hidden=n!==2;say("")}
+if(/#/.test(NEXT)){try{sessionStorage.setItem("lyamii-next",NEXT.split("#")[1])}catch(e){}}
+if(NEXT==="profile#add"){T["au-out"]=["Add your Lyamii tour","Create a free account, or sign in if you have one."];el("lgCardT").textContent=T["au-out"][0];document.querySelector(".lg-ch p").textContent=T["au-out"][1];setTimeout(function(){if(!window.LyAccount||!LyAccount.get("lyamii-uid",""))tab(2);if(innerWidth<900)el("lgCard").scrollIntoView({block:"start"})},0)}
+function tab(n){el("au-t1").parentNode.classList.toggle("r",n===2);el("au-t1").classList.toggle("on",n===1);el("au-t2").classList.toggle("on",n===2);el("au-fi").hidden=n!==1;el("au-fr").hidden=n!==2;say("")}
 el("au-t1").onclick=function(){tab(1)};el("au-t2").onclick=function(){tab(2)};
 function send(action,body,btn,done){if(busy)return;busy=true;btn.disabled=true;say("Please wait…");api(action,body).then(function(j){if(j.ok){done?done(j):location.href=NEXT}else{say(j.error||"Something went wrong. Please try again.","err");if(action==="reset"&&/expired/.test(j.error||"")){el("au-msg").insertAdjacentHTML("beforeend",' <button type="button" class="lg-link" id="au-again">Send me a new link</button>');el("au-again").onclick=function(){RESET="";view("au-ff");el("au-e3").focus()}}}}).catch(function(){say("We couldn’t reach the server. Please try again.","err")}).then(function(){busy=false;btn.disabled=false})}
 el("au-fi").onsubmit=function(e){e.preventDefault();send("login",{email:el("au-e1").value,password:el("au-p1").value},el("au-fi").querySelector("[type=submit]"))};
@@ -397,7 +399,7 @@ if(RESET)history.replaceState(null,"",location.pathname);
 </script>
 <script src="site-config.js?v=20261215t"></script>
 <script src="js/motion.js?v=20261228n"></script>
-<script src="js/site.js?v=20261228n"></script>
+<script src="js/site.js?v=20261229t"></script>
 <script src="js/translate.js?v=20261223m"></script>
 <script src="js/circuit-footer.js?v=5" defer></script>
 <script src="js/login.js?v=3" defer></script>

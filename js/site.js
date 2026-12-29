@@ -507,10 +507,10 @@ fill(document);new MutationObserver(function(ms){ms.forEach(function(m){m.addedN
     l.onload = go; l.onerror = go; document.head.appendChild(l);
   }
   function start() {
-    if (["my-tour", "profile"].indexOf(here) < 0) { add("guide", V.guideJs, V.guideCss); }
+    if (["my-tour", "profile", "journey", "add-tour"].indexOf(here) < 0 && !(here === "login" && /profile%23add/.test(location.search))) { add("guide", V.guideJs, V.guideCss); }
     /* christmas.js holds the exact dates. Outside November to January it is not even downloaded. */
     var m = new Date().getMonth();
-    if (["my-tour", "profile"].indexOf(here) < 0 && (m === 10 || m === 11 || m === 0 || /[?&]xmas=on/.test(location.search))) { add("christmas", V.xmasJs, V.xmasCss); }
+    if (["my-tour", "profile", "journey", "add-tour"].indexOf(here) < 0 && (m === 10 || m === 11 || m === 0 || /[?&]xmas=on/.test(location.search))) { add("christmas", V.xmasJs, V.xmasCss); }
   }
   function soon() { window.requestIdleCallback ? requestIdleCallback(start, { timeout: 2500 }) : setTimeout(start, 400); }
   if (document.readyState === "complete") { soon(); } else { addEventListener("load", soon, { once: true }); }

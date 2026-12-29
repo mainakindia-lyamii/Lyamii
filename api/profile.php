@@ -5,6 +5,7 @@ define('LYAMII', 1);
 require __DIR__ . '/_bootstrap.php';
 require __DIR__ . '/_trips.php';
 require __DIR__ . '/_papers.php';
+require __DIR__ . '/_journeys.php';
 start_session();
 
 $CHECK_ITEMS = array('passport', 'visa', 'insurance', 'flights', 'health', 'essentials');
@@ -111,8 +112,8 @@ $action = isset($_GET['action']) ? (string)$_GET['action'] : 'get';
 
 try {
     $pdo = db();
-    // The one gate for trip details: no confirmed email, no trips.
-    $trips = $user['verified'] ? trips_for($user['email']) : array();
+    // The one gate for trip details: no confirmed email, no trips from us. Tours the guest typed in themselves are always theirs.
+    $trips = guest_trips($pdo, $user);
 
     if ($_SERVER['REQUEST_METHOD'] === 'GET' && in_array($action, array('get', 'export', 'ics', 'papers'), true)) {
         if ($action === 'ics') {
@@ -134,7 +135,9 @@ try {
             'checks'   => (object)load_checks($pdo, $uid),
             'saved'    => column($pdo, 'SELECT tour FROM saved_tours WHERE user_id = ? ORDER BY saved_at DESC', array($uid)),
             'comics'   => column($pdo, 'SELECT comic FROM comics_read WHERE user_id = ? ORDER BY read_at DESC', array($uid)),
-            'memories' => (object)load_memories($pdo, $uid)
+            'memories' => (object)load_memories($pdo, $uid),
+            'photos'   => (object)photos_load($pdo, $uid),
+            'shares'   => (object)shares_load($pdo, $uid)
         );
         if ($action === 'export') {
             if (!rate_limit('export:' . $uid, 20, 3600)) { stop('Too many downloads. Please try again later.', 429); }
@@ -241,8 +244,9 @@ try {
         $place = str_field($in, 'place', 80);
         $known = $t['route'];
         foreach ($t['days'] as $d) { $known[] = $d['place']; }
-        if ($place === '' || !in_array($place, $known, true)) { stop('Place not found', 404); }
-        $note = clean(isset($in['note']) ? $in['note'] : '', 600);
+        $long = story_keys();   // the story of the whole tour, and the four small questions
+        if ($place === '' || (!isset($long[$place]) && !in_array($place, $known, true))) { stop('Place not found', 404); }
+        $note = clean(isset($in['note']) ? $in['note'] : '', isset($long[$place]) ? $long[$place] : 600);
         if ($note === '') {
             $pdo->prepare('DELETE FROM memories WHERE user_id = ? AND trip_id = ? AND place = ?')->execute(array($uid, $t['id'], $place));
         } else {

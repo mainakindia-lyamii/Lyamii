@@ -60,6 +60,13 @@ LYAMII WEBSITE: UPLOAD AND SETUP GUIDE
      NEVER delete or replace that file: without it, no saved travel file can be opened again.
      When you download private/lyamii.sqlite as a backup, download private/details.key too, and keep the
      two in different places. The team page does not show travel files.
+   - PAST GUESTS: send them  https://lyamii.in/add-tour
+     They sign up (or sign in), add the tour they did with you, and can add photos, a story and a share link.
+     You get an email at the mail_to address each time a guest adds a tour, so you can check it against your
+     records. You get another email when a guest lets Lyamii show their tour and photos, and when they take
+     that back. Use a guest's photos only while that permission is on.
+     Photos are in private/photos, one folder for each guest. Copy that folder too when you make a backup,
+     and never delete it: photos can't be brought back without it.
    - The website's fonts are in the fonts folder. The Indian ones hold only the letters used on the Languages
      page: after adding new words in an Indian script there, run python3 tools/build-fonts.py india
    - The list of tours for the team page and profile is data/tour-list.js. After changing tours.html run

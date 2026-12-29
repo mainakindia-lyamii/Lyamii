@@ -24,7 +24,7 @@ RewriteRule ^api/health(\.php)?$ - [R=404,L]
 
 # Working files of private pages are never listed or indexed by search engines
 <IfModule mod_headers.c>
-<FilesMatch "^(team-desk|my-tour|trip-pass|profile)\.html$">
+<FilesMatch "^(team-desk|my-tour|trip-pass|profile|journey)\.html$">
 Header set X-Robots-Tag "noindex, nofollow"
 Header set X-Frame-Options "DENY"
 </FilesMatch>
