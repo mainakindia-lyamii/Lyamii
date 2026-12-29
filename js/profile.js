@@ -166,7 +166,7 @@
   document.addEventListener("ly:papers", function (e) { files = e.detail; if (D) { ready(); } });
   function slide() {
     var a = $('[data-v="' + view + '"]', rail), g = $(".pf-g"), n = $(".pf-n"); if (!a) { return; } var A0 = a.getBoundingClientRect(), N = n.getBoundingClientRect(); g.style.cssText = "width:" + A0.width + "px;height:" + A0.height + "px;transform:translate(" + (A0.left - N.left + n.scrollLeft) + "px," + (A0.top - N.top) + "px)";
-    if (n.scrollWidth > n.clientWidth) { n.scrollTo({ left: a.offsetLeft - 20, behavior: still ? "auto" : "smooth" }); }
+    if (n.scrollWidth > n.clientWidth) { n.scrollTo({ left: n.scrollLeft + A0.left - N.left - 20, behavior: still ? "auto" : "smooth" }); }
   }
   function show_(v, move) {
     var was = view; view = v; [].forEach.call(mn.querySelectorAll(".pf-p"), function (p) { p.hidden = p.dataset.p !== v; });
