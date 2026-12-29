@@ -4,7 +4,7 @@
   "use strict";
   var K = window.LyKit, A = window.LyAccount, still = matchMedia("(prefers-reduced-motion: reduce)").matches, esc = K.esc, own = K.own;
   var COL = ["#ffb22e", "#ff7a66", "#5fd6c4", "#c3a2ff", "#a6e05a", "#ff9ad1"];
-  var box = null, D, O, J = [], at = -1, stop = -1, map = null, cv, svg, pins, P = [], drawn = 1e9, run = 0, fly = 0, eye = null, nt = 0, born = 0, dim = [0, 0];
+  var box = null, D, O, J = [], at = -1, stop = -1, map = null, cv, svg, pins, P = [], drawn = 1e9, run = 0, fly = 0, eye = null, nt = 0, born = 0, dim = [0, 0], draft = {};
   function $(s, r) { return (r || box).querySelector(s); }
   function all(s, r) { return [].slice.call((r || box).querySelectorAll(s)); }
   function key(p) { return String(p || "").toLowerCase().replace(/[^a-z]+/g, " ").trim(); }
@@ -33,7 +33,7 @@
       (j.s.length ? '<ol class="jm-s" style="--c:' + j.c + '">' + j.s.map(function (s, i) { return "<li" + (i === stop ? ' class="on"' : "") + '><button type="button" data-s="' + i + '" aria-expanded="' + (i === stop) + '"><i aria-hidden="true"></i><span><b translate="no">' + esc(s.p) + "</b>" + (when(t, s) ? "<small>" + when(t, s) + "</small>" : "") + '<em translate="no">' + esc(note(t, s.p)) + "</em></span></button>" + (i === stop ? inside(t, s) : "") + "</li>"; }).join("") + "</ol>" : '<p class="jm-p">We don’t have the places of this tour on file. Ask us and we’ll add them.</p>');
   }
   function inside(t, s) {
-    var L = s.d.filter(function (d) { return d.title; }), m = note(t, s.p); return '<div class="jm-o">' + (L.length ? '<ul translate="no">' + L.map(function (d) { return "<li>" + esc(d.title) + "</li>"; }).join("") + "</ul>" : "") + '<label for="jmN">What do you remember from ' + own(s.p) + '?</label><textarea id="jmN" rows="2" maxlength="600" data-place="' + esc(s.p) + '" placeholder="One line is enough" translate="no">' + esc(m) + '</textarea><p class="jm-ok" role="status">' + (m ? "Only you can see it." : "") + "</p></div>";
+    var L = s.d.filter(function (d) { return d.title; }), k = t.id + "|" + s.p, un = k in draft, m = un ? draft[k] : note(t, s.p); return '<div class="jm-o">' + (L.length ? '<ul translate="no">' + L.map(function (d) { return "<li>" + esc(d.title) + "</li>"; }).join("") + "</ul>" : "") + '<label for="jmN">What do you remember from ' + own(s.p) + '?</label><textarea id="jmN" rows="2" maxlength="600" data-place="' + esc(s.p) + '" placeholder="One line is enough" translate="no">' + esc(m) + '</textarea><p class="jm-ok" role="status">' + (un ? "Not saved yet. Press Enter or type to try again." : m ? "Only you can see it." : "") + "</p></div>";
   }
   function none() {
     var L = O.live, U = O.up; return '<h2 tabindex="-1">Previous tours</h2>' + (L ? '<p class="jm-p">You’re on your first tour with us now. When you’re home, <span translate="no">' + esc(L.title) + '</span> stays on this map with your notes.</p><p class="jm-b"><a class="btn green" href="#live">Open today’s plan</a></p>'
@@ -114,9 +114,12 @@
 
   /* ---------- the guest's own line, saved as they type ---------- */
   function keep() {
-    clearTimeout(nt); nt = 0; var a = box && $("#jmN"), o = box && $(".jm-ok"), j = J[at], p, v, M, was; if (!a || !j) { return Promise.resolve(); } p = a.dataset.place; v = a.value.trim(); M = D.memories[j.t.id] = D.memories[j.t.id] || {}; was = M[p] || ""; if (v === was) { return Promise.resolve(); }
-    M[p] = v; var em = $("em", a.closest("li")); em.textContent = v; function no(t) { if (M[p] === v) { M[p] = was; em.textContent = was; } o.textContent = t; }
-    return A.post("memory", { trip: j.t.id, place: p, note: v }).then(function (r) { if (r.ok) { o.textContent = v ? "Saved. Only you can see it." : "Removed."; return; } if (r.status === 401) { K.oops(r); } no(r.error || "Not saved. Type something to try again."); }, function () { no("Not saved. Check your internet, then type again."); });
+    clearTimeout(nt); nt = 0; var a = box && $("#jmN"), o = box && $(".jm-ok"), j = J[at], p, v, M, was, k; if (!a || !j) { return Promise.resolve(); } p = a.dataset.place; v = a.value.trim(); k = j.t.id + "|" + p; M = D.memories[j.t.id] = D.memories[j.t.id] || {}; was = M[p] || ""; if (v === was) { delete draft[k]; return Promise.resolve(); }
+    M[p] = v; var em = $("em", a.closest("li")); em.textContent = v; function no(t) {
+      if (M[p] !== v) { return; } M[p] = was; draft[k] = v; o.textContent = t; if (J[at] !== j) { K.toast("Your note about " + p + " wasn’t saved. Open it to try again."); return; }
+      j.s.forEach(function (s, i) { var e = $('[data-s="' + i + '"] em'); if (s.p === p && e) { e.textContent = was; } }); if (!o.isConnected) { K.toast("Your note about " + p + " wasn’t saved. Open it to try again."); }
+    }
+    return A.post("memory", { trip: j.t.id, place: p, note: v }).then(function (r) { if (r.ok) { delete draft[k]; o.textContent = v ? "Saved. Only you can see it." : "Removed."; return; } if (r.status === 401) { K.oops(r); } no(r.error || "Not saved. Type something to try again."); }, function () { no("Not saved. Check your internet, then type again."); });
   }
 
   /* ---------- draw and listen ---------- */
@@ -129,12 +132,13 @@
   function wire() {
     box.addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) { return; } var x = b.dataset; if (x.j) { pick(+x.j); } else if (x.s) { openStop(+x.s); } else if ("all" in x) { keep(); var was = at; at = -1; stop = -1; drawn = 1e9; cancelAnimationFrame(run); run = 0; panel(); setPins(); sync(); go(); $('[data-j="' + was + '"]').focus({ preventScroll: true }); } else if ("play" in x) { keep(); if (stop >= 0) { stop = -1; panel(); setPins(); $("[data-play]").focus({ preventScroll: true }); } go(); trace(1300); lift(); } else if (x.z && map) { zoom(+x.z); } else if ("fit" in x && map) { if (stop >= 0) { openStop(stop); } else { go(); } } });
     box.addEventListener("input", function (e) { if (e.target.id === "jmN") { grow(); $(".jm-ok").textContent = ""; clearTimeout(nt); nt = setTimeout(keep, 1100); } });
+    box.addEventListener("keydown", function (e) { if (e.target.id === "jmN" && e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); keep(); } });
     box.addEventListener("focusout", function (e) { if (e.target.id === "jmN") { keep(); } });
   }
   new MutationObserver(function () { if (map) { light(); } }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   window.LyPast = {
     /* o: past = finished trips, newest first; live and up = the trip that is on or next; lock = what to say until the email is confirmed */
-    into: function (el, data, o) { born++; map = null; cancelAnimationFrame(run); cancelAnimationFrame(fly); run = 0; box = el; D = data; O = o; J = []; at = -1; stop = -1; wire(); if (o.lock) { box.innerHTML = o.lock; } },
+    into: function (el, data, o) { born++; draft = {}; map = null; cancelAnimationFrame(run); cancelAnimationFrame(fly); run = 0; box = el; D = data; O = o; J = []; at = -1; stop = -1; wire(); if (o.lock) { box.innerHTML = o.lock; } },
     open: function () { if (!box || O.lock) { return; } if (box.firstChild) { resize(); } else { draw(); } },
     flush: keep
   };
