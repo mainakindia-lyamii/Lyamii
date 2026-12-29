@@ -260,7 +260,7 @@ body,.top,.lmenu,.book,.blk,.pk,.ct{transition:background-color .25s,color .25s,
 <script src="js/pwa.js?v=20261216q" defer></script>
 <link rel="stylesheet" href="css/footer.css?v=6">
 <link rel="stylesheet" href="css/journey.css?v=20261227a">
-<link rel="stylesheet" href="css/profile.css?v=20261227a">
+<link rel="stylesheet" href="css/profile.css?v=20261229p">
 <link rel="stylesheet" href="css/papers.css?v=1">
 </head>
 <body>
@@ -285,8 +285,19 @@ body,.top,.lmenu,.book,.blk,.pk,.ct{transition:background-color .25s,color .25s,
   <div class="eh-h" inert><h1></h1><p class="eh-s"></p><dl class="ck"></dl><div id="tkt"></div><p class="eh-l"><button type="button" class="lk" id="way" hidden>See my way to India</button><button type="button" class="lk" id="chg">Change country</button></p></div>
  </div></div><p id="ehSay" role="status" aria-live="polite"></p></header>
 <div class="rb" aria-hidden="true"><i></i><i></i><i></i></div>
-<nav class="jt wait" aria-label="My profile"><div class="wrap"><a href="#papers">My details</a><a href="#day" hidden>Today</a><a href="#passport">Passport</a><a href="#saved">Saved</a><a href="#comics">Comics</a><a href="#account">Account</a><button type="button" class="hm" hidden></button><button type="button" id="jtOut">Sign out</button></div></nav>
+<div class="pf" id="pf">
+<aside class="pf-r wait"><div class="pf-ri">
+ <div class="pf-me"><i class="pf-av" translate="no" aria-hidden="true"></i><div><b translate="no"></b><small></small></div></div>
+ <nav class="pf-n" aria-label="My profile"><i class="pf-g" aria-hidden="true"></i>
+  <a class="pf-a" href="#details" data-v="details"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.500 20.500c.8-4.300 3.800-6.500 7.500-6.500s6.700 2.200 7.500 6.500"/></svg><span>My details</span><em id="mDet"></em></a>
+  <a class="pf-a" href="#tours" data-v="tours"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3.500 6.500v13.500L9 17.500l6 2.500 5.500-2.500V4L15 6.500zM9 4v13.500M15 6.500V20"/></svg><span>All tours</span><em id="mAll"></em></a>
+  <ol class="pf-l"><li><a class="pf-a" href="#live" data-v="live"><i></i><span>Live tour</span><em id="mLive"></em></a></li><li><a class="pf-a" href="#upcoming" data-v="upcoming"><i></i><span>Upcoming tour</span><em id="mUp"></em></a></li><li><a class="pf-a" href="#previous" data-v="previous"><i></i><span>Previous tours</span><em id="mPast"></em></a></li></ol>
+  <div class="pf-x"><a class="pf-a" href="#saved" data-v="saved"><span>Saved tours</span></a><a class="pf-a" href="#passport" data-v="passport"><span>Travel passport</span></a><a class="pf-a" href="#comics" data-v="comics"><span>Comics shelf</span></a><a class="pf-a" href="#account" data-v="account"><span>Account</span></a></div>
+ </nav>
+ <div class="pf-f"><button type="button" class="hm" hidden></button><button type="button" id="jtOut">Sign out</button></div>
+</div></aside>
 <main class="jp" id="mn"></main>
+</div>
 <div id="print" translate="no"></div>
 <noscript><p style="padding:40px 20px;text-align:center">My profile needs JavaScript. Please turn it on, or write to support@lyamii.in and we’ll send your trip details.</p></noscript>
 <div class="px-toast" id="pfToast" role="status" aria-live="polite"></div>
@@ -357,8 +368,8 @@ document.querySelectorAll(".car").forEach(c=>{const t=c.querySelector(".track"),
 <script src="data/tour-list.js?v=20261228n" defer></script>
 <script src="data/comics.js" defer></script>
 <script src="js/trip-kit.js?v=20261227a" defer></script>
-<script src="js/papers.js?v=1" defer></script>
-<script src="js/profile.js?v=20261227a" defer></script>
+<script src="js/papers.js?v=20261229p" defer></script>
+<script src="js/profile.js?v=20261229p" defer></script>
 <script src="js/circuit-footer.js?v=5" defer></script>
 </body>
 </html>

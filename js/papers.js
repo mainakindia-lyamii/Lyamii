@@ -190,6 +190,7 @@
   function rail() {
     var n = 0; PART.forEach(function (x) { var s = check(x[0]).st, t = $('[data-tab="' + x[0] + '"]'), l = line(x[0]); if (s === "ready") { n++; } t.dataset.st = s; if ($("small", t).textContent !== l) { $("small", t).textContent = l; } $(".vh", t).textContent = s === "ready" ? ", ready" : s === "warn" ? ", needs a look" : ""; });
     $(".tf-n").style.setProperty("--p", n / PART.length); $(".tf-g0").innerHTML = "<b>" + n + "</b> of " + PART.length + " ready"; $(".tf-top [data-print]").hidden = !(V.help.name || V.health.agree);
+    document.dispatchEvent(new CustomEvent("ly:papers", { detail: { ready: n, of: PART.length } }));
   }
   function every() { PART.forEach(function (x) { paper(x[0]); }); rail(); tips(); }
 
@@ -224,7 +225,7 @@
   /* ---------- putting it on the page ---------- */
   function frame() {
     root.innerHTML = '<header class="tf-top"><div><h2>Your travel file</h2><p>Fill it in once, and you have it at the visa form, the airport and the doctor’s. It saves as you type.</p></div><div><p class="tf-g0"></p><button type="button" class="lk" data-print hidden>Print a page to carry</button></div></header>' +
-      '<div class="tf-g"><div class="tf-n" role="tablist" aria-label="Pages of your travel file" aria-orientation="' + (innerWidth < 901 ? "horizontal" : "vertical") + '">' + PART.map(function (x) { var on = x[0] === cur; return '<button type="button" role="tab" id="tf-tab-' + x[0] + '" data-tab="' + x[0] + '" aria-controls="tf-b" aria-selected="' + on + '" tabindex="' + (on ? 0 : -1) + '"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path class="y" d="M6 12.500l4 4 8-8.500"/><path class="x" d="M12 6.500v7M12 17.200v.1"/></svg></i><span>' + x[1] + '<small translate="no"></small><span class="vh"></span></span></button>'; }).join("") + "</div>" +
+      '<div class="tf-g"><div class="tf-n" role="tablist" aria-label="Pages of your travel file" aria-orientation="horizontal">' + PART.map(function (x) { var on = x[0] === cur; return '<button type="button" role="tab" id="tf-tab-' + x[0] + '" data-tab="' + x[0] + '" aria-controls="tf-b" aria-selected="' + on + '" tabindex="' + (on ? 0 : -1) + '"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path class="y" d="M6 12.500l4 4 8-8.500"/><path class="x" d="M12 6.500v7M12 17.200v.1"/></svg></i><span>' + x[1] + '<small translate="no"></small><span class="vh"></span></span></button>'; }).join("") + "</div>" +
       '<div class="tf-f"><div class="tf-b" id="tf-b" role="tabpanel" aria-labelledby="tf-tab-' + cur + '"></div><p class="tf-v" role="status"></p><div class="tf-e"></div></div>' +
       '<div class="tf-d"><div class="tf-o">' + PART.map(function (x) { return '<div class="dc d-' + x[0] + '">' + DOC[x[0]]() + stamp() + "</div>"; }).join("") + '</div><button type="button" class="lk tf-y" hidden></button><ul class="tf-q"></ul></div></div>' +
       '<p class="tf-z">We scramble these details before we store them, and show them only to you when you’re signed in. We never ask for a scan or photo of your passport. <button type="button" class="lk" data-all>Erase my whole travel file</button></p><datalist id="tf-c"></datalist>';

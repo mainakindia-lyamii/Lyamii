@@ -79,24 +79,125 @@
     var C = (window.LYAMII_COMICS || []).filter(function (c) { return c.pdf; }), rd = D.comics, k = C.filter(function (c) { return rd.indexOf(c.id) > -1; }).length; if (!C.length) { return ""; }
     return '<section class="js wrap" id="comics"><header><div><h2>Your comics shelf</h2><p>Short illustrated stories from India’s past, free to read.</p></div><a class="ja" href="comics">All ' + C.length + ' comics</a></header><div class="sf">' + C.map(function (c) { var r = rd.indexOf(c.id) > -1; return '<a href="' + esc(c.pdf) + '" target="_blank" rel="noopener" data-c="' + esc(c.id) + '"' + (r ? ' class="rd"' : "") + '><img src="images/comic-thumb/' + esc(c.id) + '.webp" data-f="' + esc(c.cover) + '" width="300" height="424" loading="lazy" alt="' + esc(c.title) + (r ? ", opened" : "") + '"></a>'; }).join("") + '</div><p class="sf-t">' + (k ? k + " of " + C.length + " opened. A ribbon marks them." : "A ribbon marks each one you open.") + "</p></section>";
   }
-  var PACE = { relaxed: "Relaxed pace", balanced: "Balanced pace", full: "Full days" }, ROOM = { "double": "double room", twin: "twin room", single: "single room" };
   function accountBox() {
-    var p = D.profile, u = D.user, how = [PACE[p.pace], ROOM[p.room], p.diet, p.interests.slice(0, 3).join(", ")].filter(Boolean).join(", ");
-    function row(k, b, s, no) { return '<button type="button" data-do="' + k + '"><b>' + b + "</b><span" + (no ? ' translate="no"' : "") + ">" + s + "</span></button>"; }
-    return '<section class="js wrap" id="account"><header><div><h2>Your account</h2>' + (u.since ? "<p>With Lyamii since " + K.fmt(u.since, { month: "long", year: "numeric" }) + ". We never ask for passport scans or card numbers.</p>" : "") + '</div></header><div class="ac">' +
-      row("home", "Home country", me ? '<img src="' + flagOf(me.c) + '" alt="" width="28" height="21">' + esc(me.n) : "Not chosen yet") + row("details", "Name and phone", esc(u.name) + (p.phone ? ", " + esc(p.phone) : ""), 1) + row("travel", "How you like to travel", how ? esc(how.charAt(0).toUpperCase() + how.slice(1)) : "Tell us once, for every trip", 1) +
-      row("email", "Email", u.verified ? '<i><i translate="no">' + esc(u.email) + "</i>, confirmed</i>" : "Not confirmed yet") + row("password", "Password", u.has_password ? "Change" : u.provider === "google" ? "You sign in with Google" : u.provider === "instagram" ? "You sign in with Instagram" : "Not set") +
+    var u = D.user;
+    function row(k, b, s) { return '<button type="button" data-do="' + k + '"><b>' + b + "</b><span>" + s + "</span></button>"; }
+    return '<section class="js wrap" id="account"><header><div><h2>Account</h2><p>How you sign in, and what we keep. We never ask for passport scans or card numbers.</p></div></header><div class="ac">' +
+      row("password", "Password", u.has_password ? "Change" : u.provider === "google" ? "You sign in with Google" : u.provider === "instagram" ? "You sign in with Instagram" : "Not set") +
       '<a href="api/profile.php?action=export" download><b>Download my data</b><span>One file with everything we keep</span></a>' + row("out", "Sign out", "") + '<button type="button" data-do="delete" class="dg"><b>Delete my account</b><span></span></button></div>' +
       '<p class="hp">Need a person? <a class="ja" href="https://wa.me/' + K.WA + '" target="_blank" rel="noopener">WhatsApp us</a> or write to <a class="ja" href="mailto:support@lyamii.in">support@lyamii.in</a>.</p></section>';
   }
-  function draw() {
-    var at = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.do : "", day = me && me.c !== "IN" && clock(me.h[3]);
-    mn.innerHTML = (me || !D.user.verified ? "" : '<div class="wrap tk-w">' + ticket() + "</div>") + confirmBox() + '<section class="js wrap" id="papers"></section>' + (day ? days(me) : "") + '<section class="js wrap fl" id="passport"></section>' + savedBox() + comicsBox() + accountBox();
-    window.LyPapers.into($("#papers"), D, { home: me, trip: G.live[0] || G.up[0] || null, names: W.length ? W.map(function (w) { return w.n; }) : null });
-    var pp = $("#passport"), H = "Your travel passport"; K.passport(pp, D, { title: H, link: true });
-    $('.jt a[href="#day"]').hidden = !day; if (me) { $("#tkt").innerHTML = ticket(); } wireConfirm(); place(); watch(); if (at) { var b = $('[data-do="' + at + '"]', mn); if (b) { b.focus({ preventScroll: true }); } }
+
+  /* ---------- My details: contact and travel style, changed in place ---------- */
+  function contact() {
+    var p = D.profile, u = D.user;
+    function row(k, t, v, b) { return '<div data-r="' + k + '"><dt>' + t + "</dt><dd>" + v + '</dd><button type="button" class="lk" data-do="' + k + '" aria-label="' + b + " " + t.toLowerCase() + '">' + b + "</button></div>"; }
+    return '<section class="pf-c" id="contact-me"><i class="rb" aria-hidden="true"><i></i><i></i><i></i></i><h3>Contact</h3><dl>' + row("name", "Name", K.own(u.name), "Edit") + row("phone", "Phone or WhatsApp", p.phone ? K.own(p.phone) : "<u>So your planner and driver can reach you</u>", p.phone ? "Edit" : "Add") +
+      row("email", "Email", (u.email ? K.own(u.email) : "") + (u.verified ? "<small>Confirmed</small>" : "<small class=\"no\">Not confirmed yet</small>"), u.verified ? "Change" : "Confirm") + row("home", "Home country", me ? '<img src="' + flagOf(me.c) + '" alt="" width="28" height="21">' + esc(me.n) : "<u>Not chosen yet</u>", me ? "Change" : "Choose") + "</dl></section>";
   }
-  function part(id, html) { var o = document.getElementById(id); if (o) { o.outerHTML = html; watch(); } }
+  function style() {
+    var p = D.profile;
+    return '<section class="pf-s" id="style-me"><h3>How you like to travel</h3><p class="pf-ss">Your planner starts from this for every trip. <span class="pf-ok" role="status"></span></p><form class="df" novalidate><fieldset><legend>What you love on a trip</legend><div class="ch">' + D.options.interests.map(function (i) { return '<label><input type="checkbox" name="interests" value="' + esc(i) + '"' + (p.interests.indexOf(i) > -1 ? " checked" : "") + "><span>" + esc(i) + "</span></label>"; }).join("") +
+      '</div></fieldset><div class="pf-2"><fieldset><legend>Pace</legend>' + seg("pace", [["", "Any"], ["relaxed", "Relaxed"], ["balanced", "Balanced"], ["full", "Full days"]], p.pace) + "</fieldset><fieldset><legend>Room</legend>" + seg("room", [["", "Any"], ["double", "Double"], ["twin", "Twin"], ["single", "Single"]], p.room) +
+      '</fieldset><div><label for="fD">Food and comfort</label><textarea id="fD" name="diet" rows="2" maxlength="200" placeholder="Vegetarian, no spicy food, a room on the ground floor">' + esc(p.diet) + '</textarea></div><div><label for="fT">Anything else we should know</label><textarea id="fT" name="notes" rows="2" maxlength="800" placeholder="Celebrations, who’s coming, things you’d rather skip">' + esc(p.notes) + "</textarea></div></div></form></section>";
+  }
+  var sTimer = 0, sDirty = false, sChain = Promise.resolve();
+  function sSay(t, bad) { var o = $(".pf-ok"); if (o) { o.textContent = t; o.classList.toggle("bad", !!bad); } }
+  function styleFlush() {
+    clearTimeout(sTimer); var f = $(".pf-s form"); if (!sDirty || !f) { return sChain; } sDirty = false; sSay("Saving…");
+    var v = { interests: [].map.call(f.querySelectorAll("[name=interests]:checked"), function (x) { return x.value; }), pace: val(f, "pace"), room: val(f, "room"), diet: f.elements.diet.value.trim(), notes: f.elements.notes.value.trim() }; Object.assign(D.profile, v);
+    sChain = sChain.then(function () { return A.post("save", v); }).then(function (j) { if (j.ok) { if (!sDirty) { sSay("Saved"); } if (!D.saved.length) { part("saved", savedBox()); } return; } sDirty = true; if (j.status === 401) { K.oops(j); } sSay(j.error || "Not saved. Change something to try again.", true); }, function () { sDirty = true; sSay("Not saved. Check your internet, then change something to try again.", true); });
+    return sChain;
+  }
+  function styleLater(ms) { sDirty = true; sSay(""); clearTimeout(sTimer); sTimer = setTimeout(styleFlush, ms); }
+  mn.addEventListener("input", function (e) { if (e.target.closest(".pf-s form") && e.target.tagName === "TEXTAREA") { styleLater(1000); } });
+  mn.addEventListener("change", function (e) { if (e.target.closest(".pf-s form")) { styleLater(400); } });
+  mn.addEventListener("submit", function (e) { if (e.target.closest(".pf-s")) { e.preventDefault(); } });
+  addEventListener("pagehide", styleFlush); document.addEventListener("visibilitychange", function () { if (document.hidden) { styleFlush(); } });
+  /* one line of the contact card turns into its own small form */
+  function edit(k, label, attrs, value, put) {
+    var row = $('[data-r="' + k + '"]'), id = "ed-" + k; if (!row) { return; }
+    row.className = "ed"; row.innerHTML = '<form novalidate><label for="' + id + '">' + label + '</label><div class="cf-r"><input id="' + id + '" ' + attrs + ' value="' + esc(value) + '"><button type="submit" class="btn green">Save</button><button type="button" class="lk">Cancel</button></div><p class="fm" role="alert" hidden></p></form>';
+    var f = $("form", row), i = $("input", f), b = $("[type=submit]", f), m = $(".fm", f); i.focus(); i.select();
+    function done() { part("contact-me", contact()); var x = $('[data-do="' + k + '"]', mn); if (x) { x.focus({ preventScroll: true }); } }
+    function bad(t) { b.disabled = false; m.textContent = t; m.hidden = false; i.focus(); }
+    $(".lk", f).onclick = done; f.onkeydown = function (e) { if (e.key === "Escape") { done(); } };
+    f.onsubmit = function (e) {
+      e.preventDefault(); var v = {}; v[k] = i.value.trim(); if (k === "name" && v.name.length < 2) { bad("Please type your name."); return; } b.disabled = true; m.hidden = true;
+      A.post("save", v).then(function (j) { if (!j.ok) { if (j.status === 401) { K.oops(j); } bad(j.error || "We couldn’t save that. Please try again."); return; } put(v[k]); done(); who(); K.toast("Saved"); }, function () { bad("We couldn’t reach the server. Check your internet and try again."); });
+    };
+  }
+
+  /* ---------- All tours: a first version of the live, upcoming and previous pages ---------- */
+  function sight(t) { var x = K.tour(t.tour); return x ? '<figure><img src="images/tours/card/' + esc(x.id) + '.webp" alt="" width="640" height="480" loading="lazy"></figure>' : '<figure class="no" aria-hidden="true">' + K.guil(3) + "</figure>"; }
+  function trip(t) {
+    var live = t.status === "live", past = t.status === "past", total = t.nights + 1, d = live && t.days.filter(function (y) { return y.day === t.day_now; })[0], P = K.places(t), x = K.tour(t.tour), end, bar = "";
+    end = past ? K.stamp(t, 138) : live ? "<b>" + t.day_now + "</b>of " + K.n(total, "day") : "<b>" + Math.max(1, t.days_to_go) + "</b>" + (t.days_to_go > 1 ? "days to go" : "day to go");
+    if (live) { for (var i = 1; i <= total; i++) { bar += "<i" + (i < t.day_now ? ' class="d"' : i === t.day_now ? ' class="n"' : "") + "></i>"; } bar = '<div class="tp-b" aria-hidden="true">' + bar + "</div>"; }
+    return '<article class="tp ' + t.status + '">' + sight(t) + '<div class="tp-m"><p class="tp-k">' + (live ? (x && x.c !== "India" ? "On your trip now" : "In India now") : K.range(t)) + '</p><h3 translate="no">' + esc(t.title) + "</h3>" +
+      (d ? '<p class="tp-d">Today' + (d.place ? ' in <b translate="no">' + esc(d.place) + "</b>" : "") + ': <span translate="no">' + esc(d.title || d.plan) + "</span></p>" : live ? '<p class="tp-d">' + K.range(t) + "</p>" : "") + bar + (P.length ? '<ol class="tp-r" translate="no">' + P.slice(0, 6).map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("") + (P.length > 6 ? "<li>+" + (P.length - 6) + "</li>" : "") + "</ol>" : "") +
+      '<p class="tp-o"><a class="btn ' + (past ? "soft" : "green") + '" href="my-tour?trip=' + encodeURIComponent(t.id) + '">' + (live ? "Open today’s plan" : past ? "Look back at this tour" : "Open this tour") + "</a>" + (live && t.guide.phone ? '<a class="ja" href="tel:' + esc(t.guide.phone.replace(/[^0-9+]/g, "")) + '">Call ' + (t.guide.name ? K.own(t.guide.name.split(" ")[0]) : "your guide") + "</a>" : "") + "</p></div>" + '<div class="tp-s">' + end + "</div></article>";
+  }
+  function none(h, p, a) { return '<div class="tp-0"><h3>' + h + "</h3><p>" + p + "</p>" + (a || "") + "</div>"; }
+  function head(h, p) { return '<header class="pf-h"><h2 tabindex="-1">' + h + "</h2><p>" + p + "</p></header>"; }
+  var LOCK = function () { return none("Your tours are waiting here", "They appear as soon as you confirm your email in the box above."); };
+  function empty(k) {
+    if (!D.user.verified) { return LOCK(); } var u = G.up[0];
+    if (k === "live") { return u ? none("No tour today", '<span translate="no">' + esc(u.title) + "</span> starts " + (u.days_to_go > 1 ? "in " + K.n(u.days_to_go, "day") : "tomorrow") + ". On that day this page turns into your daily plan.", '<a class="btn soft" href="#upcoming">See your upcoming tour</a>') : none("No tour today", "While you’re travelling with us, this page shows the plan for the day and your guide’s number."); }
+    if (k === "upcoming") { return none("Nothing booked yet", "Pick a place on the map, or tell us what you have in mind and we’ll plan it with you.", '<a class="btn green" href="my-tour">Explore on the map</a><a class="ja" href="tours">Browse all tours</a>'); }
+    return none("Your first stamp goes here", "Every tour you finish with Lyamii is kept on this page.");
+  }
+  function group(k, L) { return L.length ? '<div class="tp-l">' + L.map(trip).join("") + "</div>" : empty(k); }
+  function toursPane() {
+    var c = [G.live.length ? G.live.length + " on now" : "", G.up.length ? G.up.length + " coming up" : "", G.past.length ? G.past.length + " behind you" : ""].filter(Boolean), t = K.and(c), h = head("All tours", t ? t + "." : "Every journey with Lyamii, in one place.");
+    if (!D.user.verified) { return h + LOCK(); } if (!c.length) { return h + empty("upcoming"); }
+    return h + [["live", "Live tour", G.live], ["upcoming", G.up.length > 1 ? "Upcoming tours" : "Upcoming tour", G.up], ["previous", "Previous tours", G.past]].map(function (x) { return x[2].length ? '<section class="tp-g"><h3 class="tp-h">' + x[1] + "</h3>" + group(x[0], x[2]) + "</section>" : ""; }).join("");
+  }
+  function pane(id, html) { return '<div class="pf-p" id="v-' + id + '" data-p="' + id + '"' + (id === view ? "" : " hidden") + ">" + html + "</div>"; }
+
+  /* ---------- the menu on the left ---------- */
+  var VIEW = ["details", "tours", "live", "upcoming", "previous", "saved", "passport", "comics", "account"], INSIDE = { papers: "details", day: "details", confirm: "" }, view = "details", rail = $(".pf-r"), shell = $("#pf"), files = null;
+  function who() {
+    var u = D.user, w = String(u.name || "").trim().split(/\s+/).filter(Boolean); $(".pf-av").textContent = ((w[0] || "L").charAt(0) + (w.length > 1 ? w[w.length - 1].charAt(0) : "")).toUpperCase(); $(".pf-me b").textContent = u.name; $(".pf-me small").textContent = u.since ? "Guest since " + K.fmt(u.since, { month: "long", year: "numeric" }) : "Lyamii guest";
+    var l = G.live[0], n = G.up[0]; $("#mLive").textContent = l ? "Day " + l.day_now : ""; $("#mUp").textContent = n ? (n.days_to_go > 1 ? n.days_to_go + " days" : "Tomorrow") : ""; $("#mPast").textContent = G.past.length || ""; $("#mAll").textContent = D.trips.length || "";
+    [["live", G.live], ["upcoming", G.up], ["previous", G.past]].forEach(function (x) { $('[data-v="' + x[0] + '"]', rail).classList.toggle("has", x[1].length > 0); }); ready();
+  }
+  function ready() { var e = $("#mDet"); if (!files || !files.ready || !D.user.verified) { e.textContent = ""; e.removeAttribute("aria-label"); return; } e.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="9" pathLength="100" stroke-dasharray="' + files.ready / files.of * 100 + ' 100"/></svg>'; e.setAttribute("role", "img"); e.setAttribute("aria-label", "Travel file: " + files.ready + " of " + files.of + " ready"); e.title = e.getAttribute("aria-label"); }
+  document.addEventListener("ly:papers", function (e) { files = e.detail; if (D) { ready(); } });
+  function slide() {
+    var a = $('[data-v="' + view + '"]', rail), g = $(".pf-g"), n = $(".pf-n"); if (!a) { return; } var A0 = a.getBoundingClientRect(), N = n.getBoundingClientRect(); g.style.cssText = "width:" + A0.width + "px;height:" + A0.height + "px;transform:translate(" + (A0.left - N.left + n.scrollLeft) + "px," + (A0.top - N.top) + "px)";
+    if (n.scrollWidth > n.clientWidth) { n.scrollTo({ left: a.offsetLeft - 20, behavior: still ? "auto" : "smooth" }); }
+  }
+  function show_(v, move) {
+    var was = view; view = v; [].forEach.call(mn.querySelectorAll(".pf-p"), function (p) { p.hidden = p.dataset.p !== v; });
+    [].forEach.call(rail.querySelectorAll("[data-v]"), function (a) { var on = a.dataset.v === v; a.classList.toggle("on", on); if (on) { a.setAttribute("aria-current", "page"); } else { a.removeAttribute("aria-current"); } });
+    rail.classList.toggle("in-tours", /tours|live|upcoming|previous/.test(v)); slide(); place(); wake(); var p = $("#v-" + v);
+    if (move && was !== v && p && !still && p.animate) { p.animate([{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }], { duration: 320, easing: "cubic-bezier(.2,.7,.2,1)" }); }
+  }
+  /* an address such as profile#upcoming opens that page; #papers and #day are parts of My details */
+  function route(jump) {
+    var k = location.hash.slice(1), v = VIEW.indexOf(k) > -1 ? k : INSIDE[k] !== undefined ? INSIDE[k] || view : k ? "" : "details"; if (!v) { return; } show_(v, jump);
+    var in_ = INSIDE[k] !== undefined && document.getElementById(k); if (in_) { in_.scrollIntoView({ behavior: still || !jump ? "auto" : "smooth", block: k === "confirm" ? "center" : "start" }); if (k === "confirm") { var i = $("input", in_); if (i) { i.focus({ preventScroll: true }); } } return; }
+    if (k) { top_(); }
+  }
+  function top_() { var y = shell.getBoundingClientRect().top; if (Math.abs(y) > 2) { scrollTo({ top: scrollY + y, behavior: still || y < 0 ? "auto" : "smooth" }); } }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest('a[href^="#"]'), k = a && a.getAttribute("href").slice(1); if (!D || !a || e.metaKey || e.ctrlKey || (VIEW.indexOf(k) < 0 && INSIDE[k] === undefined)) { return; }
+    e.preventDefault(); if (location.hash !== "#" + k) { history.pushState(null, "", "#" + k); } route(true); if (!rail.contains(a)) { var h = $("#v-" + view + " h2"); if (h && k !== "confirm") { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
+  });
+  addEventListener("popstate", function () { if (D) { route(false); } }); addEventListener("resize", function () { if (D) { slide(); } });
+
+  function draw() {
+    if (sDirty) { styleFlush(); } /* half-typed answers survive a redraw */
+    var at = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.do : "", day = me && me.c !== "IN" && clock(me.h[3]);
+    mn.innerHTML = confirmBox() + pane("details", head("My details", "What we use to plan your trips and look after you on the way.") + '<div class="pf-d">' + contact() + style() + '</div><section class="js wrap" id="papers"></section>' + (day ? days(me) : "")) + pane("tours", toursPane()) +
+      pane("live", head("Live tour", "What’s happening today.") + group("live", G.live)) + pane("upcoming", head(G.up.length > 1 ? "Upcoming tours" : "Upcoming tour", "What’s next, and how long to wait.") + group("upcoming", G.up)) + pane("previous", head("Previous tours", "Where you’ve been with us.") + group("previous", G.past)) +
+      pane("saved", savedBox()) + pane("passport", '<section class="js wrap fl" id="passport"></section>') + pane("comics", comicsBox()) + pane("account", accountBox());
+    window.LyPapers.into($("#papers"), D, { home: me, trip: G.live[0] || G.up[0] || null, names: W.length ? W.map(function (w) { return w.n; }) : null });
+    K.passport($("#passport"), D, { title: "Your travel passport", link: true });
+    if (me) { $("#tkt").innerHTML = ticket(); } who(); wireConfirm(); show_(view); if (at) { var b = $('[data-do="' + at + '"]', mn); if (b) { b.focus({ preventScroll: true }); } }
+  }
+  function part(id, html) { var o = document.getElementById(id); if (o) { o.outerHTML = html; wake(); } }
   mn.addEventListener("error", function (e) { var i = e.target; if (i.tagName === "IMG") { if (i.dataset.f) { i.src = i.dataset.f; delete i.dataset.f; } else { i.style.visibility = "hidden"; } } }, true);
   mn.addEventListener("click", function (e) {
     var h = e.target.closest("[data-heart]"), a = e.target.closest("[data-do]");
@@ -120,19 +221,8 @@
   var DO = {
     home: function () { change(); },
     out: function (b) { signOut(b); },
-    details: function (b) {
-      form("Name and phone", '<label for="fN">Your name</label><input id="fN" name="name" autocomplete="name" maxlength="80" required value="' + esc(D.user.name) + '"><label for="fP">Phone or WhatsApp</label><input id="fP" name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="+49 151 2345 6789" value="' + esc(D.profile.phone) + '"><p class="hn">So your trip planner and driver can reach you.</p>', function (f, d) {
-        var v = { name: f.elements.name.value.trim(), phone: f.elements.phone.value }; return A.post("save", v).then(function (j) { if (j.ok) { D.user.name = v.name; D.profile.phone = v.phone; NAME = K.first(D.user); if (me) { greet(me); } d.close(); draw(); K.toast("Your details are saved"); } return j; });
-      }, b);
-    },
-    travel: function (b) {
-      var p = D.profile;
-      form("How you like to travel", '<fieldset><legend>What you love on a trip</legend><div class="ch">' + D.options.interests.map(function (i) { return '<label><input type="checkbox" name="interests" value="' + esc(i) + '"' + (p.interests.indexOf(i) > -1 ? " checked" : "") + "><span>" + esc(i) + "</span></label>"; }).join("") + "</div></fieldset><fieldset><legend>Pace</legend>" + seg("pace", [["", "Any"], ["relaxed", "Relaxed"], ["balanced", "Balanced"], ["full", "Full days"]], p.pace) + "</fieldset><fieldset><legend>Room</legend>" + seg("room", [["", "Any"], ["double", "Double"], ["twin", "Twin"], ["single", "Single"]], p.room) +
-        '</fieldset><label for="fD">Food and comfort</label><input id="fD" name="diet" maxlength="200" placeholder="Vegetarian, no spicy food, a room on the ground floor" value="' + esc(p.diet) + '"><label for="fT">Anything else we should know</label><textarea id="fT" name="notes" rows="3" maxlength="800" placeholder="Celebrations, who’s coming, things you’d rather skip">' + esc(p.notes) + "</textarea>", function (f, d) {
-        var v = { interests: [].map.call(f.querySelectorAll("[name=interests]:checked"), function (x) { return x.value; }), pace: val(f, "pace"), room: val(f, "room"), diet: f.elements.diet.value.trim(), notes: f.elements.notes.value.trim() };
-        return A.post("save", v).then(function (j) { if (j.ok) { Object.assign(D.profile, v); d.close(); draw(); K.toast("Saved. We’ll use this for every trip."); } return j; });
-      }, b);
-    },
+    name: function () { edit("name", "Your name", 'name="name" autocomplete="name" maxlength="80"', D.user.name, function (v) { D.user.name = v; NAME = K.first(D.user); if (me) { greet(me); } }); },
+    phone: function () { edit("phone", "Phone or WhatsApp, with the country code", 'name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="+49 151 2345 6789"', D.profile.phone, function (v) { D.profile.phone = v.replace(/[^0-9+() -]/g, ""); }); },
     email: function (b) {
       if (!D.user.verified) { var c = $("#confirm"); c.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "center" }); $("input", c).focus({ preventScroll: true }); return; }
       K.dialog('<h2>Your email</h2><p class="dl-p"><b translate="no">' + esc(D.user.email) + '</b> is confirmed. Your trips are matched to this address.</p><p class="dl-p">Need to change it? Write to us from this address at <a class="ja" href="mailto:support@lyamii.in">support@lyamii.in</a>, and we’ll move your trips too.</p>', b);
@@ -150,7 +240,7 @@
       }, b, { go: "Delete my account", bad: true });
     }
   };
-  function signOut(b) { b.disabled = true; window.LyPapers.flush().then(A.signOut).then(function (ok) { if (!ok) { b.disabled = false; K.toast("We couldn’t sign you out. Check your internet and try again.", true); } }); }
+  function signOut(b) { b.disabled = true; Promise.all([window.LyPapers.flush(), styleFlush()]).then(A.signOut).then(function (ok) { if (!ok) { b.disabled = false; K.toast("We couldn’t sign you out. Check your internet and try again.", true); } }); }
   $("#jtOut").onclick = function () { signOut(this); };
 
   function place() { var n = $(".dyn"), b = $(".dy .bar"), w = $(".dyw"); if (!n) { return; } var m = ((when() / 6e4 + offset(me.h[3])) % 1440 + 1440) % 1440; n.style.left = b.getBoundingClientRect().left - w.getBoundingClientRect().left + b.offsetWidth * m / 1440 + "px"; }
@@ -258,19 +348,11 @@
   function find(g) { if (!ids) { return null; } var x = Math.floor((g[1] + 180) / 360 * 2048), y = Math.floor((90 - g[0]) / 180 * 1024), r, i; for (r = 0; r < 7; r++) { for (var a = 0; a < (r ? 16 : 1); a++) { i = ids.data[(Math.max(0, Math.min(1023, Math.round(y + r * Math.sin(a * .3927)))) * 2048 + (Math.round(x + r * Math.cos(a * .3927)) + 2048) % 2048) * 4]; if (i) { return W.byId[i - 1]; } } } return null; }
 
 
-  /* ---------- tabs under the Earth ---------- */
-  function glide(a) { var w = $(".jt .wrap"); w.style.setProperty("--ux", a.offsetLeft + "px"); w.style.setProperty("--uw", a.offsetWidth + "px"); w.classList.add("gl"); if (w.scrollWidth > w.clientWidth) { w.scrollTo({ left: a.offsetLeft - 20, behavior: still ? "auto" : "smooth" }); } }
   /* stamps land, books slide onto the shelf and the day fills in, once, when they come into view */
   var seen = {}, live = null; function wake() {
     if (still || !("IntersectionObserver" in window)) { return; } if (live) { live.disconnect(); }
     live = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { seen[e.target.id] = 1; e.target.classList.remove("tf-pre"); e.target.classList.add("tf-go"); live.unobserve(e.target); } }); }, { threshold: .25 });
     ["day", "passport", "comics"].forEach(function (i) { var s = document.getElementById(i); if (s && !seen[i]) { s.classList.add("tf-pre"); live.observe(s); } });
-  }
-  var spy = null; function watch() {
-    wake();
-    if (!("IntersectionObserver" in window)) { return; } if (spy) { spy.disconnect(); }
-    spy = new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) { return; } document.querySelectorAll(".jt a").forEach(function (a) { var on = a.getAttribute("href") === "#" + e.target.id; a.classList.toggle("on", on); if (on) { a.setAttribute("aria-current", "true"); glide(a); } else { a.removeAttribute("aria-current"); } }); }); }, { rootMargin: "-30% 0px -62% 0px" });
-    ["papers", "day", "passport", "saved", "comics", "account"].forEach(function (i) { var s = document.getElementById(i); if (s) { spy.observe(s); } });
   }
 
   /* ---------- start: colours first, then the guest's own page, then the Earth ---------- */
@@ -280,13 +362,13 @@
   var world = fetch(BASE + "world.json").then(function (r) { return r.json(); });
   A.load().then(function (j) {
     if (!j) { location.replace("login?next=profile"); return; }
-    D = j; G = K.trips(D); K.syncPass(D); NAME = K.first(D.user); $(".jt").classList.remove("wait"); draw();
-    if (D.note === "password_removed") { K.dialog("<h2>Your account is safer now</h2><p class=\"dl-p\">Google has confirmed this is your email. A password was set on this account before anyone had confirmed the address, so we removed it. You can sign in with Google as you just did, or choose a new password under Your account.</p>"); }
+    D = j; G = K.trips(D); K.syncPass(D); NAME = K.first(D.user); rail.classList.remove("wait"); draw();
+    if (D.note === "password_removed") { K.dialog("<h2>Your account is safer now</h2><p class=\"dl-p\">Google has confirmed this is your email. A password was set on this account before anyone had confirmed the address, so we removed it. You can sign in with Google as you just did, or choose a new password under Account.</p>"); }
     return world.then(function (B) {
       W = B.slice().sort(function (a, b) { return a.n.localeCompare(b.n); }); W.byId = B;
       W.forEach(function (w) { w.g = [w.f[0], w.f[1], w.s]; try { w.own = new Intl.DisplayNames([lang(w.c)], { type: "region" }).of(w.c); } catch (e) {} w.z = [w.n, w.own || "", w.c === "US" ? "usa" : ""].concat((ALSO[w.c] || "").split(" ")).filter(Boolean).map(clean); });
       var w = known(); if (w) { if (!D.profile.country_code) { A.post("country", { code: w.c, name: w.n }).catch(function () {}); D.profile.country_code = w.c; } settle(w, true); } else { theme(null); show("ask"); }
-    }).catch(function () { show("ask"); $(".eh-or span").textContent = "The list of countries didn’t load. Please refresh to try again."; }).then(function () { if (location.hash.length > 1) { var h = document.getElementById(location.hash.slice(1)); if (h) { h.scrollIntoView(); } } later(earth); });
+    }).catch(function () { show("ask"); $(".eh-or span").textContent = "The list of countries didn’t load. Please refresh to try again."; }).then(function () { if (location.hash.length > 1) { route(false); } later(earth); });
   }, fail);
   function later(f) { var g = function () { if ("requestIdleCallback" in window) { requestIdleCallback(f, { timeout: 2500 }); } else { setTimeout(f, 350); } }; if (document.readyState === "complete") { g(); } else { addEventListener("load", g); } }
   function earth() {
