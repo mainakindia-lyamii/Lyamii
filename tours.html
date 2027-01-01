@@ -620,7 +620,7 @@ document.querySelectorAll(".car").forEach(c=>{const t=c.querySelector(".track"),
  dt.forEach((d,k)=>d.addEventListener("click",()=>{const m=t.scrollWidth-t.clientWidth;t.scrollTo({left:m*k/(dt.length-1),behavior:"smooth"})}));
  t.addEventListener("scroll",sync,{passive:true});addEventListener("resize",()=>{chk();sync()});addEventListener("load",()=>{chk();sync()});chk();sync()});
 </script>
-<script src="site-config.js?v=20261215t"></script>
+<script src="site-config.js?v=20270101c"></script>
 <script src="js/motion.js?v=20261228n"></script>
 <script src="js/site.js?v=20261228n"></script>
 <script src="js/translate.js?v=20261223m"></script>
@@ -673,7 +673,7 @@ show(0);
 })();
 </script>
 <script src="js/circuit-footer.js?v=5" defer></script>
-<script src="js/account.js?v=2"></script>
+<script src="js/account.js?v=3"></script>
 <script>if(LyAccount.signedIn())LyAccount.load().then(d=>{if(!d)return;const a=[...fav].sort().join(),b=d.saved.slice().sort().join();if(a!==b){fav=new Set(d.saved);show()}}).catch(()=>{})</script>
 <script src="js/tours-fun.js?v=2" defer></script>
 </body>
