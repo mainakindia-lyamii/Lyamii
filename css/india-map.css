@@ -142,3 +142,6 @@
 }
 @media(min-width:601px) and (max-width:900px){.im-picks{grid-template-columns:repeat(3,1fr)}}
 @media(min-width:901px){.im-picks{grid-template-columns:repeat(3,1fr);gap:8px}.im-pick{height:84px}.im-pick b{font-size:12px;padding:6px 8px}}
+
+/* Space for the four figures is reserved so the map does not jump when they appear. */
+@media(max-width:620px){.im-stats{min-height:151px}}

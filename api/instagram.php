@@ -6,7 +6,7 @@ define('LYAMII', 1);
 require __DIR__ . '/_bootstrap.php';
 start_session();
 
-$login    = base_url() . '/login.html';
+$login    = base_url() . '/login';
 $id       = cfg_nested('instagram', 'app_id');
 $secret   = cfg_nested('instagram', 'app_secret');
 $redirect = base_url() . '/api/instagram.php';
@@ -65,4 +65,4 @@ try {
 } catch (Exception $e) {
     redirect($login . '?error=failed');
 }
-redirect(base_url() . '/profile.html');
+redirect(base_url() . '/profile');

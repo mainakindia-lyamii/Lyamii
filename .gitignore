@@ -1,0 +1,7 @@
+# Live accounts, enquiries and encryption keys: never in git
+private/*
+!private/.htaccess
+!private/config.example.php
+!private/trips.example.json
+node_modules/
+.DS_Store

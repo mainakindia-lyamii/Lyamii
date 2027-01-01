@@ -230,14 +230,16 @@
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(function (es) {
       vis = es[0].isIntersecting;
-      if (vis && !still && !raf) { if (!traces) start(); else { last = 0; raf = requestAnimationFrame(frame); } }
+      if (vis && !still && !raf) { if (!traces) { if (document.readyState === "complete") { window.requestIdleCallback ? requestIdleCallback(start, { timeout: 900 }) : start(); } } else { last = 0; raf = requestAnimationFrame(frame); } }
     }, { rootMargin: "100px" }).observe(foot);
     /* the lotus opens each time the top of the footer comes into view */
     var top = foot.querySelector(".ft-hi");
     if (top) new IntersectionObserver(function (es) { top.classList.toggle("in", es[0].isIntersecting); }, { threshold: .35 }).observe(top);
   } else { vis = true; var t2 = foot.querySelector(".ft-hi"); if (t2) t2.classList.add("in"); }
-  document.addEventListener("visibilitychange", function () { if (document.hidden) { cancelAnimationFrame(raf); raf = 0; } else if (vis && !still && !raf) { last = 0; raf = requestAnimationFrame(frame); } });
-  if (still || document.readyState === "complete") start(); else window.addEventListener("load", start);
+  document.addEventListener("visibilitychange", function () { if (document.hidden) { cancelAnimationFrame(raf); raf = 0; } else if (vis && !still && !raf) { if (!traces) { start(); return; } last = 0; raf = requestAnimationFrame(frame); } });
+  /* drawn only when it is about to be seen, and after the page itself has loaded */
+  function calmStart() { if (still || (vis && !traces)) start(); }
+  if (document.readyState === "complete") calmStart(); else window.addEventListener("load", calmStart);
   /* the currency picker is added after load and changes the height */
   setTimeout(function () { if (Math.abs(foot.getBoundingClientRect().height - H) > 20) start(); }, 1200);
 })();

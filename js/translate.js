@@ -4,7 +4,8 @@
   "use strict";
   var LANGS = { en: "English", it: "Italiano", fr: "Français", es: "Español", ru: "Русский", de: "Deutsch", zh: "中文", ja: "日本語", pt: "Português" };
   var HL = { en: "en", it: "it", fr: "fr", es: "es", ru: "ru", de: "de", zh: "zh-CN", ja: "ja", pt: "pt" };
-  var KEY = "lyamii-lang", API = "api/translate.php";
+  var KEY = "lyamii-lang", SRC = (document.currentScript || {}).src || "",
+      API = (SRC ? SRC.replace(/js\/translate\.js.*$/, "") : "") + "api/translate.php"; /* also right on pages inside /festivals */
   var MSG = {
     translating: "Translating\u2026", auto: "Translated automatically. Some wording may differ.",
     off: "Translation isn\u2019t switched on yet. Showing English.", fail: "We couldn\u2019t translate this page right now. Showing English."

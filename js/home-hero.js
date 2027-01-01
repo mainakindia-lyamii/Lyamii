@@ -49,7 +49,7 @@
     liftP.setAttribute("d", paths[r.k].getAttribute("d"));
     anc.setAttribute("cx", r.a[0]); anc.setAttribute("cy", r.a[1]);
     if (!reduce) { lift.classList.remove("up"); void lift.offsetWidth; lift.classList.add("up"); }
-    function text() { var d = r.d === "l" && innerWidth < 560 ? "r" : r.d; tag.classList.toggle("l", d === "l"); tag.classList.toggle("r", d === "r"); hw.textContent = r.w; hw.lang = r.lang; hs.textContent = r.s; tw.textContent = r.w; tw.lang = r.lang; tr.textContent = r.r; }
+    function text() { var d = r.d === "l" && innerWidth < 560 ? "r" : r.d; tag.classList.toggle("l", d === "l"); tag.classList.toggle("r", d === "r"); if (hw.textContent !== r.w) { hw.textContent = r.w; } hw.lang = r.lang; hs.textContent = r.s; tw.textContent = r.w; tw.lang = r.lang; tr.textContent = r.r; }
     if (first || reduce) { text(); placeTag(); }
     else {
       hello.classList.add("swap"); tag.classList.add("swap");

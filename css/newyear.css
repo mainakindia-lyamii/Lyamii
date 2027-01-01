@@ -1,0 +1,104 @@
+/* Lyamii New Year layer. Everything here is switched on by the "newyear" class that js/newyear.js adds,
+   so outside the season these rules do nothing. */
+.ny-defs{position:absolute;width:0;height:0;overflow:hidden}
+.ny-sky{position:absolute;left:0;top:0;width:100%;height:0;overflow:hidden;z-index:15;pointer-events:none;contain:layout paint}
+.ny-air{position:absolute;left:0;top:0;pointer-events:none}
+
+/* ---- marigold garland and its bulbs ---- */
+.ny-gar{position:absolute;left:0;right:0;top:calc(100% - 4px);height:62px;pointer-events:none;overflow:hidden;transition:opacity .4s}
+.ny-gar canvas,.ny-cap canvas{position:absolute;left:0;top:0}
+.ny-gar canvas:first-child,.ny-cap canvas:first-child{filter:drop-shadow(0 4px 5px rgba(0,0,0,.35))}
+.ny-cap{position:absolute;left:14px;right:14px;top:-6px;height:30px;z-index:2;pointer-events:none;overflow:hidden}
+.ny-tw{will-change:opacity;animation:nyTw 3.6s ease-in-out infinite}
+.ny-tw.t1{animation-delay:-1.2s}.ny-tw.t2{animation-delay:-2.4s}
+@keyframes nyTw{0%,100%{opacity:1}50%{opacity:.35}}
+
+/* ---- paper lanterns ---- */
+.ny-lan{position:absolute;top:100%;pointer-events:none;transform-origin:50% 0;will-change:transform;animation:nySway 5.5s ease-in-out infinite alternate;transition:opacity .4s}
+.ny-lan i{display:block;width:1.5px;margin:0 auto;background:#caa25a}
+.ny-lan svg{display:block;width:100%;height:auto;overflow:visible;margin-top:-1px;filter:drop-shadow(0 0 16px rgba(255,180,80,.55))}
+.ny-lan.s1{left:max(10px,calc(50% - 690px));width:54px}.ny-lan.s1 i{height:78px}
+.ny-lan.s2{right:max(12px,calc(50% - 700px));width:66px;animation-delay:-2s}.ny-lan.s2 i{height:116px}
+.ny-lan.s3{right:max(98px,calc(50% - 610px));width:42px;animation-delay:-3.6s}.ny-lan.s3 i{height:58px}
+@keyframes nySway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+@media(max-width:1330px){.ny-lan.s1{display:none}}
+@media(max-width:1023px){.ny-lan.s2{display:none}.ny-lan.s3{right:16px;width:34px}.ny-lan.s3 i{height:40px}}
+.top:has(.links.open)>.ny-gar,.top:has(.links.open)>.ny-lan,html.ny-low .ny-gar,html.ny-low .ny-lan{opacity:0}
+html.ny-low .ny-gar *,html.ny-low .ny-lan{animation-play-state:paused}
+
+/* ---- hats ---- */
+html.newyear .top .logo{position:relative}
+.ny-hat{position:absolute;pointer-events:none;width:20px;left:-7px;top:-10px;transform:rotate(-20deg);height:auto;overflow:visible;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))}
+html.newyear #lg .lm-crest{display:none}
+
+/* ---- the plane and its banner ---- */
+.ny-fly{position:absolute;left:0;top:0;z-index:16;width:460px;will-change:transform;filter:drop-shadow(0 6px 8px rgba(4,8,24,.4))}
+.ny-fly svg{display:block;width:100%;height:auto;overflow:visible}
+.ny-prop{transform-box:fill-box;transform-origin:50% 50%;animation:nyProp .12s linear infinite alternate}
+@keyframes nyProp{from{transform:scaleY(1)}to{transform:scaleY(.25)}}
+
+/* ---- New Year's night on the lake, above the footer ---- */
+.ny-scene{position:relative;z-index:1;isolation:isolate;color:#fff;background:#15123f;font-family:"Plus Jakarta Sans",system-ui,sans-serif;clear:both}
+html.newyear .ny-scene{padding:0;margin:0}
+.ny-stage{position:relative;height:790px;overflow:hidden}
+.ny-art,.ny-art canvas{position:absolute;left:0;top:0}
+.ny-msg{position:absolute;left:0;right:0;top:56px;text-align:center;padding:0 20px;transition:opacity .3s}
+.ny-msg p{margin:0}
+.ny-msg .ny-t{font-family:Playball,cursive;font-size:clamp(40px,5.4vw,76px);line-height:1.05;color:#ffe9b0;text-shadow:0 0 34px rgba(255,170,90,.5),0 2px 10px rgba(8,4,30,.7)}
+.ny-msg .ny-s{margin:14px auto 0;font-size:16px;line-height:1.55;color:#fbeef4;max-width:50ch;text-shadow:0 1px 6px rgba(8,4,30,.9);text-wrap:balance}
+.ny-folk{position:absolute;inset:0;pointer-events:none}
+.ny-f{position:absolute}.ny-f[hidden]{display:none}
+.ny-f>svg{display:block;width:100%;height:100%;overflow:visible}
+.ny-p{transform-box:fill-box;transform-origin:50% 100%;animation:nyBob 2.8s ease-in-out infinite alternate}
+.dance .ny-p{animation:nyDance .9s ease-in-out infinite alternate}
+@keyframes nyBob{from{transform:none}to{transform:translateY(-1px) rotate(1.2deg)}}
+@keyframes nyDance{from{transform:rotate(-3deg)}to{transform:translateY(-2px) rotate(3deg)}}
+.ny-spk{transform-box:fill-box;transform-origin:50% 50%;animation:nySpk .5s ease-in-out infinite alternate}
+@keyframes nySpk{from{transform:scale(.8) rotate(0)}to{transform:scale(1.1) rotate(24deg)}}
+
+.ny-gifts{position:absolute;inset:0;pointer-events:none}
+.ny-gift{all:unset;box-sizing:border-box;cursor:pointer;display:block;position:absolute;pointer-events:auto;aspect-ratio:100/124;-webkit-tap-highlight-color:transparent}
+.ny-gift svg{display:block;width:100%;height:100%;overflow:visible;animation:nyFloat 3.4s ease-in-out infinite alternate;animation-delay:var(--d)}
+.ny-gift .up{transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.ny-gift .in{opacity:.55;transition:opacity .4s}
+.ny-gift:hover .up{transform:translateY(-8px)}
+.ny-gift:hover .in,.ny-gift[aria-expanded="true"] .in{opacity:1}
+.ny-gift[aria-expanded="true"] .up{transform:translateY(-16px)}
+.ny-gift:focus-visible{outline:3px solid #ffd877;outline-offset:4px;border-radius:8px}
+@keyframes nyFloat{from{transform:translateY(0)}to{transform:translateY(-7px)}}
+
+/* the postcard each lantern opens */
+.ny-open .ny-msg{opacity:0;visibility:hidden}
+.ny-card{position:absolute;z-index:6;left:50%;top:250px;width:min(620px,calc(100% - 32px));translate:-50% 0;display:grid;grid-template-columns:47% 1fr;background:#fdf8ec;color:#2a2320;padding:12px;border-radius:4px;box-shadow:0 30px 60px -14px rgba(8,2,30,.8),0 2px 0 #e4d8bd;transform:rotate(-1.2deg);animation:nyCard .6s cubic-bezier(.2,1.2,.4,1)}
+.ny-card[hidden]{display:none}
+@keyframes nyCard{from{opacity:0;transform:translateY(150px) scale(.35) rotate(9deg)}}
+.ny-card img{display:block;width:100%;height:100%;min-height:210px;object-fit:cover;border-radius:2px}
+.ny-card>div{padding:16px 16px 12px 24px;display:flex;flex-direction:column;align-items:flex-start}
+.ny-card h3{font-family:Playball,cursive;font-weight:400;font-size:29px;line-height:1.12;margin:0 28px 10px 0;color:#a5164f}
+.ny-card p{margin:0 0 16px;font-size:15px;line-height:1.55}
+.ny-card a{margin-top:auto;background:#1b5a3e;color:#fff;font-weight:700;font-size:14px;padding:12px 18px;border-radius:8px;text-decoration:none}
+.ny-card a:hover{background:#124430}
+.ny-card a:focus-visible,.ny-x:focus-visible,.ny-off:focus-visible{outline:3px solid #e2ab45;outline-offset:2px}
+.ny-x{position:absolute;right:6px;top:6px;width:44px;height:44px;border:0;background:none;color:#5a4d45;font-size:17px;cursor:pointer}
+.ny-off{position:absolute;right:92px;bottom:14px;z-index:4;font:600 13px/1 "Plus Jakarta Sans",system-ui,sans-serif;color:#3a1440;background:rgba(255,255,255,.84);border:0;border-radius:8px;padding:13px 16px;cursor:pointer}
+.ny-off:hover{background:#fff}
+.ny-idle *{animation-play-state:paused!important}
+
+@media(max-width:760px){
+ .ny-fly{width:300px}
+ .ny-stage{height:760px}
+ .ny-msg{top:56px}
+ .ny-msg .ny-s{font-size:15px}
+ .ny-card{top:110px;grid-template-columns:1fr;max-width:350px}
+ .ny-card img{min-height:0;height:150px}
+ .ny-card>div{padding:14px 8px 6px}
+ .ny-card h3{font-size:26px;margin-right:0}
+ .ny-card p{font-size:14px;margin-bottom:12px}
+ .ny-x{right:14px;top:14px;background:#fdf8ec;border-radius:50%}
+ .ny-off{right:50%;translate:50% 0;bottom:14px;white-space:nowrap}
+}
+
+/* paused by the visitor, or by their device's reduced-motion setting: decorations stay, movement stops */
+html.ny-still .ny-gar *,html.ny-still .ny-cap *,html.ny-still .ny-lan,html.ny-still .ny-scene *{animation:none!important}
+@media(prefers-reduced-motion:reduce){.ny-gar *,.ny-cap *,.ny-lan,.ny-scene *{animation:none!important;transition:none!important}}
+@media print{.ny-sky,.ny-gar,.ny-lan,.ny-scene,.ny-hat,.ny-cap{display:none!important}}

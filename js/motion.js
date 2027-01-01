@@ -109,28 +109,41 @@
     if (d >= 3) { return false; }
     return Array.prototype.some.call(c.children, function (k) { return k.offsetHeight && hasScroller(k, d + 1); });
   }
+  /* Measuring the whole page at once made long pages stutter while loading. Each part is now looked at only
+     when it is about one screen away, just before it can be seen. */
+  var level = new WeakMap(), ready = new WeakSet();
+  var near = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting && e.boundingClientRect.top > 0) { return; }
+      near.unobserve(e.target); ready.add(e.target); step(e.target, level.get(e.target) || 0);
+    });
+  }, { rootMargin: "0px 0px 900px 0px" });
   function walk(el, depth) {
     Array.prototype.forEach.call(el.children, function (c) {
       if (seen.has(c) || /^(SCRIPT|STYLE|DIALOG|NOSCRIPT|TEMPLATE)$/.test(c.tagName)) { return; }
-      if (!c.offsetHeight) { return; }
-      var cs = getComputedStyle(c);
-      if (/fixed|sticky/.test(cs.position)) { return; }
-      var top = c.getBoundingClientRect().top;
-      if (c.offsetHeight > H * 0.8 && c.children.length && depth < 4 && c.tagName !== "FORM" && c.scrollWidth <= c.clientWidth + 4 && !gridLike(c)) {
-        walk(c, depth + 1); return;
-      }
-      if (top <= H) {
-        /* starts on screen: leave it, but its lower children may still start below */
-        if (c.offsetHeight > H * 0.4 && c.children.length && depth < 4 && c.tagName !== "FORM") { walk(c, depth + 1); }
-        return;
-      }
-      seen.add(c);
-      if (hasScroller(c, 0)) { return; }
-      if (gridLike(c)) { addGrid(c); return; }
-      var hasGrid = depth < 4 && kids(c).some(function (k) { return gridLike(k); }) && c.tagName !== "FORM";
-      if (hasGrid) { seen.delete(c); walk(c, depth + 1); return; }
-      c.classList.add(kind(c)); io.observe(c);
+      if (ready.has(c)) { step(c, depth); return; }
+      if (!level.has(c)) { level.set(c, depth); near.observe(c); }
     });
+  }
+  function step(c, depth) {
+    if (seen.has(c) || !c.isConnected || !c.offsetHeight) { return; }
+    var cs = getComputedStyle(c);
+    if (/fixed|sticky/.test(cs.position)) { return; }
+    var top = c.getBoundingClientRect().top;
+    if (c.offsetHeight > H * 0.8 && c.children.length && depth < 4 && c.tagName !== "FORM" && c.scrollWidth <= c.clientWidth + 4 && !gridLike(c)) {
+      walk(c, depth + 1); return;
+    }
+    if (top <= H) {
+      /* starts on screen: leave it, but its lower children may still start below */
+      if (c.offsetHeight > H * 0.4 && c.children.length && depth < 4 && c.tagName !== "FORM") { walk(c, depth + 1); }
+      return;
+    }
+    seen.add(c);
+    if (hasScroller(c, 0)) { return; }
+    if (gridLike(c)) { addGrid(c); return; }
+    var hasGrid = depth < 4 && kids(c).some(function (k) { return gridLike(k); }) && c.tagName !== "FORM";
+    if (hasGrid) { seen.delete(c); walk(c, depth + 1); return; }
+    c.classList.add(kind(c)); io.observe(c);
   }
   function scan() { walk(main, 0); }
   scan();

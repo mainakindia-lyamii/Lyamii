@@ -1,7 +1,7 @@
 /* Lyamii Shop: catalogue, filters, bag and order request (WhatsApp / email / api). */
 (function () {
   var P = window.LY_SHOP || [], ART = window.LY_ART || {}, $ = function (s, r) { return (r || document).querySelector(s); };
-  var WA = "917319234506", MAIL = "namaste@lyamii.in", KB = "lyamii-bag", KF = "lyamii-saved", FREE = 150;
+  var WA = "917319234506", MAIL = "namaste@lyamii.in", KB = "lyamii-bag", KF = "lyamii-shop-saved", FREE = 150;
   var LBL = { attire: "Attire", decor: "Décor", jewel: "Jewellery", antique: "Antiques", gift: "€1 Gifts" };
   var NOTE = {
     antique: "Each vintage piece is one of a kind, under 100 years old and dated by our team, so it can legally leave India.",
@@ -18,6 +18,7 @@
   document.querySelectorAll("[data-art]").forEach(function (el) { el.innerHTML = '<svg viewBox="0 0 200 160" aria-hidden="true">' + (ART[el.getAttribute("data-art")] || "") + "</svg>"; });
 
   var bag = load(KB), saved = load(KF);
+  try { var old = JSON.parse(localStorage.getItem("lyamii-saved")); if (old && !Array.isArray(old) && !localStorage.getItem(KF)) { saved = old; localStorage.setItem(KF, JSON.stringify(old)); localStorage.removeItem("lyamii-saved"); } } catch (e) {} /* the tours page used the same name */
   Object.keys(bag).forEach(function (k) { if (!byId[k] || !(bag[k] > 0)) delete bag[k]; });
 
   function card(p) {

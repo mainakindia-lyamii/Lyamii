@@ -1,5 +1,12 @@
 /* Lyamii site scripts: social links, sign-in name, and enquiry forms. */
 (function () {
+  /* While the page is scrolling, small decorative animations hold still so scrolling stays smooth. */
+  var scrT = 0, root = document.documentElement;
+  addEventListener("scroll", function () {
+    if (!scrT) { root.classList.add("scrolling"); } else { clearTimeout(scrT); }
+    scrT = setTimeout(function () { scrT = 0; root.classList.remove("scrolling"); }, 160);
+  }, { passive: true });
+
   var WA = "917319234506", MAIL = "namaste@lyamii.in", API = "api/";
 
   /* Social links come from site-config.js. Icons with no link are hidden. */
@@ -15,8 +22,8 @@
     if (u) { a.href = u; a.target = "_blank"; a.rel = "noopener me"; a.removeAttribute("data-soon"); }
   });
   /* Highlight the current section in the header. */
-  var here = location.pathname.split("/").pop() || "index.html";
-  var same = { "experience.html": "experiences.html", "blog-post.html": "blogs.html", "india-wildlife-first-safari-guide.html": "blogs.html", "quiet-morning-himalayas-india.html": "blogs.html", "attending-indian-wedding-travel-guide.html": "blogs.html", "responsible-village-tourism-india.html": "blogs.html", "rishikesh-yoga-wellness-travel-guide.html": "blogs.html", "gujarat-culture-crafts-travel-guide.html": "blogs.html", "kolkata-first-time-travel-guide.html": "blogs.html", "tamil-nadu-temple-travel-guide.html": "blogs.html", "kerala-coast-responsible-travel.html": "blogs.html", "india-festival-travel-guide.html": "blogs.html", "my-first-48-hours-in-india.html": "blogs.html", "rajasthan-more-than-i-imagined.html": "blogs.html", "varanasi-a-city-that-made-me-reflect.html": "blogs.html", "an-indian-family-invited-me-for-dinner.html": "blogs.html", "india-travel-guide-first-time-visitors.html": "blogs.html", "kerala-backwaters-taught-me-to-slow-down.html": "blogs.html", "indian-train-journey-became-a-destination.html": "blogs.html", "first-holi-in-india-festival-of-colours.html": "blogs.html", "indian-street-food-guide-for-foreigners.html": "blogs.html" };
+  var here = (location.pathname.split("/").pop() || "index").replace(/\.html$/, "");
+  var same = { "index": "/", "experience": "experiences", "blog-post": "blogs", "india-wildlife-first-safari-guide": "blogs", "quiet-morning-himalayas-india": "blogs", "attending-indian-wedding-travel-guide": "blogs", "responsible-village-tourism-india": "blogs", "rishikesh-yoga-wellness-travel-guide": "blogs", "gujarat-culture-crafts-travel-guide": "blogs", "kolkata-first-time-travel-guide": "blogs", "tamil-nadu-temple-travel-guide": "blogs", "kerala-coast-responsible-travel": "blogs", "india-festival-travel-guide": "blogs", "my-first-48-hours-in-india": "blogs", "rajasthan-more-than-i-imagined": "blogs", "varanasi-a-city-that-made-me-reflect": "blogs", "an-indian-family-invited-me-for-dinner": "blogs", "india-travel-guide-first-time-visitors": "blogs", "kerala-backwaters-taught-me-to-slow-down": "blogs", "indian-train-journey-became-a-destination": "blogs", "first-holi-in-india-festival-of-colours": "blogs", "indian-street-food-guide-for-foreigners": "blogs" };
   document.querySelectorAll("#nl a").forEach(function (a) {
     if (a.getAttribute("href") === (same[here] || here)) { a.classList.add("here"); a.setAttribute("aria-current", "page"); }
   });
@@ -33,24 +40,24 @@
   }
   var nm = cookie("lyamii_name");
   /* phones hide the header button, so the menu always carries a Sign in / My profile link */
-  var upDir = /\/festivals\//.test(location.pathname) ? "../" : ""; /* festival pages sit one folder down */
+  var upDir = /\/(festivals|workshops)\//.test(location.pathname) ? "../" : ""; /* festival pages sit one folder down */
   var nl = document.getElementById("nl");
   if (nl && !nl.querySelector("a.mlogin")) {
     var ml = document.createElement("a");
-    ml.className = "mlogin"; ml.href = upDir + "login.html"; ml.textContent = "Sign in";
+    ml.className = "mlogin"; ml.href = upDir + "login"; ml.textContent = "Sign in";
     nl.appendChild(ml);
   }
-  var onProfile = /\/profile\.html$/.test(location.pathname);
+  var onProfile = /\/profile(\.html)?$/.test(location.pathname);
   if (nm) {
     var initial = nm.charAt(0).toUpperCase();
     document.querySelectorAll(".top nav>a.btn.green").forEach(function (a) {
-      a.classList.add("me"); a.href = upDir + "profile.html"; a.title = "Signed in as " + nm;
+      a.classList.add("me"); a.href = upDir + "profile"; a.title = "Signed in as " + nm;
       a.innerHTML = '<span class="me-av" aria-hidden="true"></span><span class="me-t">My profile</span>';
       a.firstChild.textContent = initial;
       if (onProfile) a.setAttribute("aria-current", "page");
     });
     document.querySelectorAll("a.mlogin").forEach(function (a) {
-      a.href = upDir + "profile.html"; a.textContent = "My profile (" + nm + ")";
+      a.href = upDir + "profile"; a.textContent = "My profile (" + nm + ")";
       if (onProfile) { a.setAttribute("aria-current", "page"); a.classList.add("here"); }
     });
   }
@@ -109,6 +116,49 @@
       o.country ? "Country: " + o.country : "", o.note || ""].filter(Boolean).join("\n");
   }
 
+  /* An enquiry nobody can answer is lost: check that the contact looks like an email or a phone number. */
+  function badContact(v) {
+    v = String(v || "").trim();
+    if (v.indexOf("@") >= 0) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? "" : "That email address looks incomplete. Please check it."; }
+    var n = v.replace(/\D/g, "").length;
+    return n >= 7 && n <= 16 ? "" : "Please enter an email address, or a phone number with its country code (for example +44 7700 900123).";
+  }
+
+  /* Where this visit started, so the team knows which page or site brings enquiries. Kept only until the tab closes. */
+  var SRC = {};
+  try {
+    SRC = JSON.parse(sessionStorage.getItem("ly_src") || "null");
+    if (!SRC) {
+      var rf = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, "") : "", qs = new URLSearchParams(location.search);
+      SRC = { first_page: location.pathname, came_from: rf && rf !== location.hostname.replace(/^www\./, "") ? rf : "direct" };
+      var cp = ["utm_source", "utm_medium", "utm_campaign"].map(function (k) { return (qs.get(k) || "").slice(0, 60); }).filter(Boolean).join(" / ");
+      if (cp) { SRC.campaign = cp; }
+      sessionStorage.setItem("ly_src", JSON.stringify(SRC));
+    }
+  } catch (e) { SRC = SRC || {}; }
+
+  /* After an enquiry: say what happens next, and offer WhatsApp for a faster start. */
+  function thanks(form, o, mailed) {
+    var old = form.parentNode.querySelector(".ly-ok"); if (old) { old.remove(); }
+    var st = form.nextElementSibling; if (st && st.classList.contains("fstat")) { st.remove(); }
+    var box = document.createElement("div"), dlg = form.closest("dialog"), first = String(o.name || "").trim().split(/\s+/)[0];
+    var about = list(o.topic) || list(o.dest) || "my trip";
+    box.className = "ly-ok"; box.tabIndex = -1; box.setAttribute("role", "status");
+    box.innerHTML = '<h3></h3><p class="m"></p><ol><li>We read your message and check your dates.</li><li>Within 24 hours you get a day-by-day plan with a price.</li><li>You change what you like. You pay nothing until you are happy and decide to book.</li></ol>' +
+      '<div class="ly-ok-b"><a class="btn green" target="_blank" rel="noopener">Continue on WhatsApp</a><button type="button" class="btn">Done</button></div>';
+    box.querySelector("h3").textContent = "Thank you" + (first ? ", " + first : "") + ". We have your enquiry.";
+    var m = box.querySelector(".m");
+    m.textContent = mailed ? "We have sent a confirmation to " + o.contact + ". If you cannot see it, please look in your spam folder." : "We will reply to " + o.contact + ".";
+    box.querySelector("a").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent("Hello Lyamii! I have just sent an enquiry about " + about + ". My name is " + (o.name || "") + ".");
+    var hide = [form].concat([].filter.call(form.parentNode.children, function (n) { return dlg && n !== form && n.matches("p"); }));
+    hide.forEach(function (n) { n.classList.add("ly-hide"); });
+    function back() { box.remove(); hide.forEach(function (n) { n.classList.remove("ly-hide"); }); }
+    form.parentNode.insertBefore(box, form.nextSibling);
+    box.querySelector("button").addEventListener("click", function () { if (dlg && dlg.open) { dlg.close(); } else { back(); } });
+    if (dlg) { dlg.addEventListener("close", back, { once: true }); } else { box.style.gridColumn = "1";  box.scrollIntoView({ block: "center" }); }
+    box.focus({ preventScroll: true });
+  }
+
   function status(form, text, kind) {
     var el = form.nextElementSibling;
     if (!el || !el.classList.contains("fstat")) {
@@ -126,6 +176,11 @@
     var o = collect(f);
     if (id === "nf") { var em = f.querySelector("input[type=email]"); o.contact = em ? em.value : ""; }
 
+    if ((id === "ef" || id === "pf") && mode !== "wa") {
+      var bad = badContact(o.contact);
+      if (bad) { status(f, bad, "err"); var ci = f.querySelector("[name=contact]"); if (ci) { ci.focus(); } return; }
+    }
+
     if (mode === "wa") {
       if (window.lyTrack) { window.lyTrack("whatsapp_click", { form: TYPES[id] }); }
       window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(message(id, o)), "_blank", "noopener");
@@ -136,7 +191,7 @@
     var anim = btn && btn.classList.contains("snd") ? sndStart(btn) : null, t0 = Date.now();
     status(f, anim ? "" : "Sending\u2026");
     var hp = f.querySelector("input[name=website]");
-    var payload = Object.assign({ type: TYPES[id], page: location.pathname }, o, { website: hp ? hp.value : "" });
+    var payload = Object.assign({ type: TYPES[id], page: location.pathname }, SRC, o, { website: hp ? hp.value : "" });
 
     fetch(API + "enquiry.php", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
       .then(function (r) { return r.json().then(function (j) { return { r: r, j: j }; }); })
@@ -144,16 +199,19 @@
         if (x.j && x.j.ok) {
           if (window.lyTrack) { window.lyTrack("generate_lead", { form: TYPES[id] }); }
           var okMsg = id === "rf" ? "Thank you for your review! We\u2019ll publish it once we\u2019ve read it." : "Thank you! We have your message and will reply soon.";
-          if (anim) {
+          if (id === "ef" || id === "pf") {
+            setTimeout(function () {
+              if (anim) { sndDone(btn); }
+              setTimeout(function () { thanks(f, o, !!x.j.confirmed); f.reset(); if (anim) { sndReset(btn); } else if (btn) { btn.disabled = false; } }, anim ? 1100 : 0);
+            }, anim ? Math.max(0, 900 - (Date.now() - t0)) : 0);
+          } else if (anim) {
             setTimeout(function () {
               sndDone(btn);
               setTimeout(function () { sndThanks(btn); status(f, okMsg, "ok"); f.reset(); }, 1300);
-              if (id === "ef") { setTimeout(function () { var d = f.closest("dialog"); if (d && d.open) { d.close(); } }, 3900); }
-              setTimeout(function () { sndReset(btn); }, id === "ef" ? 4300 : 6500);
+              setTimeout(function () { sndReset(btn); }, 6500);
             }, Math.max(0, 900 - (Date.now() - t0)));
           } else {
             status(f, okMsg, "ok"); f.reset();
-            if (id === "ef") { setTimeout(function () { var d = f.closest("dialog"); if (d && d.open) { d.close(); } }, 2200); }
           }
         } else if (x.r.status === 422 || x.r.status === 429) {
           if (anim) { sndReset(btn); }
@@ -203,18 +261,18 @@
 
 /* Tour cards: 4:3 photo slot. Put the photo in images/tours/<page-name>.jpg and it appears by itself. */
 (function(){var S="golden-triangle royal-rajasthan kerala himalayan-escape northeast-india varanasi kashmir goa andaman ladakh south-india-temples buddhist-india central-india-wildlife darjeeling-sikkim karnataka nepal bhutan sri-lanka japan thailand south-korea indonesia vietnam philippines kazakhstan uzbekistan mongolia laos uae malaysia-singapore golden-triangle-ranthambore golden-triangle-varanasi mumbai-ajanta-ellora amritsar-dharamshala rishikesh-yoga-retreat kerala-ayurveda-wellness grand-south-india spiti-valley gujarat-kutch-gir madhya-pradesh-heritage odisha-temples-crafts kolkata-sundarbans hampi-goa hyderabad-telangana rajasthan-honeymoon".split(" "),X=["jpg","jpeg","png","webp","JPG"];
-function fill(){document.querySelectorAll("a.tc,a.dest").forEach(function(a){
+function fill(root){[].slice.call(root.querySelectorAll("a.tc,a.dest")).concat(root.matches&&root.matches("a.tc,a.dest")?[root]:[]).forEach(function(a){
  if(a.querySelector(".cph"))return;
  var s=(a.getAttribute("href")||"").split(/[?#]/)[0].replace(/\.html$/,"");if(S.indexOf(s)<0)return;
- var b=document.createElement("span"),m=new Image(),i=-1;b.className="cph";b.textContent="Photo";
+ var b=document.createElement("span"),m=new Image(),i=-1;b.className="cph";
  m.alt=(a.querySelector("h3,b")||a).textContent+" tour";m.loading="lazy";m.decoding="async";m.onload=function(){m.className="ok"};
  /* Small, fast card photo first (images/tours/card/<page>.webp); the full-size photo is the fallback. */
  m.onerror=function(){if(++i<X.length)m.src="images/tours/"+s+"."+X[i]+"?v=20261218";else m.remove()};
  b.appendChild(m);
  a.classList.remove("ph");a.removeAttribute("style");a.classList.add("has-cph");a.insertBefore(b,a.firstChild);
  /* Set the address only once the photo is on the page, so the browser can wait until it is near the screen. */
- m.src="images/tours/card/"+s+".webp?v=20261218"})}
-fill();new MutationObserver(fill).observe(document.body,{childList:true,subtree:true})})();
+ m.src="images/tours/card/"+s+".webp?v=20261226"})}
+fill(document);new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1&&n.tagName!=="IMG")fill(n)})})}).observe(document.body,{childList:true,subtree:true})})();
 
 /* Content below the screen eases in once as you reach it. Nothing already visible is touched. */
 (function () {
@@ -301,11 +359,21 @@ fill();new MutationObserver(fill).observe(document.body,{childList:true,subtree:
   if (book) { book.parentNode.insertBefore(picker(), book.nextSibling); }
   var copy = document.querySelector("footer .copy");
   if (copy) { var d = document.createElement("div"); d.className = "cur-foot"; d.appendChild(picker()); d.appendChild(note()); copy.parentNode.insertBefore(d, copy); }
-  walk(document.body);
-  var busy = false;
-  new MutationObserver(function () {
-    if (busy) { return; } busy = true;
-    requestAnimationFrame(function () { walk(document.body); busy = false; });
+  /* Prices are written in euros, so there is nothing to do until another currency is chosen. After that,
+     only newly added content is converted, not the whole page again. */
+  if (cur !== "EUR") { walk(document.body); }
+  var added = [], busy = false;
+  new MutationObserver(function (ms) {
+    if (cur === "EUR") { return; }
+    ms.forEach(function (m) { m.addedNodes.forEach(function (n) { added.push(n); }); });
+    if (busy || !added.length) { return; } busy = true;
+    requestAnimationFrame(function () {
+      var list = added; added = []; busy = false;
+      list.forEach(function (n) {
+        if (!n.isConnected) { return; }
+        if (n.nodeType === 1) { walk(n); } else if (n.nodeType === 3 && n.parentNode) { walk(n.parentNode); }
+      });
+    });
   }).observe(document.body, { childList: true, subtree: true });
 })();
 
@@ -341,11 +409,109 @@ fill();new MutationObserver(fill).observe(document.body,{childList:true,subtree:
 /* Footer link to the Festivals of India guide. Added here, in the shared script, so no page has to be edited. */
 (function(){
   function add(){
-    var foot=document.querySelector("footer");if(!foot||foot.querySelector('a[href$="festivals.html"]'))return;
-    var up=/\/festivals\//.test(location.pathname)?"../":"";
+    var foot=document.querySelector("footer");if(!foot||foot.querySelector('a[href$="festivals"]'))return;
+    var up=/\/(festivals|workshops)\//.test(location.pathname)?"../":"";
     var hs=[].slice.call(foot.querySelectorAll("h5")),h=hs.filter(function(x){return /^(travel|explore)$/i.test(x.textContent.trim())})[0];
     var ul=h&&h.nextElementSibling;if(!ul||ul.tagName!=="UL")return;
-    var li=document.createElement("li"),a=document.createElement("a");a.href=up+"festivals.html";a.textContent="Festivals";li.appendChild(a);ul.appendChild(li);
+    var li=document.createElement("li"),a=document.createElement("a");a.href=up+"festivals";a.textContent="Festivals";li.appendChild(a);ul.appendChild(li);
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",add);else add();
+})();
+
+/* Footer link to the Languages page, added to every page. */
+(function () {
+  var f = document.querySelector('footer .ft-grid a[href$="festivals"]'), ul = f && f.closest("ul");
+  if (!ul || ul.querySelector('a[href$="languages"]')) { return; }
+  var li = document.createElement("li"), a = document.createElement("a");
+  a.href = "/languages"; a.textContent = "Languages of India"; li.appendChild(a); ul.appendChild(li);
+})();
+
+/* Faster page changes.
+   A page starts downloading when a visitor points at its link, touches it, or rests on its tour card,
+   so it is usually ready by the time they tap. Nothing is fetched early on slow or data-saving connections. */
+(function () {
+  var c = navigator.connection || {}, root = document.documentElement;
+  var skip = /^\/(api|private)\/|^\/(login|profile|my-tour|trip-pass|team-desk)(\.html)?$|\.(pdf|jpe?g|png|webp|zip)$/i;
+  var asked = {}, cards = 0;
+
+  function target(a) {
+    if (!a || !a.href || a.target === "_blank" || a.hasAttribute("download") || a.hasAttribute("data-enq") || a.hasAttribute("data-soon") || a.hasAttribute("data-video")) { return null; }
+    var u; try { u = new URL(a.href, location.href); } catch (e) { return null; }
+    if (u.origin !== location.origin || skip.test(u.pathname) || u.pathname + u.search === location.pathname + location.search) { return null; }
+    return u;
+  }
+  function early(a) {
+    var u = target(a), k = u && u.pathname + u.search;
+    if (!u || asked[k]) { return; }
+    asked[k] = 1;
+    try { fetch(k, { credentials: "same-origin", headers: { Accept: "text/html" }, priority: "low" }).catch(function () { delete asked[k]; }); } catch (e) {}
+  }
+
+  if (!c.saveData && !/2g/.test(c.effectiveType || "") && window.fetch) {
+    var wait = 0;
+    document.addEventListener("pointerover", function (e) {
+      if (e.pointerType !== "mouse" || !e.target.closest) { return; }
+      var a = e.target.closest("a[href]"); clearTimeout(wait);
+      if (a) { wait = setTimeout(function () { early(a); }, 70); }
+    }, { passive: true });
+    document.addEventListener("touchstart", function (e) { early(e.target.closest && e.target.closest("a[href]")); }, { passive: true });
+    document.addEventListener("focusin", function (e) { early(e.target.closest && e.target.closest("a[href]")); });
+
+    /* phones have no pointer to follow: a card somebody pauses on is fetched, up to six on a page */
+    if (matchMedia("(hover: none)").matches && window.IntersectionObserver) {
+      addEventListener("load", function () {
+        var io = new IntersectionObserver(function (es) {
+          es.forEach(function (e) {
+            var a = e.target; clearTimeout(a.__ly);
+            if (e.isIntersecting) { a.__ly = setTimeout(function () { io.unobserve(a); if (cards < 6) { cards++; early(a); } }, 900); }
+          });
+        }, { threshold: 0.75 });
+        document.querySelectorAll("a.tc, a.dest, a.cl-c").forEach(function (a) { io.observe(a); });
+      });
+    }
+
+    /* Chrome and Edge can also draw the next page while the finger is still going down */
+    if (window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports("speculationrules")) {
+      var r = document.createElement("script"); r.type = "speculationrules";
+      r.textContent = JSON.stringify({ prerender: [{ eagerness: "conservative", where: { and: [
+        { href_matches: "/*" },
+        { not: { href_matches: ["/api/*", "/private/*", "/login*", "/profile*", "/my-tour*", "/trip-pass*", "/team-desk*", "/magazines*", "/*.pdf"] } },
+        { not: { selector_matches: "[target=_blank],[data-enq],[data-soon],[data-video],[download]" } }
+      ] } }] });
+      document.head.appendChild(r);
+    }
+  }
+
+  /* If the next page takes a moment, a line at the top shows that the tap was noticed. */
+  var bar = 0;
+  document.addEventListener("click", function (e) {
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) { return; }
+    if (!target(e.target.closest && e.target.closest("a[href]"))) { return; }
+    clearTimeout(bar); bar = setTimeout(function () { root.classList.add("ly-going"); }, 180);
+    setTimeout(function () { root.classList.remove("ly-going"); }, 12000);
+  });
+  addEventListener("pagehide", function () { clearTimeout(bar); root.classList.remove("ly-going"); });
+  addEventListener("pageshow", function () { clearTimeout(bar); root.classList.remove("ly-going"); });
+})();
+
+/* Extras that must never hold up a page: Mayu the guide and the Christmas decorations.
+   They load once the page is ready. After editing one of these files, change its number here. */
+(function () {
+  var V = { guideJs: "20261228n", guideCss: "20261228n", xmasJs: "20261228n", xmasCss: "20261228n" };
+  var src = (document.currentScript && document.currentScript.src) || "", base = src.replace(/js\/site\.js.*$/, "") || "/";
+  var here = (location.pathname.split("/").pop() || "").replace(/\.html$/, "");
+  function add(name, vj, vc) {
+    var l = document.createElement("link"), done = false;
+    l.rel = "stylesheet"; l.href = base + "css/" + name + ".css?v=" + vc;
+    function go() { if (done) { return; } done = true; var s = document.createElement("script"); s.src = base + "js/" + name + ".js?v=" + vj; document.body.appendChild(s); }
+    l.onload = go; l.onerror = go; document.head.appendChild(l);
+  }
+  function start() {
+    if (["my-tour", "profile", "journey", "add-tour"].indexOf(here) < 0 && !(here === "login" && /profile%23add/.test(location.search))) { add("guide", V.guideJs, V.guideCss); }
+    /* christmas.js holds the exact dates. Outside November to January it is not even downloaded. */
+    var m = new Date().getMonth();
+    if (["my-tour", "profile", "journey", "add-tour"].indexOf(here) < 0 && (m === 10 || m === 11 || m === 0 || /[?&]xmas=on/.test(location.search))) { add("christmas", V.xmasJs, V.xmasCss); }
+  }
+  function soon() { window.requestIdleCallback ? requestIdleCallback(start, { timeout: 2500 }) : setTimeout(start, 400); }
+  if (document.readyState === "complete") { soon(); } else { addEventListener("load", soon, { once: true }); }
 })();

@@ -2,48 +2,51 @@ TOUR PHOTO FILE NAMES
 Put photos in the folder images/tours/ (4:3 shape, about 1200 x 900).
 Name each file exactly as below. Other shapes are centre-cropped.
 
-golden-triangle.jpg                       Golden Triangle
-royal-rajasthan.jpg                       Royal Rajasthan Explorer
-kerala.jpg                                Kerala Country Tour
-himalayan-escape.jpg                      Himalayan Escape
-northeast-india.jpg                       Incredible Northeast India
-varanasi.jpg                              Varanasi & the Spiritual Ganges
-kashmir.jpg                               Kashmir – Paradise on Earth
-goa.jpg                                   Goa – Tropical India
-andaman.jpg                               Andaman Islands – Tropical Paradise
-ladakh.jpg                                Ladakh – The Land of High Passes
-south-india-temples.jpg                   South India Temple & Heritage Trail
-buddhist-india.jpg                        Buddhist India – In the Footsteps of Buddha
-central-india-wildlife.jpg                Central India Wildlife Safari
-darjeeling-sikkim.jpg                     Darjeeling & Sikkim Himalayan Journey
-karnataka.jpg                             Karnataka – Lost Kingdoms & Coffee Hills
-nepal.jpg                                 Nepal Himalayan Highlights
-bhutan.jpg                                Bhutan: Land of the Thunder Dragon
-sri-lanka.jpg                             Sri Lanka Cultural Circle
-japan.jpg                                 Japan Highlights
+golden-triangle.jpg                       The Classic Golden Triangle
+royal-rajasthan.jpg                       Rajasthan: Desert Forts & Lake Palaces
+kerala.jpg                                Kerala: Tea Hills to Backwaters
+himalayan-escape.jpg                      Himalayan Foothills: Rishikesh to Shimla
+northeast-india.jpg                       Northeast India: Root Bridges & Rhinos
+varanasi.jpg                              Varanasi: Sunrise on the Ganges
+kashmir.jpg                               Kashmir: Dal Lake & Mountain Meadows
+goa.jpg                                   Goa: Latin Quarter to Palolem Beach
+andaman.jpg                               Andaman: Island-Hopping & White Sands
+ladakh.jpg                                Ladakh: Monasteries & High Passes
+south-india-temples.jpg                   South India: The Great Temple Trail
+buddhist-india.jpg                        Buddhist India: The Path of the Buddha
+central-india-wildlife.jpg                Tiger Country: Kanha & Bandhavgarh
+darjeeling-sikkim.jpg                     Darjeeling & Sikkim: Toy Trains & Tea
+karnataka.jpg                             Karnataka: Palaces, Coffee & Lost Cities
+nepal.jpg                                 Nepal: Temples, Lakes & Jungle
+bhutan.jpg                                Bhutan: Dzongs & the Tiger’s Nest
+sri-lanka.jpg                             Sri Lanka: Sigiriya, Tea & Galle Fort
+japan.jpg                                 Japan: Neon Tokyo to Old Kyoto
 thailand.jpg                              Thailand: Temples, Hills & Beaches
 south-korea.jpg                           South Korea: Seoul to Busan
-indonesia.jpg                             Bali Escape, Indonesia
-golden-triangle-ranthambore.jpg           Golden Triangle with Tigers
-golden-triangle-varanasi.jpg              Golden Triangle & Varanasi
-mumbai-ajanta-ellora.jpg                  Mumbai, Ajanta & Ellora Caves
-amritsar-dharamshala.jpg                  Golden Temple & Dharamshala
-rishikesh-yoga-retreat.jpg                Rishikesh Yoga & Wellness
-kerala-ayurveda-wellness.jpg              Kerala Ayurveda & Backwaters
+indonesia.jpg                             Bali: Rice Terraces & Island Cliffs
+golden-triangle-ranthambore.jpg           Golden Triangle & Ranthambore Tigers
+golden-triangle-varanasi.jpg              Golden Triangle & Sacred Varanasi
+mumbai-ajanta-ellora.jpg                  Mumbai to the Ajanta & Ellora Caves
+amritsar-dharamshala.jpg                  Golden Temple & Tibetan Dharamshala
+rishikesh-yoga-retreat.jpg                Rishikesh: Yoga Beside the Ganges
+kerala-ayurveda-wellness.jpg              Kerala: Ayurveda & Slow Backwaters
 grand-south-india.jpg                     Grand South India: Temples to Backwaters
-spiti-valley.jpg                          Spiti Valley Road Adventure
-gujarat-kutch-gir.jpg                     Gujarat: White Desert & Lions
-madhya-pradesh-heritage.jpg               Heart of India Heritage
-odisha-temples-crafts.jpg                 Odisha Temples & Craft Villages
-kolkata-sundarbans.jpg                    Kolkata & the Sundarbans
-hampi-goa.jpg                             Hampi Ruins & Goa Beaches
-hyderabad-telangana.jpg                   Hyderabad Food & Heritage
-rajasthan-honeymoon.jpg                   Udaipur & Jodhpur Romance
+spiti-valley.jpg                          Spiti Valley: The High Himalayan Road
+gujarat-kutch-gir.jpg                     Gujarat: White Desert & Asiatic Lions
+madhya-pradesh-heritage.jpg               Madhya Pradesh: Temples, Forts & Stupas
+odisha-temples-crafts.jpg                 Odisha: Sun Temple & Craft Villages
+kolkata-sundarbans.jpg                    Kolkata & the Sundarbans Mangroves
+hampi-goa.jpg                             Hampi to Goa: Ruins, Then the Sea
+hyderabad-telangana.jpg                   Hyderabad: Biryani, Bazaars & Forts
+rajasthan-honeymoon.jpg                   Rajasthan for Two: Udaipur to Jaipur
 vietnam.jpg                               Vietnam: Hanoi, Ha Long Bay & Hoi An
-philippines.jpg                           Philippines: Island Hopping in Palawan & Cebu
-kazakhstan.jpg                            Kazakhstan: Almaty Lakes & Astana
+philippines.jpg                           Philippines: Palawan Lagoons & Cebu
+kazakhstan.jpg                            Kazakhstan: Canyons & Mountain Lakes
 uzbekistan.jpg                            Uzbekistan: Silk Road Cities
-mongolia.jpg                              Mongolia: Steppe & Gobi Adventure
+mongolia.jpg                              Mongolia: Steppe, Gers & the Gobi
 laos.jpg                                  Laos: Luang Prabang & the Mekong
-uae.jpg                                   UAE: Dubai & Abu Dhabi
-malaysia-singapore.jpg                    Malaysia & Singapore: Cities, Hills & Coast
+uae.jpg                                   UAE: Dubai, the Desert & Abu Dhabi
+malaysia-singapore.jpg                    Malaysia & Singapore: Hawkers & Highlands
+
+Also save a smaller copy (960 pixels wide, WebP) in images/tours/w/ with the same name, for example w/goa.webp.
+The tour page uses that one. If it is missing, the page uses the .jpg.

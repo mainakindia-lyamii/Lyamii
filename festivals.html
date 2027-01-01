@@ -1,11 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>/* slash off: /comics/ and /festivals/ are also folders, so tidy the address before any link is read */
+if(/.\/$/.test(location.pathname)&&history.replaceState)history.replaceState(null,"",location.pathname.replace(/\/+$/,"")+location.search+location.hash);</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Festivals of India: Every Land, Faith and Season | Lyamii</title>
-<meta name="description" content="An illustrated guide to more than 140 festivals of India, from Diwali, Holi and Durga Puja to Hornbill, Losar and Onam, with their stories, seasons and regions.">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playball&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+<title>Festivals of India 2027: Dates, Calendar &amp; Stories | Lyamii</title>
+<meta name="description" content="Dates and stories for 145 Indian festivals in 2027, from Holi and Diwali to Durga Puja, Onam and Hornbill, with where to go and how to join in.">
+<link rel="preload" href="/fonts/plus-jakarta-sans-latin-400-7660bd.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/fonts.css?v=1">
 <style>
 :root{--bg:#f6f7f5;--surface:#fff;--ink:#14181a;--muted:#5d6670;--line:#e3e6e2;--green:#4f9d2d;--green-d:#3d8120;--dark:#0e1210;--darktext:#fff;--chip:#eef3ea;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -156,7 +159,7 @@ dialog input,dialog textarea{width:100%;border:1px solid var(--line);background:
 .float{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:52px;height:52px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;font-weight:800;box-shadow:0 6px 18px rgba(0,0,0,.3);z-index:9}
 @media(max-width:900px){.hero-grid,.two,.custom,.fg{grid-template-columns:1fr}nav .links{display:none}.rev{grid-template-columns:44px 1fr}.rev .th{display:none}.gal{grid-template-columns:repeat(2,1fr)}}
 
-.phero{position:relative;color:#fff;padding:120px 0 34px;background:linear-gradient(180deg,rgba(8,12,10,.45),rgba(8,12,10,.78)),url(images/hero-banner.jpg) 50% 55%/cover no-repeat,#2b2218}
+.phero{position:relative;color:#fff;padding:120px 0 34px;background:linear-gradient(180deg,rgba(8,12,10,.45),rgba(8,12,10,.78)),url(images/wide/hero-banner.webp) 50% 55%/cover no-repeat,#2b2218}
 .crumb{font-size:13px;opacity:.9;margin-bottom:14px}.crumb a:hover{text-decoration:underline}
 .pill{display:inline-block;background:var(--green);font-size:12px;font-weight:700;border-radius:999px;padding:4px 12px;margin-bottom:10px}
 .phero h1{font-size:clamp(34px,5vw,54px);line-height:1.1;margin:0;letter-spacing:-1px}
@@ -192,9 +195,9 @@ details p{padding:0 16px 14px;margin:0}
 .xh,.bh,.ch{position:relative;color:#fff;overflow:hidden}
 .xh{background:#1a0e07;padding:118px 0 56px}.xh .xim{position:absolute;right:0;top:0;bottom:0;width:min(60%,820px);background:url(images/x-hero.jpg) center/cover}
 .xh::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#1a0e07 36%,rgba(26,14,7,.55) 58%,rgba(26,14,7,0) 85%)}
-.ch{background:#0c1622;padding:118px 0 60px}.ch .xim{position:absolute;left:0;right:0;top:0;bottom:0;width:100%;background:url(images/festivals-hero.jpg) center/cover}
+.ch{background:#0c1622;padding:118px 0 60px}.ch .xim{position:absolute;left:0;right:0;top:0;bottom:0;width:100%;background:url(images/wide/festivals-hero.webp) center/cover}
 .ch::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,18,28,.28) 0%,rgba(8,18,28,.12) 38%,rgba(8,18,28,0) 72%)}
-.bh{background:#2a1a0c url(images/b7.jpg) center 55%/cover;padding:112px 0 44px;text-align:center}
+.bh{background:#2a1a0c url(images/wide/b7.webp) center 55%/cover;padding:112px 0 44px;text-align:center}
 .bh::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,10,4,.55),rgba(20,10,4,.35) 60%,rgba(20,10,4,.6))}
 .xh .wrap,.ch .wrap,.bh .wrap{position:relative;z-index:2}
 .xh h1,.ch h1{font-family:"Playfair Display",Georgia,serif;font-size:clamp(32px,5vw,52px);line-height:1.1;margin:10px 0 12px;max-width:560px}
@@ -274,24 +277,24 @@ body,.top,.lmenu,.book,.blk,.pk,.ct{transition:background-color .25s,color .25s,
 .dots i{background:transparent!important;cursor:pointer}.dots i.on{background:#e3b95a!important}
 </style>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("lyamii-theme")||"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
-<link rel="canonical" href="https://lyamii.in/festivals.html">
-<link rel="icon" type="image/png" sizes="64x64" href="images/favicon.png">
-<link rel="icon" href="favicon.ico" sizes="32x32">
-<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="canonical" href="https://lyamii.in/festivals">
+<link rel="icon" type="image/png" sizes="64x64" href="/images/favicon.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
 <meta name="theme-color" content="#0d0828">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lyamii">
-<meta property="og:title" content="Festivals of India: Every Land, Faith and Season | Lyamii">
-<meta property="og:description" content="An illustrated guide to more than 140 festivals of India, from Diwali, Holi and Durga Puja to Hornbill, Losar and Onam, with their stories, seasons and regions.">
-<meta property="og:url" content="https://lyamii.in/festivals.html">
+<meta property="og:title" content="Festivals of India 2027: Dates, Calendar &amp; Stories">
+<meta property="og:description" content="Dates and stories for 145 Indian festivals in 2027, from Holi and Diwali to Durga Puja, Onam and Hornbill, with where to go and how to join in.">
+<meta property="og:url" content="https://lyamii.in/festivals">
 <meta property="og:image" content="https://lyamii.in/images/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="css/header.css?v=20261218c">
-<link rel="stylesheet" href="css/footer.css?v=6">
-<link rel="stylesheet" href="css/motion.css?v=20261215m">
+<link rel="stylesheet" href="/css/header.css?v=20261228n">
+<link rel="stylesheet" href="/css/footer.css?v=6">
+<link rel="stylesheet" href="/css/motion.css?v=20261228n">
 <style id="festivals-css">
 /* Festivals of India page styles */
-/* Lyamii: Festivals of India page (festivals.html). Works with the Light, Warm and Dark colour tones. */
+/* Lyamii: Festivals of India page (festivals). Works with the Light, Warm and Dark colour tones. */
 
 /* ---------- illustration animation kit ---------- */
 .fa,.hero-art{display:block;width:100%;height:100%}
@@ -692,20 +695,20 @@ dialog.fd::backdrop{background:rgba(10,6,20,.72);backdrop-filter:blur(4px)}
 @media(max-width:700px){.cal-tools .ics-b{flex:1 1 100%}}
 
 </style>
-<link rel="stylesheet" href="css/guide.css?v=20261221n">
-<link rel="stylesheet" href="css/christmas.css?v=2">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "@id": "https://lyamii.in/festivals", "url": "https://lyamii.in/festivals", "name": "Festivals of India 2027: Dates, Calendar & Stories | Lyamii", "description": "Dates and stories for 145 Indian festivals in 2027, from Holi and Diwali to Durga Puja, Onam and Hornbill, with where to go and how to join in.", "isPartOf": {"@type": "WebSite", "@id": "https://lyamii.in/#website", "name": "Lyamii", "url": "https://lyamii.in/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://lyamii.in/"}, {"@type": "ListItem", "position": 2, "name": "Festivals of India", "item": "https://lyamii.in/festivals"}]}]}</script>
+<style>.allws{padding:34px 24px 60px}.allws h2{font-size:clamp(22px,2.6vw,30px);margin:0 0 18px}.aw-g{columns:4 210px;column-gap:34px}@media(max-width:600px){.aw-g{columns:2;column-gap:18px}.aw-g a{overflow-wrap:anywhere}}.aw-g>div{break-inside:avoid;margin:0 0 20px}.aw-g h3{margin:0 0 4px;font-size:15px}.aw-g ul{list-style:none;margin:0;padding:0}.aw-g a{display:block;padding:6px 0;font-size:14.5px;color:var(--muted);text-decoration:none}.aw-g a:hover{color:var(--green);text-decoration:underline}</style>
 </head>
 <body>
 <div class="top"><div class="wrap">
   <nav>
-   <a class="logo" href="index.html" aria-label="Lyamii home"><img src="images/logo.png" alt="Lyamii" width="173" height="52"></a>
+   <a class="logo" href="/" aria-label="Lyamii home"><img src="/images/logo.png" alt="Lyamii" width="173" height="52"></a>
    <button class="burger" id="bg" aria-label="Menu" aria-expanded="false">☰</button>
-   <div class="links" id="nl"><a href="tours.html">Tours</a><a href="wildlife.html">Wildlife</a><a href="royal.html">Royal</a><a href="experiences.html">Experiences</a><a href="india-map.html">Map</a><a href="before-you-go.html">Essentials</a><a href="dmc.html">DMC</a><a href="about.html">About us</a></div>
+   <div class="links" id="nl"><a href="/tours">Tours</a><a href="/wildlife">Wildlife</a><a href="/royal">Royal</a><a href="/experiences">Experiences</a><a href="/india-map">Map</a><a href="/before-you-go">Essentials</a><a href="/dmc">DMC</a><a href="/about">About us</a></div>
    <a class="btn line sm" href="#contact" data-enq>Enquire Now</a>
    <div class="lang"><button type="button" class="btn lang-b sm" id="lb" aria-haspopup="true" aria-expanded="false">🌐 <span id="ll">EN</span> ▾</button>
     <div class="lmenu" id="lm" hidden translate="no"><p>Language</p><button type="button" data-lang="en">English</button><button type="button" data-lang="it">Italiano</button><button type="button" data-lang="fr">Français</button><button type="button" data-lang="es">Español</button><button type="button" data-lang="ru">Русский</button><button type="button" data-lang="de">Deutsch</button><button type="button" data-lang="zh">中文</button><button type="button" data-lang="ja">日本語</button><button type="button" data-lang="pt">Português</button></div></div>
    <div class="lang theme"><button type="button" class="btn lang-b sm" id="tb" aria-haspopup="true" aria-expanded="false" aria-label="Colour tone"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg> <span id="tl">Light</span></button><div class="lmenu" id="tm" hidden><p>Colour tone</p><button type="button" data-theme="light">Light</button><button type="button" data-theme="warm">Warm</button><button type="button" data-theme="dark">Dark</button></div></div>
-   <a class="btn green sm" href="login.html">Login</a>
+   <a class="btn green sm" href="/login">Sign in</a>
   </nav>
  </div></div>
 <section class="fhero" aria-labelledby="fh">
@@ -797,31 +800,31 @@ dialog.fd::backdrop{background:rgba(10,6,20,.72);backdrop-filter:blur(4px)}
   <h2 id="rd-h">More festival stories from Lyamii</h2>
   <p class="sub">First-hand stories and illustrated comics about the festivals on this page.</p>
   <div class="reads">
-   <a class="read" href="first-holi-in-india-festival-of-colours.html"><img src="images/bl-holi.jpg" alt="Friends covered in Holi colours" loading="lazy" width="480" height="300"><div><small>Story</small><b>Holi in India: a first-timer’s guide to the festival of colours</b></div></a>
-   <a class="read" href="india-festival-travel-guide.html"><img src="images/bl-diwali.jpg" alt="Diwali lamps glowing at dusk" loading="lazy" width="480" height="300"><div><small>Guide</small><b>A first journey through India’s festivals</b></div></a>
-   <a class="read" href="comics.html"><img src="images/comic-diwali.jpg" alt="Cover of the Diwali comic" loading="lazy" width="480" height="300"><div><small>Comic</small><b>The story of Diwali, illustrated</b></div></a>
-   <a class="read" href="comics.html"><img src="images/comic-maa-durga.jpg" alt="Cover of the Maa Durga comic" loading="lazy" width="480" height="300"><div><small>Comic</small><b>Maa Durga: the story behind Durga Puja</b></div></a>
+   <a class="read" href="/first-holi-in-india-festival-of-colours"><img src="/images/bl-holi.jpg" alt="Friends covered in Holi colours" loading="lazy" width="480" height="300"><div><small>Story</small><b>Holi in India: a first-timer’s guide to the festival of colours</b></div></a>
+   <a class="read" href="/india-festival-travel-guide"><img src="/images/bl-diwali.jpg" alt="Diwali lamps glowing at dusk" loading="lazy" width="480" height="300"><div><small>Guide</small><b>A first journey through India’s festivals</b></div></a>
+   <a class="read" href="/comics"><img src="/images/comic-diwali.jpg" alt="Cover of the Diwali comic" loading="lazy" width="480" height="300"><div><small>Comic</small><b>The story of Diwali, illustrated</b></div></a>
+   <a class="read" href="/comics"><img src="/images/comic-maa-durga.jpg" alt="Cover of the Maa Durga comic" loading="lazy" width="480" height="300"><div><small>Comic</small><b>Maa Durga: the story behind Durga Puja</b></div></a>
   </div>
  </section>
-</main>
+<!--fs-list--><section class="wrap allws" aria-labelledby="fs-list-h"><h2 id="fs-list-h">All festivals, A to Z</h2><div class="aw-g"><div><h3>A</h3><ul><li><a href="/festivals/aadi-perukku">Aadi Perukku</a></li><li><a href="/festivals/amarnath">Amarnath Yatra</a></li><li><a href="/festivals/ambubachi">Ambubachi Mela</a></li><li><a href="/festivals/attukal-pongala">Attukal Pongala</a></li></ul></div><div><h3>B</h3><ul><li><a href="/festivals/baisakhi">Baisakhi</a></li><li><a href="/festivals/bali-jatra">Bali Jatra</a></li><li><a href="/festivals/mount-mary">Bandra Fair</a></li><li><a href="/festivals/bastar-dussehra">Bastar Dussehra</a></li><li><a href="/festivals/pondy-bastille">Bastille Day, Puducherry</a></li><li><a href="/festivals/bathukamma">Bathukamma</a></li><li><a href="/festivals/karaga">Bengaluru Karaga</a></li><li><a href="/festivals/bhagoria">Bhagoria</a></li><li><a href="/festivals/bikaner-camel">Bikaner Camel Festival</a></li><li><a href="/festivals/bohag-bihu">Bohag Bihu</a></li><li><a href="/festivals/bonalu">Bonalu</a></li><li><a href="/festivals/buddha-purnima">Buddha Purnima</a></li></ul></div><div><h3>C</h3><ul><li><a href="/festivals/chapchar-kut">Chapchar Kut</a></li><li><a href="/festivals/margazhi">Chennai Music Season</a></li><li><a href="/festivals/cherry-blossom">Cherry Blossom Festival</a></li><li><a href="/festivals/chhath">Chhath Puja</a></li><li><a href="/festivals/chithirai">Chithirai Thiruvizha</a></li><li><a href="/festivals/christmas">Christmas</a></li><li><a href="/festivals/cochin-carnival">Cochin Carnival</a></li></ul></div><div><h3>D</h3><ul><li><a href="/festivals/jaisalmer-desert">Desert Festival</a></li><li><a href="/festivals/dev-deepawali">Dev Deepawali</a></li><li><a href="/festivals/diwali">Diwali</a></li><li><a href="/festivals/basanta-utsav">Dol Jatra &amp; Basanta Utsav</a></li><li><a href="/festivals/dosmoche">Dosmoche</a></li><li><a href="/festivals/dree">Dree Festival</a></li><li><a href="/festivals/durga-puja">Durga Puja</a></li><li><a href="/festivals/dussehra">Dussehra</a></li></ul></div><div><h3>E</h3><ul><li><a href="/festivals/easter">Easter &amp; Holy Week</a></li><li><a href="/festivals/eid-al-adha">Eid al-Adha (Bakrid)</a></li><li><a href="/festivals/eid-al-fitr">Eid al-Fitr</a></li></ul></div><div><h3>F</h3><ul><li><a href="/festivals/vailankanni">Feast of Our Lady of Good Health</a></li><li><a href="/festivals/st-francis-xavier">Feast of St Francis Xavier</a></li></ul></div><div><h3>G</h3><ul><li><a href="/festivals/gandhi-jayanti">Gandhi Jayanti</a></li><li><a href="/festivals/ganesh-chaturthi">Ganesh Chaturthi</a></li><li><a href="/festivals/gangasagar">Gangasagar Mela</a></li><li><a href="/festivals/gangaur">Gangaur</a></li><li><a href="/festivals/goa-carnival">Goa Carnival</a></li><li><a href="/festivals/gudi-padwa">Gudi Padwa</a></li><li><a href="/festivals/guru-nanak-jayanti">Guru Nanak Gurpurab</a></li></ul></div><div><h3>H</h3><ul><li><a href="/festivals/hampi-utsav">Hampi Utsav</a></li><li><a href="/festivals/harela">Harela</a></li><li><a href="/festivals/hareli">Hareli</a></li><li><a href="/festivals/hemis">Hemis Tsechu</a></li><li><a href="/festivals/hola-mohalla">Hola Mohalla</a></li><li><a href="/festivals/holi">Holi</a></li><li><a href="/festivals/hornbill">Hornbill Festival</a></li></ul></div><div><h3>I</h3><ul><li><a href="/festivals/independence-day">Independence Day</a></li></ul></div><div><h3>J</h3><ul><li><a href="/festivals/jagaddhatri">Jagaddhatri Puja</a></li><li><a href="/festivals/jahan-e-khusrau">Jahan-e-Khusrau</a></li><li><a href="/festivals/jaipur-lit-fest">Jaipur Literature Festival</a></li><li><a href="/festivals/jallikattu">Jallikattu</a></li><li><a href="/festivals/janmashtami">Janmashtami</a></li></ul></div><div><h3>K</h3><ul><li><a href="/festivals/kadlekai-parishe">Kadlekai Parishe</a></li><li><a href="/festivals/kala-ghoda">Kala Ghoda Arts Festival</a></li><li><a href="/festivals/kali-puja">Kali Puja</a></li><li><a href="/festivals/kambala">Kambala</a></li><li><a href="/festivals/kanwar-yatra">Kanwar Yatra</a></li><li><a href="/festivals/karam">Karam</a></li><li><a href="/festivals/karthigai-deepam">Karthigai Deepam</a></li><li><a href="/festivals/karva-chauth">Karva Chauth</a></li><li><a href="/festivals/khajuraho">Khajuraho Dance Festival</a></li><li><a href="/festivals/kharchi">Kharchi Puja</a></li><li><a href="/festivals/kolkata-book-fair">Kolkata Book Fair</a></li><li><a href="/festivals/konark">Konark Dance Festival</a></li><li><a href="/festivals/kullu-dussehra">Kullu Dussehra</a></li><li><a href="/festivals/kumbh-mela">Kumbh Mela</a></li></ul></div><div><h3>L</h3><ul><li><a href="/festivals/ladakh-festival">Ladakh Festival</a></li><li><a href="/festivals/lathmar-holi">Lathmar Holi</a></li><li><a href="/festivals/lohri">Lohri</a></li><li><a href="/festivals/losar">Losar</a></li><li><a href="/festivals/losoong">Losoong</a></li></ul></div><div><h3>M</h3><ul><li><a href="/festivals/magh-bihu">Magh Bihu</a></li><li><a href="/festivals/maha-shivaratri">Maha Shivaratri</a></li><li><a href="/festivals/mahamastakabhisheka">Mahamastakabhisheka</a></li><li><a href="/festivals/mahavir-jayanti">Mahavir Jayanti</a></li><li><a href="/festivals/makar-sankranti">Makar Sankranti</a></li><li><a href="/festivals/sabarimala">Makaravilakku</a></li><li><a href="/festivals/marwar">Marwar Festival</a></li><li><a href="/festivals/milad-un-nabi">Milad un-Nabi</a></li><li><a href="/festivals/minjar">Minjar Fair</a></li><li><a href="/festivals/moatsu">Moatsu</a></li><li><a href="/festivals/modhera">Modhera Dance Festival</a></li><li><a href="/festivals/muharram">Muharram &amp; Ashura</a></li><li><a href="/festivals/mysuru-dasara">Mysuru Dasara</a></li></ul></div><div><h3>N</h3><ul><li><a href="/festivals/narali-purnima">Narali Purnima</a></li><li><a href="/festivals/golu">Navaratri Golu</a></li><li><a href="/festivals/navratri">Navratri &amp; Garba</a></li><li><a href="/festivals/navreh">Navreh</a></li><li><a href="/festivals/boat-race">Nehru Trophy Boat Race</a></li><li><a href="/festivals/nongkrem">Nongkrem Dance</a></li><li><a href="/festivals/nuakhai">Nuakhai</a></li></ul></div><div><h3>O</h3><ul><li><a href="/festivals/onam">Onam</a></li></ul></div><div><h3>P</h3><ul><li><a href="/festivals/pandharpur-wari">Pandharpur Wari</a></li><li><a href="/festivals/pang-lhabsol">Pang Lhabsol</a></li><li><a href="/festivals/parsi-new-year">Parsi New Year</a></li><li><a href="/festivals/paryushana">Paryushana &amp; Das Lakshana</a></li><li><a href="/festivals/phool-dei">Phool Dei</a></li><li><a href="/festivals/poila-boishakh">Pohela Boishakh</a></li><li><a href="/festivals/pola">Pola</a></li><li><a href="/festivals/pongal">Pongal</a></li><li><a href="/festivals/poush-mela">Poush Mela</a></li><li><a href="/festivals/pushkar">Pushkar Camel Fair</a></li><li><a href="/festivals/puthandu">Puthandu</a></li></ul></div><div><h3>R</h3><ul><li><a href="/festivals/raas-majuli">Raas Mahotsav</a></li><li><a href="/festivals/raja-parba">Raja Parba</a></li><li><a href="/festivals/raksha-bandhan">Raksha Bandhan</a></li><li><a href="/festivals/ram-navami">Ram Navami</a></li><li><a href="/festivals/ramadan-nights">Ramadan nights</a></li><li><a href="/festivals/ramlila">Ramlila</a></li><li><a href="/festivals/rann-utsav">Rann Utsav</a></li><li><a href="/festivals/rath-yatra">Rath Yatra</a></li><li><a href="/festivals/republic-day">Republic Day</a></li></ul></div><div><h3>S</h3><ul><li><a href="/festivals/saga-dawa">Saga Dawa</a></li><li><a href="/festivals/sangai">Sangai Festival</a></li><li><a href="/festivals/saraswati-puja">Saraswati Puja &amp; Vasant Panchami</a></li><li><a href="/festivals/sarhul">Sarhul</a></li><li><a href="/festivals/sekrenyi">Sekrenyi</a></li><li><a href="/festivals/shad-suk-mynsiem">Shad Suk Mynsiem</a></li><li><a href="/festivals/sharad-purnima">Sharad Purnima</a></li><li><a href="/festivals/shigmo">Shigmo</a></li><li><a href="/festivals/sindhu-darshan">Sindhu Darshan</a></li><li><a href="/festivals/sonepur">Sonepur Mela</a></li><li><a href="/festivals/surajkund">Surajkund Crafts Mela</a></li></ul></div><div><h3>T</h3><ul><li><a href="/festivals/taj-mahotsav">Taj Mahotsav</a></li><li><a href="/festivals/tansen">Tansen Samaroh</a></li><li><a href="/festivals/tarnetar">Tarnetar Fair</a></li><li><a href="/festivals/teej">Teej</a></li><li><a href="/festivals/teppam">Teppotsavam (Float Festival)</a></li><li><a href="/festivals/thaipusam">Thaipusam</a></li><li><a href="/festivals/theyyam">Theyyam</a></li><li><a href="/festivals/thrissur-pooram">Thrissur Pooram</a></li><li><a href="/festivals/brahmotsavam">Tirupati Brahmotsavam</a></li><li><a href="/festivals/torgya">Torgya</a></li><li><a href="/festivals/tulip">Tulip Festival</a></li></ul></div><div><h3>U</h3><ul><li><a href="/festivals/ugadi">Ugadi</a></li><li><a href="/festivals/urs-ajmer">Urs of Ajmer Sharif</a></li><li><a href="/festivals/uttarayan">Uttarayan</a></li></ul></div><div><h3>V</h3><ul><li><a href="/festivals/vishu">Vishu</a></li></ul></div><div><h3>W</h3><ul><li><a href="/festivals/wangala">Wangala</a></li></ul></div><div><h3>Y</h3><ul><li><a href="/festivals/yaoshang">Yaoshang</a></li></ul></div><div><h3>Z</h3><ul><li><a href="/festivals/ziro-music">Ziro Festival of Music</a></li></ul></div></div></section><!--/fs-list--></main>
 
 <dialog class="fd" id="fd" aria-labelledby="fd-h"><button type="button" class="fd-x" aria-label="Close">✕</button><div class="fd-art"></div><div class="fd-tx"></div></dialog>
 
 <footer id="contact" class="ft"><div class="wrap">
  <div class="ft-grid">
-  <div class="ft-brand"><a class="logo" href="index.html" aria-label="Lyamii home"><img src="images/logo.png" alt="Lyamii" width="173" height="52" loading="lazy"></a><p></p>
+  <div class="ft-brand"><a class="logo" href="/" aria-label="Lyamii home"><img src="/images/logo.png" alt="Lyamii" width="173" height="52" loading="lazy"></a><p></p>
    <div class="ft-ic"><a class="ft-i ft-wa" href="https://wa.me/917319234506" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" data-tip="WhatsApp"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg></a><a class="ft-i" href="mailto:namaste@lyamii.in" aria-label="Email namaste@lyamii.in" data-tip="namaste@lyamii.in"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></a><a class="ft-i" href="tel:+917319234506" aria-label="Call +91 73192 34506" data-tip="+91 73192 34506"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h3l2 5-2.5 1.5a11 11 0 0 0 7 7L16 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg></a><span class="ft-sep" aria-hidden="true"></span><a class="ft-i" href="https://www.instagram.com/lyamii.india" target="_blank" rel="noopener me" aria-label="Lyamii on Instagram" data-soc="instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg></a><a class="ft-i" href="https://www.facebook.com/share/1DMuNzoWrj/" target="_blank" rel="noopener me" aria-label="Lyamii on Facebook" data-soc="facebook"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8.5c0-.3.2-.5.5-.5z"/></svg></a></div>
    <p class="ft-time"><span class="ft-dot" aria-hidden="true"></span><span data-ist="{t} in India · we reply around the clock">We reply around the clock</span></p>
   </div>
-  <div><h5>Travel</h5><ul><li><a href="tours.html">Tours</a></li><li><a href="wildlife.html">Wildlife</a></li><li><a href="royal.html">Royal</a></li><li><a href="experiences.html">Experiences</a></li><li><a href="festivals.html">Festivals of India</a></li></ul></div>
-  <div><h5>Plan</h5><ul><li><a href="plan-my-trip.html">Plan My Trip</a></li><li><a href="before-you-go.html">Essentials</a></li><li><a href="travel-guide.html">Travel Guide</a></li><li><a href="faqs.html">FAQs</a></li></ul></div>
-  <div><h5>Company</h5><ul><li><a href="about.html">About Us</a></li><li><a href="team.html">Our Team</a></li><li><a href="reviews.html">Reviews</a></li><li><a href="community.html">Community</a></li></ul></div>
-  <div><h5>More</h5><ul><li><a href="comics.html">Blogs &amp; Comics</a></li><li><a href="shop.html">Shop</a></li><li><a href="mailto:support@lyamii.in">Booking support</a></li><li><a href="dmc.html">Partner with us</a></li></ul></div>
+  <div><h5>Travel</h5><ul><li><a href="/tours">Tours</a></li><li><a href="/wildlife">Wildlife</a></li><li><a href="/royal">Royal</a></li><li><a href="/experiences">Experiences</a></li><li><a href="/festivals">Festivals of India</a></li></ul></div>
+  <div><h5>Plan</h5><ul><li><a href="/plan-my-trip">Plan My Trip</a></li><li><a href="/before-you-go">Essentials</a></li><li><a href="/travel-guide">Travel Guide</a></li><li><a href="/faqs">FAQs</a></li></ul></div>
+  <div><h5>Company</h5><ul><li><a href="/about">About Us</a></li><li><a href="/team">Our Team</a></li><li><a href="/reviews">Reviews</a></li><li><a href="/community">Community</a></li></ul></div>
+  <div><h5>More</h5><ul><li><a href="/comics">Blogs &amp; Comics</a></li><li><a href="/shop">Shop</a></li><li><a href="mailto:support@lyamii.in">Booking support</a></li><li><a href="/dmc">Partner with us</a></li></ul></div>
  </div>
- <div class="ft-bot"><div class="copy">© 2026 Lyamii. All rights reserved.</div><div class="ft-legal"><a href="terms.html">Terms &amp; Conditions</a><a href="privacy.html">Privacy Policy</a><a href="booking-policy.html">Booking Policy</a></div></div>
+ <div class="ft-bot"><div class="copy">© 2026 Lyamii. All rights reserved.</div><div class="ft-legal"><a href="/terms">Terms &amp; Conditions</a><a href="/privacy">Privacy Policy</a><a href="/booking-policy">Booking Policy</a></div></div>
 </div></footer>
 <script>(function(){var e=document.querySelectorAll("[data-ist]");if(!e.length||!window.Intl)return;function t(){var s=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Kolkata",hour:"2-digit",minute:"2-digit"}).format(new Date());e.forEach(function(x){x.textContent=x.getAttribute("data-ist").replace("{t}",s)})}t();setInterval(t,30000)})();</script>
-<a class="float" href="https://wa.me/917319234506" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">✆</a>
+<a class="float" href="https://wa.me/917319234506" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><i class="wai" aria-hidden="true"></i></a>
 <dialog id="enq"><div class="dh"><h3>Plan my journey</h3><button type="button" class="x" data-close aria-label="Close">✕</button></div>
 <p style="margin:0;font-size:13px;color:var(--muted)">Tell us a little and we’ll reply with a tailored itinerary.</p>
 <form id="ef"><label for="etopic">Tour or destination</label><input id="etopic" name="topic" placeholder="e.g. Kerala Backwaters">
@@ -1021,9 +1024,9 @@ window.LYAMII_FEST_2027 = {
 </script>
 <script>
 /* ===== FESTIVAL STORIES: names, places, text, illustration (mo, v, p) ===== */
-/* Lyamii Festivals of India: content for festivals.html.
+/* Lyamii Festivals of India: content for festivals.
    Each entry:
-     id   short web id (used in links: festivals.html#diwali)
+     id   short web id (used in links: festivals#diwali)
      n    name, nn native name (optional)
      r    region: pan, north, west, south, east, ne, himalaya, central
      w    where it is celebrated
@@ -1636,7 +1639,7 @@ window.LYAMII_FESTIVALS = [
 <script>
 /* ===== ILLUSTRATIONS ===== */
 /* Lyamii festival illustrations.
-   Every picture on festivals.html is drawn here as SVG, so it stays sharp on any screen and weighs almost nothing.
+   Every picture on festivals is drawn here as SVG, so it stays sharp on any screen and weighs almost nothing.
    FestArt.draw(festival) returns one animated illustration, built from a motif (diya, kite, chariot...),
    a palette and an optional variant. FestArt.hero() returns the large opening scene.
    Animation lives in the festivals-css style block (classes a-*); it pauses off-screen and for reduced motion. */
@@ -3621,7 +3624,7 @@ window.LYAMII_FESTIVALS = [
       calFest().forEach(function (f) {
         f.spans.forEach(function (s, k) {
           L.push("BEGIN:VEVENT", "UID:" + f.id + "-" + YEAR + "-" + k + "@lyamii.in", "DTSTAMP:" + stamp, "DTSTART;VALUE=DATE:" + iso(s[0]).replace(/-/g, ""), "DTEND;VALUE=DATE:" + iso(addDays(s[1], 1)).replace(/-/g, ""),
-            fold("SUMMARY:" + tx(f.n + (f.est ? " (date estimated)" : ""))), fold("LOCATION:" + tx(f.w)), fold("DESCRIPTION:" + tx(f.a + (f.dnote ? "\n\n" + f.dnote : "") + "\n\nhttps://lyamii.in/festivals.html#" + f.id)), "TRANSP:TRANSPARENT", "END:VEVENT");
+            fold("SUMMARY:" + tx(f.n + (f.est ? " (date estimated)" : ""))), fold("LOCATION:" + tx(f.w)), fold("DESCRIPTION:" + tx(f.a + (f.dnote ? "\n\n" + f.dnote : "") + "\n\nhttps://lyamii.in/festivals#" + f.id)), "TRANSP:TRANSPARENT", "END:VEVENT");
         });
       });
       L.push("END:VCALENDAR");
@@ -3689,7 +3692,7 @@ window.LYAMII_FESTIVALS = [
   function card(f) {
     return '<article class="fc" data-id="' + f.id + '"><div class="pic" data-f="' + f.id + '"><span class="when">' + esc(badge(f)) + '</span><span class="rg">' + esc(REG[f.r]) + "</span></div>" +
       '<div class="bd"><h3><button type="button" data-open="' + f.id + '">' + esc(f.n) + "</button>" + (f.nn ? '<span class="nn">' + esc(f.nn) + "</span>" : "") + "</h3>" +
-      '<p class="wh">' + esc(f.w) + '</p><p class="ab">' + esc(f.a) + '</p><div class="ftags">' + f.tags.slice(0, 3).map(function (t) { return '<span class="ftag">' + esc(TAG[t]) + "</span>"; }).join("") + '</div><a class="fc-more" href="festivals/' + f.id + '.html">Full guide<span class="sr"> to ' + esc(f.n) + "</span> \u2192</a></div></article>";
+      '<p class="wh">' + esc(f.w) + '</p><p class="ab">' + esc(f.a) + '</p><div class="ftags">' + f.tags.slice(0, 3).map(function (t) { return '<span class="ftag">' + esc(TAG[t]) + "</span>"; }).join("") + '</div><a class="fc-more" href="/festivals/' + f.id + '">Full guide<span class="sr"> to ' + esc(f.n) + "</span> \u2192</a></div></article>";
   }
 
   document.addEventListener("click", function (e) {
@@ -3721,7 +3724,7 @@ window.LYAMII_FESTIVALS = [
     $(".fd-tx", dlg).innerHTML =
       '<div><h2 id="fd-h">' + esc(f.n) + "</h2>" + (f.nn ? '<span class="nn">' + esc(f.nn) + "</span>" : "") + "</div>" +
       '<div class="fd-date"><span class="fd-cal" aria-hidden="true"><small>' + (f.start ? MON[f.start.getMonth()] : f.mo27.length ? MON[f.mo27[0] - 1] : YEAR) + "</small><b>" + (f.start ? f.start.getDate() : "\u2014") + "</b></span><div><small>In " + YEAR + "</small><b>" + esc(d27 || "Not held in " + YEAR) + (f.est ? ' <em class="est">\u2248 estimated</em>' : "") + "</b>" + (f.dnote ? "<p>" + esc(f.dnote) + "</p>" : "") + "</div>" + cd + "</div>" +
-      '<a class="fd-full" href="festivals/' + f.id + '.html">Read the full guide: history, rituals, food, where to go <span aria-hidden="true">\u2192</span></a>' +
+      '<a class="fd-full" href="/festivals/' + f.id + '">Read the full guide: history, rituals, food, where to go <span aria-hidden="true">\u2192</span></a>' +
       '<div class="fd-col"><dl class="fd-facts"><dt>Usually</dt><dd>' + esc(when(f)) + "</dd><dt>Where</dt><dd>" + esc(f.w) + "</dd>" + (f.r === "pan" ? "" : "<dt>Region</dt><dd>" + esc(REG[f.r]) + "</dd>") + "<dt>Kind</dt><dd>" + esc(f.tags.map(function (t) { return TAG[t]; }).join(", ")) + "</dd></dl>" +
       (f.k ? "<h4>Good to know</h4><p>" + esc(f.k) + "</p>" : "") + "</div>" +
       '<div class="fd-col"><h4>The story</h4><p>' + esc(f.a) + "</p><h4>What you will see</h4><p>" + esc(f.s) + "</p></div>" +
@@ -3764,18 +3767,16 @@ window.LYAMII_FESTIVALS = [
   });
 
   draw();
-  /* open a festival from the address, e.g. festivals.html#onam */
+  /* open a festival from the address, e.g. festivals#onam */
   var h = decodeURIComponent(location.hash.slice(1));
   if (h && byId[h]) setTimeout(function () { open(h, current); }, 150);
 })();
 
 </script>
-<script src="site-config.js?v=20261215t"></script>
-<script src="js/motion.js?v=20261215m"></script>
-<script src="js/site.js?v=20261218b"></script>
-<script src="js/translate.js?v=20261215b"></script>
-<script src="js/circuit-footer.js?v=4" defer></script>
-<script src="js/guide.js?v=20261223x" defer></script>
-<script src="js/christmas.js?v=2" defer></script>
+<script src="/site-config.js?v=20261215t"></script>
+<script src="/js/motion.js?v=20261228n"></script>
+<script src="/js/site.js?v=20261228n"></script>
+<script src="/js/translate.js?v=20261223m"></script>
+<script src="/js/circuit-footer.js?v=5" defer></script>
 </body>
 </html>

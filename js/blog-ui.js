@@ -1,4 +1,4 @@
-/* Shared text-only story cards for blogs.html and blog-post.html */
+/* Shared text-only story cards for blogs and blog-post */
 (function(){
 var I={
  all:'<path d="M12 6.5C10 5 7 4.5 3 5v13c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5zM12 6.5v13"/>',
@@ -27,7 +27,7 @@ var K={"All stories":"all","Travel Guides":"guide","Travel Stories":"travel","He
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
 function icon(k){return '<svg class="jic" viewBox="0 0 24 24" aria-hidden="true">'+I[k]+'</svg>'}
 function key(c){return K[c]||"all"}
-function url(p){return p.url||"blog-post.html?id="+p.id}
+function url(p){return p.url||"blog-post?id="+p.id}
 function who(p){return p.by?p.by.split(" · ")[0]:"Lyamii Journal"}
 function art(p){var S=window.LYAMII_SKETCHES||{};return S[p.sketch]||D[key(p.cat)].replace('<path ','<path pathLength="1" ')}
 function card(p){var k=key(p.cat);return '<a class="jcard c-'+k+(p.type==="guide"?' is-guide':'')+'" href="'+url(p)+'"><span class="jart" aria-hidden="true">'+(p.type==="guide"?'<em class="jbadge">Field guide</em>':'')+'<svg class="jart-i" viewBox="0 0 120 80">'+art(p)+'</svg></span><span class="jbody"><span class="jcat">'+icon(k)+'<span>'+esc(p.cat)+'</span></span><b>'+esc(p.title)+'</b><span class="jex">'+esc(p.excerpt||"")+'</span><span class="jfoot"><span>'+esc(who(p))+(/Illustrative/.test(p.by||'')?' <i>Illustrative</i>':'')+'</span><span>'+(p.date?'<time>'+esc(p.date.replace(/ \d{4}$/,''))+'</time> · ':'')+p.read+' min</span></span></span></a>'}

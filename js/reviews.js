@@ -72,7 +72,7 @@
       var pick = R.filter(function (r) { return !(+r.rating > 0) || r.rating >= 4; });
       /* every guest photo is shown, photos first, then the guests who have no photo yet */
       pick = pick.filter(function (r) { return r.photo; }).concat(pick.filter(function (r) { return !r.photo; }));
-      g.innerHTML = pick.map(card).join("") + '<div class="rv-card rv-end"><b>' + R.length + ' travellers</b><span>have shared their journey with us.</span><a href="reviews.html">Read all reviews <span aria-hidden="true">→</span></a></div>';
+      g.innerHTML = pick.map(card).join("") + '<div class="rv-card rv-end"><b>' + R.length + ' travellers</b><span>have shared their journey with us.</span><a href="reviews">Read all reviews <span aria-hidden="true">→</span></a></div>';
       initSlide(home, g);
     }
     home.hidden = false;

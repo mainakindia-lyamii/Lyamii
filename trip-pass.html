@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trip pass | Lyamii</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f3d2c">
+<link rel="icon" type="image/png" sizes="64x64" href="images/favicon.png">
+<style>
+/* This page carries everything inside itself, so it opens with no signal. */
+:root{--bg:#f1f4f0;--card:#fff;--ink:#10201a;--mut:#4b5c54;--line:#d5ddd6;--go:#2f6d1c;--mg:#ffb22e}
+:root[data-theme="dark"]{--bg:#0e1412;--card:#18211d;--ink:#eef4ef;--mut:#aebbb3;--line:#2c3933;--go:#8fd16b}
+:root[data-theme="warm"]{--bg:#f7efe0;--card:#fffaf0;--ink:#2d2013;--mut:#6a5640;--line:#e2d4bb;--go:#7a4a12}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+header{background:#0f3d2c;color:#fff;padding:18px 20px 30px}header>div,main{max-width:680px;margin:0 auto}
+header img{display:block;width:124px;height:auto;margin-bottom:26px}
+h1{margin:0;font-size:clamp(32px,9vw,46px);line-height:1.04;letter-spacing:-.035em;font-weight:800;overflow-wrap:anywhere}header p{margin:10px 0 0;color:rgba(255,255,255,.86)}
+main{padding:0 20px 60px}h2{font-size:23px;letter-spacing:-.025em;margin:38px 0 12px;line-height:1.15}
+.now{margin:26px 0 0;border-left:7px solid var(--mg);background:var(--card);border-radius:0 14px 14px 0;padding:20px 22px}.now h2{margin:0 0 6px;font-size:26px}.now p{margin:0}.now b{color:var(--mut);font-weight:600;font-size:15.5px}
+.tel{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.tel a,.tel button{all:unset;box-sizing:border-box;width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:62px;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}.tel b{display:block;font-size:17.5px}.tel small{display:block;color:var(--mut);font-size:14.5px}.tel em{font-style:normal;font-weight:800;color:var(--go);white-space:nowrap}
+ol{list-style:none;margin:0;padding:0}ol li{display:grid;grid-template-columns:86px 1fr;gap:16px;padding:16px 0;border-top:1px solid var(--line)}ol time{color:var(--mut);font-size:15.5px}ol p{margin:3px 0 0;color:var(--mut)}ol li.past b{font-weight:500;color:var(--mut)}ol li.on time{font-weight:800;color:var(--ink)}
+.n{color:var(--mut);font-size:15.5px;margin:22px 0 0}.btn{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-weight:700;cursor:pointer;margin:16px 10px 0 0}.btn.g{background:#2f6d1c;color:#fff;border-color:#2f6d1c}
+a:focus-visible,button:focus-visible{outline:3px solid #8fd16b!important;outline-offset:3px;border-radius:6px}
+@media(max-width:420px){ol li{grid-template-columns:1fr;gap:2px}}
+</style>
+</head>
+<body>
+<header><div><a href="/" aria-label="Lyamii home"><img src="/images/logo.png" alt="Lyamii" width="173" height="52"></a><div id="top"><h1>Trip pass</h1></div></div></header>
+<main id="m"></main>
+<script>
+(function () {
+  "use strict";
+  var p = null, t, m = document.getElementById("m"), top = document.getElementById("top");
+  try { p = JSON.parse(localStorage.getItem("lyamii-pass")); t = localStorage.getItem("lyamii-theme"); if (t) { document.documentElement.dataset.theme = t; } } catch (e) {}
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); }
+  function d(s, n) { var a = String(s).split("-"); return new Date(+a[0], +a[1] - 1, +a[2] + (n || 0)); }
+  function f(x, o) { return x.toLocaleDateString("en-GB", o); }
+  function row(href, name, sub, act) { return '<li><a href="' + href + '"><span><b>' + name + "</b>" + (sub ? "<small>" + sub + "</small>" : "") + "</span><em>" + act + "</em></a></li>"; }
+  if (p && p.end && d(p.end, 30) < new Date()) { try { localStorage.removeItem("lyamii-pass"); } catch (e) {} p = null; }
+  if (!p || !p.days) {
+    m.innerHTML = '<h2>No trip pass on this device</h2><p>Open your trip while you have internet and choose “Save trip pass”. After that it opens here with no signal.</p><a class="btn g" href="/my-tour">Go to my trip</a>'; return;
+  }
+  var it = new Date(Date.now() + 198e5), today = new Date(it.getUTCFullYear(), it.getUTCMonth(), it.getUTCDate()), n = Math.round((today - d(p.start)) / 864e5) + 1, g = p.guide || {}, now = p.days.filter(function (x) { return x.day === n; })[0], h = "";
+  document.title = p.title + " | Trip pass";
+  top.innerHTML = '<h1 translate="no">' + esc(p.title) + "</h1><p>" + f(d(p.start), String(p.start).slice(0, 7) === String(p.end).slice(0, 7) ? { day: "numeric" } : { day: "numeric", month: "long" }) + " to " + f(d(p.end), { day: "numeric", month: "long", year: "numeric" }) + (p.travellers ? ", " + p.travellers + (p.travellers === 1 ? " traveller" : " travellers") : "") + "</p>";
+  if (now) { h += '<section class="now" translate="no"><b>Today, day ' + n + (now.place ? " in " + esc(now.place) : "") + "</b><h2>" + esc(now.title || "Your day") + "</h2><p>" + esc(now.plan) + "</p></section>"; }
+  h += '<h2>If you need help</h2><ul class="tel">' + (g.phone ? row("tel:" + String(g.phone).replace(/[^\d+]/g, ""), esc(g.name || "Your guide"), "Your guide, " + esc(g.phone), "Call") : "") + row("tel:+917319234506", "Lyamii", "Day and night, +91 73192 34506", "Call") + row("https://wa.me/917319234506", "Lyamii on WhatsApp", "Needs internet", "Message") + row("tel:112", "Emergency", "Police, fire and ambulance in India, 112", "Call") + "</ul>";
+  if (p.note) { h += '<h2>A note from us</h2><p translate="no" style="margin:0">' + esc(p.note) + "</p>"; }
+  if (p.days.length) { h += '<h2>Day by day</h2><ol translate="no">' + p.days.map(function (x) { return '<li class="' + (n > x.day ? "past" : n === x.day ? "on" : "") + '"' + (n === x.day ? ' aria-current="date"' : "") + "><time>" + f(d(p.start, x.day - 1), { weekday: "short", day: "numeric", month: "short" }) + "</time><div><b>" + esc([x.place, x.title].filter(Boolean).join(": ") || "Day " + x.day) + "</b>" + (x.plan ? "<p>" + esc(x.plan) + "</p>" : "") + "</div></li>"; }).join("") + "</ol>"; }
+  h += '<p class="n">Saved on ' + f(new Date(p.saved), { day: "numeric", month: "long", year: "numeric" }) + '. Open your trip with internet to update it. It’s removed when you sign out, and 30 days after your trip.</p><a class="btn" href="/my-tour">Open my trip</a><button type="button" class="btn" id="rm">Remove from this device</button>';
+  m.innerHTML = h;
+  document.getElementById("rm").onclick = function () { try { localStorage.removeItem("lyamii-pass"); } catch (e) {} location.reload(); };
+})();
+</script>
+</body>
+</html>

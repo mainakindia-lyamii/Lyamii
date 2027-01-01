@@ -1,4 +1,4 @@
-/* Detail-page text for each workshop, keyed by its title in workshops.js. Edit freely. */
+/* Detail-page text for each workshop, keyed by its title in workshops.js. After editing, rebuild the pages in /workshops (node tools/build-workshops.js). */
 window.LYAMII_DETAILS={
 "Miniature Painting": {
 "cat": "art",

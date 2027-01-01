@@ -1,436 +1,393 @@
-/* My profile dashboard: a map of the guest's trips, the live trip, upcoming trips with a checklist,
-   past trips as passport stamps, and the guest's details. Data comes from api/profile.php. */
+/* My profile. The Earth asks where home is, flies there and drapes that country in its flag.
+   Everything works before the Earth has loaded, and without it. */
 (function () {
   "use strict";
-  var $ = function (id) { return document.getElementById(id); };
-  var API = "api/profile.php", CSRF = "", WA = "917319234506";
-  var D = null, reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var K = window.LyKit, A = window.LyAccount, esc = K.esc, Q = new URLSearchParams(location.search), small = innerWidth < 901, R = Math.PI / 180, BASE = "earth/", DEL = [28.61, 77.21];
+  var still = matchMedia("(prefers-reduced-motion: reduce)").matches, $ = function (s, r) { return (r || document).querySelector(s); };
+  var D = null, G = null, E = null, W = [], ids = null, me = null, NAME = "traveller";
+  var eh = $(".eh"), cv = $("canvas", eh), svg = $(".eh-st svg"), ask = $(".eh-a"), hom = $(".eh-h"), inp = $("#cxi"), ul = $("#cxl"), say = $("#ehSay"), pA = $("#pA"), pB = $("#pB"), mn = $("#mn");
+  function flagOf(c) { return BASE + "f/" + c.toLowerCase() + ".svg"; }
 
-  /* places we can pin on the map: [lat, lon] */
-  var GEO = {
-    "delhi": [28.61, 77.21], "new delhi": [28.61, 77.21], "agra": [27.18, 78.01], "jaipur": [26.91, 75.79], "jodhpur": [26.24, 73.02],
-    "udaipur": [24.58, 73.71], "jaisalmer": [26.92, 70.91], "pushkar": [26.49, 74.55], "ajmer": [26.45, 74.64], "ranthambore": [26.02, 76.5],
-    "ranakpur": [25.12, 73.47], "bikaner": [28.02, 73.31], "varanasi": [25.32, 82.97], "sarnath": [25.38, 83.02], "bodh gaya": [24.7, 84.99],
-    "kolkata": [22.57, 88.36], "darjeeling": [27.04, 88.26], "gangtok": [27.33, 88.61], "sundarbans": [21.95, 88.9], "mumbai": [19.08, 72.88],
-    "aurangabad": [19.88, 75.34], "ajanta": [20.55, 75.7], "ellora": [20.03, 75.18], "goa": [15.49, 73.83], "hampi": [15.34, 76.46],
-    "mysore": [12.3, 76.64], "mysuru": [12.3, 76.64], "bengaluru": [12.97, 77.59], "bangalore": [12.97, 77.59], "coorg": [12.42, 75.74],
-    "chennai": [13.08, 80.27], "mahabalipuram": [12.62, 80.19], "pondicherry": [11.94, 79.81], "puducherry": [11.94, 79.81],
-    "madurai": [9.93, 78.12], "thanjavur": [10.79, 79.14], "kanyakumari": [8.08, 77.54], "kochi": [9.93, 76.27], "cochin": [9.93, 76.27],
-    "munnar": [10.09, 77.06], "thekkady": [9.6, 77.16], "alleppey": [9.5, 76.34], "alappuzha": [9.5, 76.34], "kumarakom": [9.62, 76.43],
-    "kovalam": [8.4, 76.98], "varkala": [8.73, 76.71], "hyderabad": [17.39, 78.49], "leh": [34.15, 77.58], "nubra": [34.6, 77.55],
-    "pangong": [33.75, 78.66], "srinagar": [34.08, 74.8], "gulmarg": [34.05, 74.38], "amritsar": [31.63, 74.87], "dharamshala": [32.22, 76.32],
-    "mcleod ganj": [32.24, 76.32], "shimla": [31.1, 77.17], "manali": [32.24, 77.19], "spiti": [32.23, 78.07], "kaza": [32.23, 78.07],
-    "rishikesh": [30.09, 78.27], "haridwar": [29.95, 78.16], "khajuraho": [24.85, 79.93], "orchha": [25.35, 78.64], "gwalior": [26.22, 78.18],
-    "bhopal": [23.26, 77.41], "kanha": [22.33, 80.61], "bandhavgarh": [23.72, 81.02], "puri": [19.81, 85.83], "bhubaneswar": [20.3, 85.82],
-    "konark": [19.89, 86.09], "ahmedabad": [23.02, 72.57], "kutch": [23.24, 69.67], "bhuj": [23.24, 69.67], "gir": [21.12, 70.82],
-    "guwahati": [26.14, 91.74], "kaziranga": [26.58, 93.17], "shillong": [25.58, 91.89], "port blair": [11.62, 92.73], "havelock": [11.97, 92.99],
-    "kathmandu": [27.72, 85.32], "pokhara": [28.21, 83.99], "thimphu": [27.47, 89.64], "paro": [27.43, 89.41], "punakha": [27.59, 89.86],
-    "colombo": [6.93, 79.86], "kandy": [7.29, 80.63], "sigiriya": [7.96, 80.76], "galle": [6.03, 80.22]
-  };
-  var INDIA = "M71 7.9 L78 6.1 L84 5.1 L89.5 6.9 L95.5 10.4 L100.5 14.8 L106 18.6 L112.5 21.7 L118.5 22.3 L121.5 17.5 L127 16.4 L133.5 20.1 L137.5 24.9 L138 31.8 L134.5 38.2 L129.5 44 L128.5 49.8 L126 53.5 L122.5 55.1 L121.5 58.8 L122.5 63.6 L123.5 68.4 L126 70.5 L131 70.5 L136 72.6 L140 75.8 L137.5 80.6 L136 84.3 L137 89.6 L140.5 93.3 L145.5 97 L150 100.7 L158 104.4 L167 108.1 L173 108.6 L180 111.8 L188 114.5 L195 116.4 L203 118.4 L210 118.7 L216.5 117.1 L215.5 114 L215 110.8 L215.5 106.5 L217 103.3 L218.5 102.3 L222.5 100.7 L224.5 103.3 L223.5 107.6 L224 110.2 L224.5 113.4 L230 115.3 L237 114 L244 114.7 L251 114.3 L255.5 113.4 L253 110.8 L251.2 106 L254.5 103.9 L259.5 102.3 L262 100.2 L267 96.5 L275 91.2 L280.5 88 L288 88 L294.5 89.6 L299.5 94.9 L303.5 98.6 L308 99.6 L308.5 102.8 L305.5 106.5 L301 109.2 L295 110.2 L290 113.4 L286.5 117.1 L284.5 121.9 L281.5 127.7 L281 132.5 L277.5 137.8 L276 142 L272.5 146.8 L269.5 150.5 L268 155.3 L265.5 160.6 L263.5 165.4 L258.5 160.6 L257.5 154.2 L254.5 154.8 L249.5 155.3 L246.5 150 L246.5 143.6 L251 142.6 L255.5 139.9 L257.5 135.7 L255 133.6 L250.5 132 L243 132 L236 131.4 L233.5 130.4 L233.5 124.5 L233.5 121.9 L229.5 120.8 L225.5 119.2 L221.5 119.2 L220.5 122.4 L219.5 126.7 L218 130.9 L219.5 134.6 L216.5 138.3 L218.5 142 L222.5 142.6 L222 146.8 L223.5 151 L223 155.3 L222 159.5 L224.5 162.7 L225.5 166.9 L223 169.6 L218 170.1 L215 169.1 L210.5 169.6 L205.5 171.2 L204 175.4 L203.5 179.1 L202 182.8 L198 187.8 L193.5 189.1 L189 191.9 L185.5 194 L181 198.2 L176 204 L170.5 208.3 L167.5 210.9 L162 215.2 L158.5 218.9 L158 222.6 L153 226.3 L147 228.4 L143.5 231.6 L139 233.7 L136 237.4 L136 242.7 L136.5 248.6 L137.5 253.3 L138 259.2 L137 265 L134 271.9 L133.5 277.7 L133.5 283 L133.5 289.4 L129.5 291 L126 294.1 L127 298.9 L129.2 300.8 L124 301.6 L119 304.2 L116 305.8 L112 310.1 L110.6 313.2 L105 310.1 L103 305.3 L100 302.1 L97.5 296.8 L96.7 292 L95 286.7 L92 279.8 L88 272.4 L84.5 266.6 L83 261.8 L81.5 256 L79 249.1 L76 241.7 L74 235.8 L72.5 232.1 L70 225.8 L68 218.4 L66.5 212 L64.5 204.6 L62.8 197.7 L63 191.9 L62.5 185.5 L62.5 179.1 L63 173.8 L61 168 L60 162.7 L57 165.9 L56 171.2 L51 176 L45.5 178.9 L41.2 178.3 L37.8 178.1 L35 173.8 L31 169.1 L27.5 165.4 L25 161.1 L31 160.6 L37 156.9 L36 155 L32 155.6 L28 156.3 L24 154.2 L21.5 152.6 L18.5 148.4 L17 145.8 L21.5 141.5 L28.5 141 L34.5 136.2 L36 128.8 L35.5 121.4 L37 114 L38 106 L44.5 101.2 L52.5 95.9 L60.5 91.7 L68 87.5 L74 81.6 L76.5 75.8 L80.5 70.5 L81 64.1 L84.5 59.9 L85.5 55.6 L82 52.5 L79.5 50.4 L71 49.3 L69 44.5 L69.5 39.8 L66.5 34.4 L64.5 28.6 L63 23.3 L66 19.1 L69.5 14.3 L70.5 10.6Z";
-  function proj(ll) { return [(ll[1] - 66.5) * 10, (37.6 - ll[0]) * 10.6]; }
-  function geo(name) { return GEO[String(name || "").toLowerCase().trim()] || null; }
+  /* "Hello" in the language most people speak in each country; the browser itself knows which language that is */
+  var HI = { de: "Hallo", nl: "Hallo", fr: "Bonjour", es: "Hola", pt: "Olá", it: "Ciao", ja: "Konnichiwa", ko: "Annyeong", zh: "Nǐ hǎo", yue: "Néih hóu", hi: "Namaste", ne: "Namaste", ar: "Marhaba", arz: "Marhaba", he: "Shalom", tr: "Merhaba", ru: "Privet", uk: "Pryvit", be: "Pryvitannie", pl: "Cześć", cs: "Ahoj", sk: "Ahoj", hu: "Szia", ro: "Bună", bg: "Zdravey", el: "Yassou", sv: "Hej", da: "Hej", nb: "Hei", no: "Hei", fi: "Hei", is: "Halló", et: "Tere", lv: "Sveiki", lt: "Labas", hr: "Bok", sr: "Zdravo", bs: "Zdravo", sl: "Živjo", mk: "Zdravo", sq: "Përshëndetje", th: "Sawasdee", vi: "Xin chào", id: "Halo", ms: "Hai", fil: "Kumusta", si: "Ayubowan", bn: "Nomoshkar", ur: "Salaam", fa: "Salaam", sw: "Jambo", ka: "Gamarjoba", hy: "Barev", az: "Salam", kk: "Sälem", uz: "Salom", mn: "Sain uu", km: "Suostei", lo: "Sabaidee", my: "Mingalaba", am: "Selam", mt: "Bonġu", lb: "Moien", dz: "Kuzuzangpo", ca: "Hola", ht: "Bonjou", mi: "Kia ora", sm: "Talofa", to: "Mālō e lelei", fj: "Bula", fo: "Hey", gl: "Hola" }, HC = { NZ: "Kia ora", IE: "Dia dhuit", FJ: "Bula", CH: "Grüezi", AT: "Servus", KE: "Jambo", TZ: "Jambo", BD: "Nomoshkar" };
+  function lang(c) { try { return new Intl.Locale("und-" + c).maximize().language; } catch (e) { return "en"; } }
+  function hello(c) { return HC[c] || HI[lang(c)] || "Hello"; }
+  var ALSO = { US: "USA America States", GB: "UK England Scotland Wales Britain", NL: "Holland", AE: "UAE Dubai Emirates", CZ: "Czech Republic", KR: "Korea", CI: "Ivory Coast", TR: "Turkey", MM: "Burma", CD: "DRC Congo", SZ: "Swaziland", VA: "Vatican" };
+  function clean(s) { return String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim(); }
+  function km(a, b) { return Math.acos(Math.max(-1, Math.min(1, Math.sin(a[0] * R) * Math.sin(b[0] * R) + Math.cos(a[0] * R) * Math.cos(b[0] * R) * Math.cos((a[1] - b[1]) * R)))) * 6371; }
+  function vec(la, lo) { la *= R; lo *= R; return [Math.cos(la) * Math.cos(lo), Math.cos(la) * Math.sin(lo), Math.sin(la)]; }
+  /* where the sun stands overhead at a moment */
+  function sunVec(t) {
+    var d = t / 864e5 - 10957.5, g = (357.529 + .98560028 * d) * R, q = 280.459 + .98564736 * d, L = (q + 1.915 * Math.sin(g) + .02 * Math.sin(2 * g)) * R, e = 23.439 * R, dec = Math.asin(Math.sin(e) * Math.sin(L)), lon = Math.atan2(Math.cos(e) * Math.sin(L), Math.cos(L)) - (280.46061837 + 360.98564736629 * d) % 360 * R;
+    return [Math.cos(dec) * Math.cos(lon), Math.cos(dec) * Math.sin(lon), Math.sin(dec)];
+  }
+  function when() { return Date.now(); }
+  function clock(tz) { try { return new Intl.DateTimeFormat("en-GB", { timeZone: tz, hour: "numeric", minute: "2-digit", hour12: true }).format(when()); } catch (e) { return ""; } }
+  function offset(tz) { var p = {}; new Intl.DateTimeFormat("en-GB", { timeZone: tz, hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric" }).formatToParts(when()).forEach(function (x) { p[x.type] = +x.value; }); return Math.round((Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute) - Math.floor(when() / 6e4) * 6e4) / 6e4); }
+  function hm(m) { m = (Math.round(m) % 1440 + 1440) % 1440; var h = m / 60 | 0, n = m % 60; return (h % 12 || 12) + (n ? ":" + String(n).padStart(2, "0") : "") + (h < 12 ? " am" : " pm"); }
 
-  function esc(s) {
-    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
-    });
-  }
-  function day(s) { var p = String(s).split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
-  function fmt(s, o) { return day(s).toLocaleDateString("en-GB", o || { day: "numeric", month: "short", year: "numeric" }); }
-  function range(t) {
-    var same = day(t.start).getFullYear() === day(t.end).getFullYear();
-    return fmt(t.start, same ? { day: "numeric", month: "short" } : undefined) + " to " + fmt(t.end);
-  }
-  function plural(n, w) { return n + " " + w + (n === 1 ? "" : "s"); }
-  function post(action, body) {
-    return fetch(API + "?action=" + action, {
-      method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(Object.assign({ csrf: CSRF }, body))
-    }).then(function (r) { return r.json(); });
-  }
-  var toastT = 0;
-  function toast(msg, bad) {
-    var t = $("pfToast");
-    t.textContent = msg; t.className = "px-toast show" + (bad ? " err" : "");
-    clearTimeout(toastT); toastT = setTimeout(function () { t.className = "px-toast" + (bad ? " err" : ""); }, 2600);
-  }
-  var CHECK_SVG = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 
-  /* ---------- first trip ideas (new guests) ---------- */
-  var IDEAS = [
-    { id: "golden-triangle", t: "Golden Triangle", s: "Delhi, Agra and Jaipur in one easy loop", d: 6, k: ["Heritage", "Food", "Photography"], r: ["Delhi", "Agra", "Jaipur"] },
-    { id: "kerala", t: "Kerala", s: "Tea hills, spice gardens and a night on a houseboat", d: 8, k: ["Beaches", "Wellness", "Food", "Mountains"], r: ["Kochi", "Munnar", "Thekkady", "Alleppey"] },
-    { id: "varanasi", t: "Varanasi", s: "Ganga aarti at dusk and the stupas of Sarnath", d: 6, k: ["Spiritual", "Heritage", "Photography"], r: ["Varanasi", "Sarnath"] },
-    { id: "royal-rajasthan", t: "Rajasthan", s: "Forts, a desert camp and the lakes of Udaipur", d: 11, k: ["Heritage", "Festivals", "Crafts", "Photography"], r: ["Jaipur", "Jodhpur", "Jaisalmer", "Udaipur"] },
-    { id: "ladakh", t: "Ladakh", s: "Leh, Nubra Valley and Pangong Lake", d: 8, k: ["Mountains", "Photography", "Spiritual"], r: ["Leh", "Nubra", "Pangong"] },
-    { id: "rishikesh-yoga-retreat", t: "Rishikesh yoga retreat", s: "Morning yoga by the Ganga in the foothills", d: 7, k: ["Wellness", "Spiritual", "Mountains"], r: ["Haridwar", "Rishikesh"] },
-    { id: "central-india-wildlife", t: "Tiger safari", s: "Kanha, Bandhavgarh and the temples of Khajuraho", d: 9, k: ["Wildlife", "Heritage", "Photography"], r: ["Kanha", "Bandhavgarh", "Khajuraho"] },
-    { id: "goa", t: "Goa", s: "Old Goa churches, spice farms and quiet beaches", d: 6, k: ["Beaches", "Food", "Festivals"], r: ["Goa"] },
-    { id: "odisha-temples-crafts", t: "Odisha", s: "Konark Sun Temple and villages of painters", d: 6, k: ["Crafts", "Heritage", "Spiritual"], r: ["Bhubaneswar", "Konark", "Puri"] },
-    { id: "gujarat-kutch-gir", t: "Gujarat", s: "The white Rann of Kutch and the lions of Gir", d: 10, k: ["Crafts", "Wildlife", "Festivals"], r: ["Ahmedabad", "Bhuj", "Gir"] }
-  ];
-  function andList(a) { return a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]; }
-  function pickIdeas(likes) {
-    return IDEAS.map(function (x, i) {
-      var hit = x.k.filter(function (k) { return likes.indexOf(k) > -1; });
-      return { x: x, hit: hit, score: hit.length * 100 - i };
-    }).sort(function (a, b) { return b.score - a.score; }).slice(0, 3);
-  }
-  function likesNow() {
-    return Array.prototype.map.call($("pfForm").querySelectorAll("[name=interests]:checked"), function (x) { return x.value; });
+  /* ---------- the ticket to the tour: it changes with where the guest is in the journey ---------- */
+  function ticket() {
+    var t = G.main, x, big = "", under = "";
+    if (!D.user.verified) { return '<a class="tk one" href="#confirm"><span><small>Your trips are one step away</small><b>Confirm your email address</b><u>' + (D.code_to ? "Type the code we sent" : "Send me a code") + "</u></span></a>"; }
+    if (G.stage === "live") { var d = t.days.filter(function (y) { return y.day === t.day_now; })[0]; x = ["You’re in India now", d && d.title ? d.title : t.title, d && d.place ? "Today in " + d.place : K.range(t), "See today’s plan"]; big = t.day_now; under = "of " + K.n(t.nights + 1, "day"); if (K.tour(t.tour) && K.tour(t.tour).c !== "India") { x[0] = "On your trip now"; } }
+    else if (G.stage === "booked") { x = ["Next up", t.title, K.range(t), "See what’s coming"]; big = Math.max(1, t.days_to_go); under = big === 1 ? "day to go" : "days to go"; }
+    else if (G.stage === "home") { x = ["Welcome home", t.title, K.range(t), "Travel it again"]; big = t.nights + 1; under = "days together"; }
+    else { return '<a class="tk one" href="my-tour"><span><small>Your first journey</small><b>Where in India would you like to wake up?</b><u>Explore on the map</u></span></a>'; }
+    return '<a class="tk" href="my-tour?trip=' + encodeURIComponent(t.id) + '"><span><small>' + x[0] + '</small><b translate="no">' + esc(x[1]) + '</b><small translate="no">' + esc(x[2]) + "</small><u>" + x[3] + "</u></span><em><b>" + big + "</b>" + under + "</em></a>";
   }
 
-  /* ---------- hero map ---------- */
-  function renderMap(trips, ideas) {
-    var out = '<defs><pattern id="pxDots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r=".9" fill="rgba(184,243,155,.28)"/></pattern></defs>' +
-      '<path class="px-land-glow" d="' + INDIA + '"/><path class="px-land" d="' + INDIA + '"/>';
-    var pts = "", lbl = "", order = { past: 0, upcoming: 1, live: 2 }, any = false;
-    trips.slice().sort(function (a, b) { return order[a.status] - order[b.status]; }).forEach(function (t) {
-      var cls = t.status === "upcoming" ? "up" : t.status, xy = [];
-      t.route.forEach(function (r) { var g = geo(r); if (g) xy.push({ p: proj(g), n: r }); });
-      if (!xy.length) return;
-      any = true;
-      if (xy.length > 1) {
-        var d = "M" + xy[0].p[0].toFixed(1) + " " + xy[0].p[1].toFixed(1);
-        for (var i = 1; i < xy.length; i++) {
-          var a = xy[i - 1].p, b = xy[i].p, mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, dx = b[0] - a[0], dy = b[1] - a[1];
-          d += " Q" + (mx - dy * 0.18).toFixed(1) + " " + (my + dx * 0.18).toFixed(1) + " " + b[0].toFixed(1) + " " + b[1].toFixed(1);
-        }
-        out += '<path class="px-rt ' + cls + '" d="' + d + '"/>';
-      }
-      xy.forEach(function (q) { pts += '<circle class="px-pt ' + cls + '" cx="' + q.p[0].toFixed(1) + '" cy="' + q.p[1].toFixed(1) + '" r="' + (cls === "past" ? 2.6 : 3.2) + '"><title>' + esc(q.n) + "</title></circle>"; });
-      if (t.status === "live") {
-        var today = t.days.filter(function (x) { return x.day === t.day_now; })[0], g = today && geo(today.place);
-        var here = g ? proj(g) : xy[0].p;
-        pts += '<circle class="px-here" cx="' + here[0].toFixed(1) + '" cy="' + here[1].toFixed(1) + '" r="4"/><circle class="px-pt live" cx="' + here[0].toFixed(1) + '" cy="' + here[1].toFixed(1) + '" r="4.5"/>';
-        lbl += '<text class="px-lbl" x="' + (here[0] + 8).toFixed(1) + '" y="' + (here[1] + 3.5).toFixed(1) + '">' + esc((today && today.place) || xy[0].n) + "</text>";
-      }
-      if (t.status === "upcoming" && !lbl) {
-        lbl += '<text class="px-lbl" x="' + (xy[0].p[0] + 7).toFixed(1) + '" y="' + (xy[0].p[1] + 3.5).toFixed(1) + '">' + esc(xy[0].n) + "</text>";
-      }
-    });
-    if (!any && ideas) {
-      ideas.forEach(function (o) {
-        var xy = o.x.r.map(geo).filter(Boolean).map(proj);
-        if (xy.length > 1) {
-          var d = "M" + xy[0][0].toFixed(1) + " " + xy[0][1].toFixed(1);
-          for (var i = 1; i < xy.length; i++) {
-            var a = xy[i - 1], b = xy[i], mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
-            d += " Q" + (mx - (b[1] - a[1]) * 0.18).toFixed(1) + " " + (my + (b[0] - a[0]) * 0.18).toFixed(1) + " " + b[0].toFixed(1) + " " + b[1].toFixed(1);
-          }
-          out += '<path class="px-rt idea" d="' + d + '"/>';
-        }
-        xy.forEach(function (q) { pts += '<circle class="px-pt idea" cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="2.6"/>'; });
-        var e = xy[xy.length - 1];
-        lbl += '<text class="px-lbl idea" x="' + (e[0] + 7).toFixed(1) + '" y="' + (e[1] + 3.5).toFixed(1) + '">' + esc(o.x.t) + "</text>";
-      });
-    }
-    $("pfMap").innerHTML = out + pts + lbl;
-    $("pfMapTip").hidden = any || !!ideas;
-    $("pfLegend").innerHTML = any ? '<span class="l-live">Now</span><span class="l-up">Upcoming</span><span class="l-past">Visited</span>' :
-      '<span class="l-idea">Ideas to start with</span><span class="l-note">Your own trips will show here</span>';
-    $("pfLegend").hidden = !any && !ideas;
+  /* ---------- the page under the Earth ---------- */
+  function days(w) {
+    if (!clock(w.h[3])) { return ""; }   /* an older phone that does not know this time zone */
+    var a = 330, b = offset(w.h[3]), N = 96, now = ((when() / 6e4 + b) % 1440 + 1440) % 1440, d0 = when() - now * 6e4, both = [];
+    function bar(g, off) { var o = ""; for (var i = 0; i < N; i++) { var s = sunVec(d0 + (i + .5) * 9e5), v = vec(g[0], g[1]), e = Math.asin(s[0] * v[0] + s[1] * v[1] + s[2] * v[2]) / R, k = Math.max(0, Math.min(1, (e + 9) / 20)), m = Math.exp(-Math.pow((e + 1) / 6, 2)), C = [[22, 30, 58], [134, 190, 224], [240, 150, 92]], c = [0, 1, 2].map(function (j) { var x = C[0][j] + (C[1][j] - C[0][j]) * k; return Math.round(x + (C[2][j] - x) * m * .8); }); o += '<rect x="' + i + '" width="1.06" height="10" fill="rgb(' + c + ')"/>'; } return '<div class="bar"><svg viewBox="0 0 96 10" preserveAspectRatio="none">' + o + "</svg></div>"; }
+    for (var m = 0; m < 1440; m += 15) { var i = (m - b + a + 2880) % 1440; if (m >= 480 && m <= 1320 && i >= 540 && i <= 1260) { both.push(m); } }
+    var dif = a - b, dt = Math.abs(dif), txt = dif === 0 ? "Your clock and India’s are the same." : "India is " + (dt / 60 | 0 ? (dt / 60 | 0) + (dt % 60 ? dt % 60 === 30 ? "½" : "" : "") : "") + (dt / 60 | 0 ? (dt === 60 ? " hour" : " hours") : "") + (dt % 60 && dt % 60 !== 30 ? " " + dt % 60 + " minutes" : dt < 60 ? dt + " minutes" : "") + (dif > 0 ? " ahead of you." : " behind you.");
+    var run = both.length ? both[0] : null, end = both.length ? both[both.length - 1] : 0; for (var z = 1; z < both.length; z++) { if (both[z] - both[z - 1] > 15) { end = both[z - 1]; break; } }
+    return '<section class="js wrap" id="day"><header><div><h2>When your day meets India’s</h2></div></header><div class="dyw"><div class="dy"><b>' + esc(w.n) + "<small>" + clock(w.h[3]) + "</small></b>" + bar([w.h[1], w.h[2]], b) + '<b>India<small>' + clock("Asia/Kolkata") + "</small></b>" + bar(DEL, a) + '<div class="hr">' + [0, 6, 12, 18, 24].map(function (h) { return '<span style="left:' + h / .24 + '%">' + (h % 24 ? hm(h * 60) : "midnight") + "</span>"; }).join("") + '</div></div><i class="dyn" data-t="Now"></i></div><p class="dy-t">' + txt + (run !== null ? " We’re both awake from <b>" + hm(run) + " to " + hm(end) + "</b>, your time, so that’s a good moment to call." : " Write whenever you like and we’ll answer in our morning.") + "</p></section>";
   }
 
-  /* ---------- live trip ---------- */
-  function renderLive(t) {
-    var total = t.nights + 1, today = null, next = null, tl = "";
-    t.days.forEach(function (d) { if (d.day === t.day_now) today = d; if (d.day === t.day_now + 1) next = d; });
-    for (var i = 1; i <= total; i++) {
-      var d = t.days.filter(function (x) { return x.day === i; })[0];
-      tl += '<li class="' + (i < t.day_now ? "done" : i === t.day_now ? "now" : "") + '"' + (i === t.day_now ? ' aria-current="step"' : "") + "><b>Day " + i + "</b><span>" + esc((d && d.place) || "") + "</span></li>";
-    }
-    var wa = "https://wa.me/" + WA + "?text=" + encodeURIComponent("Hello Lyamii, I'm on my trip now (" + t.id + ").");
-    return '<article class="px-live"><div class="px-live-top"><div>' +
-      '<span class="px-tag"><i></i>On your trip now</span>' +
-      "<h3>" + esc(t.title) + '</h3><p class="meta">' + esc(range(t)) + ", " + plural(t.travellers, "traveller") + "</p></div>" +
-      '<div class="px-dayno"><b>' + t.day_now + "</b><span>of " + total + " days</span></div></div>" +
-      '<ol class="px-tl" aria-label="Trip days">' + tl + "</ol>" +
-      '<div class="px-today"><div class="px-panel"><div class="k">Today' + (today && today.place ? " in " + esc(today.place) : "") + "</div>" +
-      (today ? "<h4>" + esc(today.title || "Your day") + "</h4><p>" + esc(today.plan) + "</p>" : "<h4>Enjoy your day</h4><p>Your guide has today’s plan. Message us any time if you need something.</p>") +
-      '</div><div class="px-panel next"><div class="k">' + (next ? "Tomorrow" : "Last day") + "</div>" +
-      (next ? "<h4>" + esc(next.title) + "</h4><p>" + esc(next.place) + "</p>" : "<h4>Safe travels home</h4><p>We’d love to hear how it went.</p>") + "</div></div>" +
-      '<div class="px-btns">' +
-      (t.guide.phone ? '<a class="btn green" href="tel:' + esc(t.guide.phone.replace(/\s/g, "")) + '">Call ' + esc(t.guide.name || "your guide") + "</a>" : "") +
-      '<a class="btn soft" href="' + wa + '" target="_blank" rel="noopener">Message Lyamii</a>' +
-      '<a class="btn sos" href="tel:112">Emergency 112</a></div></article>';
+  function confirmBox() {
+    if (D.user.verified) { return ""; }
+    var to = D.code_to || "", has = D.user.email || "";
+    return '<section class="js wrap eml" id="confirm"><div><h2>' + (has || to ? "Confirm your email" : "Add your email") + "</h2><p>Your trips carry your dates, your route and your guide’s number. A short code makes sure nobody but you sees them.</p></div>" +
+      '<form novalidate>' + (to ? '<p>We’ve sent a six-digit code to <b translate="no">' + esc(to) + '</b>. Give it a minute, and check your spam folder too.</p><label for="cfC">Six-digit code</label><div class="cf-r"><input id="cfC" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="000000" required><button class="btn green" type="submit">Confirm</button></div><p class="cf-l"><button type="button" class="lk" data-again>Send a new code</button><button type="button" class="lk" data-other>Use another email</button></p>'
+        : '<label for="cfE">' + (has ? "Your email" : "Which email do you book with?") + '</label><div class="cf-r"><input id="cfE" name="email" type="email" autocomplete="email" value="' + esc(has) + '" required><button class="btn green" type="submit">Send me a code</button></div>') +
+      '<p class="fm" role="alert" hidden></p></form></section>';
+  }
+  function wireConfirm() {
+    var f = $("#confirm form"); if (!f) { return; } var b = $("[type=submit]", f), m = $(".fm", f);
+    function busy(on) { b.disabled = on; } function bad(j) { busy(false); m.hidden = false; m.textContent = (j && j.error) || "We couldn’t reach the server. Check your internet and try again."; }
+    function sendTo(e) { busy(true); m.hidden = true; return A.auth("send_code", { email: e }).then(function (j) { if (!j.ok) { bad(j); return; } if (j.verified) { fresh(); return; } D.code_to = j.email; draw(); $("#cfC").focus(); K.toast("Code sent"); }, bad); }
+    f.onsubmit = function (e) {
+      e.preventDefault(); if (f.email) { if (!f.email.value.trim()) { bad({ error: "Please type your email address." }); f.email.focus(); return; } sendTo(f.email.value); return; }
+      busy(true); m.hidden = true; A.auth("confirm", { code: f.code.value }).then(function (j) { if (!j.ok) { bad(j); f.code.focus(); f.code.select(); return; } K.toast("Thank you, that’s you confirmed."); return fresh().then(function () { var t = $(".tk"); if (t) { scrollTo({ top: 0, behavior: still ? "auto" : "smooth" }); } }); }).catch(bad);
+    };
+    var g = $("[data-again]", f), o = $("[data-other]", f); if (g) { g.onclick = function () { sendTo(D.code_to); }; } if (o) { o.onclick = function () { D.code_to = ""; draw(); $("#cfE").focus(); }; }
+  }
+  function card(id, kept) {
+    var t = K.tour(id), nm = t ? t.t : id.replace(/-/g, " ").replace(/^\w/, function (c) { return c.toUpperCase(); }), pl = t ? (t.d ? K.n(t.d, "day") + ", " : "") + (t.r.length > 2 ? t.r[0] + " to " + t.r[t.r.length - 1] : t.r.join(" and ")) : "";
+    return '<div class="sv-c"><a href="' + esc(id) + '"><figure><img src="images/tours/card/' + esc(id) + '.webp" alt="" width="640" height="480" loading="lazy"></figure><h3>' + esc(nm) + "</h3><p>" + esc(pl) + "</p></a>" + '<button type="button" class="ht' + (kept ? " on" : "") + '" data-heart="' + esc(id) + '" aria-pressed="' + kept + '" aria-label="' + (kept ? "Remove " : "Save ") + esc(nm) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.500-4.600-7.500-10A4.300 4.300 0 0 1 12 7.300 4.300 4.300 0 0 1 19.500 10c0 5.400-7.500 10-7.500 10Z"/></svg></button></div>';
+  }
+  function savedBox() {
+    var s = D.saved, ok = s.filter(function (x) { return /^[a-z0-9-]+$/.test(x); }), id = K.ideas(D, 3), has = ok.length > 0;
+    return '<section class="js wrap" id="saved"><header><div><h2>' + (has ? "Tours you couldn’t let go of" : "You might like these") + "</h2><p>" + (has ? "They wait here, on every device you use." : D.profile.interests.length ? "Because you love " + esc(K.and(D.profile.interests).toLowerCase()) + ". Tap a heart to keep one." : "Tap a heart and it waits for you here.") + '</p></div><a class="ja" href="tours">Browse all tours</a></header><div class="sv">' + (has ? ok : id).map(function (x) { return card(x, has); }).join("") + "</div></section>";
+  }
+  function comicsBox() {
+    var C = (window.LYAMII_COMICS || []).filter(function (c) { return c.pdf; }), rd = D.comics, k = C.filter(function (c) { return rd.indexOf(c.id) > -1; }).length; if (!C.length) { return ""; }
+    return '<section class="js wrap" id="comics"><header><div><h2>Your comics shelf</h2><p>India’s past in pictures. Each one lasts about a cup of chai, and they’re free.</p></div><a class="ja" href="comics">All ' + C.length + ' comics</a></header><div class="sf">' + C.map(function (c) { var r = rd.indexOf(c.id) > -1; return '<a href="' + esc(c.pdf) + '" target="_blank" rel="noopener" data-c="' + esc(c.id) + '"' + (r ? ' class="rd"' : "") + '><img src="images/comic-thumb/' + esc(c.id) + '.webp" data-f="' + esc(c.cover) + '" width="300" height="424" loading="lazy" alt="' + esc(c.title) + (r ? ", opened" : "") + '"></a>'; }).join("") + '</div><p class="sf-t">' + (k ? k + " of " + C.length + " opened. A ribbon marks them." : "A ribbon marks each one you open.") + "</p></section>";
+  }
+  function accountBox() {
+    var u = D.user;
+    function row(k, b, s) { return '<button type="button" data-do="' + k + '"><b>' + b + "</b><span>" + s + "</span></button>"; }
+    return '<section class="js wrap" id="account"><header><div><h2>Account</h2><p>How you sign in, and what we hold for you. We’ll never ask for a passport scan or a card number.</p></div></header><div class="ac">' +
+      row("password", "Password", u.has_password ? "Change" : u.provider === "google" ? "You sign in with Google" : u.provider === "instagram" ? "You sign in with Instagram" : "Not set") +
+      '<a href="api/profile.php?action=export" download><b>Download my data</b><span>Everything we hold about you, in one file</span></a>' + row("out", "Sign out", "") + '<button type="button" data-do="delete" class="dg"><b>Delete my account</b><span></span></button></div>' +
+      '<p class="hp">Rather talk to someone? <a class="ja" href="https://wa.me/' + K.WA + '" target="_blank" rel="noopener">WhatsApp us</a> or write to <a class="ja" href="mailto:support@lyamii.in">support@lyamii.in</a>.</p></section>';
   }
 
-  /* ---------- upcoming ---------- */
-  var CHECKS = [
-    ["passport", "Passport valid 6 months after your trip", "Check the expiry date and that you have two blank pages."],
-    ["visa", "Visa approved", 'Most guests apply online for an e-Visa. <a href="before-you-go.html#visa">How to apply</a>'],
-    ["insurance", "Travel insurance bought", "Make sure it covers medical care and cancellations."],
-    ["flights", "Flight details sent to us", 'So your driver is waiting when you land. <a href="https://wa.me/' + WA + '" target="_blank" rel="noopener">Send on WhatsApp</a>'],
-    ["health", "Food and health needs shared", 'Allergies, diet and mobility. <a href="#details">Add them in My details</a>'],
-    ["essentials", "Read our Essentials guide", 'Money, SIM cards, scams to avoid. <a href="before-you-go.html">Open Essentials</a>']
-  ];
-  function readyText(n) {
-    return n === CHECKS.length ? "All done. See you soon." : (CHECKS.length - n) + " of " + CHECKS.length + " steps left";
-  }
-  function renderUp(t) {
-    var done = (D.checks && D.checks[t.id]) || [], r = t.route, n = done.length;
-    var legs = r.length
-      ? '<div class="px-legs"><div class="end"><b>' + esc(r[0]) + "</b><small>" + esc(fmt(t.start, { weekday: "short", day: "numeric", month: "short" })) + '</small></div><div class="mid"><span>' + plural(t.nights, "night") + '</span></div><div class="end r"><b>' + esc(r[r.length - 1]) + "</b><small>" + esc(fmt(t.end, { weekday: "short", day: "numeric", month: "short" })) + "</small></div></div>" +
-        (r.length > 2 ? '<p class="px-via">via <b>' + r.slice(1, -1).map(esc).join("</b>, <b>") + "</b></p>" : "")
-      : "";
-    var plan = t.days.length ? '<details class="px-plan"><summary>Day-by-day plan</summary><ol>' + t.days.map(function (d) {
-      return "<li><b>Day " + d.day + "</b><div><strong>" + esc(d.title) + "</strong>" + (d.place ? ", " + esc(d.place) : "") + (d.plan ? "<p>" + esc(d.plan) + "</p>" : "") + "</div></li>";
-    }).join("") + "</ol></details>" : "";
-    var cd = Math.max(1, t.days_to_go);
-    return '<div class="px-up" data-trip="' + esc(t.id) + '">' +
-      '<article class="px-pass"><div class="main"><div class="px-ptop"><span>Booking ' + esc(t.id) + "</span>" + (t.payment ? '<span class="paid">' + esc(t.payment) + "</span>" : "") + "</div>" +
-      "<h3>" + esc(t.title) + "</h3>" + legs +
-      '<div class="px-facts"><div>Dates<b>' + esc(range(t)) + "</b></div><div>Travellers<b>" + t.travellers + "</b></div><div>Length<b>" + plural(t.nights + 1, "day") + "</b></div></div>" +
-      (t.note ? '<p class="px-note">' + esc(t.note) + "</p>" : "") + plan +
-      '</div><div class="px-stub"><div class="px-cd">' + cd + '</div><div class="px-cdl">' + (cd === 1 ? "day to go" : "days to go") + "</div>" +
-      (t.tour ? '<a href="' + esc(t.tour) + '">View tour</a>' : "") + "</div></article>" +
-      '<section class="px-card px-ready" aria-label="Ready to travel checklist"><div class="px-ready-h"><div class="px-ring" style="--p:' + Math.round(n / CHECKS.length * 100) + '"><span>' + n + "/" + CHECKS.length + '</span></div><div><h3>Ready to travel?</h3><p class="rt">' + readyText(n) + "</p></div></div>" +
-      '<ul class="px-checks">' + CHECKS.map(function (c) {
-        return '<li><label><input type="checkbox" data-item="' + c[0] + '"' + (done.indexOf(c[0]) > -1 ? " checked" : "") + '><span class="px-box">' + CHECK_SVG + "</span><span><b>" + c[1] + "</b><small>" + c[2] + "</small></span></label></li>";
-      }).join("") + "</ul></section></div>";
-  }
-
-  /* ---------- past ---------- */
-  var INKS = ["#2f6fb0", "#b0442f", "#2f8a5b", "#7a3fb0", "#a8651f"];
-  function renderStamp(t, i) {
-    var when = fmt(t.start, { month: "long", year: "numeric" }), place = t.route[0] || t.title;
-    var rv = "reviews.html?trip=" + encodeURIComponent(t.title) + "&when=" + encodeURIComponent(when) + "#share";
-    return '<article class="px-stamp"><div class="px-ink" style="--c:' + INKS[i % INKS.length] + ";--r:" + [-9, 6, -4, 10, -12][i % 5] + 'deg"><div><b>' + esc(place.toUpperCase()) + "</b><small>" +
-      esc(fmt(t.start, { month: "short", year: "numeric" }).toUpperCase()) + "</small></div></div>" +
-      "<h3>" + esc(t.title) + "</h3><p>" + esc(range(t)) + "</p>" +
-      '<div class="px-btns"><a class="btn green" href="' + rv + '">Write a review</a><a class="btn soft" href="' + esc(t.tour || "plan-my-trip.html") + '">Go again</a></div></article>';
-  }
-
-  /* ---------- new guest: getting started ---------- */
-  var TICK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
-  function renderStart() {
+  /* ---------- My details: contact and travel style, changed in place ---------- */
+  function contact() {
     var p = D.profile, u = D.user;
-    var steps = [
-      { done: true, t: "Create your account", s: $("pfVia").textContent ? $("pfVia").textContent + "." : "You’re signed in." },
-      { done: !!(p.phone && p.country), t: "Add your contact details", s: "Your phone or WhatsApp and the country you live in, so your trip planner can reach you.", a: '<a class="btn soft sm" href="#details" data-go="pf-phone">Add details</a>' },
-      { done: (p.interests || []).length > 0, t: "Pick what you love", s: "Choose a few interests and we’ll suggest trips that suit you.", a: '<a class="btn soft sm" href="#details" data-go="pfInt">Choose interests</a>' },
-      { done: false, t: "Plan your first trip", s: "Tell us your dates and ideas. We reply within 24 hours.", a: '<a class="btn green sm" href="plan-my-trip.html">Plan my trip</a>' }
-    ];
-    var n = steps.filter(function (x) { return x.done; }).length, next = -1;
-    steps.forEach(function (x, i) { if (!x.done && next < 0) next = i; });
-    return '<div class="px-start"><div class="px-start-top"><h3>' + (n === 1 ? "Your account is ready" : n === 3 ? "One step to go" : "Nicely done") + "</h3>" +
-      '<div class="px-meter"><i><b style="width:' + (n / 4 * 100) + '%"></b></i><span>' + n + " of 4 done</span></div></div>" +
-      '<ol class="px-steps">' + steps.map(function (x, i) {
-        return '<li class="' + (x.done ? "done" : i === next ? "next" : "") + '"><span class="px-sn">' + (x.done ? TICK : i + 1) + "</span><b>" + x.t + "</b><p>" + esc(x.s) + "</p>" +
-          (x.done ? '<span class="px-did">Done</span>' : x.a) + "</li>";
-      }).join("") + "</ol></div>";
+    function row(k, t, v, b) { return '<div data-r="' + k + '"><dt>' + t + "</dt><dd>" + v + '</dd><button type="button" class="lk" data-do="' + k + '" aria-label="' + b + " " + t.toLowerCase() + '">' + b + "</button></div>"; }
+    return '<section class="pf-c" id="contact-me"><i class="rb" aria-hidden="true"><i></i><i></i><i></i></i><h3>Contact</h3><dl>' + row("name", "Name", K.own(u.name), "Edit") + row("phone", "Phone or WhatsApp", p.phone ? K.own(p.phone) : "<u>So your planner and driver can find you</u>", p.phone ? "Edit" : "Add") +
+      row("email", "Email", (u.email ? K.own(u.email) : "") + (u.verified ? "<small>Confirmed</small>" : "<small class=\"no\">Not confirmed yet</small>"), u.verified ? "Change" : "Confirm") + row("home", "Home country", me ? '<img src="' + flagOf(me.c) + '" alt="" width="28" height="21">' + esc(me.n) : "<u>Not chosen yet</u>", me ? "Change" : "Choose") + "</dl></section>";
   }
-  function renderIdeas() {
-    var likes = likesNow(), picks = pickIdeas(likes);
-    var any = picks.some(function (o) { return o.hit.length; });
-    $("ideaSub").textContent = any ? "Picked for what you love: " + andList(likes) + "." :
-      "Where most of our guests start. Pick what you love in My details and these will change to suit you.";
-    $("ideaBox").innerHTML = '<div class="px-ideas">' + picks.map(function (o) {
-      var x = o.x;
-      return '<a class="px-idea" href="' + x.id + '.html"><figure><img src="images/tours/card/' + x.id + '.webp" alt="" width="640" height="480" loading="lazy"><span>' + x.d + " days</span></figure>" +
-        "<div><h3>" + esc(x.t) + "</h3><p>" + esc(x.s) + "</p>" + (o.hit.length ? "<em>Matches " + esc(andList(o.hit)) + "</em>" : "<em>View tour</em>") + "</div></a>";
-    }).join("") + "</div>";
-    renderMap([], picks);
+  function style() {
+    var p = D.profile;
+    return '<section class="pf-s" id="style-me"><h3>How do you like to travel?</h3><p class="pf-ss">Tell us once. Your planner starts here every time. <span class="pf-ok" role="status"></span></p><form class="df" novalidate><fieldset><legend>What would you cross the world for?</legend><div class="ch">' + D.options.interests.map(function (i) { return '<label><input type="checkbox" name="interests" value="' + esc(i) + '"' + (p.interests.indexOf(i) > -1 ? " checked" : "") + "><span>" + esc(i) + "</span></label>"; }).join("") +
+      '</div></fieldset><div class="pf-2"><fieldset><legend>How full should a day be?</legend>' + seg("pace", [["", "Any"], ["relaxed", "Slow"], ["balanced", "Balanced"], ["full", "Full"]], p.pace) + "</fieldset><fieldset><legend>Which room suits you?</legend>" + seg("room", [["", "Any"], ["double", "Double"], ["twin", "Twin"], ["single", "Single"]], p.room) +
+      '</fieldset><div><label for="fD">What should every kitchen and hotel know?</label><textarea id="fD" name="diet" rows="2" maxlength="200" placeholder="Vegetarian, no spicy food, a room on the ground floor">' + esc(p.diet) + '</textarea></div><div><label for="fT">What else should we know about you?</label><textarea id="fT" name="notes" rows="2" maxlength="800" placeholder="A birthday on the way, who’s coming, what you’d rather skip">' + esc(p.notes) + "</textarea></div></div></form></section>";
   }
-  function ghostPassport() {
-    return '<div class="px-passport px-blank"><article class="px-stamp"><div class="px-ink ghost" style="--r:-6deg"><div><b>YOUR FIRST TRIP</b><small>STAMP</small></div></div></article>' +
-      '<article class="px-stamp" aria-hidden="true"><div class="px-ink ghost" style="--r:8deg"></div></article><article class="px-stamp" aria-hidden="true"><div class="px-ink ghost" style="--r:-3deg"></div></article>' +
-      '<p class="px-blank-note"><strong>Your passport is still empty</strong>Every trip you finish with Lyamii adds a stamp here, with a quick way to review it or book it again.</p></div>';
+  var sTimer = 0, sDirty = false, sChain = Promise.resolve();
+  function sSay(t, bad) { var o = $(".pf-ok"); if (o) { o.textContent = t; o.classList.toggle("bad", !!bad); } }
+  function styleFlush() {
+    clearTimeout(sTimer); var f = $(".pf-s form"); if (!sDirty || !f) { return sChain; } sDirty = false; sSay("Saving…");
+    var v = { interests: [].map.call(f.querySelectorAll("[name=interests]:checked"), function (x) { return x.value; }), pace: val(f, "pace"), room: val(f, "room"), diet: f.elements.diet.value.trim(), notes: f.elements.notes.value.trim() }; Object.assign(D.profile, v);
+    sChain = sChain.then(function () { return A.post("save", v); }).then(function (j) { if (j.ok) { if (!sDirty) { sSay("Saved"); } if (!D.saved.length) { part("saved", savedBox()); } return; } sDirty = true; if (j.status === 401) { K.oops(j); } sSay(j.error || "Not saved. Change something to try again.", true); }, function () { sDirty = true; sSay("Not saved. Check your internet, then change something to try again.", true); });
+    return sChain;
   }
-
-  /* ---------- counting numbers ---------- */
-  function countUp(el, to) {
-    if (reduce || to < 2) { el.textContent = to; return; }
-    var t0 = performance.now(), dur = 900;
-    (function step(now) {
-      var k = Math.min(1, (now - t0) / dur); k = 1 - Math.pow(1 - k, 3);
-      el.textContent = Math.round(to * k);
-      if (k < 1) requestAnimationFrame(step);
-    })(t0);
+  function styleLater(ms) { sDirty = true; sSay(""); clearTimeout(sTimer); sTimer = setTimeout(styleFlush, ms); }
+  mn.addEventListener("input", function (e) { if (e.target.closest(".pf-s form") && e.target.tagName === "TEXTAREA") { styleLater(1000); } });
+  mn.addEventListener("change", function (e) { if (e.target.closest(".pf-s form")) { styleLater(400); } });
+  mn.addEventListener("submit", function (e) { if (e.target.closest(".pf-s")) { e.preventDefault(); } });
+  addEventListener("pagehide", styleFlush); document.addEventListener("visibilitychange", function () { if (document.hidden) { styleFlush(); } });
+  /* one line of the contact card turns into its own small form */
+  function edit(k, label, attrs, value, put) {
+    var row = $('[data-r="' + k + '"]'), id = "ed-" + k; if (!row) { return; }
+    row.className = "ed"; row.innerHTML = '<form novalidate><label for="' + id + '">' + label + '</label><div class="cf-r"><input id="' + id + '" ' + attrs + ' value="' + esc(value) + '"><button type="submit" class="btn green">Save</button><button type="button" class="lk">Cancel</button></div><p class="fm" role="alert" hidden></p></form>';
+    var f = $("form", row), i = $("input", f), b = $("[type=submit]", f), m = $(".fm", f); i.focus(); i.select();
+    function done() { part("contact-me", contact()); var x = $('[data-do="' + k + '"]', mn); if (x) { x.focus({ preventScroll: true }); } }
+    function bad(t) { b.disabled = false; m.textContent = t; m.hidden = false; i.focus(); }
+    $(".lk", f).onclick = done; f.onkeydown = function (e) { if (e.key === "Escape") { done(); } };
+    f.onsubmit = function (e) {
+      e.preventDefault(); var v = {}; v[k] = i.value.trim(); if (k === "name" && v.name.length < 2) { bad("Please type your name."); return; } b.disabled = true; m.hidden = true;
+      A.post("save", v).then(function (j) { if (!j.ok) { if (j.status === 401) { K.oops(j); } bad(j.error || "We couldn’t save that. Please try again."); return; } put(v[k]); done(); who(); K.toast("Saved"); }, function () { bad("We couldn’t reach the server. Check your internet and try again."); });
+    };
   }
 
-  /* ---------- page ---------- */
-  function render() {
-    var u = D.user, trips = D.trips || [];
-    var live = trips.filter(function (t) { return t.status === "live"; });
-    var up = trips.filter(function (t) { return t.status === "upcoming"; });
-    var past = trips.filter(function (t) { return t.status === "past"; }).reverse();
-    var first = (u.name || "").split(" ")[0] || "traveller";
-    $("pfAv").textContent = first.charAt(0).toUpperCase();
-    var isNew = !trips.length;
-    document.body.classList.toggle("px-new", isNew);
-    $("pfHello").textContent = "Namaste, " + first;
-    var joinedToday = u.since && day(u.since).toDateString() === new Date().toDateString();
-    $("pfSub").textContent = isNew ? (joinedToday ? "Joined Lyamii today" : u.since ? "Joined Lyamii in " + fmt(u.since, { month: "long", year: "numeric" }) : "Welcome to Lyamii") :
-      u.since ? "Travelling with Lyamii since " + fmt(u.since, { month: "long", year: "numeric" }) : "Welcome back";
-    $("pfCta").hidden = !isNew;
-
-    var st = $("pfStatus"), sp = st.querySelector("span");
-    st.hidden = false;
-    if (live.length) {
-      var L = live[0], td = L.days.filter(function (d) { return d.day === L.day_now; })[0];
-      st.className = "pf-status"; sp.textContent = "Day " + L.day_now + " of " + (L.nights + 1) + (td && td.place ? ". You’re in " + td.place + " today" : " of your trip");
-    } else if (up.length) {
-      var n = up[0].days_to_go;
-      st.className = "pf-status"; sp.textContent = up[0].title + (n <= 1 ? " starts tomorrow" : " starts in " + n + " days");
-    } else {
-      st.className = "pf-status calm"; sp.textContent = "Your account is ready";
-    }
-
-    // numbers: trips, places, days on the road (finished days only)
-    var places = {}, daysOn = 0;
-    past.concat(live).forEach(function (t) { t.route.forEach(function (r) { places[r.toLowerCase()] = 1; }); });
-    past.forEach(function (t) { daysOn += t.nights + 1; });
-    live.forEach(function (t) { daysOn += t.day_now; });
-    $("pfStats").hidden = !trips.length;
-    countUp($("sTrips"), trips.length); countUp($("sPlaces"), Object.keys(places).length); countUp($("sDays"), daysOn);
-
-    fillForm();
-    if (!isNew) renderMap(trips);
-    $("liveBox").innerHTML = live.map(renderLive).join("");
-    $("upHead").hidden = !up.length && live.length > 0;
-    $("upHead").querySelector("h2").textContent = isNew ? "Get started" : "Upcoming trips";
-    $("upHead").querySelector("p").textContent = isNew ? "Four quick steps, and we can plan a trip that fits you." : "Your booked trips, and what to sort out before you fly.";
-    $("upBox").innerHTML = up.length ? up.map(renderUp).join("") : isNew ? renderStart() : (live.length ? "" :
-      '<div class="px-empty"><p><strong>No upcoming trips</strong>Once you book with us, your dates, route and a checklist to get ready appear here.</p><div class="px-btns"><a class="btn green" href="plan-my-trip.html">Plan my trip</a><a class="btn soft" href="tours.html">Browse tours</a></div></div>');
-    $("ideaHead").hidden = $("ideaBox").hidden = !isNew;
-    if (isNew) renderIdeas();
-    $("nUp").textContent = live.length + up.length; $("nUp").hidden = !(live.length + up.length);
-    $("nPast").textContent = past.length; $("nPast").hidden = !past.length;
-    $("pastBox").innerHTML = past.length ? '<div class="px-passport">' + past.map(renderStamp).join("") + "</div>" : ghostPassport();
-    $("detSub").textContent = isNew ? "Fill these in once. We use them for every trip you plan with us." : "We use these to plan your trips, so you don’t have to repeat yourself.";
-    $("pfState").hidden = true; $("pf").hidden = false; $("pfTabs").hidden = false;
-    tabs();
+  /* ---------- All tours: a first version of the live, upcoming and previous pages ---------- */
+  function sight(t) { var x = K.tour(t.tour); return x ? '<figure><img src="images/tours/card/' + esc(x.id) + '.webp" alt="" width="640" height="480" loading="lazy"></figure>' : '<figure class="no" aria-hidden="true">' + K.guil(3) + "</figure>"; }
+  function trip(t) {
+    var live = t.status === "live", past = t.status === "past", total = t.nights + 1, d = live && t.days.filter(function (y) { return y.day === t.day_now; })[0], P = K.places(t), x = K.tour(t.tour), end, bar = "";
+    end = past ? K.stamp(t, 138) : live ? "<b>" + t.day_now + "</b>of " + K.n(total, "day") : "<b>" + Math.max(1, t.days_to_go) + "</b>" + (t.days_to_go > 1 ? "days to go" : "day to go");
+    if (live) { for (var i = 1; i <= total; i++) { bar += "<i" + (i < t.day_now ? ' class="d"' : i === t.day_now ? ' class="n"' : "") + "></i>"; } bar = '<div class="tp-b" aria-hidden="true">' + bar + "</div>"; }
+    return '<article class="tp ' + t.status + '">' + sight(t) + '<div class="tp-m"><p class="tp-k">' + (live ? (x && x.c !== "India" ? "On your trip now" : "In India now") : K.range(t)) + '</p><h3 translate="no">' + esc(t.title) + "</h3>" +
+      (d ? '<p class="tp-d">Today' + (d.place ? ' in <b translate="no">' + esc(d.place) + "</b>" : "") + ': <span translate="no">' + esc(d.title || d.plan) + "</span></p>" : live ? '<p class="tp-d">' + K.range(t) + "</p>" : "") + bar + (P.length ? '<ol class="tp-r" translate="no">' + P.slice(0, 6).map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("") + (P.length > 6 ? "<li>+" + (P.length - 6) + "</li>" : "") + "</ol>" : "") +
+      '<p class="tp-o"><a class="btn ' + (past ? "soft" : "green") + '" href="' + (live && G.live[0] === t ? "#live" : G.up[0] === t ? "#upcoming" : past ? "#previous" : "my-tour?trip=" + encodeURIComponent(t.id)) + '">' + (live ? "See today’s plan" : past ? "Look back at this tour" : "Open this tour") + "</a>" + (live && t.guide.phone ? '<a class="ja" href="tel:' + esc(t.guide.phone.replace(/[^0-9+]/g, "")) + '">Call ' + (t.guide.name ? K.own(t.guide.name.split(" ")[0]) : "your guide") + "</a>" : "") + "</p></div>" + '<div class="tp-s">' + end + "</div></article>";
   }
+  function none(h, p, a) { return '<div class="tp-0"><h3>' + h + "</h3><p>" + p + "</p>" + (a || "") + "</div>"; }
+  function head(h, p) { return '<header class="pf-h"><h2 tabindex="-1">' + h + "</h2><p>" + p + "</p></header>"; }
+  var LOCK = function () { return none("Your tours are waiting here", "Confirm your email in the box above and they’ll open up."); };
+  function empty(k) {
+    if (!D.user.verified) { return LOCK(); } var u = G.up[0];
+    if (k === "live") { return u ? none("No tour today", '<span translate="no">' + esc(u.title) + "</span> starts " + (u.days_to_go > 1 ? "in " + K.n(u.days_to_go, "day") : "tomorrow") + ". On that day this page turns into your daily plan.", '<a class="btn soft" href="#upcoming">See your upcoming tour</a>') : none("No tour today", "Once you’re on the road, you’ll find the day’s plan and your guide’s number here."); }
+    if (k === "upcoming") { return none("Nothing booked yet, so dream a little", "Point at a place on the map, or tell us the trip you have in your head. We’ll take it from there.", '<a class="btn green" href="my-tour">Explore on the map</a><a class="ja" href="tours">Browse all tours</a>'); }
+    return none("Your first stamp goes here", "Every tour you finish with us earns a page.");
+  }
+  function group(k, L) { return L.length ? '<div class="tp-l">' + L.map(trip).join("") + "</div>" : empty(k); }
+  function toursPane() {
+    var c = [G.live.length ? G.live.length + " on now" : "", G.up.length ? G.up.length + " coming up" : "", G.past.length ? G.past.length + " behind you" : ""].filter(Boolean), t = K.and(c), h = head("All tours", t ? t + "." : "Everywhere we’ve been together, and everywhere we’re going.");
+    if (!D.user.verified) { return h + LOCK() + (G.past.length ? '<section class="tp-g"><h3 class="tp-h">Tours you put here yourself</h3>' + group("previous", G.past) + "</section>" : ""); } if (!c.length) { return h + empty("upcoming"); }
+    return h + [["live", "Live tour", G.live], ["upcoming", G.up.length > 1 ? "Upcoming tours" : "Upcoming tour", G.up], ["previous", "Previous tours", G.past]].map(function (x) { return x[2].length ? '<section class="tp-g"><h3 class="tp-h">' + x[1] + "</h3>" + group(x[0], x[2]) + "</section>" : ""; }).join("");
+  }
+  function pane(id, html) { return '<div class="pf-p" id="v-' + id + '" data-p="' + id + '"' + (id === view ? "" : " hidden") + ">" + html + "</div>"; }
 
-  /* ---------- details form ---------- */
-  var saved = "";
-  function snapshot() {
-    var f = $("pfForm");
-    return JSON.stringify({
-      name: f.name.value, phone: f.phone.value, country: f.country.value, diet: f.diet.value, notes: f.notes.value,
-      pace: (f.querySelector("[name=pace]:checked") || {}).value || "", room: (f.querySelector("[name=room]:checked") || {}).value || "",
-      interests: Array.prototype.map.call(f.querySelectorAll("[name=interests]:checked"), function (x) { return x.value; })
-    });
+  /* ---------- the menu on the left ---------- */
+  var VIEW = ["details", "tours", "live", "upcoming", "previous", "saved", "passport", "comics", "account"], INSIDE = { papers: "details", day: "details", confirm: "", add: "previous" }, view = "details", rail = $(".pf-r"), shell = $("#pf"), files = null;
+  function who() {
+    var u = D.user, w = String(u.name || "").trim().split(/\s+/).filter(Boolean); $(".pf-av").textContent = ((w[0] || "L").charAt(0) + (w.length > 1 ? w[w.length - 1].charAt(0) : "")).toUpperCase(); $(".pf-me b").textContent = u.name; $(".pf-me small").textContent = u.since ? "Guest since " + K.fmt(u.since, { month: "long", year: "numeric" }) : "Lyamii guest";
+    var l = G.live[0], n = G.up[0]; $("#mLive").textContent = l ? "Day " + l.day_now : ""; $("#mUp").textContent = n ? (n.days_to_go > 1 ? n.days_to_go + " days" : "Tomorrow") : ""; $("#mPast").textContent = G.past.length || ""; $("#mAll").textContent = D.trips.length || "";
+    [["live", G.live], ["upcoming", G.up], ["previous", G.past]].forEach(function (x) { $('[data-v="' + x[0] + '"]', rail).classList.toggle("has", x[1].length > 0); }); ready();
   }
-  function setRadio(name, v) {
-    var r = $("pfForm").querySelector("[name=" + name + '][value="' + (v || "") + '"]');
-    if (r) r.checked = true;
+  function ready() { var e = $("#mDet"); if (!files || !files.ready || !D.user.verified) { e.textContent = ""; e.removeAttribute("aria-label"); return; } e.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="9" pathLength="100" stroke-dasharray="' + files.ready / files.of * 100 + ' 100"/></svg>'; e.setAttribute("role", "img"); e.setAttribute("aria-label", "Travel file: " + files.ready + " of " + files.of + " ready"); e.title = e.getAttribute("aria-label"); }
+  document.addEventListener("ly:papers", function (e) { files = e.detail; if (D) { ready(); } });
+  function slide() {
+    var a = $('[data-v="' + view + '"]', rail), g = $(".pf-g"), n = $(".pf-n"); if (!a) { return; } var A0 = a.getBoundingClientRect(), N = n.getBoundingClientRect(); g.style.cssText = "width:" + A0.width + "px;height:" + A0.height + "px;transform:translate(" + (A0.left - N.left + n.scrollLeft) + "px," + (A0.top - N.top) + "px)";
+    if (n.scrollWidth > n.clientWidth) { n.scrollTo({ left: n.scrollLeft + A0.left - N.left - 20, behavior: still ? "auto" : "smooth" }); }
   }
-  function fillForm() {
-    var f = $("pfForm"), p = D.profile, u = D.user;
-    f.name.value = u.name || ""; f.email.value = u.email || ("Signed in with " + (u.provider || "your account"));
-    f.phone.value = p.phone || ""; f.country.value = p.country || ""; f.diet.value = p.diet || ""; f.notes.value = p.notes || "";
-    setRadio("pace", p.pace); setRadio("room", p.room);
-    $("pfInt").innerHTML = (D.options.interests || []).map(function (i) {
-      return '<label><input type="checkbox" name="interests" value="' + esc(i) + '"' + (p.interests.indexOf(i) > -1 ? " checked" : "") + "><span>" + esc(i) + "</span></label>";
-    }).join("");
-    $("pfSince").textContent = u.since ? "Member since " + fmt(u.since) : "";
-    $("pfVia").textContent = u.provider === "password" ? "Signed in with email and password" : "Signed in with " + (u.provider === "google" ? "Google" : u.provider === "instagram" ? "Instagram" : "your account");
-    saved = snapshot(); dirty();
+  function show_(v, move) { var cf = document.getElementById("confirm"); if (cf) { if (arguments[0] === "previous") { document.getElementById("v-previous").after(cf); } else { mn.prepend(cf); } }   /* on Previous tours a guest can start at once, so this box waits below */
+    var was = view; view = v; [].forEach.call(mn.querySelectorAll(".pf-p"), function (p) { p.hidden = p.dataset.p !== v; });
+    [].forEach.call(rail.querySelectorAll("[data-v]"), function (a) { var on = a.dataset.v === v; a.classList.toggle("on", on); if (on) { a.setAttribute("aria-current", "page"); } else { a.removeAttribute("aria-current"); } });
+    rail.classList.toggle("in-tours", /tours|live|upcoming|previous/.test(v)); slide(); place(); if (v === "live") { window.LyLive.open(); } if (v === "upcoming") { window.LyUp.open(); } if (v === "previous") { window.LyPast.open(); } else { window.LyPast.rest(); } wake(); var p = $("#v-" + v);
+    if (move && was !== v && p && !still && p.animate) { p.animate([{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }], { duration: 320, easing: "cubic-bezier(.2,.7,.2,1)" }); }
   }
-  function dirty() { $("pfSave").classList.toggle("show", snapshot() !== saved); }
-
-  /* ---------- tabs ---------- */
-  var tabsOn = false;
-  function tabs() {
-    var bar = $("pfTabbar"), ind = bar.querySelector(".px-ind"), links = bar.querySelectorAll("a");
-    function move(a) {
-      if (!a) return;
-      links.forEach(function (x) { x.classList.toggle("on", x === a); if (x === a) x.setAttribute("aria-current", "true"); else x.removeAttribute("aria-current"); });
-      ind.style.left = a.offsetLeft + "px"; ind.style.width = a.offsetWidth + "px";
-    }
-    move(links[0]);
-    if (tabsOn) return;
-    tabsOn = true;
-    addEventListener("resize", function () { move(bar.querySelector("a.on") || links[0]); });
-    if ("IntersectionObserver" in window) {
-      var io = new IntersectionObserver(function (es) {
-        es.forEach(function (e) { if (e.isIntersecting) move(bar.querySelector('a[href="#' + e.target.id + '"]')); });
-      }, { rootMargin: "-35% 0px -55% 0px" });
-      document.querySelectorAll(".px-sec").forEach(function (s) { io.observe(s); });
-    }
+  /* an address such as profile#upcoming opens that page; #papers and #day are parts of My details */
+  function route(jump) {
+    var k = location.hash.slice(1), v = VIEW.indexOf(k) > -1 ? k : INSIDE[k] !== undefined ? INSIDE[k] || view : k ? "" : "details"; if (!v) { return; } show_(v, jump); if (k === "add") { history.replaceState(null, "", "#previous"); window.LyPast.add(); }
+    var in_ = INSIDE[k] !== undefined && document.getElementById(k); if (in_) { in_.scrollIntoView({ behavior: still || !jump ? "auto" : "smooth", block: k === "confirm" ? "center" : "start" }); if (k === "confirm") { var i = $("input", in_); if (i) { i.focus({ preventScroll: true }); } } return; }
+    if (k) { top_(); }
   }
-
-  /* ---------- events ---------- */
-  document.addEventListener("change", function (e) {
-    var cb = e.target;
-    if (cb.closest && cb.closest("#pfForm")) { dirty(); return; }
-    if (!cb.matches || !cb.matches(".px-checks input")) return;
-    var box = cb.closest(".px-up"), id = box.dataset.trip, item = cb.dataset.item;
-    var list = D.checks[id] = (D.checks[id] || []).filter(function (x) { return x !== item; });
-    if (cb.checked) list.push(item);
-    function paint() {
-      var n = D.checks[id].length;
-      box.querySelector(".px-ring").style.setProperty("--p", Math.round(n / CHECKS.length * 100));
-      box.querySelector(".px-ring span").textContent = n + "/" + CHECKS.length;
-      box.querySelector(".px-ready-h .rt").textContent = readyText(n);
-    }
-    paint();
-    post("check", { trip: id, item: item, done: cb.checked }).then(function (j) {
-      if (!j.ok) throw 0;
-      if (cb.checked) toast(D.checks[id].length === CHECKS.length ? "All set. You’re ready to travel." : "Saved");
-    }).catch(function () {
-      cb.checked = !cb.checked;
-      D.checks[id] = D.checks[id].filter(function (x) { return x !== item; });
-      if (cb.checked) D.checks[id].push(item);
-      paint();
-      toast("We couldn’t save that. Please try again.", true);
-    });
-  });
-  $("pfForm").addEventListener("input", dirty);
-  $("pfDiscard").addEventListener("click", function () { fillForm(); if (document.body.classList.contains("px-new")) renderIdeas(); });
+  function top_() { var y = shell.getBoundingClientRect().top; if (Math.abs(y) > 2) { scrollTo({ top: scrollY + y, behavior: still || y < 0 ? "instant" : "smooth" }); } }
   document.addEventListener("click", function (e) {
-    var a = e.target.closest && e.target.closest("[data-go]");
-    if (!a) return;
-    e.preventDefault();
-    var el = $(a.getAttribute("data-go")), box = el.closest(".px-card") || el;
-    el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
-    box.classList.remove("px-flash"); void box.offsetWidth; box.classList.add("px-flash");
-    setTimeout(function () { (el.matches("input") ? el : el.querySelector("input")).focus({ preventScroll: true }); }, reduce ? 0 : 600);
+    var a = e.target.closest('a[href^="#"]'), k = a && a.getAttribute("href").slice(1); if (!D || !a || e.metaKey || e.ctrlKey || (VIEW.indexOf(k) < 0 && INSIDE[k] === undefined)) { return; }
+    e.preventDefault(); if (location.hash !== "#" + k) { history.pushState(null, "", "#" + k); } route(true); if (!rail.contains(a)) { var h = $("#v-" + view + " h2"); if (h && k !== "confirm") { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
   });
-  $("pfForm").addEventListener("change", function (e) {
-    if (e.target.name === "interests" && document.body.classList.contains("px-new")) renderIdeas();
-  });
+  addEventListener("popstate", function () { if (D) { route(false); } }); addEventListener("resize", function () { if (D) { slide(); } });
 
-  $("pfForm").addEventListener("submit", function (e) {
-    e.preventDefault();
-    var body = JSON.parse(snapshot()), btn = $("pfSaveBtn");
-    if (body.name.trim().length < 2) { toast("Please enter your name.", true); $("pfForm").name.focus(); return; }
-    btn.disabled = true; btn.textContent = "Saving…";
-    post("save", body).then(function (j) {
-      if (!j.ok) { toast(j.error || "We couldn’t save your details.", true); return; }
-      D.user.name = body.name; D.profile = Object.assign(D.profile, body);
-      saved = snapshot(); dirty();
-      var first = body.name.split(" ")[0];
-      $("pfHello").textContent = "Namaste, " + first; $("pfAv").textContent = first.charAt(0).toUpperCase();
-      if (document.body.classList.contains("px-new")) { $("upBox").innerHTML = renderStart(); renderIdeas(); }
-      toast("Your details are saved");
-    }).catch(function () {
-      toast("We couldn’t reach the server. Please try again.", true);
-    }).then(function () { btn.disabled = false; btn.textContent = "Save changes"; });
+  function draw() {
+    if (sDirty) { styleFlush(); } /* half-typed answers survive a redraw */
+    var at = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.do : "", day = me && me.c !== "IN" && clock(me.h[3]);
+    mn.innerHTML = confirmBox() + pane("details", head("My details", "The things we’d ask you anyway. Fill them in once and every trip starts from here.") + '<div class="pf-d">' + contact() + style() + '</div><section class="js wrap" id="papers"></section>' + (day ? days(me) : "")) + pane("tours", toursPane()) +
+      pane("live", '<div id="lvBox"></div>') + pane("upcoming", '<div id="upBox"></div>') + pane("previous", '<div id="psBox"></div>') +
+      pane("saved", savedBox()) + pane("passport", '<section class="js wrap fl" id="passport"></section>') + pane("comics", comicsBox()) + pane("account", accountBox());
+    window.LyPapers.into($("#papers"), D, { home: me, trip: G.live[0] || G.up[0] || null, names: W.length ? W.map(function (w) { return w.n; }) : null });
+    K.passport($("#passport"), D, { title: "Your travel passport", link: true });
+    window.LyLive.into($("#lvBox"), D, { live: G.live, up: G.up[0] || null, home: me, clock: clock, when: when, empty: head("Live tour", "What’s happening today, and who to call.") + empty("live") });
+    window.LyUp.into($("#upBox"), D, { up: G.up, home: me, lock: D.user.verified ? "" : head("Upcoming tour", "Where you’re going, and what to do before you leave.") + LOCK(), plain: head("Upcoming tour", "Where you’re going, and what to do before you leave.") + group("upcoming", G.up) });
+    window.LyPast.into($("#psBox"), D, { past: G.past, live: G.live[0] || null, up: G.up[0] || null, wait: !D.user.verified, changed: tripsChanged });
+    if (me) { $("#tkt").innerHTML = ticket(); } who(); wireConfirm(); show_(view); if (at) { var b = $('[data-do="' + at + '"]', mn); if (b) { b.focus({ preventScroll: true }); } }
+  }
+  /* a tour was added, changed or removed on the Previous tours page */
+  function tripsChanged() { G = K.trips(D); who(); $("#v-tours").innerHTML = toursPane(); K.passport($("#passport"), D, { title: "Your travel passport", link: true }); return G.past; }
+  function part(id, html) { var o = document.getElementById(id); if (o) { o.outerHTML = html; wake(); } }
+  mn.addEventListener("error", function (e) { var i = e.target; if (i.tagName === "IMG") { if (i.dataset.f) { i.src = i.dataset.f; delete i.dataset.f; } else { i.style.visibility = "hidden"; } } }, true);
+  mn.addEventListener("click", function (e) {
+    var h = e.target.closest("[data-heart]"), a = e.target.closest("[data-do]");
+    if (h) { var id = h.dataset.heart, on = h.getAttribute("aria-pressed") !== "true", nx = $("#saved h2"); D.saved = A.mark("saved", id, on); part("saved", savedBox()); K.toast(on ? "Saved to your account" : "Removed from your saved tours"); nx = $('[data-heart="' + id + '"]') || $("#saved .ja"); nx.focus({ preventScroll: true }); }
+    if (a) { DO[a.dataset.do](a); }
   });
+  document.addEventListener("ly:comic", function (e) { if (D && D.comics.indexOf(e.detail) < 0) { D.comics.unshift(e.detail); var a = $('.sf [data-c="' + e.detail + '"]'), k; if (a) { a.classList.add("rd"); } k = document.querySelectorAll(".sf .rd").length; $(".sf-t").textContent = k + " of " + document.querySelectorAll(".sf a").length + " opened. A ribbon marks them."; } });
 
-  $("pfOut").addEventListener("click", function () {
-    fetch("api/auth.php?action=logout", {
-      method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ csrf: CSRF })
-    }).then(function () { location.href = "login.html"; }, function () { location.href = "login.html"; });
-  });
-  addEventListener("beforeunload", function (e) { if (D && snapshot() !== saved) { e.preventDefault(); e.returnValue = ""; } });
+  /* ---------- account windows ---------- */
+  function form(title, body, go, from, o) {
+    var d = K.dialog("<h2>" + title + '</h2><form class="df" novalidate>' + body + '<p class="fm" role="alert" hidden></p><div class="dl-b"><button type="submit" class="btn ' + (o && o.bad ? "red" : "green") + '">' + (o && o.go || "Save") + "</button></div></form>", from), f = $("form", d), m = $(".fm", f), b = $("[type=submit]", f), txt = b.textContent;
+    f.onsubmit = function (e) {
+      e.preventDefault(); m.hidden = true; b.disabled = true; b.textContent = "One moment…";
+      Promise.resolve(go(f, d)).then(function (j) { if (j && !j.ok) { if (j.status === 401 && j.error === "signed_out") { K.oops(j); return; } m.textContent = j.error || "We couldn’t save that. Please try again."; m.hidden = false; } }, function () { m.textContent = "We couldn’t reach the server. Check your internet and try again."; m.hidden = false; }).then(function () { b.disabled = false; b.textContent = txt; });
+    };
+    return d;
+  }
+  function pw(id, name, label, auto) { return '<label for="' + id + '">' + label + '</label><input id="' + id + '" name="' + name + '" type="password" autocomplete="' + auto + '" required>'; }
+  function seg(name, L, v) { return '<div class="sg">' + L.map(function (x) { return '<label><input type="radio" name="' + name + '" value="' + x[0] + '"' + ((v || "") === x[0] ? " checked" : "") + "><span>" + x[1] + "</span></label>"; }).join("") + "</div>"; }
+  function val(f, n) { var r = f.querySelector('[name="' + n + '"]:checked'); return r ? r.value : ""; }
+  var DO = {
+    home: function () { change(); },
+    out: function (b) { signOut(b); },
+    name: function () { edit("name", "Your name", 'name="name" autocomplete="name" maxlength="80"', D.user.name, function (v) { D.user.name = v; NAME = K.first(D.user); if (me) { greet(me); } }); },
+    phone: function () { edit("phone", "Phone or WhatsApp, with the country code", 'name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="+49 151 2345 6789"', D.profile.phone, function (v) { D.profile.phone = v.replace(/[^0-9+() -]/g, ""); }); },
+    email: function (b) {
+      if (!D.user.verified) { var c = $("#confirm"); c.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "center" }); $("input", c).focus({ preventScroll: true }); return; }
+      K.dialog('<h2>Your email</h2><p class="dl-p"><b translate="no">' + esc(D.user.email) + '</b> is confirmed. It’s how we match your trips to you.</p><p class="dl-p">Want a different one? Write to us from this address at <a class="ja" href="mailto:support@lyamii.in">support@lyamii.in</a>, and we’ll move your trips too.</p>', b);
+    },
+    password: function (b) {
+      if (!D.user.has_password) {
+        if (!D.user.verified) { K.dialog('<h2>Password</h2><p class="dl-p">Confirm your email first. Then you can choose a password as a second way to sign in.</p>', b); return; }
+        form("Choose a password", '<p class="dl-p">You can add a password as a second way in. We’ll email a link to <b translate="no">' + esc(D.user.email) + "</b>. It works once, for one hour.</p>", function (f, d) { return A.auth("forgot", { email: D.user.email }).then(function (j) { if (j.ok) { d.close(); K.toast("Link sent. Please check your email."); } return j; }); }, b, { go: "Email me the link" }); return;
+      }
+      form("Change your password", pw("fO", "cur", "Current password", "current-password") + pw("fW", "nw", "New password, at least 8 characters", "new-password") + '<p class="hn">Your other devices will be signed out.</p>', function (f, d) { return A.auth("password", { current: f.elements.cur.value, password: f.elements.nw.value }).then(function (j) { if (j.ok) { return A.load(true).then(function () { d.close(); K.toast("Your password is changed"); return j; }); } return j; }); }, b, { go: "Change password" });
+    },
+    "delete": function (b) {
+      form("Delete your account?", '<p class="dl-p">This removes your profile, travel file, checklists, saved tours, tours and photos you added, comics shelf and notes straight away. It can’t be undone. If you’ve booked with us, we still keep the booking records the law asks for.</p><p class="dl-p"><a class="ja" href="api/profile.php?action=export" download>Download my data first</a></p>' + (D.user.has_password ? pw("fX", "p", "Your password", "current-password") : '<label for="fX">Type the word <b>delete</b></label><input id="fX" name="w" autocomplete="off" autocapitalize="off" required>'), function (f) {
+        return A.auth("delete", D.user.has_password ? { password: f.elements.p.value } : { word: f.elements.w.value }).then(function (j) { if (j.ok) { A.wipe(); location.href = "login?gone=1"; } return j; });
+      }, b, { go: "Delete my account", bad: true });
+    }
+  };
+  function signOut(b) { b.disabled = true; Promise.all([window.LyPapers.flush(), styleFlush(), window.LyLive.flush(), window.LyPast.flush()]).then(A.signOut).then(function (ok) { if (!ok) { b.disabled = false; K.toast("We couldn’t sign you out. Check your internet and try again.", true); } }); }
+  $("#jtOut").onclick = function () { signOut(this); };
 
-  /* ---------- load ---------- */
-  fetch(API, { credentials: "same-origin" }).then(function (r) {
-    if (r.status === 401) { location.replace("login.html?next=profile"); throw "out"; }
-    return r.json();
-  }).then(function (j) {
-    if (!j || !j.ok) throw 0;
-    D = j; CSRF = j.csrf; D.checks = D.checks || {};
-    render();
-  }).catch(function (e) {
-    if (e === "out") return;
-    $("pfState").className = "";
-    $("pfState").innerHTML = '<div class="px-err"><p>We couldn’t load your profile just now. Please refresh the page, or email <a href="mailto:support@lyamii.in">support@lyamii.in</a> if it keeps happening.</p><a class="btn green" href="login.html">Go to sign in</a></div>';
-  });
+  function place() { var n = $(".dyn"), b = $(".dy .bar"), w = $(".dyw"); if (!n) { return; } var m = ((when() / 6e4 + offset(me.h[3])) % 1440 + 1440) % 1440; n.style.left = b.getBoundingClientRect().left - w.getBoundingClientRect().left + b.offsetWidth * m / 1440 + "px"; }
+
+
+  /* ---------- the camera ---------- */
+  var mode = "spin", cam = null, S = null, t0 = 0, dur = 1, A0, A1, last = 0, idle = 0, drag = null, wayT = 0, raf = 0, vis = true, flagT = 0, slow = 0;
+  function nowMs() { return performance.now(); }
+  function E3(k) { return k < 0 ? 0 : k > 1 ? 1 : k * k * k * (k * (k * 6 - 15) + 10); }
+  function spinCam() { return small ? { lat: 14, d: 4.5, tilt: 0, ox: 0, oy: -.47 } : { lat: 16, d: 3.95, tilt: 0, ox: .42, oy: -.03 }; }
+  var SPIN = spinCam();
+  function homeCam(w) {
+    var la = w.v[0], lo = w.v[1], ext = w.v[2]; if ((E.isles || E.off) && E.box) { var b = E.box; la = (b[2] + b[3]) / 2; lo = (b[0] + b[1]) / 2; ext = Math.max(b[3] - b[2], (b[1] - b[0]) * Math.cos(la * R)) * .9; }
+    var x = Math.max(ext * R, .012), d = Math.max(.095, Math.min(3.2, x / ((small ? innerWidth / eh.offsetHeight * .66 : .37) * .5359 * 1.0))), tl = d < .9 ? 42 : d < 1.6 ? 32 : 14;
+    return { lat: la, lon: lo, d: d, tilt: tl, ox: small ? 0 : .36, oy: small ? -.05 : -.09 };
+  }
+  function wayCam(w) {
+    var a = vec(w.h[1], w.h[2]), b = vec(DEL[0], DEL[1]), m = [a[0] + b[0], a[1] + b[1], a[2] + b[2]], l = Math.hypot(m[0], m[1], m[2]) || 1, th = km([w.h[1], w.h[2]], DEL) / 6371;
+    return { lat: Math.asin(m[2] / l) / R * .8, lon: Math.atan2(m[1], m[0]) / R, d: Math.max(small ? 3.1 : 1.9, Math.min(small ? 6.2 : 3.9, (small ? 2.95 : 1.5) + th * 1.5)), tilt: 0, ox: small ? 0 : .36, oy: small ? -.12 : -.02 };
+  }
+  function go(to, ms, m, f1) { A0 = { lat: cam.lat, lon: cam.lon, d: cam.d, tilt: cam.tilt, ox: cam.ox, oy: cam.oy, flag: S.flag, hd: S.hd, theme: S.theme, cl: S.cl }; A1 = Object.assign({}, to, f1); var dl = ((A1.lon - A0.lon) % 360 + 540) % 360 - 180; if (mode === "spin" && dl > 30) { dl -= 360; } A1.lon = A0.lon + dl; A1.far = Math.min(1.1, Math.abs(dl) / 160) * (A0.d < 2.5 ? 1.6 : .5); mode = m; t0 = nowMs(); dur = still ? 1 : ms; kick(); }
+  function mixv(a, b, k) { return a + (b - a) * k; }
+  function tick() {
+    raf = 0; if (!E || E.flat) { return; }
+    var n = nowMs(), dt = Math.min(60, n - last) / 1e3; last = n; S.t = when(); var busy = true, p;
+    if (mode === "spin") { if (!drag) { cam.lon += (still ? 0 : idle || -7) * dt; idle *= Math.pow(.2, dt); if (Math.abs(idle) < 7) { idle = 0; } } S.T += dt; if (still) { busy = !!drag; } }
+    else if (mode === "fly") {
+      p = Math.min(1, (n - t0) / dur); var k = E3(p), kl = 1 - Math.pow(1 - p, 3.2), z = E3((p - .12) / .88), u = E3((p - .45) / .55); cam.lat = mixv(A0.lat, A1.lat, k); cam.lon = mixv(A0.lon, A1.lon, A0.d > 2.5 ? mixv(kl, k, .35) : k); cam.d = Math.exp(mixv(Math.log(A0.d), Math.log(A1.d), z)) + Math.sin(Math.PI * Math.min(1, p * 1.25)) * A1.far * (p < .8 ? 1 : 0); cam.tilt = mixv(A0.tilt, A1.tilt, u); cam.ox = mixv(A0.ox, A1.ox, k); cam.oy = mixv(A0.oy, A1.oy, k);
+      S.hd = mixv(A0.hd, A1.hd, E3((p - .5) / .4)); S.cl = mixv(A0.cl, A1.cl, z); S.T += dt; var q = still ? 1 : (n - t0 - dur * .78) / 1700; S.flag = mixv(A0.flag, A1.flag, Math.max(0, Math.min(1, q))); S.theme = mixv(A0.theme, A1.theme, E3((n - t0 - dur * .62) / 1500 + (still ? 2 : 0))); S.lift = 1;
+      if (p >= 1 && (q >= 1 || still)) { mode = "rest"; flagT = n; wayT = n; }
+    } else { S.T += dt; var r = (n - flagT) / 1e3; S.lift = still ? .25 : Math.max(.25, 1 - Math.max(0, r - 2.5) / 3); if (still || r > 5.6 && !(eh.dataset.at === "way" && r < 9)) { busy = false; } }
+    E.draw(); line(n); pins(); if (busy && vis && !document.hidden) { raf = requestAnimationFrame(tick); }
+    slow = dt > .034 && !still ? slow + 1 : Math.max(0, slow - 1); if (slow > 24) { slow = -60; E.lower(); }
+  }
+  function kick() { if (E && !E.flat && !raf && vis && !document.hidden) { last = nowMs(); raf = requestAnimationFrame(tick); } }
+  document.addEventListener("visibilitychange", kick);
+  /* the way to India: a ribbon in the flag's colours, rising off the ground and over the horizon */
+  function line(n) {
+    if (!me || me.c === "IN" || S.flag < .99 || E.flat) { svg.innerHTML = ""; return; }
+    var a = vec(me.h[1], me.h[2]), b = vec(DEL[0], DEL[1]), th = Math.acos(Math.max(-1, Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2]))), sn = Math.sin(th), N = 90, up = Math.min(.24, .05 + th * .09), seg = [], g = still ? 1 : Math.min(1, (n - wayT) / 2200 + .02), c = [me.o[0], me.o[1] || me.o[0], me.o[2] || me.o[0]], o = "", h = "", pts = [];
+    for (var i = 0; i <= N * g; i++) { var k = i / N, x = Math.sin((1 - k) * th) / sn, y = Math.sin(k * th) / sn, q = E.point([a[0] * x + b[0] * y, a[1] * x + b[1] * y, a[2] * x + b[2] * y], .0006 + Math.sin(k * Math.PI) * up); pts.push(q); }
+    var cur = [], run = []; pts.forEach(function (p) { if (p[2] && isFinite(p[0])) { cur.push(p); } else if (cur.length) { run.push(cur); cur = []; } }); if (cur.length) { run.push(cur); }
+    run.forEach(function (r) { if (r.length < 2) { return; } var d = "M" + r.map(function (p) { return p[0].toFixed(1) + " " + p[1].toFixed(1); }).join("L"); h += '<path d="' + d + '" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="11" stroke-linecap="round"/><path d="' + d + '" fill="none" stroke="#fff" stroke-width="8.6" stroke-linecap="round"/>';
+      [-2.35, 0, 2.35].forEach(function (f, j) { var e = "M" + r.map(function (p, i) { var A = r[Math.max(0, i - 1)], B = r[Math.min(r.length - 1, i + 1)], X = B[0] - A[0], Y = B[1] - A[1], L = Math.hypot(X, Y) || 1; return (p[0] - Y / L * f).toFixed(1) + " " + (p[1] + X / L * f).toFixed(1); }).join("L"); o += '<path d="' + e + '" fill="none" stroke="' + c[j] + '" stroke-width="2.5"/>'; }); });
+    svg.innerHTML = h + o;
+  }
+  function put(el, g, on, dx, dy) { var q = E.point(vec(g[0], g[1]), .0008), s = on && q[2]; el.classList.toggle("on", !!s); if (s) { var w = el.offsetWidth, l = small && q[0] + dx + w > innerWidth - 10; el.style.setProperty("--px", l ? w + 9 + "px" : "-24px"); el.style.transform = "translate(" + (l ? q[0] - w - 17 : q[0] + dx).toFixed(1) + "px," + (q[1] - 15).toFixed(1) + "px)"; } }
+  function pins() { if (E.flat) { return; } var on = me && S.flag > .95; put(pA, me ? [me.h[1], me.h[2]] : [0, 0], on, 16, 0); put(pB, DEL, on && eh.dataset.at === "way", 16, 0); }
+
+
+  /* ---------- choosing ---------- */
+  function flat() {
+    if (!me) { $(".eh-or span").textContent = ""; }
+    if (!E.world || me && !E.cloth) { return; }
+    var c = cv.getContext("2d"), d = Math.min(2, devicePixelRatio || 1), w = cv.width = cv.offsetWidth * d, h = cv.height = cv.offsetHeight * d; c.fillStyle = "#061226"; c.fillRect(0, 0, w, h);
+    if (!me) { var q = Math.max(w / 2, h) / 1024 * (small ? .62 : 1), iw = 2048 * q; c.globalAlpha = .9; c.drawImage(E.world, (w - iw) * (small ? .6 : .5), small ? h - iw / 2 : (h - iw / 2) / 2, iw, iw / 2); return; }
+    var b = E.box, k = Math.max(.2, Math.cos(me.v[0] * R)), side = (small ? w * .66 : h * .62) / Math.max(me.v[2] * 1.1, .1), cx = small ? w / 2 : w * .69, cy = small ? h * .5 : h * .52, X = function (l) { return cx + (((l - me.v[1]) % 360 + 540) % 360 - 180) * k * side; }, Y = function (l) { return cy - (l - me.v[0]) * side; };
+    c.imageSmoothingQuality = "high"; c.filter = "brightness(1.45) saturate(1.05)"; [-1, 0, 1].forEach(function (z) { var x0 = cx + (-180 + z * 360 - me.v[1]) * k * side; c.drawImage(E.world, x0, Y(90), 360 * k * side, 180 * side); });
+    if (E.near && me.r) { c.drawImage(E.near, X(me.v[1]) - (me.r[1] - me.r[0]) / 2 * k * side, Y(me.r[3]), (me.r[1] - me.r[0]) * k * side, (me.r[3] - me.r[2]) * side); } c.filter = "none";
+    var bx = (b[1] - b[0]) * k * side; c.shadowColor = "rgba(0,0,0,.55)"; c.shadowBlur = 40 * d; c.shadowOffsetY = 12 * d; c.drawImage(E.cloth, cx + (b[0] - me.v[1]) * k * side, Y(b[3]), bx, (b[3] - b[2]) * side);
+  }
+  function show(a) { eh.dataset.at = a; ask.inert = a !== "ask"; hom.inert = a === "ask" || a === "load"; hom.classList.toggle("way", a === "way"); $("#way").textContent = a === "way" ? "Back home" : "Show me the way to India"; }
+  function greet(w) {
+    hom.querySelector("h1").innerHTML = esc(hello(w.c)) + ", " + K.own(NAME); pA.textContent = w.h[0];
+    $(".eh-s", hom).textContent = w.c === "IN" ? "Home is India. You’re already there." : w.h[0] + " to Delhi: " + Math.round(km([w.h[1], w.h[2]], DEL)).toLocaleString("en-GB") + " km, if you were a crow.";
+    clocks(); $("#tkt").innerHTML = ticket(); var hb = $(".hm"); hb.hidden = false; hb.innerHTML = '<img src="' + flagOf(w.c) + '" alt="" width="28" height="21"><span>' + esc(w.n) + "</span>"; hb.setAttribute("aria-label", "Home country: " + w.n + ". Change"); hb.onclick = change;
+  }
+  function clocks() { if (!me) { return; } $(".ck").innerHTML = '<div><dt><img src="' + flagOf(me.c) + '" alt="" width="24" height="18">' + esc(me.h[0]) + "</dt><dd>" + clock(me.h[3]) + "</dd></div>" + (me.c === "IN" ? "" : '<div><dt><img src="' + flagOf("IN") + '" alt="" width="24" height="18">India</dt><dd>' + clock("Asia/Kolkata") + "</dd></div>"); }
+  setInterval(function () { clocks(); }, 20000);
+  function settle(w, quiet) { me = w; show("home"); greet(w); draw(); say.textContent = quiet ? "" : "Home is set to " + w.n; if (!quiet) { var h = hom.querySelector("h1"); h.tabIndex = -1; h.focus({ preventScroll: true }); } $("#way").hidden = w.c === "IN" || !E || E.flat; }
+  function homeLook(c) { return { flag: 1, hd: 1, theme: 1, cl: c.d < .16 ? 0 : c.d < .25 ? .12 : c.d < .5 ? .6 : .85 }; }
+  /* the guest picks a country: fly there, then greet them */
+  function pick(w) {
+    close(); inp.blur(); say.textContent = "Flying to " + w.n; svg.innerHTML = ""; ask.inert = true; var had = me; me = null; $(".eh-or span").textContent = "Or spin the Earth and tap it.";
+    A.post("country", { code: w.c, name: w.n }).then(function (j) { if (!j.ok) { K.oops(j); } else { D.profile.country = w.n; D.profile.country_code = w.c; } }, function () { K.oops(); });
+    if (!E) { settle(w); return; }
+    S.flag = had ? 0 : S.flag; E.dress(w.c, w).then(function () { if (E.flat) { settle(w); flat(); return; } me = w; pA.textContent = w.h[0]; var c = homeCam(w); go(c, 4300, "fly", homeLook(c)); if (still) { settle(w); } else { setTimeout(function () { settle(w); }, 2700); } }).catch(function () { settle(w); });
+  }
+  function change() { scrollTo({ top: 0, behavior: still ? "auto" : "smooth" }); me = null; svg.innerHTML = ""; show("ask"); inp.value = ""; if (E && E.flat) { flat(); } else if (E) { go(Object.assign({ lon: cam.lon }, SPIN), 2200, "fly", { flag: 0, hd: 0, theme: 0, cl: 1 }); back(); } $("#no").textContent = "Keep it as it is"; setTimeout(function () { inp.focus({ preventScroll: true }); }, 500); }
+  function back() { var c = function () { if (eh.dataset.at !== "ask") { return; } if (mode === "rest") { mode = "spin"; kick(); } else { setTimeout(c, 120); } }; setTimeout(c, 400); }
+  function way() { var w = eh.dataset.at !== "way", c = w ? wayCam(me) : homeCam(me); show(w ? "way" : "home"); if (w) { wayT = nowMs(); } go(c, 3200, "fly", w ? { flag: 1, hd: 0, theme: 1, cl: .8 } : homeLook(c)); }
+  $("#chg").onclick = change; $("#way").onclick = way;
+  $("#no").onclick = function () { var w = known(); if (w && $("#no").textContent !== "Not now") { me = w; land(w, 1200); settle(w); } else { mn.scrollIntoView({ behavior: still ? "auto" : "smooth" }); } };
+  function known() { var p = D.profile, q = clean(p.country); return W.filter(function (w) { return p.country_code ? w.c === p.country_code : q && w.z.indexOf(q) > -1; })[0] || null; }
+  function land(w, ms) { if (!E) { return; } S.flag = 0; E.dress(w.c, w).then(function () { if (E.flat) { flat(); return; } var c = homeCam(w); if (ms < 3000) { Object.assign(cam, c, { d: Math.min(3.6, c.d * 1.7) }); S.theme = 1; } go(c, ms, "fly", homeLook(c)); }).catch(function () {}); }
+  var hits = [], at = -1;
+  function close() { ul.hidden = true; inp.setAttribute("aria-expanded", "false"); inp.removeAttribute("aria-activedescendant"); at = -1; }
+  function list() {
+    var q = clean(inp.value.trim()); hits = W.filter(function (w) { return !q || w.z.some(function (x) { return x.indexOf(q) === 0; }); }).concat(q ? W.filter(function (w) { return !w.z.some(function (x) { return x.indexOf(q) === 0; }) && w.z.some(function (x) { return x.indexOf(" " + q) > 0; }); }) : []).slice(0, q ? 8 : 300); at = q && hits.length ? 0 : -1;
+    ul.innerHTML = hits.length ? hits.map(function (w, i) { return '<li role="option" id="o' + i + '" aria-selected="' + (i === at) + '"><img loading="lazy" src="' + flagOf(w.c) + '" alt="">' + esc(w.n) + (w.own && w.own !== w.n ? "<small>" + esc(w.own) + "</small>" : "<small></small>") + "</li>"; }).join("") : '<li class="no">We can’t find that one. Check the spelling, or spin the Earth and tap it.</li>'; ul.hidden = false; inp.setAttribute("aria-expanded", "true"); mark();
+  }
+  function mark() { [].forEach.call(ul.children, function (l, i) { l.setAttribute("aria-selected", i === at); }); if (at >= 0) { inp.setAttribute("aria-activedescendant", "o" + at); ul.children[at].scrollIntoView({ block: "nearest" }); } else { inp.removeAttribute("aria-activedescendant"); } }
+  inp.addEventListener("input", list); inp.addEventListener("click", function () { if (ul.hidden) { list(); } });
+  inp.addEventListener("keydown", function (e) { if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); if (ul.hidden) { list(); } at = (at + (e.key === "ArrowDown" ? 1 : -1) + hits.length) % hits.length; mark(); } else if (e.key === "Enter" && hits[at]) { e.preventDefault(); pick(hits[at]); } else if (e.key === "Escape") { close(); } });
+  ul.addEventListener("pointerdown", function (e) { e.preventDefault(); }); ul.addEventListener("click", function (e) { var l = e.target.closest("li[id]"); if (l) { pick(hits[+l.id.slice(1)]); } }); inp.addEventListener("blur", function () { setTimeout(close, 120); });
+  /* turn it by hand; a tap picks the country under the finger */
+  eh.addEventListener("pointerdown", function (e) { if (!E || e.target !== cv || mode !== "spin" || eh.dataset.at !== "ask" || E.flat) { return; } drag = { x: e.clientX, y: e.clientY, lon: cam.lon, lat: cam.lat, m: 0, t: e.timeStamp, lx: e.clientX, v: 0 }; cv.setPointerCapture(e.pointerId); kick(); });
+  eh.addEventListener("pointermove", function (e) { if (!drag) { return; } var k = 100 / eh.offsetHeight * cam.d / 3; drag.v = (drag.lx - e.clientX) * k / Math.max(8, e.timeStamp - drag.t) * 1e3; drag.t = e.timeStamp; drag.lx = e.clientX; drag.m = Math.max(drag.m, Math.hypot(e.clientX - drag.x, e.clientY - drag.y)); cam.lon = drag.lon - (e.clientX - drag.x) * k; cam.lat = Math.max(-55, Math.min(65, drag.lat + (e.clientY - drag.y) * k)); });
+  eh.addEventListener("pointerup", function (e) { var d = drag; drag = null; if (!d) { return; } if (d.m > 7) { idle = Math.max(-160, Math.min(160, d.v)); return; } var b = cv.getBoundingClientRect(), g = E.pick(e.clientX - b.left, e.clientY - b.top), w = g && find(g); if (w) { pick(w); } }); eh.addEventListener("pointercancel", function () { drag = null; });
+  function find(g) { if (!ids) { return null; } var x = Math.floor((g[1] + 180) / 360 * 2048), y = Math.floor((90 - g[0]) / 180 * 1024), r, i; for (r = 0; r < 7; r++) { for (var a = 0; a < (r ? 16 : 1); a++) { i = ids.data[(Math.max(0, Math.min(1023, Math.round(y + r * Math.sin(a * .3927)))) * 2048 + (Math.round(x + r * Math.cos(a * .3927)) + 2048) % 2048) * 4]; if (i) { return W.byId[i - 1]; } } } return null; }
+
+
+  /* stamps land, books slide onto the shelf and the day fills in, once, when they come into view */
+  var seen = {}, live = null; function wake() {
+    if (still || !("IntersectionObserver" in window)) { return; } if (live) { live.disconnect(); }
+    live = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { seen[e.target.id] = 1; e.target.classList.remove("tf-pre"); e.target.classList.add("tf-go"); live.unobserve(e.target); } }); }, { threshold: .25 });
+    ["day", "passport", "comics"].forEach(function (i) { var s = document.getElementById(i); if (s && !seen[i]) { s.classList.add("tf-pre"); live.observe(s); } });
+  }
+
+  /* ---------- start: the guest's own page, then the Earth ---------- */
+  try { localStorage.removeItem("lyamii-home"); } catch (e) {}   /* older versions kept the flag's colours here */
+  function fail() { mn.textContent = " "; show("load"); var w = $(".eh-w0"); w.innerHTML = "<h1>We couldn’t open your profile</h1><p class=\"eh-s\">Nothing is lost. Check your internet and try once more, or write to support@lyamii.in if it keeps happening.</p><p class=\"jn-do\"><button type=\"button\" class=\"btn green\">Try again</button></p>"; $("button", w).onclick = function () { location.reload(); }; w.setAttribute("role", "alert"); }
+  function fresh() { return A.load(true).then(function (j) { if (!j) { K.oops({ status: 401 }); return; } D = j; G = K.trips(D); NAME = K.first(D.user); if (me) { greet(me); } draw(); }); }
+  var world = fetch(BASE + "world.json").then(function (r) { return r.json(); });
+  A.load().then(function (j) {
+    if (!j) { var h = location.hash.slice(1); location.replace("login?next=" + encodeURIComponent("profile" + (VIEW.indexOf(h) > -1 || INSIDE[h] !== undefined ? "#" + h : ""))); return; }
+    try { var nx = sessionStorage.getItem("lyamii-next"); sessionStorage.removeItem("lyamii-next"); if (nx && !location.hash) { history.replaceState(null, "", "#" + nx); } } catch (e) {}   /* back from Google sign-in */
+    D = j; G = K.trips(D); K.syncPass(D); NAME = K.first(D.user); rail.classList.remove("wait"); draw();
+    if (D.note === "password_removed") { K.dialog("<h2>Your account is safer now</h2><p class=\"dl-p\">Google has confirmed this is your email. A password was set on this account before anyone had confirmed the address, so we removed it. You can sign in with Google as you just did, or choose a new password under Account.</p>"); }
+    return world.then(function (B) {
+      W = B.slice().sort(function (a, b) { return a.n.localeCompare(b.n); }); W.byId = B;
+      W.forEach(function (w) { w.g = [w.f[0], w.f[1], w.s]; try { w.own = new Intl.DisplayNames([lang(w.c)], { type: "region" }).of(w.c); } catch (e) {} w.z = [w.n, w.own || "", w.c === "US" ? "usa" : ""].concat((ALSO[w.c] || "").split(" ")).filter(Boolean).map(clean); });
+      var w = known(); if (w) { if (!D.profile.country_code) { A.post("country", { code: w.c, name: w.n }).catch(function () {}); D.profile.country_code = w.c; } settle(w, true); } else { show("ask"); }
+    }).catch(function () { show("ask"); $(".eh-or span").textContent = "The list of countries didn’t load. Please refresh to try again."; }).then(function () { if (location.hash.length > 1) { route(false); } later(earth); });
+  }, fail);
+  function later(f) { var g = function () { if ("requestIdleCallback" in window) { requestIdleCallback(f, { timeout: 2500 }); } else { setTimeout(f, 350); } }; if (document.readyState === "complete") { g(); } else { addEventListener("load", g); } }
+  function earth() {
+    var data = navigator.connection && navigator.connection.saveData;
+    K.script("js/earth.js?v=2").then(function () { return begin(Q.has("flat") || data || K.soft()); }).catch(function () { var c = cv.cloneNode(); cv.replaceWith(c); cv = c; return begin(true); }).catch(function () {
+      E = null; $(".eh-or span").textContent = "The Earth didn’t load, but you can still type your country.";
+    });
+    var i = new Image(); i.onload = function () { var c = document.createElement("canvas"); c.width = 2048; c.height = 1024; var x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(i, 0, 0); ids = x.getImageData(0, 0, 2048, 1024); }; i.src = BASE + "ids.png";
+  }
+  function begin(plain) {
+    var e = LyamiiEarth.make(cv, { base: BASE, small: small, flat: plain });
+    return e.load().then(function () {
+      E = e; cam = E.cam; S = E.s; Object.assign(cam, SPIN, { lon: 40 }); cv.classList.add("in"); $("#way").hidden = !me || me.c === "IN" || E.flat;
+      if (E.flat) { flat(); if (me) { land(me, 1); } return; }
+      cv.addEventListener("webglcontextlost", function (x) { x.preventDefault(); if (raf) { cancelAnimationFrame(raf); } raf = 0; E = null; svg.innerHTML = ""; cv.classList.remove("in"); pA.classList.remove("on"); pB.classList.remove("on"); $("#way").hidden = true; });
+      E.size(); last = nowMs(); if (me) { var seen = false; try { seen = sessionStorage.getItem("ly-flew") === me.c; sessionStorage.setItem("ly-flew", me.c); } catch (x) {} land(me, seen ? 1500 : 4300); } kick();
+    });
+  }
+  addEventListener("resize", function () { small = innerWidth < 901; SPIN = spinCam(); if (E && E.flat) { flat(); } else if (E) { E.size(); if (me && mode === "rest") { Object.assign(cam, eh.dataset.at === "way" ? wayCam(me) : homeCam(me)); } flagT = nowMs(); kick(); } place(); });
+  if ("IntersectionObserver" in window) { new IntersectionObserver(function (e) { vis = e[0].isIntersecting; if (vis) { kick(); } }).observe(eh); }
 })();
