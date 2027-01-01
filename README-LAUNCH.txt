@@ -23,6 +23,22 @@ LYAMII WEBSITE: UPLOAD AND SETUP GUIDE
      opens the visitor's email app instead, so nothing is lost.
    - Newsletter sign-ups are also saved in private/subscribers.csv (download it from File Manager).
 
+3b. AUTOMATIC THANK-YOU EMAIL (sent from namaste@lyamii.in)
+   - Everyone who enquires with an email address gets a thank-you email straight away.
+     Newsletter sign-ups and people who leave only a phone number do not.
+   - To switch it on, open private/config.php and add these lines just before the final ");" :
+       'smtp' => array(
+           'user' => 'namaste@lyamii.in',
+           'pass' => 'the password of that mailbox',
+       ),
+     If the line above them does not end with a comma, add one.
+   - To switch it off, empty the password: 'pass' => ''
+   - Test: send an enquiry from the website using a personal address (not an @lyamii.in one).
+     Each address gets at most one thank-you a day, so use a different one to test again.
+   - At most 80 go out a day. To change that, add 'daily_max' => 200, under 'pass'.
+   - The wording is in api/_mailer.php, in send_auto_reply.
+   - If you change the mailbox password, change it in private/config.php too.
+
 4. SIGN-IN (login.html)
    - Email and password accounts work as soon as the files are uploaded.
      Accounts are stored in private/lyamii.sqlite. Download a copy now and then as a backup.

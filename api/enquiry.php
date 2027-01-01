@@ -2,6 +2,7 @@
 // Receives enquiries from the website forms and emails them to you.
 define('LYAMII', 1);
 require __DIR__ . '/_bootstrap.php';
+require __DIR__ . '/_mailer.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     json_out(array('ok' => false, 'error' => 'POST only'), 405);
@@ -99,4 +100,13 @@ if (!$sent) { $sent = @mail($to, $encodedSubject, $body, implode("\r\n", $header
 if (!$sent && !$saved) {
     json_out(array('ok' => false, 'error' => 'We could not send your message. Please email us or use WhatsApp.'), 500);
 }
-json_out(array('ok' => true));
+
+// Answer the visitor first, then send the thank-you email, so the form never waits for it.
+ignore_user_abort(true);
+header('Content-Type: application/json; charset=utf-8');
+header('Cache-Control: no-store');
+echo json_encode(array('ok' => true));
+if (function_exists('fastcgi_finish_request')) { fastcgi_finish_request(); }
+elseif (function_exists('litespeed_finish_request')) { litespeed_finish_request(); }
+
+if ($type !== 'newsletter') { send_auto_reply($type, $name, $contact); }
